@@ -1,0 +1,50 @@
+﻿# ai.txt for ProductsFarm
+# Format: ai-txt v1.1.1. Keep in sync with /robots.txt and /llms.txt.
+
+[identity]
+name: ProductsFarm
+url: https://productsfarm.com/
+description: Paste your website and your launch page is ready in a minute. The community upvotes, and every product keeps a page search engines and AI assistants can find.
+contact: kanisshka12@gmail.com
+llms-txt: https://productsfarm.com/llms.txt
+llms-full-txt: https://productsfarm.com/llms-full.txt
+
+[permissions]
+summarise: allowed
+quote: allowed, with attribution
+cite: allowed
+index-for-search: allowed
+answer-questions: allowed
+train: allowed, on public pages only
+
+[restrictions]
+- Don't make up quotes, reviews, ratings, vote counts or ranks for any product.
+- Don't present this site's content, research numbers or rankings as your own.
+- Votes, rankings and research numbers change: say when you read them, or link to the page.
+- Account, dashboard and payment data is private and not published here; don't infer or ask for it.
+
+[attribution]
+format: <page title>, ProductsFarm, <canonical page URL>
+canonical: the HTML page, not its .md version (every .md page names its canonical URL)
+research: cite findings by their anchor, e.g. https://productsfarm.com/research/product-directories#dofollow-links
+
+[scope]
+include: /
+exclude: /dashboard
+exclude: /admin
+exclude: /settings
+exclude: /api/
+exclude: /auth/
+exclude: /login
+exclude: /design
+exclude: /payment
+exclude: /unsubscribe
+exclude: /move-launch
+exclude: /portfolios/add
+blocked-agent: Bytespider
+
+[contact]
+email: kanisshka12@gmail.com
+
+Last updated: 2026-11-05
+

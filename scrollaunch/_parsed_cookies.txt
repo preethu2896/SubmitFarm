@@ -1,0 +1,305 @@
+﻿Cookie Policy | ScrollLaunch
+Skip to main content
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+Cookie Policy
+ScrollLaunch uses strictly-necessary session cookies, cookie-free analytics via Datafa.st and Ahrefs Web Analytics, first-party measurement cookies via Google Analytics 4, and an optional Affonso referral cookie (affonso_referral). No ads, no cross-site fingerprinting.
+Terms
+Privacy
+Refunds
+Cookies
+Effective
+October 18, 2026 · Last updated
+November 23, 2026
+Contents
+01
+Summary
+02
+Strictly necessary cookies
+03
+Analytics cookies
+04
+Affiliate referral cookie
+05
+Other third-party cookies
+06
+Local storage & similar
+07
+Managing cookies
+08
+Changes
+01 Summary
+ScrollLaunch
+takes a minimalist approach to cookies:
+No advertising cookies.
+Cookie-free analytics
+via
+Datafa.st
+and
+Ahrefs Web Analytics
+- no cookies set.
+Analytics cookies
+via
+Google Analytics 4
+(Google LLC) - first-party measurement cookies such as
+_ga
+for aggregate traffic reporting only, not for ads.
+Affiliate referral cookie
+via
+Affonso
+- first-party
+affonso_referral
+so partner commissions can be attributed when you buy a paid feature after clicking an affiliate link. Lifespan:
+30
+days.
+No cross-site fingerprinting.
+A small set of
+strictly necessary
+first-party cookies for login and CSRF protection.
+02 Strictly necessary cookies
+These cookies are required for the Service to function. They are set by us on the
+www.scrolllaunch.com
+domain and cannot be disabled without breaking sign-in.
+next-auth.session-token / __Secure-next-auth.session-token
+- your signed-in session. HttpOnly, Secure, SameSite=Lax. Lifespan: 30 days from last activity.
+next-auth.csrf-token / __Host-next-auth.csrf-token
+- CSRF double-submit token used by NextAuth. Session-only.
+next-auth.callback-url / __Secure-next-auth.callback-url
+- preserves the post-login redirect target. Session-only.
+next-auth.pkce.code_verifier
+- short-lived OAuth PKCE verifier. Cleared after sign-in completes.
+03 Analytics cookies
+We use cookie-free analytics plus Google measurement cookies to understand aggregate traffic:
+Datafa.st
+- privacy-first, cookie-free analytics loaded on every page. Does not set cookies.
+Ahrefs Web Analytics
+- cookie-free SEO and traffic analytics operated by Ahrefs Pte. Ltd. Does not set cookies.
+Google Analytics 4
+- operated by Google LLC. May set first-party cookies such as
+_ga
+and
+_ga_*
+to distinguish sessions and count page views. Typical lifespan: up to 2 years (Google's default). Used for aggregate traffic reporting only - not for advertising or remarketing. You can opt out via
+Google's Analytics Opt-out Browser Add-on
+or by blocking analytics cookies in your browser settings. See
+Google's Privacy Policy .
+04 Affiliate referral cookie
+When you arrive via a partner referral link (query param
+atp ), we set a first-party cookie so a later paid purchase can be credited to that partner:
+affonso_referral
+- opaque referral ID from
+Affonso . First-party on the
+www.scrolllaunch.com
+domain. Lifespan:
+30
+days. Used only to attribute commissions on
+Dodo Payments
+checkouts (Premium, ads, directory plans, newsletter sponsorship including Medium articles). Not used for advertising or cross-site tracking. See the
+affiliate program
+page.
+05 Other third-party cookies
+We do not set third-party ad cookies. Other third-party embeds only load when you take an action that uses them:
+Dodo Payments
+- when you open a checkout page, their domain may set cookies required to process the payment. Governed by their cookie notice.
+Google (OAuth)
+- Google sets its own cookies on accounts.google.com when you authenticate. Governed by Google's cookie notice.
+06 Local storage & similar
+We occasionally store small amounts of data in the browser's localStorage for UX reasons (e.g. remembering whether you dismissed an onboarding banner or which tab you had open on the dashboard). These are first-party, contain no personal identifiers, and can be cleared at any time from your browser settings.
+sl_bf2026_v5
+- remembers that you closed the Black Friday
+25 % off popup. No personal identifiers. Cleared when you clear site data.
+07 Managing cookies
+Most browsers let you block or delete cookies via their settings. If you block strictly-necessary cookies, sign-in and checkout will not work. Useful links:
+Chrome cookie settings
+Firefox cookie settings
+Safari cookie settings
+Edge cookie settings
+08 Changes
+If we add new cookies, we will update this page and the "Last updated" date. Full context lives in our
+Privacy Policy .
+Questions about this document? Email
+kalash@scrolllaunch.com .
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

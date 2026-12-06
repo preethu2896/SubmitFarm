@@ -1,0 +1,156 @@
+﻿Terms, privacy and policies Â· dropyoururl
+dropyoururl
+drop zone
+hall of fame
+how it works
+pricing
+dashboard
+drop
+your url
+sign in
+Policies
+Terms of Service
+Privacy Policy
+Cookies and storage
+Refund Policy
+Acceptable Use
+Copyright and DMCA
+Contact
+The fine print
+Written to be read. Last updated 20 November 2026.
+Terms of Service
+These terms are an agreement between you and DropYourURL LLC ("dropyoururl", "we", "us").
+1. Using dropyoururl
+dropyoururl is a shared "drop zone" where makers place a box for their product. Visitors can open any box to see its public stats and visit the product. By using the site you agree to these terms. If you use it for a company, you confirm you can accept them on its behalf. You must be at least 16 years old.
+2. Your account
+You sign in with Google, X, an email link, or your email and a password you set after your first sign-in. Keep access to that account secure; you're responsible for what happens under it. You can delete your products, or your whole account, from your dashboard at any time (edit profile, then delete account). When you delete your account you choose whether your live boxes come down or stay in the drop zone with no name attached. Boxes you leave up can't be edited or removed by you afterwards; email
+support@dropyoururl.app
+if you change your mind.
+3. Free boxes and the badge
+A free box stays in the drop zone while the dropyoururl badge is visible on your site. We check your public homepage and the files it loads, once a day.
+You can drop before the badge is up. A box whose badge (or ownership tag) we have found shows as verified; until then it stays in the drop zone, shown as not verified.
+If the badge disappears, the box keeps its verified label for a 7-day grace period, then shows as not verified. It stays in the drop zone either way. Putting the badge back makes it verified again.
+If your box leaves the drop zone, you can put it back for free once every 24 hours. A box that's still in the drop zone goes back to the top with a re-drop: one free re-drop for every 100 votes it collects, or $10 each. Month and Year boosts include a daily auto-drop. Your previous box for that product leaves when the new one lands.
+One box per product. Proving you control a domain can move that product's box to your account.
+4. Paid boosts
+Boosts (Day, Week, Month and Year) make your box bigger and unlock styles, animations, your own logo and, on some plans, a daily auto-drop. Prices are shown before you pay.
+A boost runs for its stated length from the moment payment clears, then ends on its own. A boost bought before launch starts at launch instead. Boosts never renew automatically.
+The Year plan is limited to 10 active boosts at a time.
+Our authorized reseller and merchant of record is Dodo Payments. You buy a boost from Dodo Payments, under its
+Buyer Terms , and Dodo Payments handles the payment, sales tax or VAT, and invoices. Card details never reach our servers.
+Launch offers or discount codes, when we run them, are shown on the site and applied at checkout. They change the price, not these terms.
+5. Your content
+You keep ownership of your product name, description and logo. You give us a worldwide, non-exclusive, royalty-free licence to show them on dropyoururl, in share images and videos, and in posts that promote dropyoururl, for as long as your product is listed and for a reasonable time after. You confirm you have the right to use everything you submit.
+6. Moderation
+We can rename, hide or remove any box, remove a logo, or suspend an account that breaks the
+Acceptable Use
+rules or the law. A box reported by 5 different signed-in people is hidden automatically until we review it; a box with a paid boost is reviewed by a person instead. If we remove a paid box for breaking these terms, we don't owe a refund; if we remove it in error, we do.
+7. The service
+dropyoururl is provided "as is". We work to keep it fast and available but don't promise it will always be uninterrupted or that a box will receive any particular number of views or clicks. Stats are estimates, and we filter out obvious bots.
+8. Liability
+To the extent the law allows, we aren't liable for indirect or consequential losses, and our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing here limits liability that can't be limited by law.
+9. Changes and ending
+We may update these terms and will post the new date here. For significant changes we'll tell signed-in users. You can stop using dropyoururl at any time. We may close accounts that break these terms.
+10. Law
+These terms are governed by the laws of Serbia, and disputes go to its courts, unless the law where you live gives you the right to bring them locally.
+Privacy Policy
+Who is responsible: DropYourURL LLC, reachable at
+support@dropyoururl.app .
+What we collect, and why
+Data
+Why
+Kept for
+Your email, display name, handle and profile picture, from the sign-in you choose. If you set a password, our sign-in provider (Supabase) keeps only a one-way hash of it; we never see it
+Your account and dashboard
+Until you delete your account. Deleting it removes your sign-in, email, name, handle, profile picture and profile page straight away
+Your products: website, name, description, colour, logo
+Showing your box in the drop zone
+Until you remove the product or delete your account and take its box down. Either way its name, description, logo and stats are deleted; we keep its web address and any purchase records, for the once-a-day limit on returning to the floor, and our accounts. A box you leave up when deleting your account keeps its name, description and logo, with no link to you
+Your site's public homepage, stylesheets and scripts
+Checking the badge is visible. We read them, we don't store copies
+Not stored
+Box views, opens and clicks, counted per product per day
+Public stats and your dashboard. These counts contain no personal data
+For as long as the product is listed
+A one-way, salted hash of your IP address and browser
+Counting each box's opens and visits once per visitor per day, and limiting how fast page views can be counted, without storing who you are
+2 days
+Your IP address, briefly
+Stopping abuse, such as too many requests or reports
+1 hour
+Error reports: the page, the error and your browser type
+Fixing bugs
+Up to 90 days
+Reports you send about a box: the reason you give and the account you sent it from
+Moderating the drop zone and stopping duplicate reports
+Until we have reviewed the box
+Your votes: which boxes you voted for, and on which day
+Allowing one vote per product per day
+2 days. After that only each box's vote count is kept, with nothing linking it to you
+Purchase records: plan, amount, dates and Dodo Payments' payment ID
+Running your boost and our accounts
+As long as tax law requires
+Our legal bases are: performing our contract with you (your account, boxes and boosts), our legitimate interest in keeping the service secure and improving it (abuse limits, error reports, aggregate stats), and legal obligations (tax records).
+Who processes it for us
+Cloudflare : hosting, network and security
+Supabase : database and sign-in
+Resend : sending sign-in links and emails from support@dropyoururl.app
+Dodo Payments : payments, as merchant of record, under its own
+privacy policy
+Google or X : only if you choose to sign in with them
+Some of these providers are outside your country. Where that's the case, transfers are covered by their standard contractual clauses or an equivalent safeguard. We don't sell personal data, and we don't use advertising trackers.
+What's public
+Your products' boxes, names, descriptions, logos and stats, your handle and your public profile page are visible to everyone. Your email address is never shown publicly.
+Your rights
+You can ask to see, correct, export or delete your data, object to how we use it, or complain to your data protection authority. Email
+support@dropyoururl.app
+and we'll reply within 30 days.
+Cookies and storage
+dropyoururl uses no advertising or tracking cookies, so there's no cookie banner. We only store what the site needs to work:
+Sign-in session : keeps you signed in. Stored in your browser by our sign-in provider.
+Unfinished drop : remembers a drop you haven't finished, for up to 3 hours, so a sign-in redirect doesn't lose it.
+Founders' access : before launch, remembers that you entered the access code, until shortly after launch.
+Closed banner : remembers that you closed the launch banner.
+Vote after sign-in : if you press vote before signing in, remembers which box, for up to 30 minutes, so the vote is cast when you're back.
+Signing out removes the session, any unfinished drop and any vote waiting for sign-in. Clearing this site's data in your browser removes all of them.
+Refund Policy
+You buy boosts from Dodo Payments, our merchant of record, so refunds are issued by Dodo Payments under its
+Buyer Terms . This is when we'll get you one:
+Something went wrong on our side : for example your boost never started, you were charged twice, or the Year spots sold out while you paid. You get a full refund.
+Changed your mind : a boost starts as soon as it's paid for, so it isn't refunded once bought.
+Removed for breaking the rules : boxes removed under the Acceptable Use rules aren't refunded.
+Ownership not shown : after paying for a boost you have 48 hours to add the ownership tag to your site. If it isn't there by then, the boost ends and isn't refunded.
+Deleted your account : taking your boxes down ends any boost on them, and the time left isn't refunded.
+A boost starts as soon as payment clears (or at launch, if you bought it before), at your request. By buying it you agree to that, and you accept that the statutory right of withdrawal for digital services ends once the boost has started.
+To ask for a refund, reply to your Dodo Payments receipt or email
+support@dropyoururl.app
+with the receipt number. You can also contact Dodo Payments directly at
+support@dodopayments.com . Please contact us or Dodo Payments before opening a chargeback with your bank; Dodo Payments' Buyer Terms ask you to. Refunds go back to the original payment method, usually within 5 to 10 business days. A refunded boost ends straight away and the box returns to a free box.
+Acceptable Use
+The drop zone is for real products. Don't drop, or link to:
+anything illegal, or anything that helps someone break the law
+malware, phishing, scams, get-rich-quick schemes or deceptive downloads
+sexual content, or content that sexualises minors in any way
+hate, harassment, threats, or content that glorifies violence
+someone else's product, brand or identity, or a logo you have no right to use
+spam: duplicate boxes, link farms, or redirects to unrelated sites
+Don't try to get around the badge check, the one-box rule or the daily relaunch limit, interfere with the site, or scrape it heavily. We can remove content and suspend accounts that break these rules. Signed-in users can report a box from its card. Reports from 5 different Google or X accounts hide it until we review it; a box with a paid boost is reviewed by a person instead.
+Copyright and DMCA
+If a box uses your copyrighted work or trademark without permission, send a notice to
+support@dropyoururl.app
+containing:
+the work you own, and the box (its link or product name) that uses it
+your name, address, phone number and email
+a statement that you believe in good faith the use isn't authorised, and that your notice is accurate and you are the owner or authorised to act for them, under penalty of perjury
+your physical or electronic signature
+We'll remove or hide the content and tell the maker, who may send a counter-notice. We suspend accounts that infringe repeatedly.
+Contact
+DropYourURL LLC
+support@dropyoururl.app
+Â© 2026 dropyoururl
+Drop zone
+Pricing
+Terms
+Privacy
+Refunds
+Contact

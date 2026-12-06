@@ -1,0 +1,188 @@
+﻿Skip to content
+Black Friday :
+we submit your product to directories from $ 79 , until
+Monday, November 30 .
+See the plans
+Products Farm
+This week
+All products
+Portfolios
+Upcoming
+More
+100
+directories
+· from $79
+Launch
+Sign in
+Loading
+Launch in the founding month. Keep a Founding badge for good.
+Submit your product
+Products Farm
+Launch your product, get upvoted, get found .
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Categories
+Tags
+Tech stack
+Founders
+Portfolios
+Countries
+Launch directories
+New launch
+Dashboard
+Submit to directories
+Free tools
+DR checker
+Bulk DR checker
+DR4 checker
+On-page audit
+GEO checker
+Keyword ideas
+SEO compare
+AI agent prompts
+Open Graph checker
+Dofollow checker
+llms.txt generator
+SERP preview
+All free tools
+Alternatives
+Product Hunt alternatives
+BetaList alternatives
+Uneed alternatives
+DevHunt alternatives
+Indie Hackers alternatives
+AlternativeTo alternatives
+ListingBott alternatives
+Submit Juice alternatives
+Ahrefs alternatives
+Semrush alternatives
+Moz Pro alternatives
+SE Ranking alternatives
+Ubersuggest alternatives
+Screaming Frog alternatives
+Canva alternatives
+Notion alternatives
+All alternatives
+Resources
+Blog
+Ranking rules
+Questions
+Research
+Directory submission guide
+Privacy
+Terms
+llms.txt
+ai.txt
+Sitemap
+Categories
+AI
+Developer tools
+Productivity
+Design
+Marketing
+Sales and CRM
+Analytics
+Finance
+E-commerce
+Education
+Health and fitness
+Communication
+Writing and content
+Video and audio
+Security and privacy
+No-code
+Social and community
+Hiring and HR
+Customer support
+Consumer apps
+©
+2026
+ProductsFarm
+Support:
+kanisshka12@gmail.com
+Founded by
+Rohan
+@ rohangotwal
+Kanisshka
+@ kanisshka12
+Questions · ProductsFarm
+Questions
+How
+ProductsFarm
+works, in short answers. The full detail on launches, votes and links is on the
+ranking rules .
+Launching
+What is ProductsFarm?
+ProductsFarm is a weekly launch platform for new products. Makers launch for free, signed-in people upvote all week, and every product keeps a permanent page that search engines and AI assistants can read.
+Link to this answer
+Is launching free?
+Yes. Launching on ProductsFarm is free, and our badge on your site makes your link do-follow. Premium costs $6 once and adds a highlighted listing and a do-follow link with no badge, after a check of the site; it never changes rank.
+Link to this answer
+Launch a product
+How do I launch a product?
+Paste your website on the submit page and ProductsFarm drafts the launch page from it. Edit it, sign in, upvote 3 launches on this week's board and pick a launch week up to 21 weeks ahead.
+Link to this answer
+Launch a product
+When does a launch week run?
+A launch week runs Monday 00:00 to Sunday 23:59 UTC. Each week has 35 free spots and 10 premium spots, counted separately.
+Link to this answer
+Votes and ranking
+Who can upvote a product?
+Anyone with an account, after opening the product's website from the site. Makers can't upvote their own products.
+Link to this answer
+Are all votes worth the same?
+Yes. Every upvote counts as one. To upvote, you sign in and open the product's website first.
+Link to this answer
+Ranking rules
+Can I upvote a product after its launch week?
+Yes, from its page or the All time list on the home page. Those upvotes add to its all-time total, not to its week's rank.
+Link to this answer
+What do the winners get?
+The top 3 of each week and of each month win awards, shown on their product pages and on the week's board. Paying never changes rank.
+Link to this answer
+Every launch week
+Links
+Do listings get a dofollow link?
+Premium listings get a do-follow link for good, after a check of the site. A free listing gets one while our badge, with a do-follow link back to ProductsFarm, is on its site; we check it every day. Without the badge, free links are nofollow. The badge is never required to launch.
+Link to this answer
+Ranking rules
+Directory submissions
+Can ProductsFarm submit my product to other directories?
+Yes. ProductsFarm submits a product by hand to product directories and launch sites, best Domain Rating first, within 3 to 7 days: 30 directories for $79, 60 for $129 or 100 for $199, one time. No launch here is needed.
+Link to this answer
+Submit to directories
+Numbers from our data
+How many product directories are free to list on?
+Of the 134 product directories and launch sites ProductsFarm tracks, 122 (91%) let you list a product for free, as of October 30, 2026.
+Link to this answer
+Product directory statistics 2026: 134 directories and launch sites analyzed
+How many product directories give a dofollow link?
+Of the 134 product directories and launch sites ProductsFarm tracks, 50 (37%) give every listing a dofollow link, and 22 (16%) more give one on conditions such as their badge on your site. The link type of 55 isn't confirmed yet.
+Link to this answer
+Product directory statistics 2026: 134 directories and launch sites analyzed
+What Domain Rating do product directories have?
+The median Ahrefs DR is 66 across the 134 product directories and launch sites ProductsFarm tracks, and 56 of 134 (42%) are DR 70 or higher.
+Link to this answer
+Product directory statistics 2026: 134 directories and launch sites analyzed
+What framework do new indie products use most?
+Upcoming launches
+Can I launch the same product again?
+Yes. An approved product can relaunch 4 weeks after its last launch week, from the maker's dashboard, with an optional note on what's new.
+Link to this answer
+React: 220 of 452 products launched on ProductsFarm with a detected tech stack (49%) use it.
+Link to this answer
+Indie launch statistics 2026: what 477 new products run on, cost and are built with
+How are new indie products priced?
+Of 455 products launched on ProductsFarm with a price listed, 48% are freemium, 25% are free, 25% are paid and 2% are open source.
+Link to this answer
+Indie launch statistics 2026: what 477 new products run on, cost and are built with
+Are most new products web apps?
+Yes: 449 of 477 products launched on ProductsFarm (94%) run on the web, and 63 (13%) have an iOS or Android app.
+Link to this answer
+Indie launch statistics 2026: what 477 new products run on, cost and are built with

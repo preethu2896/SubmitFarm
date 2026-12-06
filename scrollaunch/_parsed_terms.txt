@@ -1,0 +1,422 @@
+﻿Terms of Service | ScrollLaunch
+Skip to main content
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+Terms of Service
+These Terms govern your access to and use of ScrollLaunch. Read them carefully - by using the Service, you agree to be bound by them.
+Terms
+Privacy
+Refunds
+Cookies
+Effective
+October 18, 2026 · Last updated
+November 23, 2026
+Contents
+01
+Acceptance of terms
+02
+Accounts & authentication
+03
+Product submissions & maker content
+04
+Comments & discussion
+05
+Product reviews
+06
+Acceptable use
+07
+Paid features & billing
+08
+Launch blog
+09
+Intellectual property
+10
+Backlinks & SEO
+11
+Termination
+12
+Disclaimers
+13
+Limitation of liability
+14
+Indemnity
+15
+Affiliate / partner program
+16
+Third-party services
+17
+Changes to these Terms
+18
+Governing law & disputes
+19
+Contact
+01 Acceptance of terms
+By accessing or using
+ScrollLaunch
+( www.scrolllaunch.com )
+(the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, do not use the Service.
+The Service is operated by
+ScrollLaunch
+("we", "us", "our"). You must be at least 13 years old and capable of entering a binding contract in your jurisdiction to create an account.
+02 Accounts & authentication
+Accounts are created through third-party identity providers (Google OAuth via NextAuth). You are responsible for safeguarding the provider account you use to sign in and for all activity under your ScrollLaunch account.
+One person or legal entity may maintain an account.
+Provide accurate information (display name, maker profile, product details).
+Notify us at
+kalash@scrolllaunch.com
+of any unauthorised use.
+03 Product submissions & maker content
+You ("Maker") may submit products, logos, taglines, descriptions, screenshots, and related content, and you (and other signed-in users) may post comments, nested replies, and product reviews on product pages (together, "Maker Content") to be listed, ranked, discussed, reviewed, and featured on the Service.
+You retain ownership of your Maker Content. You grant us a worldwide, non-exclusive, royalty-free licence to host, store, reproduce, reformat, display, distribute, cache, index, summarise, and create derivative works (including text/markdown representations) of your Maker Content for the purpose of operating, promoting, and marketing the Service - including featuring your product on the homepage, archive, product page, sitemaps, feeds, AI-generated blog posts (when enabled by you), and social channels.
+You acknowledge that public Maker Content - including product listings, comments, and published reviews shown on product pages - is intentionally crawlable and may be ingested by third-party search engines, AI crawlers, and content aggregators.
+You represent and warrant that you own or have the necessary rights to grant this licence and that your Maker Content does not infringe any third-party rights.
+04 Comments & discussion
+Signed-in users may leave comments and reply to any comment on a live product page (nested discussion). Comments are public Maker Content associated with your account display name and profile image at the time of posting.
+No links.
+Comments may not contain URLs, website addresses, "www." hosts, bare domains (e.g. example.com), or markdown/hyperlink markup. We reject submissions that include them. Notification emails about new comments also strip or neutralise URL-like text so comment bodies are not used as a backlink channel.
+No spam or promotion.
+Do not post copy-pasted, templated, or bulk comments across products; do not solicit listings, placements, WhatsApp/Telegram contacts, or rival directories; do not run engagement-farming or coordinated inauthentic discussion.
+Keep comments relevant, civil, and non-abusive. We may remove any comment and purge the posting account under Acceptable use and Termination.
+05 Product reviews
+Signed-in users may publish one star rating and written review per live product at /products/[slug]/reviews. Reviews are public Maker Content associated with your display name and profile image. The account that submitted the product cannot review it.
+No links.
+Reviews may not contain URLs, website addresses, or markdown/hyperlink markup. We reject submissions that include them.
+Honest, first-hand takes only.
+Do not post fake, incentivised, copy-pasted, or bulk reviews; do not review your own listing from another account; do not coordinate ratings to inflate or tank a score.
+We may hide or delete a review and purge the posting account under Acceptable use and Termination. Hidden reviews are dropped from the public average and from structured data.
+06 Acceptable use
+You agree not to, and not to permit others to:
+Submit products that are illegal, fraudulent, or misleading.
+Submit content that is defamatory, harassing, hateful, or sexually explicit, or that promotes violence or self-harm.
+Submit malware, phishing pages, cryptocurrency scams, or any product whose primary purpose is to deceive users.
+Artificially inflate upvotes, views, or engagement
+- via bots, scripts, automation, upvote rings, paid or incentivised voting, vote-exchange schemes, or any coordinated manipulation. Each upvote must come from a distinct, genuine human who actually visited the product.
+Create fake, duplicate, throwaway, or disposable-email accounts
+(including temporary / "temp mail" services), or register multiple accounts, to vote on, comment on, promote, or otherwise manipulate any listing - including your own.
+Spam the discussion
+- including posting links/URLs in comments or reviews, bulk or copy-pasted promotional comments or reviews, soliciting rival directories or paid placements in comments or reviews, or coordinating fake engagement including fake star ratings.
+Scrape, crawl, or mirror the Service except as permitted by our
+robots.txt , or bypass rate limits and authentication.
+Reverse-engineer, decompile, or attempt to extract source code from the Service.
+Impersonate another person, company, or product.
+We reserve the right to remove any listing, comment, or review, suspend or
+permanently purge
+any account, and refuse service - with or without prior notice - if we believe these Terms have been violated. In particular, if we detect fake upvotes, disposable / temporary-email signups used for voting or promotion, comment or review spam or link farming, or other manipulation, we may, at our sole discretion and without refund: reset affected upvote counts; hide or delete reviews; remove products and comments; revoke any backlink, badge, or featured placement; and delete the associated account together with related data (including products, comments and nested replies, reviews, votes, visits, notifications, and sessions). Where practical we may email the account address with a short reason. Determinations of abuse are made at our reasonable discretion.
+07 Paid features & billing
+Some features are paid:
+Premium Listing
+(which includes a one-time launch blog about your product),
+Advertising placements
+(Right Sidebar Ad, Product Center Ad), and
+Newsletter sponsorship
+(weekly sponsor, dedicated Substack article, or Medium article).
+All prices are in U.S. dollars and shown on
+/pricing
+and
+/advertise . Newsletter kits and checkout are on
+/newsletter .
+Payments are processed by
+Dodo Payments . By purchasing a paid feature you also agree to their terms and privacy notices.
+From the product editor you can pay for Premium, advertising, directory submission, and newsletter sponsorship (including Medium) in one checkout. That is a single, final charge. Each item still follows its own delivery and transfer rules below.
+Premium is a one-time, per-product purchase (not a subscription). It is non-transferable between products without our written consent.
+Advertising placements run for booked ISO weeks and are not auto-renewed. On a free listing, a live ScrollLaunch badge is required for the slot to render; Premium listings always run. A paused slot because the badge was removed is not a refund - restore the badge to resume the placement. Booked weeks are final; unstarted weeks can be moved once under the refund policy.
+Newsletter sponsorship is a one-time purchase: weekly sponsor is a specific Monday issue; dedicated Substack article and Medium article are a specific publish date (any day, soonest
+3
+days out). Medium outbound links are nofollow. Sales are final; you may move to another open date once. Sold on
+/newsletter .
+Taxes (GST, VAT, sales tax) may be added at checkout depending on your jurisdiction.
+See
+/refund-policy
+for our all-sales-final policy and its narrow exceptions.
+08 Launch blog
+Premium includes one launch blog post, generated automatically from your product details and live website using third-party models (e.g. OpenAI) when the listing is live and launch week has started.
+We generate the blog post exactly once per product. Once published, it is a permanent SEO asset on our blog.
+You are responsible for reviewing the generated content and ensuring it is accurate and that you have the rights to any third-party material referenced.
+We do not guarantee uniqueness, factual accuracy, or search-engine performance of generated content.
+We reserve the right to unpublish generated posts that violate these Terms.
+09 Intellectual property
+The Service - including the
+ScrollLaunch
+brand, logo, design, code, editorial content, and curated directory structure - is owned by
+ScrollLaunch
+and protected by intellectual property laws. Nothing in these Terms grants you any right, title, or interest in the Service, other than the limited right to use it as permitted here.
+Embeddable "Featured on
+ScrollLaunch " badges are licensed for use by the featured Maker on their own marketing surfaces, provided the linked URL and badge artwork are not modified.
+10 Backlinks & SEO
+For each live product, the canonical outbound surface is the product detail page ( /products/[slug] ). Premium listings pass a dofollow link from that page. Free listings pass a dofollow link only while a ScrollLaunch badge (or a link to that product page) remains on the maker's website; we re-check periodically and switch the link to
+nofollow
+if the badge is missing. Homepage ads and newsletter / X shoutouts on a free listing pause until the badge is restored. The listing stays live either way. Discovery surfaces (homepage feed, archive, and similar) may link to the same maker website with
+nofollow
+so link equity is concentrated on that page. Additional dofollow links may appear only where you purchase them (e.g. Premium launch blog posts and paid advertising placements), as described on
+/pricing .
+We do not guarantee any specific Domain Rating (DR), crawl frequency, indexing outcome, referral traffic, or SEO effect. Third-party indexes (Ahrefs, Semrush, Majestic, Moz, Google) control when and how backlinks are counted. Comments must not be used to plant outbound links - see Comments & discussion.
+We reserve the right to remove, nofollow, or deindex listings that violate these Terms, are part of link schemes, or otherwise put the Service at risk.
+11 Termination
+You may delete your account at any time from your dashboard settings (or by emailing
+kalash@scrolllaunch.com ). Account deletion removes your account credentials and associated personal data we control, including your products, comments, reviews, votes, notifications, and sessions, subject to the retention rules in our
+Privacy Policy .
+We may suspend or permanently purge your account immediately, without refund, if you materially breach these Terms, abuse the Service (including upvote manipulation or comment spam), charge back paid features, or expose us to legal risk. A purge may delete the same categories of data as a self-serve deletion. Where practical we will email a short reason to the address on the account.
+Sections that by their nature should survive termination (warranty disclaimers, limitation of liability, indemnity, governing law, and any licence needed to keep already-published third-party citations lawful) will survive.
+12 Disclaimers
+The Service is provided "as is" and "as available" without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted availability. We do not warrant that the Service will be error-free, secure, or that any content submitted by Makers is accurate.
+13 Limitation of liability
+To the maximum extent permitted by law,
+ScrollLaunch
+and its author(s) will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses.
+Our aggregate liability to you for any claim arising out of or relating to the Service will not exceed the greater of (a) the amount you paid us in the 12 months preceding the claim, or (b) USD 50.
+14 Indemnity
+You agree to indemnify and hold harmless
+ScrollLaunch , its author(s), and affiliates from any claim, demand, loss, or expense (including reasonable legal fees) arising out of your Maker Content, your use of the Service, or your violation of these Terms or any applicable law.
+15 Affiliate / partner program
+ScrollLaunch
+operates an optional affiliate / partner program described on
+/affiliates . Tracking, applications, and payouts are handled by
+Affonso
+at
+scrolllaunch.affonso.io . By applying or participating you also accept that provider's partner terms in their portal.
+Approval:
+participation is by invitation or application. We may accept, reject, suspend, or terminate partners at our sole discretion, including for spam, brand bidding, cookie stuffing, self-referral, or misleading promotion.
+Commission:
+approved partners earn
+30 % one-time commission on attributed
+Dodo Payments
+checkouts for Premium, advertising placements, directory submission plans, and newsletter sponsorship (including Medium articles). Free launches pay no commission.
+Cookie window:
+attribution uses a first-party
+affonso_referral
+cookie lasting
+30
+days when a visitor arrives via a partner link (query param
+atp ). Details are in the
+Cookie Policy .
+Refunds & chargebacks:
+commissions on refunded or charged-back purchases are voided or reversed. See the
+Refund & Cancellation Policy .
+Independent contractors:
+partners are not employees or agents of
+ScrollLaunch . Partners are responsible for their own taxes on commissions received.
+No guarantees:
+we do not guarantee approval, click volume, conversion rate, or payout timing beyond what
+Affonso
+shows in the partner dashboard.
+16 Third-party services
+The Service relies on third parties to function. Your use of the Service is also subject to their terms:
+Hosting:
+Vercel Inc.
+Database:
+MongoDB Atlas
+Media:
+Cloudinary
+Payments:
+Dodo Payments
+Affiliate attribution:
+Affonso
+(partner program tracking and payouts; see
+/affiliates )
+Analytics:
+Datafa.st
+and
+Ahrefs Web Analytics
+(cookie-free), and
+Google Analytics 4
+(Google LLC)
+Authentication:
+Google OAuth (via NextAuth)
+AI:
+OpenAI
+17 Changes to these Terms
+We may update these Terms from time to time. If changes are material, we will update the "Last updated" date at the top of this page and, where practical, notify registered users by email. Your continued use of the Service after changes take effect constitutes acceptance of the updated Terms.
+18 Governing law & disputes
+These Terms are governed by the laws of
+India , without regard to conflict-of-law principles. You agree to submit to the exclusive jurisdiction of the courts located in
+Rajasthan, India
+to resolve any dispute arising out of these Terms or the Service, except where prohibited by applicable consumer-protection law.
+19 Contact
+Questions, DMCA notices, or legal requests: email
+kalash@scrolllaunch.com .
+Questions about this document? Email
+kalash@scrolllaunch.com .
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

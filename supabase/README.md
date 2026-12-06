@@ -1,0 +1,69 @@
+# SubmitFarm database foundation (B02)
+
+Target: the owner's hosted **SubmitFarm-dev** development project, not production. Clerk provides planned identity/session authentication; Supabase supplies PostgreSQL/storage. These scripts do not install Clerk, publish a product, create an actual Storage bucket, or implement the feedback/exchange/payment/weekly launch workflows.
+
+## Applied development status
+
+On 5 December 2026 both migrations and the rollback-only 61-assertion permission suite succeeded in project `lwhwmuykcrdgncjxjhvd` (SubmitFarm-dev, PostgreSQL 17.12). Postflight found 20 categories, seven RLS tables and zero retained product/profile/identity/staff fixtures/helpers. Do not rerun the core CREATE migration there. These instructions also document reproduction on a fresh explicitly identified development database. The website/Clerk client is not connected yet.
+
+## B03 extension (applied to hosted development on 5 December 2026)
+
+Local migration [202612050003_clerk_account_lifecycle.sql](migrations/202612050003_clerk_account_lifecycle.sql) adds caller-only account context and private deletion tombstones. [b03_identity_lifecycle.sql](tests/b03_identity_lifecycle.sql) tests idempotency, deletion-before-provision and revoked access, with rollback. Both B02 and B03 SQL suites pass locally against embedded PostgreSQL. Migration 003 and its rollback suite also passed on the hosted development project after explicit owner approval, with zero retained profiles/identities/blocks/helpers. Do not replay it. Native Clerk integration and actual signed-token/PostgREST tests remain pending; see [AUTH_SETUP.md](../AUTH_SETUP.md).
+
+## Files and order
+
+1. [202612050001_core_foundation.sql](migrations/202612050001_core_foundation.sql): five public data tables, private Clerk identity/staff tables, grants, RLS, policy helpers, service-only identity provisioning.
+2. [202612050002_category_taxonomy.sql](migrations/202612050002_category_taxonomy.sql): the 20 existing product categories. No fictional makers, products, activity, credits or orders are seeded.
+3. [b02_permissions.sql](tests/b02_permissions.sql): database-role/ownership/constraint test. It creates clearly named fixtures and helper functions inside a transaction and rolls them all back. It does not use real accounts or contact details.
+
+Keep the migrations versioned. Run once in order on a fresh identified development database. Existing conflicting objects cause the first transaction to fail rather than dropping or overwriting an unknown schema. Do not resolve an error by dropping tables or disabling RLS. Inspect the failure and write a reviewed correction if necessary.
+
+## Applying through the Supabase SQL Editor
+
+1. Open the development project and verify its name/reference. Supabase dashboard sign-in is separate from your application's Clerk users. No account email or database password needs to be copied into these files.
+2. Open SQL Editor and create a new query. Paste the entire first migration, including `begin` and `commit`. Review it, then run as the database owner. This creates new tables/access rules; it does not migrate existing customer records.
+3. On success, run the entire second migration in a separate query.
+4. Run the entire permissions test as one query in the same development project. It uses `SET LOCAL ROLE` and simulated claims to test the DB authorization boundary. Success returns `B02 permissions completed; all test fixtures/helpers rolled back.` An error means verification failed: capture the error text without secrets and stop. If running statements interactively after an error, `ROLLBACK` the failed test transaction before retrying; never remove its rollback or commit fixtures.
+5. Record the actual project reference (not credentials), applied migration IDs, test result/date and any errors in BUILD_LOG.md. Only then can hosted B02 verification be marked complete. Running SQL tests is not end-to-end Clerk JWT/API verification; that is B03.
+
+SQL Editor execution does not automatically register files in the Supabase CLI migration history. If adopting the CLI later, reconcile the already-applied versions using the provider's documented migration-repair workflow after checking the schema; do not blindly `db push` these files again. Do not manually modify Supabase's internal migration tables based on guessed schemas.
+
+## Read-only post-apply checks
+
+The exact final audit query is also saved as [b02_verify.sql](tests/b02_verify.sql).
+
+Run after applying both migrations, as the owner:
+
+```sql
+select n.nspname as schema_name, c.relname as table_name, c.relrowsecurity as rls_enabled
+from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where c.relkind = 'r' and (
+  (n.nspname = 'public' and c.relname in
+    ('profiles', 'products', 'categories', 'product_categories', 'product_assets'))
+  or (n.nspname = 'app_private' and c.relname in ('identities', 'staff_members'))
+) order by 1, 2;
+
+select count(*) as categories from public.categories; -- expected 20
+select count(*) as products from public.products;    -- expected 0 in a fresh project
+select count(*) as profiles from public.profiles;    -- expected 0 in a fresh project
+```
+
+## Authorization model
+
+- Clerk `sub` is text and maps privately to an internal UUID; it is not `auth.uid()` and does not require `auth.users`. B03 must configure Supabase's native Clerk third-party integration and use valid tokens. Never add unauthenticated endpoints that accept an arbitrary subject.
+- `public.profiles` contains only public-profile fields. Country is nullable and explicitly public when supplied; collect consent before filling it. No email/provider subject/staff role is in that table.
+- `app_private.identities` and `staff_members` have RLS and no client table grants. Keep `app_private` out of API exposed schemas. Do not grant admin through editable Clerk metadata. Bootstrap staff membership only through a reviewed trusted owner/server operation; this migration creates no staff user.
+- Anonymous visitors see published, non-sample, non-future product rows, their public maker profiles/category links and approved asset records. Owners can additionally see their own private records. Authenticated staff can review rows but cannot directly write protected publication fields from the browser.
+- Column grants restrict owner mutations to permitted draft/rejected metadata and public profile fields. Ownership, IDs, counters, status, timestamps, sample/bootstrap flags and asset approval are not writable by clients. Published metadata and account/product deletion await trusted lifecycle APIs.
+- The service-only `provision_profile` function is idempotent per verified Clerk subject. Future B03 code must verify the real identity before passing it, use server-only service credentials and respect a disabled mapping. A retry never re-enables disabled identity or overwrites a profile.
+- Website URL checks are stored-data shape checks, not DNS-aware SSRF protection or domain ownership proof. B05 must validate actual fetch targets, redirects and files. Category/asset mutation APIs need transaction/parent-state handling when publishing is added; do not treat these initial RLS policies as a complete concurrent publication workflow.
+- Asset records start Pending, have constrained product-scoped object paths and allowed image formats/sizes. They do not prove a file exists or was scanned. No public bucket/object access policy is created yet; uploads, signed URLs and file approval belong to B05.
+- Feedback challenges/credits, bookings/votes, entitlements, orders, directory campaigns and marketplace records are deliberately not scaffolded as fake working features in B02.
+
+## Docker-free local verification
+
+`pnpm test:db` runs the same SQL migration/test against development-only PGlite (embedded PostgreSQL), with Supabase role and `auth.jwt()` shims. It checks real SQL constraints, grants, RLS and rollback behavior without Docker or a hosted connection. The shim does **not** validate signatures, configured issuers, PostgREST, actual Storage policies or hosted project settings. Hosted SQL Editor tests and later B03 integration checks are still required.
+
+The engine is a pinned dev dependency and never imported by the website or production MCP. Existing preview records are not switched to this database in B02. Test fixture data is not retained, and no live directory request is sent.
+
+Current progress: [BUILD_PLAN.md](../BUILD_PLAN.md), [BUILD_LOG.md](../BUILD_LOG.md). Hosted application is not claimed until recorded there. No secret values belong in repository docs or test output.

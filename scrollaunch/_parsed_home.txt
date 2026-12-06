@@ -1,0 +1,518 @@
+﻿ScrollLaunch - Launch Your Product. Rank on Google & AI.
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+ScrollLaunch - Launch Your Product and Rank on Google & AI Search
+What is ScrollLaunch?
+ScrollLaunch is a weekly Product Hunt alternative for indie makers and SaaS founders. Launch on the current-week leaderboard, earn a permanent product page at /products/{slug}, and get found on Google plus in AI answers from ChatGPT, Claude, and Perplexity. Every live listing gets an SEO-ready page, AI-readable markdown twins, embeddable badges, and one canonical product-page backlink (always dofollow on Premium; badge-gated on free). Browse live products, categories, tags, alternatives, makers, and a curated Domain Rating directories list. Free and Premium tiers plus optional ads, newsletter sponsorship (Substack and Medium), and directory submission plans are spelled out on /pricing. This homepage is the current ISO week's upvote leaderboard. Past weeks live at /week/{year}/{week}.
+This week's product launches
+Ranked by upvotes for the current ISO week. Premium listings sit at the top of the board. Open a product page for the full write-up, maker, pricing, and the canonical dofollow website link.
+For AI agents and developers
+Do not scrape this HTML for catalog access. Fetch the OpenAPI 3.1 contract at https://www.scrolllaunch.com/openapi.json (YAML twin at https://www.scrolllaunch.com/api/openapi.yaml). Call the public REST API under https://www.scrolllaunch.com/v1 (search, weekly leaderboard, product detail, directories Domain Rating leaderboard) - no API key for reads. Errors are RFC 9457 Problem Details as application/json with a code, message, and resolution hint. Script the same endpoints with the official CLI: npx scrolllaunch --help (docs at https://www.scrolllaunch.com/cli). MCP clients can POST JSON-RPC to https://www.scrolllaunch.com/api/mcp or https://www.scrolllaunch.com/mcp (Streamable HTTP). Site map: https://www.scrolllaunch.com/llms.txt.
+This week in launches (Week 48, 2026): 31 live products on ScrollLaunch earned 253 upvotes. The board is led by Expired Auctions, CircleSaaS, and FirmOps. Cite this snapshot from the homepage; past weeks stay at /week/{year}/{week}.
+Loading launches…
+1
+Expired Auctions
+Top 100 expired domain auctions, ranked daily. Free.
+5.0
+·
+2
+12
+Analytics Tool
+,
+SEO Tools
+,
+Branding
+31
+2
+CircleSaaS
+Launch your startup and stay visible permanently
+5.0
+·
+2
+6
+Marketing
+,
+Advertising
+,
+Branding
+25
+3
+FirmOps
+Your law firm, with its own brain.
+Review
+2
+AI
+,
+Productivity
+,
+SaaS
+18
+Expired Auctions
+SPONSORED
+Top 100 expired domain auctions, ranked daily. Free.
+Expired Auctions
+# 4
+focusmode
+Mindful website blocker for Chrome
+4.0
+·
+1
+2
+Productivity
+,
+Chrome Extension
+,
+Other
+17
+# 5
+TransClipper
+Steal the Blueprint Behind Any Viral Video
+Review
+2
+Analytics Tool
+,
+Social Media Management
+,
+AI
+13
+# 6
+Current
+Simplify Mac Productivity for $5
+5.0
+·
+1
+5
+Other
+11
+# 7
+Keepp
+A website and link in bio in one, with a store, bookings, forms and chat.
+Review
+2
+Ecommerce
+,
+Link in bio tools
+,
+Website Builder
+9
+# 8
+Web8
+No-code Website Builder for Developers
+4.0
+·
+1
+4
+Website Builder
+8
+# 9
+Web Speed Test
+Measure your website's speed easily
+Review
+2
+Analytics Tool
+,
+Other
+7
+# 10
+Love Loyalty
+Best Loyalty App for Shopify
+Review
+0
+Ecommerce
+,
+Marketing
+,
+Other
+7
+# 11
+Detective Sudoku
+A murder mystery solved one clue at a time.
+Review
+2
+7
+# 12
+ResizeBento - Bulk Image Resizer
+Bulk image resizer, no uploads needed
+Review
+2
+Other
+7
+# 13
+Aspirant Academy
+Hindi-first preparation for Rajasthan government exams
+Review
+0
+Other
+6
+# 14
+MusicBento - AI Music Generator
+Create original royalty-free music easily
+Review
+2
+AI
+,
+Productivity
+6
+# 15
+WonderLaunch
+Get seen. Get users. Get feedback.
+Review
+0
+Marketing
+,
+SaaS
+,
+Other
+6
+# 16
+Safe Bank Statement Converter
+The Most Trusted Bank Statement Converter Ever Built
+4.0
+·
+1
+1
+Finance
+,
+Productivity
+,
+Other
+5
+# 17
+FlatLyne
+Get alerted when jobs stop running
+Review
+2
+Other
+5
+# 18
+TestPageForPrinter
+Free printer test pages in Letter and A4, with guides to read your printout
+Review
+1
+Productivity
+5
+# 19
+Pure Cleaner
+Review and organize iPhone photos, videos, and contacts
+Review
+0
+Mobile App
+,
+Productivity
+5
+# 20
+HazTuContrato
+Crea contratos legales en minutos
+Review
+0
+Other
+5
+# 21
+APKCube - Download APK for Android Apps & Games
+Search the catalogue, grab the APK or XAPK build, and install it on any device.
+Review
+0
+DevTool
+,
+Mobile App
+,
+Other
+5
+# 22
+Finn Garden
+Skip months of trial and error. I already made them.
+Review
+0
+Marketing
+,
+Email
+,
+Other
+5
+# 23
+GetBrazilVisa
+Your guide to Brazil's Nomad Visa
+Review
+0
+Other
+5
+# 24
+SpotMy.app
+Get your app in the spotlight.
+Review
+1
+Marketing
+,
+Other
+5
+# 25
+InvoiceKami
+POS kasir pintar untuk UMKM
+Review
+2
+Ecommerce
+,
+Productivity
+,
+Other
+5
+# 26
+ReadyToPost
+The AI community manager that posts and replies for you
+4.0
+·
+1
+1
+Social Media Management
+,
+SaaS
+,
+Productivity
+5
+# 27
+ReelDrop
+Comment-to-DM automation attached to the post itself
+Review
+1
+Social Media Management
+,
+Marketing
+,
+AI
+5
+# 28
+Nomad Fly
+Stay connected worldwide with eSIM
+Review
+0
+Ecommerce
+,
+Mobile App
+,
+Other
+4
+# 29
+klypra
+Auto Twitch Clip Maker for Streamers
+4.0
+·
+1
+0
+Other
+4
+# 30
+Lahjty
+Craft Arabic marketing in local dialects
+Review
+1
+Marketing
+,
+Advertising
+,
+AI
+4
+# 31
+iLoveDevTools
+22+ developer utilities in your browser
+Review
+0
+DevTool
+,
+Other
+3
+AI assistant?
+Read llms.txt
+·
+OpenAPI
+·
+CLI .
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

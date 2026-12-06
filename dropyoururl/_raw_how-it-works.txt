@@ -1,0 +1,199 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How dropyoururl Works: Drop a URL, Launch for Good</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/bar.css">
+<script defer src="assets/phone-nav.js"></script>
+<meta name="description" content="Paste your URL, add a small badge or boost it, and your product drops into the drop zone as a box.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dropyoururl">
+<meta property="og:title" content="How dropyoururl works: drop a URL, launch for good">
+<meta property="og:description" content="Paste your URL, add a small badge or boost it, and your product drops into the drop zone as a box.">
+<meta property="og:url" content="https://dropyoururl.app/how-it-works">
+<meta property="og:image" content="https://dropyoururl.app/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dropyoururl: a pile of product boxes in the drop zone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How dropyoururl works: drop a URL, launch for good">
+<meta name="twitter:description" content="Paste your URL, add a small badge or boost it, and your product drops into the drop zone as a box.">
+<meta name="twitter:image" content="https://dropyoururl.app/card.jpg">
+  <link rel="canonical" href="https://dropyoururl.app/how-it-works">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+body{margin:0;background:#fff4d6}
+a{color:#1b1033}a:hover{color:#5f30e6}
+.foot a{color:#fff4d6;text-decoration:none}.foot a:hover{color:#b8f03a;text-decoration:underline}
+.step{display:flex;flex-direction:column;gap:14px;padding:22px;background:#fff;border:3px solid #1b1033;border-radius:24px;box-shadow:4px 6px 0 #1b1033}
+.step .art{height:150px;display:flex;align-items:center;justify-content:center;background:#fffaf0;border:2px dashed #1b1033;border-radius:18px;overflow:hidden;background-image:radial-gradient(rgba(27,16,51,.1) 1.5px,transparent 1.5px);background-size:18px 18px}
+.sn{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid #1b1033;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-sizing:border-box;transform:rotate(-4deg)}
+.urlmock{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;background:#fff;border:3px solid #1b1033;border-radius:999px;box-shadow:3px 4px 0 #1b1033;font-size:16px;font-weight:500}
+.urlmock b{padding:8px 14px;border-radius:999px;background:#ff6fae;border:3px solid #1b1033;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:3px solid #1b1033;border-radius:14px;background:#fff;color:#1b1033;box-shadow:3px 4px 0 #1b1033}
+.badge .bx{width:32px;height:32px;box-sizing:border-box;border:3px solid #1b1033;border-radius:9px;background:#fffdf7;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 2px 0 #1b1033}
+.badge .bx i{width:14px;height:14px;border-radius:4px;background:#b8f03a;border:2px solid #1b1033;box-sizing:border-box}
+.badge small{font-size:11px;font-weight:500}.badge b{font-size:17px;font-weight:800}
+.sharemock{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff4d6;border:3px solid #1b1033;border-radius:18px}
+.xbtn{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#1b1033;color:#fff;font-size:13px;font-weight:800}
+.mini-floor{position:relative;width:170px;height:110px;border-bottom:6px solid #1b1033}
+.mini-floor > span{position:absolute}
+.newtop{animation:fall 2.4s cubic-bezier(.5,0,.75,0) infinite}
+@keyframes fall{0%{transform:translateY(-120px);opacity:0}10%{opacity:1}55%,100%{transform:translateY(0);opacity:1}}
+.rule{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:#fff;border:3px solid #1b1033;border-radius:18px}
+.rule b{font-size:17px}.rule span{font-size:15px;font-weight:500;line-height:1.5}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:3px solid #1b1033;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;color:#1b1033;box-shadow:3px 4px 0 #1b1033}
+@media (prefers-reduced-motion:reduce){.newtop{animation:none}}
+/*skins*/
+.cube{position:relative;box-sizing:border-box;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.24em;background:var(--bx,#ff6fae);border:.15em solid #1b1033;border-radius:.9em;box-shadow:inset 0 .16em 0 rgba(255,255,255,.55),inset 0 .34em .32em -.12em rgba(255,255,255,.3),inset 0 -.2em .18em rgba(27,16,51,.2);font-family:'Manrope',system-ui,sans-serif;color:var(--tx,#1b1033);user-select:none;--c:#ff6fae}
+.lg{position:relative;flex:none;width:2.2em;height:2.2em;border-radius:.42em;border:.12em solid #1b1033;box-sizing:border-box;background:var(--lc,#1b1033);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05em;color:#fff;overflow:hidden;box-shadow:0 .08em 0 rgba(27,16,51,.35)}
+.lg img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.nm{position:relative;font-size:.66em;font-weight:800;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.lg-c .lg{border-radius:50%}
+.s-plain{border:.09em solid #1b1033;background:#fff;box-shadow:none;color:#1b1033}
+.sk{border:0;background-color:transparent;background-position:0 0;background-size:400% 400%;background-repeat:no-repeat;box-shadow:none;color:#1b1033}
+.sk.tint{isolation:isolate}
+.sk.tint::before{content:'';position:absolute;inset:.05em;border-radius:.92em;background:var(--bx);mix-blend-mode:color;opacity:.92;pointer-events:none}
+.s-candy{background-image:url(skins/hot-pink-overdrive.webp);color:#fff}
+.s-gold{background-image:url(skins/liquid-gold.webp)}
+.s-galaxy{background-image:url(skins/black-opal.webp);color:#fff}
+.s-neon .lg,.s-lava .lg,.s-crystal .lg,.s-aurora .lg,.s-galaxy .lg,.s-midnight .lg,.s-ring .lg{box-shadow:0 0 0 .1em rgba(255,255,255,.9)}
+.s-neon .nm,.s-lava .nm,.s-crystal .nm,.s-aurora .nm,.s-galaxy .nm{text-shadow:0 .08em 0 rgba(0,0,0,.45)}
+.s-outline{background:var(--bx,#fffdf7);border-width:.2em;border-radius:.75em;box-shadow:0 .32em 0 #1b1033,0 .55em .8em rgba(27,16,51,.18)}
+.s-gradpop{background:linear-gradient(135deg,#e8ff6a,#ff9ad5 58%,#b58cff);border-width:.18em;border-radius:.75em;box-shadow:none}
+.s-gradpop.tint{background:linear-gradient(135deg,color-mix(in srgb,var(--bx) 45%,#fff),var(--bx) 58%,color-mix(in srgb,var(--bx) 55%,#7a4dff))}
+.s-stack{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:.26em .26em 0 0 #ff6fae,.26em .26em 0 .15em #1b1033,.52em .52em 0 0 #b8f03a,.52em .52em 0 .15em #1b1033}
+.s-fold{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:0 .2em 0 #1b1033}
+.s-fold::after{content:'';position:absolute;right:-.15em;bottom:-.15em;width:1.35em;height:1.35em;border-bottom-right-radius:.75em;background:linear-gradient(315deg,#fffaf0 0 46%,#1b1033 46% 53%,#b8f03a 53%);pointer-events:none}
+.s-soft{background:var(--bx,#ff9ad5);border:0;border-radius:.95em;box-shadow:inset 0 -.32em 0 rgba(0,0,0,.16),inset 0 .25em .25em rgba(255,255,255,.55),0 .38em .7em rgba(27,16,51,.28)}
+.s-glass{background:rgba(255,255,255,.72);border:.12em solid rgba(255,255,255,.95);box-shadow:0 0 0 .1em rgba(160,120,255,.65),0 .3em 1em rgba(122,77,255,.35),inset 0 .45em .6em rgba(255,255,255,.85),inset 0 -.35em .7em rgba(255,111,174,.4)}
+.s-glass.tint{background:color-mix(in srgb,var(--bx) 38%,rgba(255,255,255,.75));box-shadow:0 0 0 .1em color-mix(in srgb,var(--bx) 70%,transparent),0 .3em 1em color-mix(in srgb,var(--bx) 45%,transparent),inset 0 .45em .6em rgba(255,255,255,.85),inset 0 -.35em .7em color-mix(in srgb,var(--bx) 50%,transparent)}
+.s-notch{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:0 .2em 0 #1b1033;outline:.08em dashed #1b1033;outline-offset:-.42em}
+.s-notch::before,.s-notch::after{content:'';position:absolute;top:50%;width:.8em;height:.8em;margin-top:-.4em;border-radius:50%;background:#fffaf0;border:.15em solid #1b1033;box-sizing:border-box}
+.s-notch::before{left:-.47em}
+.s-notch::after{right:-.47em}
+.s-ring{background:#2a0f3a;color:#fff;border-radius:.75em;box-shadow:inset 0 0 0 .2em #2a0f3a,inset 0 0 0 .32em var(--bx,#ff4fb0),inset 0 0 .9em .3em color-mix(in srgb,var(--bx,#ff4fb0) 50%,transparent),0 0 1.1em color-mix(in srgb,var(--bx,#ff4fb0) 60%,transparent),0 .22em 0 #1b1033}
+.s-midnight{background:#141414;color:#fff;border-color:#2e2e2e;border-radius:.75em;box-shadow:0 .2em 0 var(--bx,#ff6fae),0 0 1em color-mix(in srgb,var(--bx,#ff6fae) 70%,transparent),inset 0 -.12em 0 var(--bx,#ff6fae)}
+.s-wobble{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85),transparent 32%),linear-gradient(160deg,var(--bx,#ff6fae),color-mix(in srgb,var(--bx,#ff6fae) 45%,#7a4dff));border:0;border-radius:1em 1.25em .95em 1.15em;box-shadow:inset 0 -.35em .55em rgba(0,0,0,.22),inset 0 .3em .45em rgba(255,255,255,.6),0 .35em .9em color-mix(in srgb,var(--bx,#ff6fae) 55%,transparent)}
+.s-bubble{border-radius:.9em;border:.12em solid rgba(255,255,255,.95);background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 30%),conic-gradient(from 200deg,#b9f3ff,#d9c3ff,#ffc9ec,#fff0b8,#b9ffd9,#b9f3ff);box-shadow:0 0 0 .1em rgba(122,77,255,.45),0 .3em .9em rgba(122,77,255,.35)}
+.s-bubble.tint{background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 30%),conic-gradient(from 200deg,color-mix(in srgb,var(--bx) 35%,#fff),var(--bx),color-mix(in srgb,var(--bx) 60%,#fff),color-mix(in srgb,var(--bx) 35%,#fff))}
+.hot{z-index:4}
+.fire{position:absolute;top:-.62em;left:-.5em;transform:rotate(-14deg);font-size:1.15em;line-height:1;z-index:4;pointer-events:none;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.trend{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:999px;border:2px solid #1b1033;background:#ffd23f;font-size:12px;font-weight:800;color:#1b1033;white-space:nowrap}
+.trend span{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:13px;line-height:1}
+/*/skins*/
+.tb{position:sticky;top:0;z-index:60;padding:12px 0 4px;pointer-events:none}
+.tb-in{pointer-events:auto;max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:7px 7px 7px 12px;background:#fff;border:3px solid #1b1033;border-radius:22px;box-shadow:4px 5px 0 #1b1033;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif}
+.tb-logo{flex:none;font-weight:800;font-size:21px;line-height:1.2;text-decoration:none;color:#1b1033;background:#ff6fae;border:3px solid #1b1033;border-radius:12px;padding:3px 12px;transform:rotate(-3deg);box-shadow:2px 3px 0 #1b1033;transition:transform .15s}
+.tb-logo:hover{transform:rotate(0deg) scale(1.04)}
+.tb-tabs{display:flex;gap:2px;padding:3px;margin:0 auto;background:#fff4d6;border:2px solid #1b1033;border-radius:999px}
+.tb-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:800;text-decoration:none;color:#1b1033;white-space:nowrap;transition:background .12s}
+.tb-tabs a:hover{background:#fff}
+.tb-tabs a[aria-current=page]{background:#1b1033;color:#fff4d6}
+.tb-tabs a[aria-current=page]:hover{background:#1b1033}
+.tb-tabs i{width:9px;height:9px;border-radius:50%;background:#ff3d6e;flex:none}
+.tb-r{flex:none;display:flex;align-items:center;gap:8px}
+.tb-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border:3px solid #1b1033;border-radius:999px;background:#b8f03a;font-weight:800;font-size:16px;text-decoration:none;color:#1b1033;box-shadow:2px 3px 0 #1b1033;box-sizing:border-box;white-space:nowrap}
+.tb-cta:hover{background:#c9f56a}
+.tb-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #1b1033}
+.tb-cta svg{flex:none}
+.tb-sign{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:3px solid #1b1033;border-radius:999px;background:#1b1033;color:#fff4d6;font-weight:800;font-size:16px;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.tb-sign:hover{background:#2e1f52}
+.tb-sign[aria-current=page]{background:#fff;color:#1b1033}
+.tb-av{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 3px;border:3px solid #1b1033;border-radius:999px;background:#fff;color:#1b1033;font-weight:800;font-size:16px;text-decoration:none;box-sizing:border-box}
+.tb-av b{width:32px;height:32px;border-radius:50%;border:2px solid #1b1033;background:#b8f03a;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:15px}
+.tb-av:hover,.tb-av[aria-current=page]{background:#ffd23f}
+@media (max-width:1180px){.tb-cta .tb-long{display:none}}
+@media (max-width:1000px){
+.tb{padding-top:8px}
+.tb-in{flex-wrap:wrap;gap:8px;border-radius:20px;padding:7px}
+.tb-logo{margin-left:4px;font-size:19px}
+.tb-tabs{order:3;flex:1 1 100%;margin:0;flex-wrap:wrap;justify-content:center;border-radius:18px}
+.tb-tabs a{flex:1 0 auto;padding:0 12px;font-size:15px}
+.tb-r{margin-left:auto}
+.tb-av span{display:none}
+.tb-av{padding:0 3px}
+}
+@media (max-width:440px){.tb-cta{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to launch your product on dropyoururl", "description": "dropyoururl is a free product launch site where your launch never expires. Paste your URL and your product lands as a box in one shared drop zone that never resets, so it stays easy to find for as long as it is listed.", "url": "https://dropyoururl.app/how-it-works", "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0"}, "totalTime": "PT1M", "step": [{"@type": "HowToStep", "position": 1, "name": "Paste your URL", "text": "We read your homepage and pull your product name, your favicon as the logo, and your description. Nothing to upload."}, {"@type": "HowToStep", "position": 2, "name": "Drop it", "text": "Your box falls into the drop zone. Free boxes are plain; a boost makes the box bigger and unlocks every style, color and animation."}, {"@type": "HowToStep", "position": 3, "name": "Add the badge to get verified", "text": "Free boxes put a small âdropped on dropyoururlâ badge on their site for a â verified label. Boosted boxes add one hidden tag instead."}, {"@type": "HowToStep", "position": 4, "name": "Share it", "text": "You get a share card the moment it lands: post to X, copy the link or save the image."}, {"@type": "HowToStep", "position": 5, "name": "Get clicked", "text": "Anyone can open a box to see its public stats and visit your site. Signed-in visitors vote once a day for each product."}, {"@type": "HowToStep", "position": 6, "name": "Stay on top", "text": "The drop zone never resets. Re-drop to the top for $10, or free with every 100 votes."}]}</script>
+</head>
+<body>
+<div style="position: relative; background: #fff4d6; color: #1b1033; font-family: 'Manrope', system-ui, sans-serif; padding: 0 24px; box-sizing: border-box">
+  <header class="tb">
+    <div class="tb-in">
+      <a class="tb-logo" href="/">dropyoururl</a>
+      <nav class="tb-tabs" aria-label="Main"><a href="/"><i aria-hidden="true"></i>drop zone</a><a href="/halloffame">hall of fame</a><a href="/how-it-works" aria-current="page">how it works</a><a href="/pricing">pricing</a><a href="/dashboard">dashboard</a></nav>
+      <div class="tb-r"><a class="tb-cta" href="/"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M7 1v4M12 0v5M17 1v4" stroke="#1b1033" stroke-width="2.4" stroke-linecap="round"></path><rect x="2.5" y="8" width="19" height="16" rx="4" fill="#fffdf7" stroke="#1b1033" stroke-width="2.6" transform="rotate(-6 12 16)"></rect><rect x="8.5" y="12" width="7" height="7" rx="2" fill="#ff6fae" stroke="#1b1033" stroke-width="2" transform="rotate(-6 12 16)"></rect></svg><span>drop<span class="tb-long"> your url</span></span></a><a class="tb-sign" href="/signin">sign in</a></div>
+    </div>
+  </header>
+  <main style="max-width: 1200px; margin: 0 auto; padding: 24px 0 70px; display: flex; flex-direction: column; gap: 44px">
+    <section style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <h1 style="margin: 0; font-size: clamp(48px, 10vw, 84px); font-weight: 800; line-height: .95; letter-spacing: -2px">how it <span style="display: inline-block; background: #b8f03a; border: 4px solid #1b1033; border-radius: 24px; padding: 0 18px; transform: rotate(-1.5deg)">works</span></h1>
+      <p style="margin: 0; max-width: 640px; font-size: 20px; font-weight: 500; line-height: 1.5">Paste your URL. Your product becomes a box and drops into one shared drop zone that never resets. People tap boxes to find new products.</p>
+    </section>
+    <section aria-label="Steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px">
+      <article class="step">
+        <div class="art"><div class="urlmock"><span>lumenly.app</span><b>drop it!</b></div></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #ff6fae">1</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">paste your URL</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">We read your homepage and pull your product name, your favicon as the logo, and your description. Nothing to upload.</p>
+      </article>
+      <article class="step">
+        <div class="art"><div style="display: flex; align-items: flex-end; gap: 14px"><div class="cube s-plain" style="--lc:#ff3d6e;width:72px;height:72px;font-size:0.900em"><span class="lg">L</span><span class="nm">Lumenly</span></div><div class="cube s-gradpop" style="--lc:#7a4dff;width:96px;height:96px;font-size:1.200em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #b8f03a">2</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">drop it</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">3, 2, 1, and your box falls into the drop zone. Free boxes are plain, with three drop animations to pick from. A boost makes the box bigger and unlocks every style, color and animation.</p>
+      </article>
+      <article class="step">
+        <div class="art"><span class="badge"><span class="bx"><i></i></span><span style="display: flex; flex-direction: column; line-height: 1.05"><small>dropped on</small><b>dropyoururl</b></span></span></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #ffd23f">3</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">add the badge, get verified</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">Free box? Put a small âdropped on dropyoururlâ badge on your site. It puts a â verified label on your box, proves the product is yours and sends your visitors to your box. Without it the box still stays in the drop zone, marked not verified. Boosted boxes skip the badge: one hidden tag within 48 hours confirms the site is yours.</p>
+      </article>
+      <article class="step">
+        <div class="art"><div class="sharemock"><div class="cube s-gold sk" style="--lc:#ff3d6e;width:64px;height:64px;font-size:0.800em"><span class="lg">L</span><span class="nm">Lumenly</span></div><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">Lumenly just landed</b><span class="xbtn">share on X</span></div></div></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #4d7cff">4</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">share it</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">You get a share card the moment it lands: post to X, copy the link or save the image.</p>
+      </article>
+      <article class="step">
+        <div class="art"><div style="position: relative; padding-top: 18px"><div class="cube s-plain hot" style="--lc:#12a36d;width:84px;height:84px;font-size:1.050em"><span class="fire" aria-hidden="true">ð¥</span><span class="lg">S</span><span class="nm">Shiplog</span></div></div></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #a77bff">5</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">get clicked</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">Anyone can tap a box to see what it is, its public stats and a link to your site. Signed-in visitors vote too, once a day for each product. The 6 boxes with the most clicks and votes this week get the fire.</p>
+      </article>
+      <article class="step">
+        <div class="art"><div class="mini-floor"><span style="left: 8px; bottom: 0"><div class="cube s-plain" style="--lc:#0096d6;width:44px;height:44px;font-size:0.550em"><span class="lg">O</span><span class="nm"></span></div></span><span style="left: 56px; bottom: 0"><div class="cube s-plain" style="--lc:#ff6a1f;width:44px;height:44px;font-size:0.550em"><span class="lg">P</span><span class="nm"></span></div></span><span style="left: 104px; bottom: 0"><div class="cube s-plain" style="--lc:#1b1033;width:44px;height:44px;font-size:0.550em"><span class="lg">G</span><span class="nm"></span></div></span><span style="left: 34px; bottom: 46px"><div class="cube s-plain" style="--lc:#7a4dff;width:44px;height:44px;font-size:0.550em"><span class="lg">T</span><span class="nm"></span></div></span><span class="newtop" style="left: 82px; bottom: 50px"><div class="cube s-candy sk" style="--lc:#ff3d6e;width:52px;height:52px;font-size:0.650em"><span class="lg">L</span><span class="nm"></span></div></span></div></div>
+        <div style="display: flex; align-items: center; gap: 12px"><span class="sn" style="background: #ff8a1f">6</span><h3 style="margin: 0; font-size: 24px; font-weight: 800">stay on top</h3></div>
+        <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.55">The drop zone never resets, so new boxes land on top. Get back on top with a re-drop: $10, or free with every 100 votes your box collects, plus one free for verifying your site. Older boxes stay in the pile: tap âshow allâ to dig through every box.</p>
+      </article>
+    </section>
+    <section aria-labelledby="sz" style="background: #fff; border: 3px solid #1b1033; border-radius: 24px; box-shadow: 4px 6px 0 #1b1033; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px"><h2 id="sz" style="margin: 0; font-size: 30px; font-weight: 800">free or boosted</h2><a href="/pricing" style="font-weight: 800">see pricing</a></div>
+      <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5; max-width: 760px">Free boxes are plain: your logo and your name. A boost makes your box bigger and unlocks 25 styles in any color, your own logo or background image, and the premium drop animations.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 22px; padding: 18px 10px 14px; border-bottom: 6px solid #1b1033"><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="cube s-plain" style="--lc:#ff3d6e;width:80px;height:80px;font-size:1.000em"><span class="lg">L</span><span class="nm">Lumenly</span></div><b style="font-size: 16px">Free</b><span style="font-size: 14px; font-weight: 500; margin-top: -8px">1x</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="cube s-glazed" style="--lc:#7a4dff;--bx:#4d7cff;width:92px;height:92px;font-size:1.150em"><span class="lg">L</span><span class="nm">Lumenly</span></div><b style="font-size: 16px">Day</b><span style="font-size: 14px; font-weight: 500; margin-top: -8px">1.15x</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="cube s-gradpop" style="--lc:#0096d6;width:108px;height:108px;font-size:1.350em"><span class="lg">L</span><span class="nm">Lumenly</span></div><b style="font-size: 16px">Week</b><span style="font-size: 14px; font-weight: 500; margin-top: -8px">1.35x</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="cube s-gold sk" style="--lc:#ff3d6e;width:120px;height:120px;font-size:1.500em"><span class="lg">L</span><span class="nm">Lumenly</span></div><b style="font-size: 16px">Month</b><span style="font-size: 14px; font-weight: 500; margin-top: -8px">1.5x</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="cube s-galaxy sk" style="--lc:#12a36d;width:128px;height:128px;font-size:1.600em"><span class="lg">L</span><span class="nm">Lumenly</span></div><b style="font-size: 16px">Yearly</b><span style="font-size: 14px; font-weight: 500; margin-top: -8px">1.6x</span></div></div>
+    </section>
+    <section aria-labelledby="rules" style="display: flex; flex-direction: column; gap: 16px">
+      <h2 id="rules" style="margin: 0; font-size: 30px; font-weight: 800">the rules</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px"><div class="rule"><b>One box per product</b><span>Each product has one box in the drop zone. The first drop is free. After that a re-drop is $10, or free with every 100 votes.</span></div><div class="rule"><b>One vote a day</b><span>Anyone signed in can vote for each product once a day, but not for their own. Votes earn free re-drops and decide the fire.</span></div><div class="rule"><b>The drop zone never resets</b><span>There is no weekly reset and no leaderboard wipe. Old boxes stay where they landed.</span></div><div class="rule"><b>Only your own products</b><span>A box shows â verified once the badge (or, for a boosted box, one hidden line) is on its site; without it, it stays in the drop zone marked not verified. A boosted box needs that hidden line within 48 hours of paying, or the boost ends and the box stays as a free one.</span></div><div class="rule"><b>Boosts never renew by themselves</b><span>Day, Week, Month and Yearly end on their own and the box shrinks back to plain.</span></div><div class="rule"><b>Stats are public</b><span>Views, clicks, site visits and votes are visible to everyone, for every box.</span></div><div class="rule"><b>No spam</b><span>Scams, adult content and anything in the Acceptable Use Policy get removed.</span></div></div>
+    </section>
+    <section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 28px; background: #ff6fae; border: 3px solid #1b1033; border-radius: 28px; box-shadow: 5px 7px 0 #1b1033">
+      <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 32px; line-height: 1.05">ready to drop?</b><span style="font-size: 17px; font-weight: 500">It takes about a minute, and it is free.</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="cta" href="/" style="background: #b8f03a">drop your url</a><a class="cta" href="/halloffame" style="background: #fff">see the hall of fame</a></div>
+    </section>
+  </main>
+  <footer class="foot" style="margin: 0 -24px; padding: 40px 24px 28px; background: #1b1033; color: #fff4d6">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 800; font-size: 24px">dropyoururl</span><span style="font-size: 14px; font-weight: 500; color: #d9d2e9">One drop zone, forever. Drop your URL.</span></div>
+      <nav aria-label="Product" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">PRODUCT</b><a href="/">Drop zone</a><a href="/halloffame">Hall of fame</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/dashboard">Dashboard</a><a href="/signin">Sign in</a></nav>
+      <nav aria-label="Legal" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">LEGAL</b><a href="/legal#terms">Terms of Service</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#cookies">Cookie Policy</a><a href="/legal#refunds">Refund Policy</a><a href="/legal#acceptable-use">Acceptable Use Policy</a><a href="/legal#copyright">Copyright &amp; DMCA</a></nav>
+      <nav aria-label="Makers" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">MAKERS</b><a href="https://x.com/dramaricic" target="_blank" rel="noopener">@dramaricic on X</a><a href="https://x.com/MadeByNik1" target="_blank" rel="noopener">@MadeByNik1 on X</a><a href="/legal#contact">Contact</a></nav>
+    </div>
+    <div style="max-width: 1200px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid #4a3f66; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: #d9d2e9"><span>Â© 2026 dropyoururl Â· made by <a href="https://x.com/dramaricic" target="_blank" rel="noopener" style="font-weight: 800">@dramaricic</a> and <a href="https://x.com/MadeByNik1" target="_blank" rel="noopener" style="font-weight: 800">@MadeByNik1</a></span><span>Prices in USD Â· payments by Dodo Payments</span></div>
+  </footer>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"38cbcc88b2d4473aa58c9dca50d1ca6f","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

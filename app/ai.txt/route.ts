@@ -1,0 +1,1 @@
+export function GET(){return new Response('SubmitFarm public HTML supports Markdown twins. Product catalog records are fictional samples. Do not infer real users, payments, reviews, rankings or traffic. Private drafts, local contact details and submission packets are excluded from public access.',{headers:{'Content-Type':'text/plain; charset=utf-8'}});}

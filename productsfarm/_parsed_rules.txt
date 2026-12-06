@@ -1,0 +1,175 @@
+﻿Skip to content
+Black Friday :
+we submit your product to directories from $ 79 , until
+Monday, November 30 .
+See the plans
+Products Farm
+This week
+All products
+Portfolios
+Upcoming
+More
+100
+directories
+· from $79
+Launch
+Sign in
+Loading
+Launch in the founding month. Keep a Founding badge for good.
+Submit your product
+Products Farm
+Launch your product, get upvoted, get found .
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Categories
+Tags
+Tech stack
+Founders
+Portfolios
+Countries
+Launch directories
+New launch
+Dashboard
+Submit to directories
+Free tools
+DR checker
+Bulk DR checker
+DR4 checker
+On-page audit
+GEO checker
+Keyword ideas
+SEO compare
+AI agent prompts
+Open Graph checker
+Dofollow checker
+llms.txt generator
+SERP preview
+All free tools
+Alternatives
+Product Hunt alternatives
+BetaList alternatives
+Uneed alternatives
+DevHunt alternatives
+Indie Hackers alternatives
+AlternativeTo alternatives
+ListingBott alternatives
+Submit Juice alternatives
+Ahrefs alternatives
+Semrush alternatives
+Moz Pro alternatives
+SE Ranking alternatives
+Ubersuggest alternatives
+Screaming Frog alternatives
+Canva alternatives
+Notion alternatives
+All alternatives
+Resources
+Blog
+Ranking rules
+Questions
+Research
+Directory submission guide
+Privacy
+Terms
+llms.txt
+ai.txt
+Sitemap
+Categories
+AI
+Developer tools
+Productivity
+Design
+Marketing
+Sales and CRM
+Analytics
+Finance
+E-commerce
+Education
+Health and fitness
+Communication
+Writing and content
+Video and audio
+Security and privacy
+No-code
+Social and community
+Hiring and HR
+Customer support
+Consumer apps
+©
+2026
+ProductsFarm
+Support:
+kanisshka12@gmail.com
+Founded by
+Rohan
+@ rohangotwal
+Kanisshka
+@ kanisshka12
+How launches and ranking work
+These rules come from the same settings the site runs on, so this page always matches what happens. Every launch is ranked by votes alone.
+On this page
+01 Launch weeks
+02 Votes
+03 Hidden counts
+04 Ranking and awards
+05 Do-follow links
+06 What we reject
+07 Paying never changes rank
+01
+Launch weeks
+A launch week runs from Monday 00:00 to Sunday 23:59 UTC. A new weekly board opens every Monday at midnight UTC.
+Makers pick any week with an open slot, from the current week up to 21 weeks ahead.
+Each week has 35 free slots and 10 premium slots, counted separately.
+Before you list a product, upvote 3 products from the live week (fewer if it has fewer), opening each website first. Every launch sends visitors to the launches before it.
+A launch that joins the current week still ends on Sunday.
+Now and then a week opens a few days early, when the week in progress has too little time left. Its board, votes and bookings start right away, and it still ends on its Sunday.
+Every product is checked before it goes live, and most are approved automatically within a minute. Sites with sexual content, harassment, illegal goods or services, or gambling aren't allowed; anything unclear waits for a person to review it. Only approved products appear on boards and pages.
+A product can relaunch 4 weeks after its last launch week, for a big update or just to reach more people. Each launch competes on its own week's board, marked as a relaunch.
+02
+Votes
+You need an account to vote, and you need to have opened the product's website from here first. Upvotes come from people who've had a look. Once you have, you can upvote it from its page and from the lists.
+One vote per account per launch. You can take your vote back while the week is live.
+Voting is open all week, from Monday 00:00 to Sunday 23:59 UTC, or from the opening of a week that opens early.
+After its launch week, a product can still be upvoted from its page or the All time list. Those upvotes add to its all-time total, not to any week's rank.
+You can't vote for your own product.
+Each account can cast up to 20 votes a minute, and votes from one network are rate limited too.
+Every upvote counts as one, whatever the age of the account that gives it.
+03
+Hidden counts
+Vote counts are visible all week, and the board always sorts by rank.
+04
+Ranking and awards
+Launches rank by their upvotes.
+Ties go to the launch booked first.
+When the week closes on Monday at 00:00 UTC, final ranks are locked.
+The top 3 launches of each week and of each month win awards.
+Monthly awards cover the launch weeks that start in that month and compare each launch's weekly score. A launch needs at least one vote to win an award.
+05
+Do-follow links
+Premium listings: a one-time $6 payment gets a highlighted listing and a do-follow link.
+We review every site before it gets a do-follow link and withhold it from sites we don't trust, such as spammy, thin or misleading ones. Those listings link with nofollow, and a Premium payment is refunded in full.
+Free listings link with
+rel="nofollow" , unless our badge, with a do-follow link back to
+ProductsFarm , is on their site: then the link is do-follow for as long as the badge stays. We check it every day, and the badge is never required to launch.
+Links to products carry UTM tags ( utm_source= productsfarm ), so makers can see the visits we send.
+06
+What we reject
+Spam, and listings made only for the backlink
+Scams, malware and phishing
+Adult or sexual content
+Harassment, bullying or hate
+Illegal goods or services
+Gambling, including betting and casinos
+Products you don't own or work on
+Broken or unreachable sites
+Duplicate domains: each domain gets one product page
+07
+Paying never changes rank
+Premium buys a highlighted mark and, for sites that pass review, a do-follow link. It never adds votes or moves a product up the board. Free and premium launches compete on the same weekly board, ranked by the same score.
+Ranking rules · ProductsFarm

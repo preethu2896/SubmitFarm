@@ -1,0 +1,53 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+import { expect, test } from 'vitest';
+
+test('B02/B03 migrations, role policies and identity lifecycle execute in embedded PostgreSQL', async () => {
+  const db = await PGlite.create();
+  try {
+    // Supabase supplies these roles/auth.jwt() in hosted projects. This shim tests
+    // SQL permission behavior only; it does not validate Clerk JWTs or PostgREST.
+    await db.exec(`
+      create role anon nologin;
+      create role authenticated nologin;
+      create role service_role nologin bypassrls;
+      create schema auth;
+      create function auth.jwt() returns jsonb language sql stable as $$
+        select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb
+      $$;
+      grant usage on schema auth to anon, authenticated, service_role;
+      grant execute on function auth.jwt() to anon, authenticated, service_role;
+    `);
+    const files = (await readdir('supabase/migrations')).filter(file => file.endsWith('.sql')).sort();
+    expect(files).toEqual([
+      '202612050001_core_foundation.sql',
+      '202612050002_category_taxonomy.sql',
+      '202612050003_clerk_account_lifecycle.sql',
+      '202612060004_account_drafts.sql',
+      '202612060005_draft_assets.sql',
+      '202612060006_moderation_and_submissions.sql',
+      '202612060007_test_drive_challenges.sql',
+    ]);
+    for (const file of files) await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+    await db.exec(await readFile('supabase/tests/b02_permissions.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b03_identity_lifecycle.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b04_drafts.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b05_draft_assets.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b06_moderation.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b07_test_drives.sql', 'utf8'));
+    const blocks = await db.query<{ count: number }>('select count(*)::integer as count from app_private.identity_blocks');
+    expect(blocks.rows[0].count).toBe(0);
+    const products = await db.query<{ count: number }>('select count(*)::integer as count from public.products');
+    const profiles = await db.query<{ count: number }>('select count(*)::integer as count from public.profiles');
+    const categories = await db.query<{ count: number }>('select count(*)::integer as count from public.categories');
+    expect(products.rows[0].count).toBe(0);
+    expect(profiles.rows[0].count).toBe(0);
+    expect(categories.rows[0].count).toBe(20);
+    const helpers = await db.query<{ count: number }>(
+      "select count(*)::integer as count from pg_proc where proname like '_b02_%'",
+    );
+    expect(helpers.rows[0].count).toBe(0);
+  } finally {
+    await db.close();
+  }
+}, 60_000);

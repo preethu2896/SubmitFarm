@@ -1,0 +1,231 @@
+﻿Embed this week's launches | ScrollLaunch
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+This week's launches widget
+One HTML snippet. Top 5 of the current ISO week plus a Launch on
+ScrollLaunch
+footer. Same dofollow pattern as the product badge.
+Ask AI
+ChatGPT
+·
+Claude
+·
+Perplexity
+·
+Grok
+Launch this week
+light
+dark
+This week (updates automatically)
+Points at the homepage. The image always shows the current ISO week.
+Copy
+<a href="https://www.scrolllaunch.com/?ref=widget" target="_blank" rel="noopener">
+<img src="https://www.scrolllaunch.com/api/embed/week?theme=light"
+alt="This week's launches on ScrollLaunch"
+width="400" height="352" />
+</a>
+Pin 2026-W48
+Use this when you want that week's board to stay frozen in a recap post.
+Copy
+<a href="https://www.scrolllaunch.com/week/2026/48?ref=widget" target="_blank" rel="noopener">
+<img src="https://www.scrolllaunch.com/api/embed/week?week=2026-W48&theme=light"
+alt="ScrollLaunch launches 2026-W48"
+width="400" height="352" />
+</a>
+FAQ
+What does this widget do?
+It is a copy-paste SVG of this week's top launches plus a Launch on ScrollLaunch footer. Sites that embed it send a dofollow link back to ScrollLaunch - the same flywheel as product badges.
+Should I pin a week or use the live image?
+Use the live snippet on a blog sidebar or README so it always shows the current ISO week. Pin a week only in a recap that should stay frozen.
+Is the outbound link dofollow?
+The snippet uses rel="noopener" only, pointing at the homepage or that week's archive. Do not add nofollow or UTM parameters to the href we give you.
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

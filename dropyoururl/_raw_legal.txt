@@ -1,0 +1,234 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms, privacy and policies Â· dropyoururl</title>
+<meta name="description" content="The terms for using dropyoururl, how we handle your data, refunds, content rules and copyright notices.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dropyoururl">
+<meta property="og:title" content="Terms, privacy and policies">
+<meta property="og:description" content="The terms for using dropyoururl, how we handle your data, refunds, content rules and copyright notices.">
+<meta property="og:image" content="https://dropyoururl.app/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms, privacy and policies">
+<meta name="twitter:description" content="The terms for using dropyoururl, how we handle your data, refunds, content rules and copyright notices.">
+<meta name="twitter:image" content="https://dropyoururl.app/card.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/bar.css">
+<script defer src="assets/phone-nav.js"></script>
+<style>
+  :root { --ink: #1b1033; --cream: #fff4d6; --paper: #fffaf0; --lime: #b8f03a; --pink: #ff6fae; --yellow: #ffd23f; --muted: #5d5370; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 96px; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Manrope", system-ui, sans-serif; font-weight: 500; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  a { color: var(--ink); }
+  .wrap { padding: 0 24px; }
+  .tb { padding: 12px 0 4px; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 0 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .toc { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 4px; padding: 14px; background: #fff; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 3px 4px 0 var(--ink); }
+  .toc b { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; color: var(--muted); }
+  .toc a { display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .toc a:hover { background: var(--cream); }
+  h1 { margin: 0 0 6px; font-size: clamp(38px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+  .lede { margin: 0 0 22px; font-size: 18px; color: var(--muted); }
+  .todo { margin: 0 0 28px; padding: 14px 16px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 16px; font-size: 15px; }
+  .todo b { display: block; }
+  mark { background: #ffe58a; padding: 0 3px; border-radius: 4px; }
+  section { padding: 26px 28px; margin: 0 0 18px; background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 3px 4px 0 var(--ink); }
+  section h2 { margin: 0 0 4px; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  section .when { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  section h3 { margin: 22px 0 6px; font-size: 18px; font-weight: 800; }
+  section p, section li { font-size: 16px; }
+  section ul { padding-left: 20px; }
+  section li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e8e1d0; }
+  th { font-weight: 800; }
+  .foot { padding: 40px 24px 28px; background: var(--ink); color: var(--cream); }
+  .foot a { color: var(--cream); text-decoration: none; }
+  .foot a:hover { color: var(--lime); text-decoration: underline; }
+  .foot-in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; }
+  .foot-in nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; gap: 20px; }
+    .toc { position: static; flex-direction: row; flex-wrap: wrap; }
+    .toc b { width: 100%; }
+    section { padding: 20px 18px; border-radius: 18px; }
+    section h2 { font-size: 24px; }
+    .table-scroll { overflow-x: auto; }
+  }
+  @media (max-width: 640px) { .wrap { padding: 0 16px; } .tb { margin: 0 -4px; } }
+</style>
+  <link rel="canonical" href="https://dropyoururl.app/legal">
+</head>
+<body>
+<div class="wrap">
+  <header class="tb">
+    <div class="tb-in">
+      <a class="tb-logo" href="/">dropyoururl</a>
+      <nav class="tb-tabs" aria-label="Main"><a href="/">drop zone</a><a href="/halloffame">hall of fame</a><a href="/how-it-works">how it works</a><a href="/pricing">pricing</a><a href="/dashboard">dashboard</a></nav>
+      <div class="tb-r"><a class="tb-cta" href="/"><span>drop<span class="tb-long"> your url</span></span></a><a class="tb-sign" href="/signin">sign in</a></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="toc" aria-label="On this page">
+      <b>Policies</b>
+      <a href="#terms">Terms of Service</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#cookies">Cookies and storage</a>
+      <a href="#refunds">Refund Policy</a>
+      <a href="#acceptable-use">Acceptable Use</a>
+      <a href="#copyright">Copyright and DMCA</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div>
+      <h1>The fine print</h1>
+      <p class="lede">Written to be read. Last updated 20 November 2026.</p>
+
+      <section id="terms">
+        <h2>Terms of Service</h2>
+        <p class="when">These terms are an agreement between you and DropYourURL LLC ("dropyoururl", "we", "us").</p>
+        <h3>1. Using dropyoururl</h3>
+        <p>dropyoururl is a shared "drop zone" where makers place a box for their product. Visitors can open any box to see its public stats and visit the product. By using the site you agree to these terms. If you use it for a company, you confirm you can accept them on its behalf. You must be at least 16 years old.</p>
+        <h3>2. Your account</h3>
+        <p>You sign in with Google, X, an email link, or your email and a password you set after your first sign-in. Keep access to that account secure; you're responsible for what happens under it. You can delete your products, or your whole account, from your dashboard at any time (edit profile, then delete account). When you delete your account you choose whether your live boxes come down or stay in the drop zone with no name attached. Boxes you leave up can't be edited or removed by you afterwards; email <a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a> if you change your mind.</p>
+        <h3>3. Free boxes and the badge</h3>
+        <ul>
+          <li>A free box stays in the drop zone while the dropyoururl badge is visible on your site. We check your public homepage and the files it loads, once a day.</li>
+          <li>You can drop before the badge is up. A box whose badge (or ownership tag) we have found shows as verified; until then it stays in the drop zone, shown as not verified.</li>
+          <li>If the badge disappears, the box keeps its verified label for a 7-day grace period, then shows as not verified. It stays in the drop zone either way. Putting the badge back makes it verified again.</li>
+          <li>If your box leaves the drop zone, you can put it back for free once every 24 hours. A box that's still in the drop zone goes back to the top with a re-drop: one free re-drop for every 100 votes it collects, or $10 each. Month and Year boosts include a daily auto-drop. Your previous box for that product leaves when the new one lands.</li>
+          <li>One box per product. Proving you control a domain can move that product's box to your account.</li>
+        </ul>
+        <h3>4. Paid boosts</h3>
+        <ul>
+          <li>Boosts (Day, Week, Month and Year) make your box bigger and unlock styles, animations, your own logo and, on some plans, a daily auto-drop. Prices are shown before you pay.</li>
+          <li>A boost runs for its stated length from the moment payment clears, then ends on its own. A boost bought before launch starts at launch instead. Boosts never renew automatically.</li>
+          <li>The Year plan is limited to 10 active boosts at a time.</li>
+          <li>Our authorized reseller and merchant of record is Dodo Payments. You buy a boost from Dodo Payments, under its <a href="https://dodopayments.com/legal/buyer-terms" target="_blank" rel="noopener">Buyer Terms</a>, and Dodo Payments handles the payment, sales tax or VAT, and invoices. Card details never reach our servers.</li>
+          <li>Launch offers or discount codes, when we run them, are shown on the site and applied at checkout. They change the price, not these terms.</li>
+        </ul>
+        <h3>5. Your content</h3>
+        <p>You keep ownership of your product name, description and logo. You give us a worldwide, non-exclusive, royalty-free licence to show them on dropyoururl, in share images and videos, and in posts that promote dropyoururl, for as long as your product is listed and for a reasonable time after. You confirm you have the right to use everything you submit.</p>
+        <h3>6. Moderation</h3>
+        <p>We can rename, hide or remove any box, remove a logo, or suspend an account that breaks the <a href="#acceptable-use">Acceptable Use</a> rules or the law. A box reported by 5 different signed-in people is hidden automatically until we review it; a box with a paid boost is reviewed by a person instead. If we remove a paid box for breaking these terms, we don't owe a refund; if we remove it in error, we do.</p>
+        <h3>7. The service</h3>
+        <p>dropyoururl is provided "as is". We work to keep it fast and available but don't promise it will always be uninterrupted or that a box will receive any particular number of views or clicks. Stats are estimates, and we filter out obvious bots.</p>
+        <h3>8. Liability</h3>
+        <p>To the extent the law allows, we aren't liable for indirect or consequential losses, and our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing here limits liability that can't be limited by law.</p>
+        <h3>9. Changes and ending</h3>
+        <p>We may update these terms and will post the new date here. For significant changes we'll tell signed-in users. You can stop using dropyoururl at any time. We may close accounts that break these terms.</p>
+        <h3>10. Law</h3>
+        <p>These terms are governed by the laws of Serbia, and disputes go to its courts, unless the law where you live gives you the right to bring them locally.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy Policy</h2>
+        <p class="when">Who is responsible: DropYourURL LLC, reachable at <a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a>.</p>
+        <h3>What we collect, and why</h3>
+        <div class="table-scroll"><table>
+          <tr><th>Data</th><th>Why</th><th>Kept for</th></tr>
+          <tr><td>Your email, display name, handle and profile picture, from the sign-in you choose. If you set a password, our sign-in provider (Supabase) keeps only a one-way hash of it; we never see it</td><td>Your account and dashboard</td><td>Until you delete your account. Deleting it removes your sign-in, email, name, handle, profile picture and profile page straight away</td></tr>
+          <tr><td>Your products: website, name, description, colour, logo</td><td>Showing your box in the drop zone</td><td>Until you remove the product or delete your account and take its box down. Either way its name, description, logo and stats are deleted; we keep its web address and any purchase records, for the once-a-day limit on returning to the floor, and our accounts. A box you leave up when deleting your account keeps its name, description and logo, with no link to you</td></tr>
+          <tr><td>Your site's public homepage, stylesheets and scripts</td><td>Checking the badge is visible. We read them, we don't store copies</td><td>Not stored</td></tr>
+          <tr><td>Box views, opens and clicks, counted per product per day</td><td>Public stats and your dashboard. These counts contain no personal data</td><td>For as long as the product is listed</td></tr>
+          <tr><td>A one-way, salted hash of your IP address and browser</td><td>Counting each box's opens and visits once per visitor per day, and limiting how fast page views can be counted, without storing who you are</td><td>2 days</td></tr>
+          <tr><td>Your IP address, briefly</td><td>Stopping abuse, such as too many requests or reports</td><td>1 hour</td></tr>
+          <tr><td>Error reports: the page, the error and your browser type</td><td>Fixing bugs</td><td>Up to 90 days</td></tr>
+          <tr><td>Reports you send about a box: the reason you give and the account you sent it from</td><td>Moderating the drop zone and stopping duplicate reports</td><td>Until we have reviewed the box</td></tr>
+          <tr><td>Your votes: which boxes you voted for, and on which day</td><td>Allowing one vote per product per day</td><td>2 days. After that only each box's vote count is kept, with nothing linking it to you</td></tr>
+          <tr><td>Purchase records: plan, amount, dates and Dodo Payments' payment ID</td><td>Running your boost and our accounts</td><td>As long as tax law requires</td></tr>
+        </table></div>
+        <p>Our legal bases are: performing our contract with you (your account, boxes and boosts), our legitimate interest in keeping the service secure and improving it (abuse limits, error reports, aggregate stats), and legal obligations (tax records).</p>
+        <h3>Who processes it for us</h3>
+        <ul>
+          <li><b>Cloudflare</b>: hosting, network and security</li>
+          <li><b>Supabase</b>: database and sign-in</li>
+          <li><b>Resend</b>: sending sign-in links and emails from support@dropyoururl.app</li>
+          <li><b>Dodo Payments</b>: payments, as merchant of record, under its own <a href="https://dodopayments.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a></li>
+          <li><b>Google or X</b>: only if you choose to sign in with them</li>
+        </ul>
+        <p>Some of these providers are outside your country. Where that's the case, transfers are covered by their standard contractual clauses or an equivalent safeguard. We don't sell personal data, and we don't use advertising trackers.</p>
+        <h3>What's public</h3>
+        <p>Your products' boxes, names, descriptions, logos and stats, your handle and your public profile page are visible to everyone. Your email address is never shown publicly.</p>
+        <h3>Your rights</h3>
+        <p>You can ask to see, correct, export or delete your data, object to how we use it, or complain to your data protection authority. Email <a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a> and we'll reply within 30 days.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>Cookies and storage</h2>
+        <p>dropyoururl uses no advertising or tracking cookies, so there's no cookie banner. We only store what the site needs to work:</p>
+        <ul>
+          <li><b>Sign-in session</b>: keeps you signed in. Stored in your browser by our sign-in provider.</li>
+          <li><b>Unfinished drop</b>: remembers a drop you haven't finished, for up to 3 hours, so a sign-in redirect doesn't lose it.</li>
+          <li><b>Founders' access</b>: before launch, remembers that you entered the access code, until shortly after launch.</li>
+          <li><b>Closed banner</b>: remembers that you closed the launch banner.</li>
+          <li><b>Vote after sign-in</b>: if you press vote before signing in, remembers which box, for up to 30 minutes, so the vote is cast when you're back.</li>
+        </ul>
+        <p>Signing out removes the session, any unfinished drop and any vote waiting for sign-in. Clearing this site's data in your browser removes all of them.</p>
+      </section>
+
+      <section id="refunds">
+        <h2>Refund Policy</h2>
+        <p class="when">You buy boosts from Dodo Payments, our merchant of record, so refunds are issued by Dodo Payments under its <a href="https://dodopayments.com/legal/buyer-terms" target="_blank" rel="noopener">Buyer Terms</a>. This is when we'll get you one:</p>
+        <ul>
+          <li><b>Something went wrong on our side</b>: for example your boost never started, you were charged twice, or the Year spots sold out while you paid. You get a full refund.</li>
+          <li><b>Changed your mind</b>: a boost starts as soon as it's paid for, so it isn't refunded once bought.</li>
+          <li><b>Removed for breaking the rules</b>: boxes removed under the Acceptable Use rules aren't refunded.</li>
+          <li><b>Ownership not shown</b>: after paying for a boost you have 48 hours to add the ownership tag to your site. If it isn't there by then, the boost ends and isn't refunded.</li>
+          <li><b>Deleted your account</b>: taking your boxes down ends any boost on them, and the time left isn't refunded.</li>
+        </ul>
+        <p>A boost starts as soon as payment clears (or at launch, if you bought it before), at your request. By buying it you agree to that, and you accept that the statutory right of withdrawal for digital services ends once the boost has started.</p>
+        <p>To ask for a refund, reply to your Dodo Payments receipt or email <a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a> with the receipt number. You can also contact Dodo Payments directly at <a href="mailto:support@dodopayments.com">support@dodopayments.com</a>. Please contact us or Dodo Payments before opening a chargeback with your bank; Dodo Payments' Buyer Terms ask you to. Refunds go back to the original payment method, usually within 5 to 10 business days. A refunded boost ends straight away and the box returns to a free box.</p>
+      </section>
+
+      <section id="acceptable-use">
+        <h2>Acceptable Use</h2>
+        <p>The drop zone is for real products. Don't drop, or link to:</p>
+        <ul>
+          <li>anything illegal, or anything that helps someone break the law</li>
+          <li>malware, phishing, scams, get-rich-quick schemes or deceptive downloads</li>
+          <li>sexual content, or content that sexualises minors in any way</li>
+          <li>hate, harassment, threats, or content that glorifies violence</li>
+          <li>someone else's product, brand or identity, or a logo you have no right to use</li>
+          <li>spam: duplicate boxes, link farms, or redirects to unrelated sites</li>
+        </ul>
+        <p>Don't try to get around the badge check, the one-box rule or the daily relaunch limit, interfere with the site, or scrape it heavily. We can remove content and suspend accounts that break these rules. Signed-in users can report a box from its card. Reports from 5 different Google or X accounts hide it until we review it; a box with a paid boost is reviewed by a person instead.</p>
+      </section>
+
+      <section id="copyright">
+        <h2>Copyright and DMCA</h2>
+        <p>If a box uses your copyrighted work or trademark without permission, send a notice to <a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a> containing:</p>
+        <ul>
+          <li>the work you own, and the box (its link or product name) that uses it</li>
+          <li>your name, address, phone number and email</li>
+          <li>a statement that you believe in good faith the use isn't authorised, and that your notice is accurate and you are the owner or authorised to act for them, under penalty of perjury</li>
+          <li>your physical or electronic signature</li>
+        </ul>
+        <p>We'll remove or hide the content and tell the maker, who may send a counter-notice. We suspend accounts that infringe repeatedly.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>DropYourURL LLC<br><a href="mailto:support@dropyoururl.app">support@dropyoururl.app</a></p>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in">
+    <span>Â© 2026 dropyoururl</span>
+    <nav aria-label="Footer"><a href="/">Drop zone</a><a href="/pricing">Pricing</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="/legal#contact">Contact</a></nav>
+  </div>
+</footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"38cbcc88b2d4473aa58c9dca50d1ca6f","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

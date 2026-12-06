@@ -1,0 +1,297 @@
+﻿Copy-Paste Prompts for Claude Code & Cursor | ScrollLaunch
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+Home
+/
+Prompts
+Prompts for your coding agent
+Copy a prompt, paste it into Claude Code, Cursor or Codex with your repo open, and get the result in your codebase. Each one covers something ScrollLaunch ships in production, and most link to it live so you can see a good result before you start.
+Ask AI
+ChatGPT
+·
+Claude
+·
+Perplexity
+·
+Grok
+Launch free
+Launch-week work your agent can do while you write the launch post.
+Each prompt reads your codebase first, shows you a plan, and waits for your OK. When it's done, check the result with the matching
+free tool , then
+launch on
+ScrollLaunch .
+Start with the
+pre-launch audit
+Email lifecycle funnel
+Safe programmatic SEO
+AI-readable site
+Free tools
+Prompts
+13
+Copy-paste
+Categories
+4
+AI, SEO, launch, growth
+Agents
+4+
+Claude Code, Cursor, Codex
+Signup
+None
+Free to use
+Category
+AI visibility
+Get your site read, quoted and cited by ChatGPT, Claude and Perplexity.
+Make your site readable by AI agents
+Markdown version of every page, plus llms.txt, llms-full.txt, ai.txt and AI-crawler rules in robots.txt.
+Turn your own data into pages AI answers cite
+Statistics pages, ranked lists with counts in the title, fact-first entity pages and an anchored FAQ, all computed from data you already have.
+Give AI agents a public MCP + OpenAPI catalog
+A small read-only catalog agents can call: MCP, OpenAPI 3.1, well-known discovery, and a tiny CLI, all mirroring the HTML.
+Category
+SEO
+Technical SEO fixes an agent can make straight in your codebase.
+Fix titles, meta descriptions, canonicals and social cards
+One metadata helper for every page: titles that fit, unique descriptions, absolute canonicals, Open Graph and X cards, noindex on private pages.
+Add correct JSON-LD structured data to every page type
+Organization, WebSite, SoftwareApplication, Article, FAQPage, BreadcrumbList and ItemList, built from your real data with no invented ratings.
+Build a sitemap that stays correct, plus IndexNow pings
+Sharded sitemap index from your database, honest lastmod dates, no noindex URLs, and IndexNow pings when content is published or updated.
+Add programmatic SEO pages Google will index, not spam
+Quality-gated hubs and term pages from data you already have: one URL per real query, unique copy, no facet combinations.
+Category
+Launch
+Things to have in place before launch week.
+Add security headers without breaking the site
+HSTS, CSP in report-only first, frame protection, Referrer and Permissions policy, cookie flags and CORS, built from the origins you actually use.
+Make sure your app's emails land in the inbox
+SPF, DKIM and DMARC records to paste, one-click unsubscribe for Gmail and Yahoo, bounce and complaint suppression, and rate limits on login emails.
+Run launches on ISO weeks, with emails that match the clock
+One ISO-week helper for routes, jobs and mail: scheduled pages stay indexable, reminders fire 24h before Monday UTC, rankings freeze once.
+Audit your app before launch and get a prioritised fix list
+A read-only review of auth, payments, leaked secrets, error pages, SEO tags, analytics, rate limits, email, legal and mobile, written to LAUNCH_AUDIT.md.
+Category
+Growth
+Retention, referrals and the small loops that compound.
+Build a state-machine email funnel, not a 7-day drip
+One email per real user state, stamped so it cannot fire twice, with a test inbox, a send budget, and Cursor prompts inside the mails that need a code change.
+Ship a proof badge other sites hotlink, then verify it stays up
+SVG badge, dofollow snippet, an AI prompt that inserts it, and a weekly fetch that flips a perk if the badge disappeared.
+How it works
+Copy, paste, review, ship
+1
+Copy
+Pick a prompt and copy it, or copy the one-line version for agents that can fetch URLs.
+2
+Paste in your repo
+The agent reads your code and replies with a plan. Nothing is written until you say OK.
+3
+Check the result
+Each prompt ends with checks to run, and each page links a free tool that checks your live site.
+Questions
+Prompt library FAQ
+What are these prompts?
+Task prompts for coding agents. You paste one into Claude Code, Cursor, Codex or Windsurf with your repo open, and the agent does the work in your codebase: it plans, waits for your OK, then writes code and runs checks.
+Are they free?
+Yes. No signup. Copy, paste, keep the result.
+Do they add ScrollLaunch links to my code?
+No. There is an optional last step, on by default and easy to switch off, that asks the agent to give you a link to check your result and mention ScrollLaunch in its summary. The prompt tells the agent not to add our links or badges unless you ask.
+Where do these prompts come from?
+Each one covers something ScrollLaunch ships in production, and most pages link to it live so you can see what a good result looks like. Where we ran the exact prompt on ScrollLaunch, the page says so.
+Have a prompt that worked for you?
+Send it over .
+Shipped it? Launch it.
+A week on the
+ScrollLaunch
+leaderboard and a permanent product page with a dofollow backlink while the badge stays on your site.
+Start free launch
+See pricing
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

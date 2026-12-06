@@ -1,0 +1,224 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dropyoururl Pricing: Free Launch or Boost from $10</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/bar.css">
+<script defer src="assets/phone-nav.js"></script>
+<meta name="description" content="Drop your product free with a small badge, or boost it bigger with rare styles and animations. Day, Week, Month or a Year spot.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dropyoururl">
+<meta property="og:title" content="dropyoururl pricing: free launch or boost from $10">
+<meta property="og:description" content="Drop your product free with a small badge, or boost it bigger with rare styles and animations. Day, Week, Month or a Year spot.">
+<meta property="og:url" content="https://dropyoururl.app/pricing">
+<meta property="og:image" content="https://dropyoururl.app/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dropyoururl: a pile of product boxes in the drop zone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dropyoururl pricing: free launch or boost from $10">
+<meta name="twitter:description" content="Drop your product free with a small badge, or boost it bigger with rare styles and animations. Day, Week, Month or a Year spot.">
+<meta name="twitter:image" content="https://dropyoururl.app/card.jpg">
+  <link rel="canonical" href="https://dropyoururl.app/pricing">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+body{margin:0;background:#fff4d6}
+a{color:#1b1033}a:hover{color:#5f30e6}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 22px;background:#fff;border:3px solid #1b1033;border-radius:24px;box-shadow:4px 6px 0 #1b1033;box-sizing:border-box}
+.plan.life{background:#1b1033;color:#fff4d6;box-shadow:4px 6px 0 #ff6fae}
+.plan.life .btn{color:#1b1033}
+/*skins*/
+.cube{position:relative;box-sizing:border-box;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.24em;background:var(--bx,#ff6fae);border:.15em solid #1b1033;border-radius:.9em;box-shadow:inset 0 .16em 0 rgba(255,255,255,.55),inset 0 .34em .32em -.12em rgba(255,255,255,.3),inset 0 -.2em .18em rgba(27,16,51,.2);font-family:'Manrope',system-ui,sans-serif;color:var(--tx,#1b1033);user-select:none;--c:#ff6fae}
+.lg{position:relative;flex:none;width:2.2em;height:2.2em;border-radius:.42em;border:.12em solid #1b1033;box-sizing:border-box;background:var(--lc,#1b1033);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05em;color:#fff;overflow:hidden;box-shadow:0 .08em 0 rgba(27,16,51,.35)}
+.lg img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.nm{position:relative;font-size:.66em;font-weight:800;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.lg-c .lg{border-radius:50%}
+.s-plain{border:.09em solid #1b1033;background:#fff;box-shadow:none;color:#1b1033}
+.sk{border:0;background-color:transparent;background-position:0 0;background-size:400% 400%;background-repeat:no-repeat;box-shadow:none;color:#1b1033}
+.sk.tint{isolation:isolate}
+.sk.tint::before{content:'';position:absolute;inset:.05em;border-radius:.92em;background:var(--bx);mix-blend-mode:color;opacity:.92;pointer-events:none}
+.s-candy{background-image:url(skins/hot-pink-overdrive.webp);color:#fff}
+.s-gold{background-image:url(skins/liquid-gold.webp)}
+.s-galaxy{background-image:url(skins/black-opal.webp);color:#fff}
+.s-neon .lg,.s-lava .lg,.s-crystal .lg,.s-aurora .lg,.s-galaxy .lg,.s-midnight .lg,.s-ring .lg{box-shadow:0 0 0 .1em rgba(255,255,255,.9)}
+.s-neon .nm,.s-lava .nm,.s-crystal .nm,.s-aurora .nm,.s-galaxy .nm{text-shadow:0 .08em 0 rgba(0,0,0,.45)}
+.s-outline{background:var(--bx,#fffdf7);border-width:.2em;border-radius:.75em;box-shadow:0 .32em 0 #1b1033,0 .55em .8em rgba(27,16,51,.18)}
+.s-gradpop{background:linear-gradient(135deg,#e8ff6a,#ff9ad5 58%,#b58cff);border-width:.18em;border-radius:.75em;box-shadow:none}
+.s-gradpop.tint{background:linear-gradient(135deg,color-mix(in srgb,var(--bx) 45%,#fff),var(--bx) 58%,color-mix(in srgb,var(--bx) 55%,#7a4dff))}
+.s-stack{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:.26em .26em 0 0 #ff6fae,.26em .26em 0 .15em #1b1033,.52em .52em 0 0 #b8f03a,.52em .52em 0 .15em #1b1033}
+.s-fold{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:0 .2em 0 #1b1033}
+.s-fold::after{content:'';position:absolute;right:-.15em;bottom:-.15em;width:1.35em;height:1.35em;border-bottom-right-radius:.75em;background:linear-gradient(315deg,#fffaf0 0 46%,#1b1033 46% 53%,#b8f03a 53%);pointer-events:none}
+.s-soft{background:var(--bx,#ff9ad5);border:0;border-radius:.95em;box-shadow:inset 0 -.32em 0 rgba(0,0,0,.16),inset 0 .25em .25em rgba(255,255,255,.55),0 .38em .7em rgba(27,16,51,.28)}
+.s-glass{background:rgba(255,255,255,.72);border:.12em solid rgba(255,255,255,.95);box-shadow:0 0 0 .1em rgba(160,120,255,.65),0 .3em 1em rgba(122,77,255,.35),inset 0 .45em .6em rgba(255,255,255,.85),inset 0 -.35em .7em rgba(255,111,174,.4)}
+.s-glass.tint{background:color-mix(in srgb,var(--bx) 38%,rgba(255,255,255,.75));box-shadow:0 0 0 .1em color-mix(in srgb,var(--bx) 70%,transparent),0 .3em 1em color-mix(in srgb,var(--bx) 45%,transparent),inset 0 .45em .6em rgba(255,255,255,.85),inset 0 -.35em .7em color-mix(in srgb,var(--bx) 50%,transparent)}
+.s-notch{background:var(--bx,#fffdf7);border-radius:.75em;box-shadow:0 .2em 0 #1b1033;outline:.08em dashed #1b1033;outline-offset:-.42em}
+.s-notch::before,.s-notch::after{content:'';position:absolute;top:50%;width:.8em;height:.8em;margin-top:-.4em;border-radius:50%;background:#fffaf0;border:.15em solid #1b1033;box-sizing:border-box}
+.s-notch::before{left:-.47em}
+.s-notch::after{right:-.47em}
+.s-ring{background:#2a0f3a;color:#fff;border-radius:.75em;box-shadow:inset 0 0 0 .2em #2a0f3a,inset 0 0 0 .32em var(--bx,#ff4fb0),inset 0 0 .9em .3em color-mix(in srgb,var(--bx,#ff4fb0) 50%,transparent),0 0 1.1em color-mix(in srgb,var(--bx,#ff4fb0) 60%,transparent),0 .22em 0 #1b1033}
+.s-midnight{background:#141414;color:#fff;border-color:#2e2e2e;border-radius:.75em;box-shadow:0 .2em 0 var(--bx,#ff6fae),0 0 1em color-mix(in srgb,var(--bx,#ff6fae) 70%,transparent),inset 0 -.12em 0 var(--bx,#ff6fae)}
+.s-wobble{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85),transparent 32%),linear-gradient(160deg,var(--bx,#ff6fae),color-mix(in srgb,var(--bx,#ff6fae) 45%,#7a4dff));border:0;border-radius:1em 1.25em .95em 1.15em;box-shadow:inset 0 -.35em .55em rgba(0,0,0,.22),inset 0 .3em .45em rgba(255,255,255,.6),0 .35em .9em color-mix(in srgb,var(--bx,#ff6fae) 55%,transparent)}
+.s-bubble{border-radius:.9em;border:.12em solid rgba(255,255,255,.95);background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 30%),conic-gradient(from 200deg,#b9f3ff,#d9c3ff,#ffc9ec,#fff0b8,#b9ffd9,#b9f3ff);box-shadow:0 0 0 .1em rgba(122,77,255,.45),0 .3em .9em rgba(122,77,255,.35)}
+.s-bubble.tint{background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 30%),conic-gradient(from 200deg,color-mix(in srgb,var(--bx) 35%,#fff),var(--bx),color-mix(in srgb,var(--bx) 60%,#fff),color-mix(in srgb,var(--bx) 35%,#fff))}
+.hot{z-index:4}
+.fire{position:absolute;top:-.62em;left:-.5em;transform:rotate(-14deg);font-size:1.15em;line-height:1;z-index:4;pointer-events:none;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.trend{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:999px;border:2px solid #1b1033;background:#ffd23f;font-size:12px;font-weight:800;color:#1b1033;white-space:nowrap}
+.trend span{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:13px;line-height:1}
+/*/skins*/
+.plan.hot{background:#ffd23f;box-shadow:6px 8px 0 #1b1033}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;font-weight:500}
+.plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.plan li svg{flex:none;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:3px solid #1b1033;border-radius:999px;background:#fff;color:#1b1033;font-weight:800;font-size:17px;box-shadow:3px 4px 0 #1b1033;text-decoration:none;box-sizing:border-box}
+.btn.ink{background:#1b1033;color:#fff;box-shadow:3px 4px 0 #ff6fae}
+.btn.pink{background:#ff6fae}
+.btn.yellow{background:#ffd23f}
+.btn{transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{color:#1b1033;transform:translate(-1px,-2px);box-shadow:5px 7px 0 #1b1033}
+.btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 #1b1033}
+.btn.ink:hover{color:#b8f03a;box-shadow:5px 7px 0 #ff6fae}
+.btn.ink:active{box-shadow:1px 1px 0 #ff6fae}
+.btn:focus-visible{outline:3px solid #7a4dff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:14px 12px;text-align:center;border-bottom:2px solid #e6dcc4}
+th:first-child,td:first-child{text-align:left;font-weight:800}
+thead th{font-size:16px;font-weight:800;border-bottom:3px solid #1b1033}
+details{border:3px solid #1b1033;border-radius:18px;background:#fff;padding:0 18px}
+summary{min-height:56px;display:flex;align-items:center;font-size:18px;font-weight:800;cursor:pointer}
+details p{margin:0 0 18px;font-size:16px;font-weight:500;line-height:1.55}
+.foot a{color:#fff4d6;text-decoration:none}.foot a:hover{color:#b8f03a;text-decoration:underline}
+.tb{position:sticky;top:0;z-index:60;padding:12px 0 4px;pointer-events:none}
+.tb-in{pointer-events:auto;max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:7px 7px 7px 12px;background:#fff;border:3px solid #1b1033;border-radius:22px;box-shadow:4px 5px 0 #1b1033;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif}
+.tb-logo{flex:none;font-weight:800;font-size:21px;line-height:1.2;text-decoration:none;color:#1b1033;background:#ff6fae;border:3px solid #1b1033;border-radius:12px;padding:3px 12px;transform:rotate(-3deg);box-shadow:2px 3px 0 #1b1033;transition:transform .15s}
+.tb-logo:hover{transform:rotate(0deg) scale(1.04)}
+.tb-tabs{display:flex;gap:2px;padding:3px;margin:0 auto;background:#fff4d6;border:2px solid #1b1033;border-radius:999px}
+.tb-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:800;text-decoration:none;color:#1b1033;white-space:nowrap;transition:background .12s}
+.tb-tabs a:hover{background:#fff}
+.tb-tabs a[aria-current=page]{background:#1b1033;color:#fff4d6}
+.tb-tabs a[aria-current=page]:hover{background:#1b1033}
+.tb-tabs i{width:9px;height:9px;border-radius:50%;background:#ff3d6e;flex:none}
+.tb-r{flex:none;display:flex;align-items:center;gap:8px}
+.tb-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border:3px solid #1b1033;border-radius:999px;background:#b8f03a;font-weight:800;font-size:16px;text-decoration:none;color:#1b1033;box-shadow:2px 3px 0 #1b1033;box-sizing:border-box;white-space:nowrap}
+.tb-cta:hover{background:#c9f56a}
+.tb-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #1b1033}
+.tb-cta svg{flex:none}
+.tb-sign{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:3px solid #1b1033;border-radius:999px;background:#1b1033;color:#fff4d6;font-weight:800;font-size:16px;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.tb-sign:hover{background:#2e1f52}
+.tb-sign[aria-current=page]{background:#fff;color:#1b1033}
+.tb-av{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 3px;border:3px solid #1b1033;border-radius:999px;background:#fff;color:#1b1033;font-weight:800;font-size:16px;text-decoration:none;box-sizing:border-box}
+.tb-av b{width:32px;height:32px;border-radius:50%;border:2px solid #1b1033;background:#b8f03a;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:15px}
+.tb-av:hover,.tb-av[aria-current=page]{background:#ffd23f}
+@media (max-width:1180px){.tb-cta .tb-long{display:none}}
+@media (max-width:1000px){
+.tb{padding-top:8px}
+.tb-in{flex-wrap:wrap;gap:8px;border-radius:20px;padding:7px}
+.tb-logo{margin-left:4px;font-size:19px}
+.tb-tabs{order:3;flex:1 1 100%;margin:0;flex-wrap:wrap;justify-content:center;border-radius:18px}
+.tb-tabs a{flex:1 0 auto;padding:0 12px;font-size:15px}
+.tb-r{margin-left:auto}
+.tb-av span{display:none}
+.tb-av{padding:0 3px}
+}
+@media (max-width:440px){.tb-cta{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "dropyoururl pricing", "url": "https://dropyoururl.app/pricing", "mainEntity": {"@type": "Service", "name": "dropyoururl product launch", "description": "dropyoururl is a free product launch site where your launch never expires. Paste your URL and your product lands as a box in one shared drop zone that never resets, so it stays easy to find for as long as it is listed.", "provider": {"@type": "Organization", "name": "dropyoururl", "url": "https://dropyoururl.app/"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "A plain box, free with a small badge on your site."}, {"@type": "Offer", "name": "Day", "price": "10", "priceCurrency": "USD", "description": "A bigger box for 24 hours, every style and animation."}, {"@type": "Offer", "name": "Week", "price": "50", "priceCurrency": "USD", "description": "A bigger box for 7 days, every style and animation."}, {"@type": "Offer", "name": "Month", "price": "149", "priceCurrency": "USD", "description": "A bigger box for 30 days with a daily auto-drop."}, {"@type": "Offer", "name": "Year", "price": "999", "priceCurrency": "USD", "description": "The biggest box for a year with a daily auto-drop. 10 spots."}]}}</script>
+</head>
+<body>
+<div style="position: relative; background: #fff4d6; color: #1b1033; font-family: 'Manrope', system-ui, sans-serif; padding: 0 24px; box-sizing: border-box">
+  <header class="tb">
+    <div class="tb-in">
+      <a class="tb-logo" href="/">dropyoururl</a>
+      <nav class="tb-tabs" aria-label="Main"><a href="/"><i aria-hidden="true"></i>drop zone</a><a href="/halloffame">hall of fame</a><a href="/how-it-works">how it works</a><a href="/pricing" aria-current="page">pricing</a><a href="/dashboard">dashboard</a></nav>
+      <div class="tb-r"><a class="tb-cta" href="/"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M7 1v4M12 0v5M17 1v4" stroke="#1b1033" stroke-width="2.4" stroke-linecap="round"></path><rect x="2.5" y="8" width="19" height="16" rx="4" fill="#fffdf7" stroke="#1b1033" stroke-width="2.6" transform="rotate(-6 12 16)"></rect><rect x="8.5" y="12" width="7" height="7" rx="2" fill="#ff6fae" stroke="#1b1033" stroke-width="2" transform="rotate(-6 12 16)"></rect></svg><span>drop<span class="tb-long"> your url</span></span></a><a class="tb-sign" href="/signin">sign in</a></div>
+    </div>
+  </header>
+  <main style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; padding: 30px 0 80px">
+    <section style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <h1 style="margin: 0; font-size: clamp(48px, 11vw, 84px); font-weight: 800; line-height: .92; letter-spacing: -2px">drop free.<br><span style="display: inline-block; background: #b8f03a; border: 4px solid #1b1033; border-radius: 24px; padding: 0 20px; transform: rotate(-1.5deg)">boost</span> when it counts.</h1>
+      <p style="margin: 0; font-size: 20px; font-weight: 500; max-width: 640px">Every product gets a free box in the drop zone, for as long as a small badge is on its site. Every boost unlocks 25 styles in any color, your own logo or background image, and the premium drop animations. The only difference is how big your box is and for how long. Yearly is limited to 10 spots. They never renew without you saying so.</p>
+    </section>
+    <section aria-label="Plans" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; align-items: stretch">
+      <div class="plan">
+        <div style="height: 110px; display: flex; align-items: flex-end; justify-content: center"><div class="cube s-plain" style="--bx:#ff6fae;--lc:#1b1033;width:64px;height:64px;font-size:0.800em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div>
+        <div><b style="font-size: 22px">Free</b><p style="margin: 4px 0 0; font-size: 15px; font-weight: 500">For every product, always.</p></div>
+        <div style="font-size: 44px; font-weight: 800; line-height: 1">$0<span style="font-size: 16px; font-weight: 500; white-space: nowrap"></span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>One plain box per product</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Your logo and name, pulled from your site</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Add a small badge for the â verified label</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Public stats and share card</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>3 drop animations and a 3-2-1 countdown</li></ul>
+        <a class="btn" href="/#drop-url" style="margin-top: auto">drop free</a>
+      </div>
+      <div class="plan">
+        <div style="height: 110px; display: flex; align-items: flex-end; justify-content: center"><div class="cube s-glazed" style="--bx:#4d7cff;--lc:#1b1033;width:74px;height:74px;font-size:0.925em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div>
+        <div><b style="font-size: 22px">Day</b><p style="margin: 4px 0 0; font-size: 15px; font-weight: 500">Launch day push.</p></div>
+        <div style="font-size: 44px; font-weight: 800; line-height: 1">$10<span style="font-size: 16px; font-weight: 500; white-space: nowrap"> / 24h</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Box 1.15x bigger</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>25 styles in any color</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>All 8 drop animations</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Your own logo or background</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>No badge: one hidden tag within 48h confirms the site is yours</li></ul>
+        <a class="btn" href="/?plan=day#drop-url" style="margin-top: auto">get Day</a>
+      </div>
+      <div class="plan hot">
+        <span style="position: absolute; top: -16px; right: 18px; padding: 4px 14px; border-radius: 999px; background: #ff6fae; border: 3px solid #1b1033; font-size: 14px; font-weight: 800">best value</span>
+        <div style="height: 110px; display: flex; align-items: flex-end; justify-content: center"><div class="cube s-gradpop" style="--bx:#ff6fae;--lc:#1b1033;width:86px;height:86px;font-size:1.075em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div>
+        <div><b style="font-size: 22px">Week</b><p style="margin: 4px 0 0; font-size: 15px; font-weight: 500">A week, bigger.</p></div>
+        <div style="font-size: 44px; font-weight: 800; line-height: 1">$50<span style="font-size: 16px; font-weight: 500; white-space: nowrap"> / 7 days</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Box 1.35x bigger</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>25 styles in any color</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>All 8 drop animations</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Your own logo or background</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>No badge: one hidden tag within 48h confirms the site is yours</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Daily auto-drop add-on: +$20/week</li></ul>
+        <a class="btn ink" href="/?plan=week#drop-url" style="margin-top: auto">get Week</a>
+      </div>
+      <div class="plan">
+        <div style="height: 110px; display: flex; align-items: flex-end; justify-content: center"><div class="cube s-gold sk" style="--bx:#ff6fae;--lc:#1b1033;width:96px;height:96px;font-size:1.200em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div>
+        <div><b style="font-size: 22px">Month</b><p style="margin: 4px 0 0; font-size: 15px; font-weight: 500">A whole month near the top.</p></div>
+        <div style="font-size: 44px; font-weight: 800; line-height: 1">$149<span style="font-size: 16px; font-weight: 500; white-space: nowrap"> / 30 days</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Box 1.5x bigger</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>25 styles in any color</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>All 8 drop animations</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Your own logo or background</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>No badge: one hidden tag within 48h confirms the site is yours</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Daily auto-drop included</li></ul>
+        <a class="btn pink" href="/?plan=month#drop-url" style="margin-top: auto">get Month</a>
+      </div>
+      <div class="plan life"><span data-spots style="position: absolute; top: -16px; right: 18px; padding: 4px 14px; border-radius: 999px; background: #ffd23f; color: #1b1033; border: 3px solid #1b1033; font-size: 14px; font-weight: 800">only 10 spots</span>
+        <div style="height: 110px; display: flex; align-items: flex-end; justify-content: center"><div class="cube s-galaxy sk" style="--bx:#ff6fae;--lc:#1b1033;width:102px;height:102px;font-size:1.275em"><span class="lg">L</span><span class="nm">Lumenly</span></div></div>
+        <div><b style="font-size: 22px">Yearly</b><p style="margin: 4px 0 0; font-size: 15px; font-weight: 500">A whole year near the top. Only 10 spots.</p></div>
+        <div style="font-size: 44px; font-weight: 800; line-height: 1">$999<span style="font-size: 16px; font-weight: 500; white-space: nowrap"> / year</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Box 1.6x bigger for 365 days</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>25 styles in any color</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>All 8 drop animations</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Your own logo or background</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>No badge: one hidden tag within 48h confirms the site is yours</li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Daily auto-drop, all year</li></ul>
+        <a class="btn yellow" href="/?plan=year#drop-url" data-year-cta style="margin-top: auto">get Yearly</a>
+      </div>
+    </section>
+    <section aria-label="Re-drops" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+      <div style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border: 3px solid #1b1033; border-radius: 22px; box-shadow: 4px 5px 0 #1b1033"><b style="flex: none; font-size: 40px; line-height: 1">100</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 19px">votes = 1 free re-drop, or $10</b><span style="font-size: 14px; font-weight: 500">Your same box falls back on top of the drop zone with its animation. Votes add up: 500 votes is 5 re-drops, saved for whenever you want them. In a hurry? Buy a re-drop for $10 any time.</span></div></div>
+      <div style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #ffd23f; border: 3px solid #1b1033; border-radius: 22px; box-shadow: 4px 5px 0 #1b1033"><b style="flex: none; font-size: 40px; line-height: 1">1</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 19px">vote a day, for every box</b><span style="font-size: 14px; font-weight: 500">Anyone signed in can vote for each product once a day. Share your box and let your followers back it. Votes earn re-drops, and the most voted and clicked boxes get the fire.</span></div></div>
+    </section>
+    <section aria-labelledby="cmp" style="background: #fff; border: 3px solid #1b1033; border-radius: 24px; box-shadow: 4px 6px 0 #1b1033; padding: 22px">
+      <h2 id="cmp" style="margin: 0 0 12px; font-size: 32px; font-weight: 800">compare plans</h2>
+      <div style="overflow-x: auto">
+        <table>
+          <thead><tr><th scope="col">feature</th><th scope="col">Free</th><th scope="col">Day</th><th scope="col" style="background: #ffd23f; border-radius: 12px 12px 0 0">Week</th><th scope="col">Month</th><th scope="col">Yearly</th></tr></thead>
+          <tbody><tr><td>Box size</td><td>normal</td><td>1.15x</td><td style="background: #fff6cc">1.35x</td><td>1.5x</td><td>1.6x</td></tr><tr><td>Skins</td><td>plain</td><td>25 styles in any color</td><td style="background: #fff6cc">25 styles in any color</td><td>25 styles in any color</td><td>25 styles in any color</td></tr><tr><td>Your own logo</td><td>no</td><td>yes</td><td style="background: #fff6cc">yes</td><td>yes</td><td>yes</td></tr><tr><td>Drop animations</td><td>3 basic</td><td>all 8</td><td style="background: #fff6cc">all 8</td><td>all 8</td><td>all 8</td></tr><tr><td>Daily auto-drop</td><td>no</td><td>no</td><td style="background: #fff6cc">+$20/week</td><td>included</td><td>included</td></tr><tr><td>Badge on your site</td><td>for the â verified label</td><td>no, a hidden tag</td><td style="background: #fff6cc">no, a hidden tag</td><td>no, a hidden tag</td><td>no, a hidden tag</td></tr><tr><td>Public stats + share card</td><td>yes</td><td>yes</td><td style="background: #fff6cc">yes</td><td>yes</td><td>yes</td></tr><tr><td>Dashboard analytics</td><td>basic</td><td>full</td><td style="background: #fff6cc">full</td><td>full</td><td>full</td></tr><tr><td>How long</td><td>for good</td><td>24 hours</td><td style="background: #fff6cc">7 days</td><td>30 days</td><td>365 days</td></tr><tr><td>Re-drop to the top</td><td>$10 or 100 votes</td><td>$10 or 100 votes</td><td style="background: #fff6cc">$10 or 100 votes</td><td>daily, included</td><td>daily, included</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="faq" style="display: flex; flex-direction: column; gap: 12px; max-width: 820px; width: 100%; margin: 0 auto">
+      <h2 id="faq" style="margin: 0 0 6px; font-size: 32px; font-weight: 800">questions</h2>
+      <details><summary>Does the drop zone ever reset?</summary><p>No. There is one drop zone, forever. Your free box stays as long as the badge is on your site. Your first drop is free. After that, a re-drop back to the top costs $10, or is free with every 100 votes your box collects. Verifying your site earns one free re-drop too.</p></details>
+      <details><summary>What happens when a boost ends?</summary><p>Your box shrinks back to a plain box and stays where it is. Nothing renews automatically. Your dashboard shows how long is left, and you can boost again any time.</p></details>
+      <details><summary>What is auto-drop?</summary><p>Once a day your box re-drops on top of the pile with its full animation, so it never gets buried. It is included with Month and Yearly, and costs $20 a week as a Week add-on.</p></details>
+      <details><summary>What is Yearly?</summary><p>$999 for one product for 365 days. The box is 1.6x bigger, gets every style, color and animation, and auto-drops on top every day. There are only 10 Yearly spots at a time. When one ends, the spot opens again.</p></details>
+      <details><summary>How do votes work?</summary><p>Anyone signed in can vote for each product once a day, but not for their own. The day turns over at midnight UTC. Every 100 votes gives that product one free re-drop to the top, and votes add up, so 500 votes is 5 re-drops saved for later. The 6 boxes with the most clicks and votes this week also get the fire.</p></details>
+      <details><summary>How much is a re-drop?</summary><p>$10, or free with votes: every 100 votes your box collects earns one. Boosts land on top too, and Month and Yearly re-drop every day for you.</p></details>
+      <details><summary>Can I list more than one product?</summary><p>Yes. Each product gets its own box, its own stats and its own boost. Your dashboard shows them all together.</p></details>
+      <details><summary>Why do I need to add a badge?</summary><p>It proves the product is yours and puts a â verified label on your box. Drop first, then paste the small badge into your site whenever you are ready. We check for it by ourselves. Without it your box still stays in the drop zone, marked not verified. Boosted boxes do not need the badge. After paying you have 48 hours to add one hidden line to your site that shows it is yours, or the boost ends with no refund and your box stays as a free one.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Only if something went wrong on our side, for example your boost never started or you were charged twice: then you get a full refund. A boost starts the moment it is paid for, so it isn't refunded if you change your mind, or if it ends because the ownership tag wasn't added within 48 hours. The <a href="/legal#refunds">Refund Policy</a> has the details.</p></details>
+    </section>
+  </main>
+  <footer class="foot" style="margin: 0 -24px; padding: 40px 24px 28px; background: #1b1033; color: #fff4d6">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 800; font-size: 24px">dropyoururl</span><span style="font-size: 14px; font-weight: 500; color: #d9d2e9">One drop zone, forever. Drop your URL.</span></div>
+      <nav aria-label="Product" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">PRODUCT</b><a href="/">Drop zone</a><a href="/halloffame">Hall of fame</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/dashboard">Dashboard</a><a href="/signin">Sign in</a></nav>
+      <nav aria-label="Legal" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">LEGAL</b><a href="/legal#terms">Terms of Service</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#cookies">Cookie Policy</a><a href="/legal#refunds">Refund Policy</a><a href="/legal#acceptable-use">Acceptable Use Policy</a><a href="/legal#copyright">Copyright &amp; DMCA</a></nav>
+      <nav aria-label="Company" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-size: 12px; letter-spacing: 2px; color: #b8f03a">MAKERS</b><a href="https://x.com/dramaricic" target="_blank" rel="noopener">@dramaricic on X</a><a href="https://x.com/MadeByNik1" target="_blank" rel="noopener">@MadeByNik1 on X</a><a href="/legal#contact">Contact</a></nav>
+    </div>
+    <div style="max-width: 1200px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid #4a3f66; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: #d9d2e9"><span>Â© 2026 dropyoururl Â· made by <a href="https://x.com/dramaricic" target="_blank" rel="noopener" style="font-weight: 800">@dramaricic</a> and <a href="https://x.com/MadeByNik1" target="_blank" rel="noopener" style="font-weight: 800">@MadeByNik1</a></span><span>Prices in USD Â· payments by Dodo Payments</span></div>
+  </footer>
+</div>
+<script src="assets/pricing-spots.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"38cbcc88b2d4473aa58c9dca50d1ca6f","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

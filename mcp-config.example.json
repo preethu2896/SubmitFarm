@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "submitfarm-directories": {
+      "command": "node",
+      "args": [
+        "C:/Users/preet/OneDrive/Desktop/submitfarm/dist/mcp/server.js"
+      ],
+      "env": {
+        "SUBMITFARM_DATA_DIR": "C:/Users/preet/OneDrive/Desktop/submitfarm/.submitfarm"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<re-html><re-head><re-title>Continue to SubmitFarm</re-title></re-head>
+<re-body background-color="#f5f5f5" padding="40px 16px">
+<re-main background-color="#ffffff" border-radius="14px">
+<re-block padding="36px 32px" align="left">
+<re-text font-size="22px" font-weight="bold" color="#1a1a1a">Submit<span style="color:#0033ff">Farm</span></re-text>
+<re-heading level="h1" font-size="25px" line-height="32px" color="#1a1a1a" margin="30px 0 20px">Your next launch starts here.</re-heading>
+<re-text font-size="15px" line-height="25px" color="#1a1a1a">Hi {{user.email_address}},</re-text>
+<re-text font-size="15px" line-height="25px" color="#6e6e6e">Use the secure link below to verify your email and continue to SubmitFarm. This link expires in {{ttl_minutes}} minutes.</re-text>
+<re-button href="{{magic_link}}" padding="15px 24px" background-color="#0033ff" color="#ffffff" font-size="14px" border-radius="8px" margin="28px 0">Continue to SubmitFarm</re-button>
+<re-text font-size="13px" line-height="22px" color="#6e6e6e">Open the link in the same browser where you requested it. If the button does not work, <a href="{{magic_link}}">use this sign-in link</a>.</re-text>
+<re-divider background-color="#e5e5e5" height="1px" margin="28px 0" />
+<re-text font-size="12px" line-height="20px" color="#6e6e6e">Requested from {{requested_from}} at {{requested_at}}. If you did not request this email, you can safely ignore it. Do not share this link.</re-text>
+</re-block></re-main><re-footer><re-text color="#6e6e6e" font-size="12px">{{app.name}} · {{app.domain_name}}</re-text></re-footer>
+</re-body></re-html>

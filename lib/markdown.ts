@@ -1,0 +1,44 @@
+import { authConfiguration } from '@/lib/auth/config';
+import { referenceMarkdown } from '@/lib/reference-markdown';
+import { contentPages } from '@/lib/content';
+import { categories, filterProducts, getCategory, getProduct, growthStage, stageNames, parseFilters } from '@/lib/catalog';
+import { makerQuestions, verdicts } from '@/lib/scout';
+import type { Product } from '@/types/product';
+
+function escape(value: string): string { return value.replace(/[\\`*_{}\[\]<>|]/g, '\\$&'); }
+function productLine(p: Product): string { return `- [${escape(p.name)}](/products/${p.slug}): ${escape(p.tagline)} | ${p.pricing} | ${p.completed_test_count} sample completed tests`; }
+export function markdownFor(path: string, params: Record<string, string | undefined> = {}): string | null {
+  if(path.startsWith('/c/')) path='/categories/'+(path.slice(3)==='ai'?'artificial-intelligence':path.slice(3));
+  const reference = referenceMarkdown(path); if (reference) return reference;
+  if(path === '/login') path='/signin';
+  const preview = '> Build preview. Products, makers, and activity counts are fictional examples. No live test completion or purchases.\n\n';
+  if (path === '/' || path === '/today') return '# SubmitFarm — Launch your product. Get useful feedback.\n\n' + preview + 'Prepare an editable product draft. A live launch requires three eligible tests of different other makers’ products and moderation approval. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n## Sample products\n\n' + filterProducts(parseFilters(params)).map(productLine).join('\n') + '\n\n[All products](/products) · [Directories](/directories) · [Directory MCP](/mcp) · [Prepare a draft](/submit)\n';
+  if (path === '/test-drive') return '# Live test-drives\n\n' + preview + 'Start a signed, session-bound 15-second test-drive against eligible published products by other makers. Personal session records are private and never exposed in Markdown.\n';
+  if (path.startsWith('/test-drive/')) {
+    const product = getProduct(path.slice('/test-drive/'.length)); if (!product) return null;
+    return `# Practice a test drive with ${product.name}\n\n${preview}Practice only. This fictional product has no live website or test session.\n\n## Take a look\n\n${product.tagline}\n\n${product.features.map(f => '- ' + f).join('\n')}\n\n## Sample maker’s question\n\n${makerQuestions[product.slug]}\n\n## Your perspective\n\nChoose one feedback tag: ${verdicts.map(v => v.label).join('; ')}. An optional note can contain up to 800 characters. Save a private practice note to this browser only. Nothing is submitted, no completed test or launch credit is recorded, and counters remain unchanged. Live test-drives will require authentication, a server-validated session of at least 15 seconds, and a feedback tag.\n\n[View product](/products/${product.slug}) · [Back to Today](/today)\n`;
+  }
+  if (path === '/products') {
+    const list = filterProducts(parseFilters(params));
+    return `# Explore independent products\n\n${preview}Discover independent products and help them grow with useful feedback. Test three different products by other makers to become eligible to publish an approved listing. Each completed test requires at least 15 server-measured seconds and a feedback tag; a comment is optional. No visitor or review count is guaranteed.\n\n## Products\n\n${list.map(productLine).join('\n') || 'No products match these filters.'}\n\n## How it works\n\n1. Prepare an editable product listing.\n2. Complete three eligible tests; credits are consumed once.\n3. Publish after approval and learn from feedback.\n\nGrowth reflects completed tests, not quality. Payment never affects organic ranking, growth, or launch eligibility.\n\n[How it works](/how-it-works) · [Categories](/categories) · [Pricing](/pricing) · [Prepare a local draft](/submit)\n`;
+  }
+  if (path === '/categories') return `# Product categories\n\n${preview}${categories.map(c => `- [${c.name}](/categories/${c.slug}): ${c.description}`).join('\n')}\n`;
+  if (path.startsWith('/categories/')) {
+    const category = getCategory(path.slice('/categories/'.length)); if (!category) return null;
+    const list = filterProducts({ ...parseFilters(params), category: category.slug });
+    return `# ${category.name} products\n\n${preview}${category.description}\n\n${list.map(productLine).join('\n') || 'No products match these filters.'}\n\n## Choosing a product\n\n${category.guidance}\n`;
+  }
+  if (path.startsWith('/products/')) {
+    const p = getProduct(path.slice('/products/'.length)); if (!p) return null;
+    return `# ${p.name}\n\n${preview}${p.tagline}\n\n## What is ${p.name}?\n\n${p.description}\n\n## Who is it for?\n\n${p.audience}\n\n## Features\n\n${p.features.map(f => `- ${f}`).join('\n')}\n\n## Details\n\n- Pricing: ${p.pricing} (sample, not verified commercial terms)\n- Platform: ${p.platform}\n- Example maker: ${p.maker}\n- Categories: ${p.categories.map(c => getCategory(c)?.name).join(', ')}\n- Growth: ${stageNames[growthStage(p.completed_test_count)]}\n- Completed tests: ${p.completed_test_count} (sample)\n- Website clicks: ${p.outbound_click_count} (sample actions, not unique people)\n\n## Feedback and testing\n\nNo live feedback, external website, or test completion is available for this fictional example. The workspace illustration is not an actual product screenshot. Growth reflects participation, not quality. Live listings will include source links and last-checked dates.\n`;
+  }
+  if (path === '/pricing') return '# SubmitFarm pricing\n\n' + preview + 'Proposed USD prices. No purchases are available. All planned payments are one-time, without automatic renewal.\n\n- Free launch: $0. Permanent listing, feedback exchange, basic statistics, Markdown page. Approval and three eligible tests required.\n- Day spotlight: $9 for 24 hours. First paid feature, not yet released. Duration starts at activation.\n- Week spotlight: $29 for seven days. Later.\n- Directory Starter: $69 for 35 manual submissions with tracking. Later.\n- Directory Complete: $129 for 75 manual submissions with tracking. Later.\n\nSpotlights are labelled sponsored placements separate from community rankings. Payment never changes growth, reviews, or launch eligibility. Directory services do not guarantee acceptance, backlinks, visitors, or sales; packages exclude Reddit distribution, newsletters, paid directory fees, and spotlights.\n\nUndeliverable paid placements or listings rejected before delivery receive a full refund. Remaining terms must be published before checkout opens. [Refund principles](/refund-policy).\n';
+  if (path === '/submit') return '# Prepare your product listing\n\n' + preview + 'Enter an HTTP(S) website URL, product name, tagline, description, category, and pricing model. Save one local draft on this browser only, or delete it. Nothing is submitted or published. Metadata fetching, screenshot uploads, moderation, and the three-test gate are not connected yet. [Privacy notice](/privacy).\n';
+  if (path === '/signin' || path === '/signup') return '# SubmitFarm account access\n\n' + (authConfiguration() === 'ready' ? 'Continue with Google or request an email sign-in link on the SubmitFarm sign-in page. Clerk manages verification; email links require provider configuration. Account and dashboard data are private and have no Markdown representation.\n' : 'Live sign-in is not configured. Explore sample products or prepare a browser-local draft. No live account is created.\n');
+  const page = contentPages[path.slice(1)];
+  if (page) return `# ${page.title}\n\n${page.lead}\n\n${page.sections.map(s => `## ${s.title}\n\n${s.paragraphs.join('\n\n')}`).join('\n\n')}\n`;
+  return null;
+}
+
+
+

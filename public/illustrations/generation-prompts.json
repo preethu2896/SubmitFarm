@@ -1,0 +1,29 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "name": "seed",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A single warm brown seed nestled in a small diamond-shaped raised soil tile, a tiny split showing a hint of green. Unpublished seed stage."
+    },
+    {
+      "name": "sprout",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A tiny fresh sprout with exactly two bright green leaves and a short stem growing from a small diamond-shaped raised soil tile. First published stage."
+    },
+    {
+      "name": "crop",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A healthy compact leafy crop with several emerald leaves on branching stems growing from a small diamond-shaped raised soil tile. Clearly more developed than a two-leaf sprout."
+    },
+    {
+      "name": "tree",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A small mature orchard tree with a warm brown trunk, rounded rich green canopy and a few small amber fruits, growing from a small diamond-shaped raised soil tile."
+    },
+    {
+      "name": "golden-harvest",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A mature abundant orchard tree with elegant golden yellow foliage, amber fruit, and a few wheat stalks at its base, growing from a small diamond-shaped raised soil tile. Warm gold achievement stage, still organic and restrained."
+    },
+    {
+      "name": "tractor",
+      "prompt": "Use case: stylized-concept. Create one production-ready transparent PNG cutout illustration for SubmitFarm product cards. Cohesive premium stylized 3D miniature farm asset, soft matte clay materials, clean rounded shapes with restrained natural detail, three-quarter isometric camera, soft light from upper left, forest/emerald green foliage, warm dark brown soil. Centered square composition with generous transparent padding; no background plane, no scenery, no text, letters, numbers, watermark, faces, or UI. Crisp silhouette readable at 96px. Subject: A charming compact emerald-green farm tractor with dark charcoal rubber tires, warm cream wheel hubs, small amber headlights and a simple open driver's seat. No driver. Three-quarter isometric view, standalone cutout, no soil tile. Same miniature matte clay aesthetic as the plant assets."
+    }
+  ]
+}

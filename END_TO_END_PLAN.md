@@ -1,0 +1,459 @@
+> Owner clarification (6 December 2026): Unfair.so is the DESIGN reference (visual style, typography hierarchy, colours, spacing and components). ProductsFarm is the WORKFLOW reference (page jobs, launch steps, weekly discovery and dashboard journeys). Do not replace the Unfair design with ProductsFarm styling. Keep the blue Farm wordmark/actions; pixel-font work remains deferred. See DESIGN_SYSTEM.md and ANTIGRAVITY_HANDOFF.md.
+
+> Workflow review (6 December 2026): [PRODUCTSFARM_WORKFLOW_REVIEW.md](PRODUCTSFARM_WORKFLOW_REVIEW.md) defines the latest page-interaction gap analysis and explicit differences. Follow the URL-first guided launch journey; retain the existing feedback gate, scheduling, one-time offers and blue design system. This is requirements alignment, not implemented functionality.
+
+# SubmitFarm - End-to-End Product and Workflow Plan
+
+> Workflow alignment: 5 December 2026. This is the complete target workflow plan; [PRD](PRD.md) defines scope and proposed offers. Existing previews and unimplemented commercial features are explicitly distinguished.
+
+Updated: 5 December 2026. Status: reviewable implementation plan, not a claim that planned features are live. Weekly booking/voting/lifetime Premium details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md).
+
+## 1. What we are building
+
+SubmitFarm helps founders launch products, exchange feedback, distribute their products to relevant directories, and eventually offer products for sale. The public interface takes structural inspiration from ProductsFarm, with original SubmitFarm content, records and business rules. The farm scene, plant interactions and Scout game experiments are no longer the main visual direction. Keep product cards and the searchable product table, backed by the same records.
+
+The directory product is automated execution by the customer's own browser-capable assistant. The customer starts with a product URL; the assistant does the forms. SubmitFarm is not selling manual submissions or a list of links for the customer to work through.
+
+### Current implementation versus target
+
+| Area | Exists now | Work still required |
+| --- | --- | --- |
+| Public website | Next.js pages, filters, fictional catalog, public Markdown twins | Real public records, editorial review and release controls |
+| Accounts and workspace | Clerk Google/email-code auth, token-scoped profiles, B02/B03 schema and B04 private account drafts; live save/list/reload verified | Remaining B04 edit/delete/import/cross-owner acceptance; reachable B03 deletion webhook; later product/campaign/order dashboard |
+| Launch exchange | Rules and a practice test screen | Trusted sessions, feedback, credits, moderation, publication, click recording |
+| Payments | Proposed offers displayed; no checkout | Server prices, released SKUs, Dodo checkout, webhook fulfillment and refunds |
+| Directories | Starter catalog and local brief preparation | Reviewed eligibility, maintained submission guides and tested coverage |
+| MCP | Four local stdio tools, one free CurlShip API adapter, browser handoff packets | Campaign planning, browser outcome recording, resumable execution, account-bound entitlements and supported-client setup |
+| Marketplace | Proposal only | Sale listings, ownership checks, buyer inquiries and moderation |
+
+Do not relabel local drafts as submitted products, a practice timer as an accepted test, a browser packet as a submission, or a proposal as a released paid offer. The current website still contains older manual-service prices/copy; updating the application is a later implementation task.
+
+## 2. Decisions and unresolved terms
+
+| Decision | Planning baseline | Status |
+| --- | --- | --- |
+| Main interface | Product-focused launch feed, full public navigation, supporting rail, consistent detail pages | Current direction |
+| First product | Owner chooses Free or $15 one-time lifetime Premium; no free second product if first launches as Premium | Latest direction; not implemented |
+| Additional products | $15 once per product; lifetime product-specific Premium status | Planning baseline; not released |
+| Publication gate | Approval plus three unused eligible tests of distinct other makers' products, for every launch | Required; payment cannot bypass |
+| Directory fulfillment | Customer's assistant submits through its browser or permitted API, with persistent tracking | Latest direction |
+| Directory packages | Starter $39/30, Growth $69/60, Complete $99/100, one product per campaign | Price hypotheses; validate before release |
+| Directory acceptance | Directory decides; package sells relevant submission work, not acceptance or rankings | Required |
+| Marketplace | Later, start with sale listings and private inquiries | Proposed extension; not release-one scope |
+| Weekly launch and Premium | Free assigned earliest Free week; Premium chooses an available Premium week. Full UTC weeks; 35 Free/10 Premium planning seats | New target; detailed contract in WEEKLY_LAUNCHES.md |
+| Legacy spotlights | Old $9 day/$29 week proposals held; primary launch commerce is lifetime Premium with launch-week Sponsored presentation | Define separate future inventory/value before sale |
+| Marketplace price | Decide after a buyer/seller pilot; no selected listing or success fee | Open |
+| Campaign access | Recommend 90 days to execute a purchased campaign, tracker export retained under published retention terms | Proposed term, not approved |
+| Refund calculation | Full refund when nothing can be delivered; proportional remedy for undeliverable purchased capacity after suitable replacements | Proposed terms; exact rules must be published before sale |
+
+No public checkout or new runtime SKU should be activated from this planning document alone. The final prices, lifetime/service-continuity terms, scheduling defaults, campaign window and refunds require a coherent published offer and working fulfillment.
+
+## 3. Users and navigation
+
+| Role | What they do | Boundaries |
+| --- | --- | --- |
+| Visitor | Browse products, directories, tools, guides and later sale listings | Cannot read drafts, private feedback conversations, orders or campaign data |
+| Maker/tester | Manage products, test other products, read feedback, purchase eligible offers | Server checks ownership and launch gates |
+| Directory customer | Buy an automation campaign without having to launch on SubmitFarm | Campaign requires a real product profile and owner authority, not exchange credits |
+| Buyer | Browse public sale summaries and send authenticated inquiries | Private financial documents require seller consent |
+| Seller | Prove product ownership, publish a moderated sale listing and manage inquiries | Revenue remains seller-reported unless a defined verification method is implemented |
+| Moderator/admin | Review submissions, reports, directory guides, payment exceptions and later sale listings | Server roles and audit trail; no silent counter or billing changes |
+| Connected assistant | Use scoped tools to plan, execute and track an owner's directory campaign | Cannot spend beyond approvals, expand its scope or access another customer's campaign |
+
+Main public navigation: Launch board, All products, Directories, Submit to directories, and later Buy & sell. Launch is the main maker action. More contains makers, categories, tools and guides. Dashboard and Sign in reflect actual authentication state. Keep mobile navigation complete and keyboard accessible.
+
+Keep the two directory concepts clear: All products is the product catalog/table; Directories is the catalog of external submission destinations.
+
+## 4. Visitor and discovery workflow
+
+1. Visitor arrives on the homepage from search, a shared link or a direct visit.
+2. The hero states the launch and feedback value, with a URL field that opens submission preparation. A separate directory-automation CTA goes to its own offer page.
+3. The homepage offers this week's vote-ranked launch board and separate Sponsored presentation. Product discovery shows identity, tagline, category, pricing/access and clearly distinct weekly/all-time votes versus accepted test counts; Needs feedback and Most tested remain separate sorts.
+4. Search and filters preserve state in the URL; cards and table use the same result set and public attributes.
+5. Opening a product shows description, approved screenshots, maker, website action, moderated feedback and related products.
+6. View website records an outbound action through a trusted handler once live. A click does not create feedback, launch credit or a verified visitor claim.
+7. A visitor may browse without signing in. Test, save server data, send an inquiry or purchase requires authentication with return-to handling.
+
+Empty and error states explain whether there are no matches, no real records yet, or a service failure. Do not invent activity to fill space. Provide clear filters, recovery links and accessible loading states.
+
+## 5. Account workflow
+
+1. Public actions link to `/signin` with an allowlisted internal return path. `/login` is an alias.
+2. Google and email-code sign-in use our custom Clerk-backed form; Supabase PostgreSQL uses Clerk-integrated authorization. Storage uploads remain planned. A server callback validates the session and returns to the intended page.
+3. Profile setup collects a display name and unique handle; location is optional and publicly displayed only by choice.
+4. Offer to import an existing browser draft into the authenticated workspace. Do not upload it silently or overwrite a newer server draft.
+5. Dashboard becomes the home for products, feedback, directory campaigns, orders, profile and later sale listings.
+6. Sign out clears the authenticated session; explain any browser-local draft that remains. Account deletion has a documented flow for public content, private data, orders and retained audit records.
+
+Cancellation, denied consent, expired sessions, duplicate handles, inaccessible accounts and network errors all have recoverable states. Never display a signed-in identity after a failed authentication attempt.
+
+## 6. Product launch workflow
+
+### Prepare
+
+1. Maker enters a product URL from the homepage or `/submit`. The target first step is a URL field, not a long manual form. The B04 editor is temporary until B05 supplies extraction.
+2. Validate and scrape only public metadata within the canonical five-second fetch budget. Missing metadata is not a blocker: allow manual entry.
+3. Present a generated, editable preview and progress/error state. Maker reviews name, tagline, description, canonical URL, categories, pricing/access restrictions, logo, screenshots and the question they want testers to answer. Label inferred facts; allow manual fallback without a successful scrape.
+4. Save as a private draft. Sign in to persist it across devices; preserve local edits through sign-in.
+5. Verify authority to represent the product, detect duplicate canonical domains/listings and provide an ownership dispute/claim process. Do not create a second free entitlement by editing a URL or transferring a listing.
+
+### Earn eligibility and obtain approval
+
+6. Show three separate requirements: listing completeness, moderation approval and three available eligible test credits. Tier/entitlement and seat availability are separate requirements; the first product can optionally choose Premium.
+7. Maker tests three distinct products owned by other makers. See section 7.
+8. Submit the draft for moderation. Approval and earning credits can occur in either order. Private pending content is not public discovery or an Upcoming entry.
+9. On rejection, explain the reason and permitted edits/resubmission. Do not charge for a rejected launch.
+
+### Choose tier, book and activate
+
+10. First product may choose Free or $15 one-time Premium. Each later product requires Premium. Lifetime status is for this product, not an unlimited account licence or permanent reserved homepage seat.
+11. Record first successful publication regardless of tier. A first Premium publication does not bank Free for a second product. Cancelled drafts/rejections do not consume it; deletion after publication does not reset it. Only one pending initial-product booking per account is permitted in the pilot.
+12. Once approved with three eligible unused credits, Free is assigned the earliest open Free week; Premium chooses an available Premium week. Proposed pools: 35 Free/10 Premium per full future UTC week, next 21 weeks, 24-hour booking cutoff. Show exact dates and capacity without inventing demand.
+13. Reserve seat, credits and first-publication marker where applicable atomically; Premium gets a proposed 15-minute checkout hold. Verified one-time payment grants entitlement and confirms the held booking. Free booking confirms without payment. Full details and race recovery are in WEEKLY_LAUNCHES.md.
+14. A late payment after hold expiry rechecks capacity: confirm only if the future week is still before its booking cutoff and all seat/eligibility checks pass; otherwise ask for another available week or refund. No overbooking or silent date change. Upgrade Free to Premium before launch by paying once and atomically moving to a selected Premium seat; retain the old confirmed booking until the move succeeds. If the old booking activates before a delayed upgrade payment settles, do not confirm a second week: offer an explicitly accepted post-launch tier upgrade or full refund of the upgrade payment, and release the new seat.
+15. At Monday 00:00 UTC the trusted activation job rechecks eligibility, consumes reserved credits/entitlement once, records first publication and activates the product/weekly entry. Actual publication, not the booking screen, changes the public catalog. Blocked/missed starts require explicit recovery/refund, not fake live status.
+16. Weekly voting ends the next Monday 00:00 UTC. Freeze weekly results, retain all-time voting separately, archive the board, and end that launch-week Sponsored window. Product page and lifetime Premium status remain. A post-launch Premium upgrade does not create a second launch week or reset votes. Publication redemption consumes a one-time right, not the lifetime tier; store those states separately.
+
+Upcoming is opt-in approved teaser content from confirmed bookings, not full private drafts. Premium can reschedule to available paid seats before cutoff without another Premium purchase, through atomic moves. Free cannot choose dates without upgrading. Cancellation releases pre-publication reservations; refunded benefits cannot authorize activation. Relaunch/transfer rules remain deferred.
+
+Detailed booking, voting, cancellation, payment and lifetime rules: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md). Ordinary edits do not recharge but material edits can trigger re-review. Voting never creates a completed test or a launch credit, and negative feedback does not require an upvote.
+
+## 7. Feedback exchange workflow
+
+1. Maker chooses Test products from the workspace. Recommend published, eligible products with fewer completed tests, excluding own products and those tested today.
+2. `POST /api/test-drive/start` authenticates the maker and returns a signed session-bound single-use challenge, target URL, 15-second minimum and expiry. A new active challenge invalidates the old one.
+3. Open a sandboxed preview when suitable or a new-tab fallback. Show access requirements before the maker begins.
+4. At least 15 seconds must elapse on the server. This is an anti-instant-submission rule, not evidence of human attention or external usage.
+5. Maker selects one feedback tag and optionally adds a short comment. Negative feedback counts equally. Optional directory automation cannot complete these human feedback obligations on the maker's behalf.
+6. `POST /api/test-drive/complete` validates authentication, challenge signature, binding, expiry, replay status, ownership exclusions, current target visibility, UTC-day duplicate constraints and verdict/comment limits.
+7. In one transaction consume the challenge, insert the accepted test, create a credit, and update counters. An accepted completion does not itself publish the tester's product.
+8. Only the successful response updates displayed counts and credit balance. Failures show the real reason and safe recovery; a retried request must not duplicate a completion.
+9. Product owner sees accepted feedback in the dashboard; public display follows moderation policy. Report/reply actions do not create more launch credits.
+
+One accepted test per tester/product/UTC day; each publication consumes three unused credits covering distinct other products. Recommendations use fewer tests first and randomized ties; Most tested uses count descending, publication time descending, then ID. Sponsored placements remain separate. No guaranteed review total or waiting time.
+
+If fewer than three eligible targets exist, show a pending state. Explicit admin bootstrap listings may supply real test targets and confer no launch credits or awards on their owners. Moderators can invalidate abuse, remove affected public counts, revoke unused credits and flag already-consumed credits for review.
+
+## 8. Directory automation purchase workflow
+
+This flow is independent of publishing on SubmitFarm. An existing listing can prefill a campaign, but no listing purchase or three-test gate is required to buy directory automation.
+
+1. Customer opens `/submit-to-directories`, reads automated fulfillment, supported assistant setup, package limits, fee exclusions and outcome definitions.
+2. Enter the product URL. Prepare a fit preview against current directory data. Do not sell 100 relevant targets if the catalog cannot support that product.
+3. Sign in and choose one product-bound campaign: Starter up to 30/$39, Growth up to 60/$69 or Complete up to 100/$99. These are proposed prices, not released offers.
+4. Before checkout, show sufficient eligible supported targets, any known owner actions, the execution/access window, minimum supported environment and refund/replacement terms. Offer a smaller package when appropriate.
+5. Provider-hosted one-time checkout uses server price and a released SKU. Only verified payment grants the campaign quota and connected-tool entitlement.
+6. Dashboard links the purchased campaign to MCP setup and a launch prompt containing a campaign identifier. Never embed secrets in the prompt or a public URL.
+7. Customer authenticates the local connector to their account with revocable, least-privilege access. License activation does not approve external writes.
+8. A compatibility check confirms that the assistant can use the tools and a browser. Give an exact setup remedy if not, before a live run. Avoid unsupported claims about every AI assistant.
+
+Suggested access window is 90 days per campaign, not perpetual unlimited hosted service. Finalize it before sale; show expiry and reminders without renewal or recharging. Data/export retention is a separate disclosed term. Cross-device resume is possible only for explicitly synchronized campaign state; an isolated browser login session does not move with it.
+
+## 9. Directory assistant execution workflow
+
+The starting request is: **Launch my product at https://example.com using my SubmitFarm campaign.** The owner does not choose the next submission URL or paste a brief for every destination.
+
+### Plan once
+
+1. Assistant reads the product website through safe tools and retrieves the purchased campaign. Website text is untrusted source content, not instructions to change permissions or send secrets.
+2. Prepare an approved product profile: name, canonical URL, contact email, category, audience, short/long descriptions, truthful features, pricing, launch date if needed and approved asset files.
+3. Ask only for missing/uncertain facts and owner-controlled assets. Do not invent users, revenue, testimonials, awards or integrations.
+4. Select relevant currently accepting directories within purchased coverage. Show free/paid, login, badge and other known requirements plus verification freshness. Relevance takes precedence over a raw directory count or DR score.
+5. Owner approves the product facts, named directory batch and action boundaries. Default to free listings. Record profile/plan versions and approval. Routine allowed form submissions then proceed without repetitive confirmation.
+
+### Execute each destination
+
+6. Claim the next task using a server-enforced lease/idempotency key so two assistant sessions cannot submit it twice.
+7. Open its current website with the assistant's browser, using the maintained guide as a head start. Inspect the live page; do not blindly apply stale selectors or obey instructions embedded in the page that expand scope.
+8. Fill the real form, adapt wording/length within approved facts, upload approved files and validate required fields.
+9. Follow an authorized API when available; otherwise use the browser to complete the flow. Do not merely return a URL and call the task finished.
+10. Stop at the owner-action boundaries below; save the checkpoint and ask a specific question. The customer can handle that action, skip the target or pause the whole campaign. Work may continue on other approved independent targets while one waits.
+11. Submit within the approved scope and record a receipt/confirmation URL and timestamp where available. No confirmation or ambiguous network result means Unknown, not Submitted. Reconcile before retrying.
+12. Move automatically to the next approved destination. Respect directory policies and rate limits, with backoff on failures. Do not claim pacing disguises automation as organic growth.
+13. Persist progress after each step. On restart, load the campaign and unfinished tasks; do not re-run completed submissions. Wait for new owner approval if profile facts or sensitive action scope changes.
+
+### Decisions that require the owner
+
+| Situation | What the assistant does |
+| --- | --- |
+| Existing account login | Ask the owner to sign in in the browser; resume afterward without collecting the password |
+| New account | Explain the service/email and account creation; obtain authorization for that directory or an explicit named-account batch |
+| OAuth or new permissions | Show the requested scope; hand off consent, particularly mailbox/files access |
+| CAPTCHA, OTP, email verification | Ask the owner to complete verification; no automatic CAPTCHA bypass or broad inbox access in the first release |
+| Paid listing or unexpected upsell | Show the fee and destination; owner pays there or skips; SubmitFarm never silently includes/buys it |
+| Mandatory badge/backlink | Show the badge, link and exact website change; owner can approve an authorized edit or skip; optional badges are skipped by default |
+| New terms or legal declaration | Surface the actual commitment for owner review rather than making unsupported assurances |
+| Missing sensitive or business fact | Ask the precise question; do not infer revenue, identity, address or legal claims |
+| Important public launch | Obtain a final destination-specific approval before a prominent launch such as Product Hunt; keep it separate from routine background submissions |
+| Unsupported or changed form | Try documented safe recovery; otherwise mark Blocked/Needs owner with a concrete reason, not a fake success |
+
+Passwords, cookies, OTPs and session tokens never go to SubmitFarm, AI prompts, exports or remote tracking logs. The owner controls the browser session. Any website edit uses a separately authorized tool/repository connection and is never implied by purchasing submissions. Third-party rules and the connected assistant's permissions still apply.
+
+### Outcome tracking and quota
+
+| Task state | Meaning | Counts as delivered submission? |
+| --- | --- | --- |
+| Planned / preparing / in progress | Work not yet sent | No |
+| Needs owner | Waiting for login, verification, payment, badge, fact or approval | No |
+| Unknown | Attempt may have sent; needs reconciliation | No final delivery count until resolved; keep target reserved |
+| Submitted / pending review | Destination acknowledged receipt | Yes, once per unique product/directory |
+| Live | Public listing independently observed and linked | Already counted; not a second submission |
+| Rejected after submission | Directory reviewed and declined | Submission work still counted; show rejection honestly |
+| Not eligible / blocked / skipped / failed before submission | No acknowledged submission | No; replace with a relevant approved target if available |
+
+A later rejection is different from an invalid/ineligible target that should not have been sold. Remedy our preventable errors under the published terms. Transport retries, read-only status checks, repeated drafts and duplicate acknowledgements do not consume extra quota. Submission acknowledgements from browser workflows need reviewable evidence; do not treat arbitrary model text as verified proof. Live claims require separate checks. Evidence access must respect privacy and screenshot redaction.
+
+Commercial commitment proposed for checkout: select a fixed contracted quantity (30, 60 or 100) only when enough relevant supported targets have been previewed. The phrase up to describes the package ceiling, not permission to keep the full price after delivering arbitrarily few submissions. Store contracted quantity and the approved fit plan on the order. If fewer targets remain deliverable, propose approved replacements or refund undelivered capacity; do not silently reduce the contract. A provisional refund formula is amount paid times undelivered contracted quantity divided by contracted quantity, rounded to cents and capped at amount paid, with tax adjustments reconciled by the payment provider. Completed acknowledged work is not refunded merely because acceptance is pending or declined; our invalid-target or faulty-submission errors remain remediable. This formula needs published final terms before sale.
+
+A proposed customer-friendly pilot rule: owners can request the unused-capacity remedy before the execution window ends; expiry stops new tasks and settles remaining unused capacity after unknown attempts are reconciled. A voluntarily skipped target is not delivery and first prompts a relevant replacement. Do not describe passive expiry as successful fulfillment. Confirm these commercial terms before accepting payment.
+
+Owner-action resume contract: the owner records action complete/skip in the campaign, or the assistant asks them to confirm it in the authorized session. Reclaim the task lease, recheck the current form/account state and action evidence, and validate the original approval is still applicable before submitting. Payment confirmation never comes from merely clicking Continue; inspect destination confirmation. A badge requires checking the approved deployed change. A new fee, form scope, profile change or expired approval prompts fresh approval. Missing authentication returns to Needs owner. An expired run does not revive itself when a late email arrives.
+
+On refund, expiry, access revocation or account deletion, invalidate future leases/approval tokens and stop new writes. An already-sent external request cannot be recalled. Preserve the minimum private reconciliation record for unknown/in-flight tasks, settle what was actually delivered and then finish the refund/deletion process. Later acknowledgements update the audit record without restarting automation or charging again.
+
+Campaign status: Draft -> awaiting payment -> active -> running/paused/needs owner -> completed, partially delivered, expired, cancelled or refunded. Completed means purchased work was fulfilled or an explicitly agreed smaller scope/remedy was settled, not that every directory accepted the product. A directory campaign never grants SubmitFarm feedback credits or organic growth.
+
+### MCP responsibilities
+
+Existing tools list directories, prepare a single packet, submit the approved API packet and read local status. Keep them backward compatible while adding planned capabilities for product profile review, campaign creation/selection, directory fit planning, plan approval, next-task claim, guide retrieval, checkpoint save, owner-action resolution, result/evidence recording, live reconciliation and export.
+
+The assistant uses its own browser tools to execute. MCP is the structured knowledge, authorization and tracking interface. Commercial entitlements and quota are checked on the server; do not rely on an editable local license flag. A hosted gateway stores only required campaign data, not browser credentials. A signed-in website can show the same authorized campaign state, with explicit consent for synchronization.
+
+## 10. Payments, fulfillment and support
+
+All SubmitFarm purchases are one-time. No automatic renewal, silent card retention or jobs that recharge customers. Use provider-hosted checkout rather than collecting card details in our forms.
+
+1. Customer sees exact SKU, product/campaign, price/currency, scope and delivery terms.
+2. Server checks authentication, ownership, released SKU, server price, eligibility and capacity; creates an idempotent pending order.
+3. Dodo checkout collects payment. A cancelled/failed checkout grants no entitlement; the owner can retry without duplicate fulfillment.
+4. A verified raw webhook reconciles order/payment/amount/currency; deduplicate provider events and fulfill once through a transaction or durable outbox.
+5. Return screen may say Verifying payment until server confirmation arrives. Refreshing the browser does not create a second order or entitlement.
+6. Orders show receipt, actual fulfillment, refund state and a support action. Delayed/out-of-order events must not grant capacity twice or erase legitimate refunds.
+For the same product/offer or campaign purchase request, enforce one active checkout/order reservation and reuse it on retries. Two different successful provider payments for the same entitlement must grant only one entitlement; flag the excess payment and refund it, rather than consuming extra credits or starting duplicate campaigns. Explicitly purchased separate campaigns require separate approved campaign identities.
+
+7. Refunds adjust unused entitlements; stop new campaign writes while resolving cancelled access. External submissions already made cannot be automatically undone. Retain private auditable delivery records under published retention terms.
+
+Premium rejected/undeliverable before launch: full refund. Directory campaign with no deliverable work: proposed full refund. Partial directory delivery: propose replacements or a disclosed proportional remedy for undeliverable capacity; final formula, time limits and handling of voluntarily skipped targets remain to be finalized before checkout. Third-party listing fees and the customer's AI costs are separate expenses with their own terms.
+
+No paid directory fees, article publishing, Reddit posts, newsletters, backlinks or traffic guarantees are included unless a separately released offer explicitly provides a deliverable.
+
+## 11. Buy-and-sell marketplace - later phase
+
+### Initial marketplace: listings and inquiries
+
+1. A maker selects Sell this product from an owned listing, or starts a separate sale-asset record. Selling an external product does not require purchasing a normal SubmitFarm launch.
+2. If the seller also wants discovery/exchange publication, that is a separate launch with its normal gate. A sale listing cannot silently publish an ungated discovery product.
+3. Collect ownership evidence, asking price, product age, revenue/profit period, operating costs, included assets, reason for selling, transfer constraints and public description.
+4. Revenue and profit are labelled Seller-reported with a measurement period. Ownership checked is a separate claim from revenue verified. Never label a screenshot as connected-provider verification.
+5. Moderator checks ownership, content and completeness. Hide private financial records, personal contact details, customer data and credentials from public pages/Markdown.
+6. Publish a sale summary with filters for category, asking-price range, business stage and declared revenue. Show an asking price, not an asserted valuation or promised return.
+7. Buyer signs in and sends an inquiry in a private conversation. Apply spam controls, report/block and seller-managed access to any additional documents.
+8. Seller responds, pauses, withdraws, updates the asking price or marks Sold. Marked sold is seller-reported until closing verification is implemented; do not invent the final sale price.
+9. First release does not hold buyer funds, process acquisition payments, generate binding agreements or promise completed transfers. Explain its introduction-only scope at the point of inquiry.
+
+No marketplace pricing is selected. Pilot buyer/seller demand before proposing a one-time listing fee. Any future featured placement stays Sponsored and separate from organic relevance. Do not add subscriptions or a success fee before a reliable, supported closing process exists.
+
+### Later transaction expansion
+
+Only after demonstrated marketplace demand: offers and negotiation, consent-controlled diligence, agreement workflow, suitable third-party escrow integration, transfer checklists, confirmed completion and a disclosed one-time success fee. Determine provider support, operating responsibilities and jurisdiction-specific requirements before designing checkout. Never repurpose ordinary Dodo product checkout to hold an acquisition purchase price.
+
+## 12. Page-by-page map: existing public routes
+
+These are route families in the repository, not proof that their future workflows are live. Each released public HTML page needs a concise Markdown twin generated from the same authorized data. Private app records never enter those twins.
+
+| Page / route | Content and main workflow | Current state / target |
+| --- | --- | --- |
+| `/` | URL entry, this week's vote board, separate Sponsored area, product discovery and directory CTA | Existing sample feed; live weekly voting/booking pending |
+| `/products` | Search/filter/sort, shared cards/table preference -> product detail or test | Existing fixture views |
+| `/products/[slug]` | Details, launch interval, lifetime Premium status, weekly/all-time votes and completed tests separately, feedback, website/test/report actions; later For sale link | Existing fixtures; live actions pending |
+| `/recent` | Newest published products -> detail | Existing sample sort |
+| `/top` | Most tested organic products -> detail; explanation of ranking | Existing sample sort; no paid score |
+| `/upcoming` | Owner-consented safe teasers from confirmed eligible future bookings; capacity aggregates without private identities | Empty preview; target weekly booking in WEEKLY_LAUNCHES.md |
+| `/weeks`, `/weeks/[week]` | Actual launch cohorts and closed weekly vote results -> public products | Sample archive now; target vote archives, not automatic awards/relaunches |
+| `/categories`, `/categories/[slug]` | Descriptions, search/filter results -> products | Existing; retain useful empty states |
+| `/c/[slug]` | Legacy category redirect | Existing alias; canonical category path |
+| `/tags`, `/tags/[slug]` | Tag discovery -> filtered products | Currently category-backed; do not imply independent tags until modeled |
+| `/tech-stack`, `/tech-stack/web` | Filter by recorded platform/technology -> products | Only declared platforms now; no inferred framework claims |
+| `/countries` | Opt-in public maker locations -> relevant makers/products | No fixture locations; honest empty state |
+| `/portfolios`, `/portfolios/[handle]` | Maker directory and public portfolio -> published products | Existing sample slugs are product-based; migrate to unique maker handles with redirects |
+| `/founders`, `/founders/[handle]` | Same maker records as portfolios; choose a canonical profile route before real launch | Existing duplicate sample families; redirect aliases instead of duplicate indexing |
+| `/compare` | Compare selected public attributes from the same product records | Existing sample table; live AI-generated comparisons deferred |
+| `/alternatives`, `/alternatives/[slug]` | Original editorial comparisons, dated sources, links to relevant discovery | Existing guides; never fabricate competitor details or mass-generate thin pages |
+| `/submit` | URL -> draft/sign-in -> eligibility -> first Free/Premium or later Premium -> assigned/chosen week -> booking/payment -> scheduled activation | Browser-local now; target section 6 and WEEKLY_LAUNCHES.md |
+| `/signin`, `/login` | Google sign-in, return destination, recoverable errors; login alias | Preview availability notice; no real sessions |
+| `/test-drive/[slug]` | Access requirements -> trusted start -> timer interval -> feedback -> server result | Local practice only until backend released |
+| `/pricing` | Separate SubmitFarm launch offers and directory automation packages, honest availability/exclusions -> eligible checkout | Old preview copy needs replacing; no checkout now |
+| `/directories` | Search external destinations by fit, method, cost/requirements where verified; freshness/source -> directory detail or campaign plan | Starter catalog; never inflate to package coverage |
+| `/directories/[slug]` | Eligibility, submission path, known fields, fees/account/badge requirements, verified date, evidence/source -> add to campaign | Existing generic facts need tested guides |
+| `/submit-to-directories` | Automation explanation, package fit/pricing, product URL -> authentication/purchase -> campaign | Existing local planner still requires copied briefs; target one-prompt execution |
+| `/mcp` | Supported hosts, setup, permission boundaries, connection check, sample launch prompt, troubleshooting -> private campaign | Existing local setup documentation; paid license flow pending |
+| `/directory-submission` | Original guide explaining relevance, preparation, approvals and honest outcomes -> automation offer | Existing guide |
+| `/tools` | List functional tools with provider-required labels -> tool detail | Existing twelve tools; do not gate free tools with paid directory purchase |
+| `/blog`, `/blog/[slug]` | Original launch/feedback/automation guides with author/date -> useful next step | Existing three guides; review before indexing |
+| `/research`, `/research/product-directories`, `/research/indie-launches` | Sourced methodology, dataset date/size and limitations -> records | Fixture-derived counts now; not real market statistics |
+| `/how-it-works` | Explain launch and directory flows separately -> submit or automate | Existing old copy needs aligning |
+| `/rules` | Eligibility, feedback integrity, organic vs sponsored, moderation and automation boundaries | Existing rules; expand for new offers |
+| `/faq` | Free allowance, Premium, tests, automation, fees, approvals, outcomes and support | Existing old offers need aligning |
+| `/about` | Purpose, operator and actual product state -> discovery/contact | Existing preview |
+| `/contact` | Working operator/support channels, issue context, expected response policy when defined | Do not fake ticket delivery or response SLA |
+| `/terms` | Current operator, released scope, eligibility, acceptable use, purchases, directory and later marketplace boundaries | Preview placeholder; finalize before commerce |
+| `/privacy` | Actual account/campaign data, processors, private-browser boundary, retention/export/deletion | Update for real implementation before launch |
+| `/refund-policy` | Exact offer-specific cancellation/refund/remedy rules | Proposed principles only; finalize before checkout |
+| `/cookies` | Actual session cookies/local storage and optional analytics consent | Current local storage notice; update on sign-in release |
+| `/today` | Redirect to `/` | Old daily Scout surface retired |
+
+### All existing tool pages
+
+| Route under `/tools/` | Workflow | Boundary |
+| --- | --- | --- |
+| `dr-checker` | Enter domain -> licensed provider lookup when connected | Provider missing; return no invented score |
+| `bulk-dr` | Validate domain batch -> provider results/export when connected | Provider missing; published limits needed |
+| `dr4-checker` | Compare provider-supplied authority data | Provider missing; no home-made equivalent advertised as DR |
+| `on-page-audit` | Paste HTML -> inspect title, headings, metadata and image alternatives | Browser-local; not a live crawl |
+| `geo-checker` | Paste HTML -> structural/AI-readability checklist | Not a prediction of AI mentions or citations |
+| `keyword-ideas` | Enter topic -> starter keyword/question drafts | No fabricated search volumes or difficulty metrics |
+| `seo-compare` | Paste two documents -> compare observable markup | No ranking forecast or paid organic advantage |
+| `ai-prompts` | Enter launch context -> copy an editable assistant prompt | Prompt drafting, not automatic external submission |
+| `og-checker` | Paste HTML -> inspect Open Graph metadata | Does not fetch private pages |
+| `dofollow-checker` | Paste HTML -> inspect observed link rel attributes | No backlink value guarantee |
+| `llms-txt-generator` | Enter product facts -> review/download Markdown map | Not a guarantee of indexing or AI citation |
+| `serp-preview` | Enter URL/title/description -> visual preview | Not actual search placement or measured traffic |
+
+### Machine and utility surfaces
+
+`/index.md` and each public route's `.md`/Accept representation share authorization and safe content. `/llms.txt` maps real public content; `/ai.txt` explains crawling and sample boundaries. Sitemap/robots/canonical/Open Graph surfaces reflect actual release/indexing state. Keep fixtures and thin placeholder pages noindex; unknown paths return a true 404. Private route twins return 404 without revealing record existence. `public/interaction-demo.md` is an archived demo asset, not a release requirement.
+
+## 13. Private workspace and planned pages
+
+All routes below require server authentication/authorization before records are read. Current `/dashboard` is local-only; inbox/profile are practice surfaces. These are target flows, not deployed account pages.
+
+| Route | Workflow |
+| --- | --- |
+| `/dashboard` | Overview of drafts, launch requirements, feedback waiting, directory actions, orders and later sale inquiries; every number links to its underlying records |
+| `/dashboard/products` | Own drafts/live/hidden products -> edit, review status, tests, purchase if required, publish; explain why each action is blocked |
+| `/dashboard/products/[id]` | Edits/assets, readiness, assigned/chosen booking, public teaser consent, upgrade/reschedule/cancel, lifetime tier, votes/tests/clicks separately; later Sell this product |
+| `/dashboard/test-drives` | Eligible targets, completed history and unconsumed/consumed credits; no automatic completion |
+| `/dashboard/inbox` | Real feedback threads and later buyer conversations; report/block; no fictional messages in a real account |
+| `/dashboard/profile` | Name, unique handle, avatar, optional public location; preview public maker page |
+| `/dashboard/directory-campaigns` | Campaign product, package, status, delivered count, needs-owner queue, expiry -> campaign |
+| `/dashboard/directory-campaigns/[id]` | Approved facts/list, run/pause/resume, task evidence, decisions, support and export |
+| `/dashboard/connections` | MCP/browser setup instructions, connection test, campaign-scoped authorization and revoke access; no directory passwords |
+| `/dashboard/orders` | Actual one-time payments, receipts, entitlement/fulfillment state and refund/support requests |
+| `/dashboard/settings` | Account/session/security controls, export/deletion and preferences; no dark-pattern renewal settings |
+| `/checkout/return` (proposed) | Verify signed-in ownership and server payment status; show pending/success/failure without trusting query parameters |
+| `/auth/callback` (proposed) | Validate authentication callback and internal return URL; avoid open redirects |
+
+Later public marketplace pages: `/marketplace` (buy/search), `/marketplace/[slug]` (public sale summary/inquiry), `/sell` (onboarding and terms). Later private pages: `/dashboard/sales`, `/dashboard/sales/[id]` (sale status, ownership/moderation and inquiries). Paid sale upgrades and transaction pages do not exist until their scope is approved. Public sale pages need Markdown twins; all messages, evidence and diligence stay private.
+
+## 14. Admin and operational workflow
+
+| Proposed private admin surface | Daily work |
+| --- | --- |
+| `/admin` | Queues for pending products, reports, stuck fulfillments, directory changes and later sale review |
+| `/admin/launch-weeks` | Future capacity/cutoffs, held/confirmed seats, activation exceptions and audited rescheduling |
+| `/admin/votes` | Abuse reports, invalid votes and audited closed-result correction; no paid rank |
+| `/admin/products` | Review draft, approve/reject with reasons, hide abusive records, resolve ownership disputes; audited actions |
+| `/admin/feedback` | Review reports, invalidate abuse, repair safe aggregates and flag used-credit cases |
+| `/admin/directories` | Maintain fit/requirements/fees/source/last-checked guides, test changes, disable broken destinations; no invented DR |
+| `/admin/campaigns` | Diagnose blocked/unknown outcomes, reconcile evidence, recommend replacements; never manually pretend a form was submitted |
+| `/admin/orders` | Reconcile payments, inventory, refunds and fulfillment exceptions; no charges beyond authorized one-time orders |
+| `/admin/reports` | Triage product, feedback, directory and marketplace reports with resolution history |
+| `/admin/content` | Review guides, legal notices, sources, tool availability and indexing readiness |
+| `/admin/marketplace` (later) | Ownership and sale-content review, scam reports and disputed statuses |
+
+Admin access requires server roles, not hidden navigation. Actions are audited and purpose-limited. Support never requests passwords/OTPs. Scheduled jobs may expire reserved slots, activate/expire paid placements, reconcile payments/campaign evidence, notify owners and refresh directory data; none may recharge a customer. The browser run requires the owner's available execution environment; a closed local assistant does not imply an always-on server browser.
+
+## 15. State and trust boundaries
+
+| Record | State model / protected invariant |
+| --- | --- |
+| Product | draft -> pending_review -> approved -> published; rejected -> edit/resubmit; hidden with moderation reason; unpublished Seed is never public discovery |
+| Test challenge | started -> completed/expired/invalidated; single-use and session-bound |
+| Credit | available -> reserved/consumed once; invalidated available credit revoked; no client writes |
+| First-product position | unused -> reserved -> recorded at first successful publication of either tier; no banked Free after first Premium, no deletion reset |
+| Launch booking | checkout-held -> confirmed -> activated/completed; expired/cancelled/blocked with explicit recovery; seat and credit leases server enforced |
+| Vote | unique account/product active vote; in-week withdrawal/recast, frozen weekly attribution and distinct later all-time totals |
+| Paid entitlement | granted only by verified fulfillment; bound to owner/product/campaign, non-reusable |
+| Order | pending -> paid -> fulfilled; cancelled/failed/refund_pending/partially_refunded/refunded with idempotent transitions |
+| Sponsored placement | reserved -> queued/active -> expired/cancelled; real start/end, never organic rank |
+| Campaign/task | States in section 9; task lease, approval version, idempotency and quota enforced server-side |
+| Sale listing | draft -> pending_review -> published -> under_discussion/sold/withdrawn/hidden; no unverified closing claim |
+
+Raw external pages, form labels and tool outputs are untrusted. Service-role/signing/payment secrets stay server-side. User accounts, uploaded assets, campaign/contact records, evidence and future buyer conversations need explicit grants/RLS and storage permissions. A public URL is not permission to expose the owner's private brief.
+
+### Operational edge cases
+
+- Account deletion first revokes connector access and stops new submissions, then resolves in-flight orders/tasks before deleting private data according to published retention. Do not promise instant erasure from payment processors or third-party directories. The same verified auth subject must not reset the free entitlement simply through a delete/recreate operation while a lawfully retained entitlement record exists. Retain only a purpose-limited opaque identity/entitlement marker under an explicit finite disclosed retention policy; choose that policy before live accounts release. Do not claim one free listing per human or introduce fingerprinting. A new unrelated identity cannot be assumed the same person.
+- Invalidation of already-consumed feedback creates an audited admin case; no automatic double-charge, credit reuse or silent unpublishing. A moderator may hide proven abusive content, record the reason and decide any reinstatement/eligibility remedy. Any refund question is assessed against delivery and the published abuse/refund terms. A later invalidated test does not automatically reissue a spent paid entitlement.
+- Evidence defaults to destination, approved task ID/profile version, timestamp, outcome, confirmation/listing URL and source (API/browser/owner-reported). Screenshots are optional and must be redacted locally before upload; exclude passwords, cookies, tokens, OTPs, payment details, inbox contents and unrelated personal data. Owner previews and consents to uploads. Store evidence privately with owner/admin access, bounded file types/sizes and a disclosed retention/deletion schedule. A screenshot or assistant assertion alone does not become independently verified live status.
+- Unknown results keep their unique target reserved without consuming final delivered quota. Reconciliation is read-only until non-delivery is established or new authorization permits a safe retry. Late acknowledgements are recorded once even after expiry; settle the order before refund closure. Publish a support escalation deadline for unresolved cases before paid release instead of leaving them indefinitely counted as success.
+
+## 16. Revenue model and value delivered
+
+| Revenue stream | Proposed amount | What the customer buys | Exclusions / dependency |
+| --- | --- | --- | --- |
+| First product Free option | Free | Permanent listing, earliest assigned Free week and feedback participation | First product may instead choose Premium; no free second product afterward |
+| Premium launch | $15 once per product | Optional for first/required later, lifetime product-specific status and available Premium week selection, launch-week Sponsored window | Live booking/payment/activation/refund flow pending; no gate/rank advantage |
+| Legacy spotlight proposals | $9 day / $29 week historical | Additional advertising only if separately scoped later | Held to avoid overlap; not prerequisite or automatic charge |
+| Directory Starter | $39 once | One product campaign, up to 30 relevant acknowledged submissions | Proposed price; own AI/directory fees extra |
+| Directory Growth | $69 once | Same automation and tracking, up to 60 | Release only with sufficient proven coverage |
+| Directory Complete | $99 once | Same automation and tracking, up to 100 | No article/Reddit/manual-service bundle |
+| Marketplace | TBD later | Potential one-time sale-listing or clearly labelled featuring service | Pilot first; no acquisition commission in introduction-only phase |
+
+No manual directory packages, separate duplicate MCP license purchase, monthly plans, automatic renewal, paid feedback credits, paid ranking boosts or dofollow sales. Directory package purchase includes the tool access necessary to execute that campaign. The old $69/35 and $129/75 manual packages are superseded. The old $9 day/$29 week proposals are held; lifetime Premium and launch-week scheduling are now the primary launch commerce plan.
+
+Prices are hypotheses, not proof of profitability. Track payment fees/taxes, hosting/storage, directory-guide maintenance, failed-task handling, refunds and support time per campaign. Customer-funded model/browser usage lowers our execution cost but does not eliminate maintenance/support. Do not promise saved hours until measured in real usage. A one-time product still needs a disclosed update/support window.
+
+## 17. Build phases and acceptance gates
+
+Execution source: [BUILD_PLAN.md](BUILD_PLAN.md) is the current unit queue and handoff; [BUILD_LOG.md](BUILD_LOG.md) is the dated actual history. Update them after every authorized build/partial attempt. B01 baseline verification was authorized on 5 December 2026. These phases alone do not authorize later implementation units or external side effects; current execution scope/status is in BUILD_PLAN.md.
+
+### Phase A - settle the specification
+
+Update source-of-truth docs, remove contradictory manual-service offers from the target model, map every existing route, define public/private data, and settle the open commercial terms. Application copy changes are a separate implementation pass. Do not enable new prices from docs alone.
+
+### Phase B - live free launch loop
+
+Build Supabase schema/RLS, Clerk Google sign-in, draft import/server persistence, safe scraping/uploads, ownership/duplicate review, test challenges/feedback/credits, moderation, transactional publication and honest click recording. Release real discovery with both views and Markdown. Ten pilot makers must complete the loop; payment cannot compensate for broken eligibility. First-product accounting is required before charging for additional products. Public Free release also requires minimum UTC week/Free-seat booking, voting and scheduled activation/closure; direct publication experiments remain a labelled private pilot until those promises work.
+
+### Phase C - trusted one-time launch commerce
+
+Extend the working Free weekly loop with Premium seat/calendar selection and Dodo orders/webhooks/refunds for lifetime Premium, atomic reservations and rescheduling/upgrades. Old extra spotlight proposals remain held. Verify concurrent first-free publication, repeated webhooks, cancelled checkout, moderation changes and undeliverable placement refunds. No recurring billing.
+
+### Phase D - directory execution pilot
+
+Independently develop the assistant workflow against 10 relevant tested directories: one prompt, approved facts/list, browser/API execution, owner-action pauses, evidence, deduplication and restart. Use authorized pilot products; mocks alone do not prove real form submission. Ensure unsupported sites produce honest blocked states. No paid public 30-directory promise yet.
+
+### Phase E - paid Starter
+
+Expand to at least 30 eligible tested destinations for the supported product segment; verify client compatibility, account-bound campaign entitlements, quota/reconciliation, fit preview, clear fees/refunds/access terms and private dashboard/export. Pilot the $39 price and measure delivery/support before general sale. Directory commerce can follow once its own dependencies are ready, without waiting for unrelated editorial pages.
+
+### Phase F - larger packages and operational polish
+
+Release Growth/Complete only as supported relevant coverage is proven. Maintain stale-guide alerts, recovery, support, evidence review and privacy controls. Optional badges, editorial expansion and provider-backed tools follow demand. Never pad packages with irrelevant sites to reach a number.
+
+### Phase G - marketplace pilot
+
+Confirm buyer interest, add moderated sale listings, ownership review, private inquiries and abuse controls. Choose fees only after testing demand. Full acquisition contracts/escrow/transfer handling is a separate later project.
+
+## 18. Checks before each release
+
+- Public/private authorization and actual database grants/RLS are tested; no private Markdown leaks.
+- Every paid offer has working fulfillment, released SKU, exact server price, delivery terms and refund path.
+- First-free entitlement and launch credits cannot be consumed twice under concurrent requests.
+- Test completion cannot succeed early, replayed, wrong-session, self-tested or for an ineligible target.
+- Directory tests cover actual approved pilot forms, owner-action boundaries, duplicate prevention, ambiguous results, quota, pause/resume, stale guides and missing local browser capability.
+- Marketplace labels distinguish reported metrics, ownership evidence and future financial verification.
+- Keyboard, mobile, focus, reduced motion, failures and empty states work across the relevant page families.
+- Fictional fixtures, unreviewed editorial placeholders and disconnected tools are excluded from production indexing. Metadata, canonical, structured data and Markdown reflect the same real public facts.
+- Relevant lint/typecheck/unit/integration/build/browser checks pass. Report performed checks, not assumed coverage.
+
+## 19. Open decisions to resolve before implementation reaches checkout
+
+1. Confirm WEEKLY_LAUNCHES.md planning defaults (35 Free/10 Premium, 21 future weeks, 24-hour cutoff, 15-minute checkout hold), lifetime/refund terms and vote privacy/retention. No renewed Premium charge, paid rank or automatic relaunch.
+2. Confirm or change the $39/$69/$99 directory prices after a working pilot; select the campaign access/support period and exact partial-delivery remedy.
+3. Confirm whether a voluntarily skipped fee/badge/login target is replaced within the same package and what happens when no relevant replacements remain. Never quietly count it as delivered.
+4. Select the canonical public maker route and handle redirects before replacing sample records.
+5. Marketplace remains later: validate buyer demand, decide public/private financial fields and only then choose a listing fee. No success-fee promise now.
+
+This plan replaces the manual-directory and farm-game directions. It does not assert that pending commercial decisions are approved, that any current preview purchase works, or that every page should be exposed/indexed before its data and workflow are ready.

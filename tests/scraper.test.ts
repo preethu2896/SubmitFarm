@@ -1,0 +1,188 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { extractMetadataFromHtml } from '@/lib/scraper/extract';
+import { createPinnedLookup, scrapePublicMetadata, ScrapeContentError, ScrapeTimeoutError } from '@/lib/scraper/fetch';
+import { assertSafePublicUrl, isPublicIpAddress, UnsafeUrlError } from '@/lib/scraper/ssrf';
+
+describe('SSRF protections', () => {
+  it('blocks private, loopback, metadata, CGNAT, and IPv6 local addresses', () => {
+    for (const ip of [
+      '127.0.0.1',
+      '10.0.0.1',
+      '172.16.5.4',
+      '192.168.1.10',
+      '169.254.169.254',
+      '100.64.0.1',
+      '0.0.0.0',
+      '224.0.0.1',
+      '::1',
+      '::',
+      '::ffff:127.0.0.1',
+      '::ffff:169.254.169.254',
+      'fc00::1',
+      'fe80::1',
+    ]) {
+      expect(isPublicIpAddress(ip)).toBe(false);
+    }
+    expect(isPublicIpAddress('93.184.216.34')).toBe(true);
+    expect(isPublicIpAddress('2606:2800:220:1:248:1893:25c8:1946')).toBe(true);
+  });
+
+  it('rejects unsafe schemes, credentials, localhost, and DNS resolving to internal IPs', async () => {
+    await expect(assertSafePublicUrl('file:///etc/passwd')).rejects.toBeInstanceOf(UnsafeUrlError);
+    await expect(assertSafePublicUrl('https://user:pass@example.com')).rejects.toBeInstanceOf(UnsafeUrlError);
+    await expect(assertSafePublicUrl('http://localhost:3000')).rejects.toBeInstanceOf(UnsafeUrlError);
+    await expect(assertSafePublicUrl('http://metadata.internal')).rejects.toBeInstanceOf(UnsafeUrlError);
+
+    await expect(
+      assertSafePublicUrl('https://rebind.example.com', async () => [{ address: '169.254.169.254', family: 4 }]),
+    ).rejects.toBeInstanceOf(UnsafeUrlError);
+
+    const safe = await assertSafePublicUrl('https://example.com', async () => [
+      { address: '93.184.216.34', family: 4 },
+    ]);
+    expect(safe.address).toBe('93.184.216.34');
+  });
+});
+
+describe('HTML metadata extraction', () => {
+  it('extracts and resolves safe title, tagline, description, favicon, and ogImage', () => {
+    const html = `<!doctype html><html><head>
+      <title>Patchwork — Ship calmer release notes</title>
+      <meta property="og:description" content="Organize changelogs &amp; share clear updates with users." />
+      <link rel="icon" href="/icons/logo.png" />
+      <meta property="og:image" content="https://cdn.example.com/og.png" />
+    </head></html>`;
+    const meta = extractMetadataFromHtml(html, 'https://patchwork.example.com/home');
+    expect(meta.title).toBe('Patchwork');
+    expect(meta.tagline).toBe('Ship calmer release notes');
+    expect(meta.description).toBe('Organize changelogs & share clear updates with users.');
+    expect(meta.favicon).toBe('https://patchwork.example.com/icons/logo.png');
+    expect(meta.ogImage).toBe('https://cdn.example.com/og.png');
+  });
+
+  it('ignores javascript: and data: icon/image URLs', () => {
+    const html = `<head><title>SafeApp</title><link rel="icon" href="javascript:alert(1)" /><meta property="og:image" content="data:image/svg+xml,<svg/>" /></head>`;
+    const meta = extractMetadataFromHtml(html, 'https://safe.example.com');
+    expect(meta.title).toBe('SafeApp');
+    expect(meta.favicon).toBeNull();
+    expect(meta.ogImage).toBeNull();
+  });
+});
+
+describe('scrapePublicMetadata redirect & budget guards', () => {
+  const publicDns = async (): Promise<Array<{ address: string; family: number }>> => [
+    { address: '93.184.216.34', family: 4 },
+  ];
+
+  it('rejects redirects targeting internal/metadata IPs', async () => {
+    await expect(
+      scrapePublicMetadata('https://example.com', {
+        lookup: publicDns,
+        transport: async () => ({
+          statusCode: 302,
+          headers: { location: 'http://169.254.169.254/latest/meta-data/' },
+          body: '',
+        }),
+      }),
+    ).rejects.toBeInstanceOf(UnsafeUrlError);
+  });
+
+  it('enforces max redirect hops and total 5-second budget', async () => {
+    await expect(
+      scrapePublicMetadata('https://example.com', {
+        maxRedirects: 2,
+        lookup: publicDns,
+        transport: async () => ({
+          statusCode: 302,
+          headers: { location: 'https://example.com/next' },
+          body: '',
+        }),
+      }),
+    ).rejects.toBeInstanceOf(ScrapeContentError);
+
+    let clock = 1000;
+    await expect(
+      scrapePublicMetadata('https://example.com', {
+        budgetMs: 5000,
+        now: () => clock,
+        lookup: async () => {
+          clock += 5001;
+          return [{ address: '93.184.216.34', family: 4 }];
+        },
+        transport: async () => ({ statusCode: 200, headers: {}, body: '<title>Ok</title>' }),
+      }),
+    ).rejects.toBeInstanceOf(ScrapeTimeoutError);
+  });
+
+  it('supports both single-address and Node autoSelectFamily (all: true) pinned lookups', () => {
+    const lookup = createPinnedLookup('93.184.216.34', 4);
+    const single = vi.fn();
+    lookup('example.com', { family: 4 }, single);
+    expect(single).toHaveBeenCalledWith(null, '93.184.216.34', 4);
+
+    const all = vi.fn();
+    lookup('example.com', { all: true }, all);
+    expect(all).toHaveBeenCalledWith(null, [{ address: '93.184.216.34', family: 4 }]);
+  });
+});
+
+describe('POST /api/scrape route', () => {
+  beforeEach(() => {
+    vi.resetModules();
+  });
+
+  it('enforces same-origin, JSON, size limit, SSRF rejection, timeout, and rate limiting', async () => {
+    const ssrfMod = await import('@/lib/scraper/ssrf');
+    const fetchMod = await import('@/lib/scraper/fetch');
+    vi.doMock('@/lib/scraper/fetch', () => ({
+      ...fetchMod,
+      scrapePublicMetadata: vi.fn(async (url: string) => {
+        if (url.includes('127.0.0.1')) throw new ssrfMod.UnsafeUrlError('Blocked');
+        if (url.includes('slow.example')) throw new fetchMod.ScrapeTimeoutError('Timeout');
+        return {
+          title: 'DemoTool',
+          tagline: 'Simple demo tagline',
+          description: 'A clear product description for founders.',
+          favicon: 'https://demo.example/icon.png',
+          ogImage: null,
+          finalUrl: url,
+        };
+      }),
+    }));
+
+    const { POST } = await import('@/app/api/scrape/route');
+    const { resetScrapeRateLimit } = await import('@/lib/scraper/rate-limit');
+    resetScrapeRateLimit();
+
+    const makeReq = (body: unknown, opts?: { origin?: string; contentType?: string }): Request =>
+      new Request('http://localhost:3000/api/scrape', {
+        method: 'POST',
+        headers: {
+          origin: opts?.origin ?? 'http://localhost:3000',
+          'content-type': opts?.contentType ?? 'application/json',
+        },
+        body: typeof body === 'string' ? body : JSON.stringify(body),
+      });
+
+    expect((await POST(makeReq({ url: 'https://demo.example' }, { origin: 'https://evil.invalid' }))).status).toBe(403);
+    expect((await POST(makeReq({ url: 'https://demo.example' }, { contentType: 'text/plain' }))).status).toBe(415);
+    expect((await POST(makeReq('x'.repeat(4097)))).status).toBe(413);
+    expect((await POST(makeReq({ url: 'http://127.0.0.1' }))).status).toBe(400);
+    expect((await POST(makeReq({ url: 'https://slow.example' }))).status).toBe(504);
+
+    const ok = await POST(makeReq({ url: 'https://demo.example' }));
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({
+      title: 'DemoTool',
+      tagline: 'Simple demo tagline',
+      description: 'A clear product description for founders.',
+      favicon: 'https://demo.example/icon.png',
+      ogImage: null,
+    });
+
+    for (let i = 0; i < 9; i += 1) {
+      await POST(makeReq({ url: 'https://demo.example' }));
+    }
+    expect((await POST(makeReq({ url: 'https://demo.example' }))).status).toBe(429);
+  });
+});

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubmitFarm — Interaction garden</title>
+<style>
+:root{color-scheme:dark;--soil:#080c09;--surface:#0e1410;--raised:#141d17;--ink:#e4e4e7;--muted:#a1a1aa;--line:#2a392e;--green:#22c55e;--water:#67d7e5;--gold:#f5bb55}*{box-sizing:border-box}body{margin:0;background:var(--soil);color:var(--ink);font:15px/1.6 'Segoe UI',sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offset:5px}button:disabled{cursor:wait;opacity:.6}header,main,footer{width:min(1180px,calc(100% - 48px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:750;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}.brand svg{width:25px;height:25px;color:var(--green)}.demo-label{color:var(--muted);font-size:13px}.intro{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:54px 0 30px}h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}p{margin:0;color:var(--muted);max-width:60ch}h2{font-size:23px;letter-spacing:-.025em;margin:0 0 6px}.segmented{display:flex;padding:4px;background:var(--raised);border:1px solid var(--line);border-radius:10px;flex-shrink:0}.segmented button{background:none;border:0;color:var(--muted);padding:8px 17px;border-radius:6px}.segmented button[aria-pressed=true]{background:#2b3b2f;color:white}.workbench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}.visual{position:relative;display:flex;flex-direction:column;min-height:470px;border-right:1px solid var(--line);padding:22px 28px;align-items:center;justify-content:center;overflow:hidden}.visual-top{position:absolute;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;font-size:13px}.stage-badge{color:#a8e9bd}.hint{color:var(--muted)}.plant-button{position:relative;width:min(350px,90%);aspect-ratio:1;background:none;border:0;padding:0;touch-action:manipulation;isolation:isolate}.plant-button img{width:100%;height:100%;object-fit:contain;transform-origin:50% 80%;transition:transform .28s ease-out;pointer-events:none;user-select:none}@media(hover:hover){.tractor-button:hover img{transform:translateX(9px) rotate(-4deg)}}.caption{font-size:13px;color:var(--muted);margin-top:0}.controls{padding:35px;display:flex;flex-direction:column;justify-content:center}.controls p{margin-bottom:24px}.actions{display:flex;flex-direction:column;gap:10px}.primary,.secondary{border-radius:8px;padding:12px 18px;font-weight:650}.primary{background:var(--green);color:#06220e;border:0}.primary:hover{background:#51d77e}.secondary{background:transparent;color:var(--ink);border:1px solid #435347}.secondary:hover{background:var(--raised)}.status{min-height:50px;padding-top:18px;font-size:13px;color:#b1dfc1}.stage-strip{display:flex;gap:8px;margin:20px 0 0}.stage-choice{flex:1;min-width:0;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:10px;padding:8px 3px}.stage-choice img{display:block;margin:auto;width:100%;max-width:80px;aspect-ratio:1;object-fit:contain;transition:transform .2s}.stage-choice:hover img{transform:translateY(-4px)}.stage-choice[aria-pressed=true]{border-color:#52725a;background:var(--raised);color:white}.stage-choice span{display:block;font-size:12px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:48px 0}.tractor-demo{display:flex;gap:22px;align-items:center}.tractor-button{width:150px;flex-shrink:0;background:none;border:0;padding:0}.tractor-button img{width:100%;transition:transform .25s ease-out;transform-origin:50% 85%;pointer-events:none}.tractor-demo h2{font-size:19px}.tractor-demo p,.notes p{font-size:14px}.notes{border-left:1px solid var(--line);padding-left:30px}.notes h2{font-size:19px}footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}.motion-control{display:flex;gap:8px;align-items:center}input{accent-color:var(--green)}.driving img{animation:drive 1s ease-in-out!important}.directory{display:none;width:100%;overflow-x:auto}.directory table{width:100%;border-collapse:collapse;text-align:left;min-width:330px}.directory th,.directory td{padding:14px;border-bottom:1px solid var(--line)}.directory th{font-size:12px;color:var(--muted);font-weight:500}.directory img{width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-right:12px}.directory button{background:none;border:0;color:var(--ink);text-align:left}.directory button[aria-pressed=true]{color:var(--green)}.table-mode .plant-button,.table-mode .caption{display:none}.table-mode .directory{display:block}.table-mode .visual{padding-top:65px;justify-content:start}.table-mode .visual-top{position:absolute}.no-motion *, .no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}.no-motion .drop,.no-motion @keyframes drive{0%,100%{transform:none}25%{transform:translate(-12px,-3px) rotate(-4deg)}65%{transform:translate(30px,-5px) rotate(2deg)}}@media(max-width:760px){header,main,footer{width:calc(100% - 32px)}.intro{align-items:start;flex-direction:column;padding-top:35px;gap:20px}.workbench{grid-template-columns:1fr}.visual{border-right:0;border-bottom:1px solid var(--line);min-height:380px}.controls{padding:25px}.lower{grid-template-columns:1fr;gap:25px;margin:30px 0}.notes{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.tractor-button{width:120px}.hint{font-size:11px}.stage-choice span{font-size:11px}footer{flex-direction:column;gap:10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.drop,}
+
+/* Grounded interaction pass: soil and foliage share the original asset,
+   separated by complementary masks. No image pixels are modified. */
+.plant-button{--root:58%;--mx:0;--my:0;--lean:0deg;overflow:visible}
+.plant-art{position:absolute;inset:0;display:block}
+.plant-button .plant-art img{position:absolute;inset:0;animation:none!important;transition:none;transform:none;width:100%;height:100%;object-fit:contain}
+.plant-button .soil-layer{mask-image:linear-gradient(to bottom,transparent calc(var(--root) - 1px),#000 calc(var(--root) + 1px))}
+.plant-button .foliage-layer{mask-image:linear-gradient(to bottom,#000 calc(var(--root) - 1px),transparent calc(var(--root) + 1px));transform-origin:50% var(--root)}
+.plant-button:hover img,
+.plant-button .plant-art .foliage-layer{transform:skewX(var(--lean));transition:transform 420ms cubic-bezier(.22,1,.36,1)}
+.plant-button[data-stage="seed"]{--root:0%}
+.plant-button[data-stage="crop"]{--root:72%}
+.plant-button[data-stage="tree"],.plant-button[data-stage="golden-harvest"]{--root:78%}
+.plant-button.pressed .plant-art .foliage-layer{animation:leaf-response 560ms ease-out!important}
+.plant-button.watering .plant-art .foliage-layer{animation:leaf-drink 900ms 650ms ease-out!important}
+.plant-button.growing .plant-art{animation:stage-reveal 420ms ease-out}
+#waterCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.watering-can{position:absolute;width:29%;right:-1%;top:17%;opacity:0;transform:translate(12px,-5px) rotate(4deg);transform-origin:15% 65%;pointer-events:none;z-index:3}
+.watering-can svg{display:block;width:100%;height:auto}
+.watering .watering-can{animation:can-pour 1900ms cubic-bezier(.22,1,.36,1) both}
+.press-ring{position:absolute;width:30%;height:12%;left:35%;top:76%;border:1px solid #8bbf9b;border-radius:50%;opacity:0;pointer-events:none}
+.pressed .press-ring{animation:soil-touch 550ms ease-out}
+.plant-button[data-stage="seed"].pressed .press-ring{top:66%}
+.no-motion .plant-button .foliage-layer{transform:none!important}
+.no-motion .watering-can,.no-motion #waterCanvas,.no-motion .press-ring{display:none}
+.stage-choice:hover img{transform:none;filter:brightness(1.08)}
+@keyframes leaf-response{0%{transform:skewX(0)}35%{transform:skewX(-1.5deg)}100%{transform:skewX(0)}}
+@keyframes leaf-drink{0%,100%{transform:skewX(0)}45%{transform:skewX(.85deg)}}
+@keyframes stage-reveal{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes can-pour{0%{opacity:0;transform:translate(12px,-5px) rotate(4deg)}15%{opacity:1;transform:translate(0,0) rotate(-18deg)}70%{opacity:1;transform:translate(0,0) rotate(-18deg)}85%{opacity:1;transform:rotate(0)}100%{opacity:0;transform:translate(10px,-7px) rotate(0)}}
+@keyframes soil-touch{from{opacity:.6;transform:scale(.8)}to{opacity:0;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.plant-button .foliage-layer{transform:none!important}.watering-can,#waterCanvas,.press-ring{display:none}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21V11C4 12 3 6 3 4c7-1 10 3 9 7 0-6 4-9 9-9 0 7-3 11-9 10M6 21h12"/></svg>SubmitFarm</div><span class="demo-label">Interaction garden · Local demo</span></header>
+<main>
+<section class="intro"><div><h1>A little life in every launch.</h1><p>Move over the leaves. Give the soil a little water.<br>Small interactions, rooted in place.</p></div><div class="segmented" aria-label="Discovery view"><button id="farmView" aria-pressed="true">Farm</button><button id="tableView" aria-pressed="false">Directory</button></div></section>
+<section class="workbench" aria-label="Illustration interaction preview">
+<div class="visual"><div class="visual-top"><span class="stage-badge" id="stageLabel">Sprout</span><span class="hint">Move over the leaves or tap</span></div><button class="plant-button" id="plant" aria-label="Press the sprout illustration"><span class="plant-art"><img id="plantImage" class="soil-layer" src="illustrations/sprout.png" alt="A two-leaf sprout on a soil tile" draggable="false"><img id="foliageImage" class="foliage-layer" src="illustrations/sprout.png" alt="" aria-hidden="true" draggable="false"></span><canvas id="waterCanvas" width="700" height="700" aria-hidden="true"></canvas><span class="watering-can" aria-hidden="true"><svg viewBox="0 0 100 80" fill="none"><path d="M59 32c9-23 34-14 29 3-2 7-9 10-19 8" stroke="#9fbbb1" stroke-width="7"/><path d="M30 35 9 27l-4 7 25 22" fill="#709b8c" stroke="#b2c9bf" stroke-width="2"/><path d="m5 25 10 6-6 12-9-6z" fill="#abc7bb"/><path d="M30 29h41v32c0 12-41 12-41 0z" fill="#5e8c7c" stroke="#a4beb2" stroke-width="2"/><ellipse cx="50.5" cy="29" rx="20.5" ry="6" fill="#385d4e" stroke="#a4beb2" stroke-width="2"/><path d="M40 42v17" stroke="#9fbdb0" stroke-width="3" stroke-linecap="round"/></svg></span><span class="press-ring" aria-hidden="true"></span></button><span class="caption">Your next launch, taking root.</span><div class="directory" id="directory"><table><thead><tr><th>Growth stage</th><th>Completed tests</th></tr></thead><tbody id="stageRows"></tbody></table></div></div>
+<div class="controls"><h2 id="controlTitle">Meet your sprout.</h2><p>Small movements that answer your actions. Choose a stage below, or grow through the whole journey.</p><div class="actions"><button class="primary" id="water">Water the soil</button><button class="secondary" id="grow">Grow to crop</button><button class="secondary" id="reset">Reset demo</button></div><div class="status" id="status" role="status" aria-live="polite">Ready when you are.</div><label class="motion-control"><input id="motion" type="checkbox"> Reduce motion</label></div>
+</section>
+<nav class="stage-strip" id="stageStrip" aria-label="Choose a growth stage"></nav>
+<section class="lower"><div class="tractor-demo"><button class="tractor-button" id="tractor" aria-label="Animate the tractor"><img src="illustrations/tractor.png" alt="A green miniature tractor" draggable="false"></button><div><h2>The heavy lifting, handled.</h2><p>Hover over the tractor, then give it a click. A small nod to the directory submission service.</p></div></div><div class="notes"><h2>Motion with a purpose.</h2><p>The soil stays grounded. Leaves follow your pointer gently. Water lands beside the stem, with a small splash and a damp patch.</p></div></section>
+</main><footer><span>Animation preview only. No tests, payments, or real growth are recorded.</span><span>Built with the SubmitFarm illustration set.</span></footer>
+<script>
+'use strict';
+const stages = [
+  { key: 'seed', name: 'Seed', range: 'Unpublished', alt: 'A seed nestled in soil' },
+  { key: 'sprout', name: 'Sprout', range: '0–5', alt: 'A two-leaf sprout on a soil tile' },
+  { key: 'crop', name: 'Crop', range: '6–24', alt: 'A leafy green crop on a soil tile' },
+  { key: 'tree', name: 'Tree', range: '25–74', alt: 'An orchard tree with amber fruit' },
+  { key: 'golden-harvest', name: 'Golden Harvest', range: '75+', alt: 'A golden orchard tree with wheat' }
+];
+const byId = id => document.getElementById(id);
+const plant = byId('plant'), image = byId('plantImage'), foliage = byId('foliageImage');
+const status = byId('status'), grow = byId('grow'), water = byId('water');
+const strip = byId('stageStrip'), rows = byId('stageRows');
+const canvas = byId('waterCanvas'), ctx = canvas.getContext('2d');
+const motion = byId('motion'), preference = matchMedia('(prefers-reduced-motion: reduce)');
+let index = 1, busy = false, timer = null, frame = null;
+let tractorTimer = null, waterStarted = 0, wetness = 0;
+const reduced = () => motion.checked || preference.matches;
+
+for (const [i, stage] of stages.entries()) {
+  const choice = document.createElement('button');
+  choice.className = 'stage-choice';
+  choice.innerHTML = '<img src="illustrations/' + stage.key + '.png" alt="" draggable="false"><span>' + stage.name + '</span>';
+  choice.setAttribute('aria-label', 'Show ' + stage.name);
+  choice.addEventListener('click', () => select(i, true));
+  strip.append(choice);
+  const row = document.createElement('tr'), cell = document.createElement('td');
+  const count = document.createElement('td'), button = document.createElement('button');
+  button.innerHTML = '<img src="illustrations/' + stage.key + '.png" alt="">' + stage.name;
+  button.addEventListener('click', () => select(i, true));
+  cell.append(button); count.textContent = stage.range; row.append(cell, count); rows.append(row);
+  const preload = new Image(); preload.src = 'illustrations/' + stage.key + '.png';
+}
+
+function drawWetPatch(amount) {
+  if (!ctx || reduced()) return;
+  ctx.save();
+  ctx.translate(470, 526); ctx.scale(1, .42);
+  const shade = ctx.createRadialGradient(0, 0, 3, 0, 0, 48);
+  shade.addColorStop(0, 'rgba(22,38,28,' + amount * .5 + ')');
+  shade.addColorStop(1, 'rgba(22,38,28,0)');
+  ctx.fillStyle = shade; ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawRest() {
+  if (!ctx) return;
+  ctx.clearRect(0, 0, 700, 700); drawWetPatch(wetness);
+}
+function clearEffects() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  plant.classList.remove('pressed', 'growing', 'watering');
+  busy = false; water.disabled = false; grow.disabled = index === 4;
+  water.textContent = 'Water the soil'; drawRest();
+}
+function effect(name, duration) {
+  clearEffects();
+  if (reduced()) return;
+  busy = true; plant.classList.add(name); water.disabled = true; grow.disabled = true;
+  timer = setTimeout(clearEffects, duration);
+}
+function select(next, animate) {
+  clearEffects(); index = next; wetness = 0; drawRest();
+  const stage = stages[index];
+  image.src = foliage.src = 'illustrations/' + stage.key + '.png'; image.alt = stage.alt;
+  plant.dataset.stage = stage.key; plant.style.setProperty('--lean', '0deg');
+  plant.setAttribute('aria-label', 'Press the ' + stage.name.toLowerCase() + ' illustration');
+  byId('stageLabel').textContent = stage.name;
+  byId('controlTitle').textContent = index === 0 ? 'Every launch starts small.' : 'Meet your ' + stage.name.toLowerCase() + '.';
+  grow.textContent = index === 4 ? 'Fully grown' : 'Grow to ' + stages[index + 1].name.toLowerCase();
+  grow.disabled = index === 4;
+  [...strip.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  rows.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  if (animate) {
+    effect('growing', 450);
+    status.textContent = stage.name + ' selected. ' + (index === 0 ? 'A private draft, ready to begin.' : stage.range + ' completed tests in the real product.');
+  }
+}
+
+// The soil remains fixed; only the upper foliage responds, within one degree.
+plant.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || reduced() || busy) return;
+  const bounds = plant.getBoundingClientRect();
+  const offset = (event.clientX - bounds.left) / bounds.width - .5;
+  plant.style.setProperty('--lean', (offset * -1.8).toFixed(2) + 'deg');
+});
+plant.addEventListener('pointerleave', () => plant.style.setProperty('--lean', '0deg'));
+plant.addEventListener('click', () => {
+  if (busy) return;
+  effect('pressed', 580);
+  status.textContent = 'A gentle response. The soil stays in place.';
+});
+
+function waterFrame(now) {
+  if (!ctx || reduced()) { clearEffects(); return; }
+  const elapsed = now - waterStarted;
+  ctx.clearRect(0, 0, 700, 700);
+  wetness = Math.min(1, Math.max(0, (elapsed - 650) / 700));
+  drawWetPatch(wetness);
+  // Short, staggered beads fall from the can's spout to the right of the stem.
+  // Deterministic paths give consistent timing and avoid random visual noise.
+  for (let i = 0; i < 33; i++) {
+    const age = elapsed - 290 - i * 30;
+    if (age < 0) continue;
+    const flight = 430;
+    const lane = ((i % 3) - 1) * 5;
+    if (age < flight) {
+      const t = age / flight;
+      const x = 497 - 27 * t + lane * t;
+      const y = 195 + 95 * t + 236 * t * t;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(.2);
+      ctx.fillStyle = '#a2e3e8'; ctx.globalAlpha = .8;
+      ctx.beginPath(); ctx.ellipse(0, 0, 1.9, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    } else if (age < flight + 230) {
+      const t = (age - flight) / 230;
+      ctx.strokeStyle = 'rgba(159,221,220,' + (1 - t) * .4 + ')';
+      ctx.lineWidth = 1.1; ctx.beginPath();
+      ctx.ellipse(470 + lane, 526, 3 + t * 16, 1.5 + t * 5, 0, 0, Math.PI * 2); ctx.stroke();
+      for (let j = 0; j < 2; j++) {
+        ctx.fillStyle = 'rgba(159,221,220,' + (1 - t) * .65 + ')'; ctx.beginPath();
+        ctx.arc(470 + lane + (j ? 1 : -1) * t * 10, 526 - Math.sin(t * Math.PI) * 8, 1.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  if (elapsed < 1900) frame = requestAnimationFrame(waterFrame);
+  else { clearEffects(); status.textContent = 'Watered. A little care, right at the roots.'; }
+}
+water.addEventListener('click', () => {
+  if (busy) return;
+  if (document.querySelector('.workbench').classList.contains('table-mode')) view(false);
+  effect('watering', 1950);
+  status.textContent = reduced() ? 'Watered. Feedback recorded in this demo only.' : 'Watering the soil…';
+  if (!reduced()) { water.textContent = 'Watering…'; waterStarted = performance.now(); frame = requestAnimationFrame(waterFrame); }
+});
+grow.addEventListener('click', () => {
+  if (busy || index === 4) return;
+  select(index + 1, true);
+  status.textContent = 'Now a ' + stages[index].name.toLowerCase() + '. A new stage, gently revealed.';
+});
+byId('reset').addEventListener('click', () => {
+  select(1, false); status.textContent = 'Back to your sprout. Ready when you are.';
+});
+byId('tractor').addEventListener('click', event => {
+  const button = event.currentTarget;
+  clearTimeout(tractorTimer); button.classList.remove('driving');
+  if (!reduced()) { void button.offsetWidth; button.classList.add('driving'); tractorTimer = setTimeout(() => button.classList.remove('driving'), 1050); }
+  status.textContent = 'Tractor on the move. Illustration preview only.';
+});
+function view(table) {
+  clearEffects();
+  document.querySelector('.workbench').classList.toggle('table-mode', table);
+  byId('farmView').setAttribute('aria-pressed', String(!table)); byId('tableView').setAttribute('aria-pressed', String(table));
+  status.textContent = table ? 'Same growth stages in a simple directory.' : 'Back on the farm. Move over the leaves.';
+}
+byId('farmView').addEventListener('click', () => view(false));
+byId('tableView').addEventListener('click', () => view(true));
+function updateMotion() {
+  document.body.classList.toggle('no-motion', reduced());
+  plant.style.setProperty('--lean', '0deg'); clearEffects();
+  byId('tractor').classList.remove('driving');
+}
+motion.checked = preference.matches;
+motion.addEventListener('change', updateMotion);
+preference.addEventListener('change', event => { motion.checked = event.matches; updateMotion(); });
+updateMotion(); select(1, false);
+</script>
+</body>
+</html>
+

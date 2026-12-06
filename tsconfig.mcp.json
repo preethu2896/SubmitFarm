@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "target": "ES2022",
+    "outDir": "dist",
+    "rootDir": ".",
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [
+    "mcp/server.ts",
+    "mcp/workflow.ts",
+    "lib/directories/catalog.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

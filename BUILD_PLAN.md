@@ -1,0 +1,250 @@
+# SubmitFarm - Build Tracker and Assistant Handoff
+
+Updated: 5 December 2026. Implementation authorization: **B03 authorized by the user on 5 December 2026 ("okay start with b03")**. This covers Clerk/session/Supabase integration code, dependencies, tests and tracking. B02 migrations are already applied to hosted dev. Account/security settings or additional hosted permission changes must use the applicable confirmation flow; no real directory submission, payment or unrelated project is authorized.
+
+This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
+
+## Read this first: current handoff
+
+| Field | Current value |
+| --- | --- |
+| Current phase | B07 Implemented, verification pending (trusted test-drive start & challenge lifecycle); B06 & B05 Implemented (verification pending); B04 In progress (paused); B03 webhook deferred |
+| Next unit | Apply migration 007 in hosted `SubmitFarm-dev` with owner approval, test `/test-drive` + `POST /api/test-drive/start` (including self-test/unpublished denial), then start B08 feedback completion & credits |
+| Last completed work | B02: two versioned migrations, 7 RLS tables, 20 categories, 61 hosted permission/constraint assertions and zero retained fixtures; local 24-test suite/lint/typecheck passed |
+| Current application | Next.js local public preview (Unfair.so visual direction + blue Farm branding), Clerk custom Google/email-code sign-in, Supabase B02–B06 applied (per owner), B07 signed test-drive challenge start & migration 007 ready, local four-tool stdio MCP prototype |
+| Missing core integrations | Remote B07 migration 007 & live test-drive start acceptance, B08 feedback completion/credits, weekly booking/voting (B09–B11), live public/dashboard wiring (B12–B13), Dodo payments (B14–B15); live B04/B05/B06 multi-account acceptance pending; B03 deletion-webhook delivery deferred |
+| Missing directory product | Product-bound hosted entitlements, complete assistant browser workflow, synchronized checkpoint/evidence tracking, campaign lifecycle and paid coverage |
+| Marketplace | Later proposal only; no fees, escrow or acquisition transaction service selected |
+| Work in progress | B07: implemented `202612060007_test_drive_challenges.sql` (`public.test_challenges`, one-active-challenge partial unique index, secret-column revocations, atomic `public.issue_test_challenge` RPC — local/PGlite only, NOT applied remotely yet), `lib/test-drive/challenge.ts` (HMAC challenge signing/binding, fail-closed key check), `POST`/`GET /api/test-drive/start` (canonical response `{ sessionId, targetUrl, minimumSeconds: 15, expiresAt }`, `HttpOnly` challenge cookie, self-test/unpublished/daily-duplicate denial), `/test-drive` live UI, and `/test-drive.md` public Markdown parity. B04–B06 remain paused/pending multi-account live checks. |
+| Current verification | 6 December (latest B07): `pnpm typecheck`, `pnpm lint`, `pnpm test:run` (11 files / 66 tests including `tests/test-drive.test.ts` 3/3 and PGlite `b07_test_drives.sql`), `pnpm test:e2e --reporter=list` (9/9 Playwright Chromium tests on `http://localhost:3000`), and live HTTP checks (`GET /api/test-drive/start` -> `SIGN_IN_REQUIRED`, cross-origin `POST /api/test-drive/start` -> `ORIGIN_REJECTED`, `/test-drive` -> `307 /signin?returnTo=%2Ftest-drive`) passed after final edits; isolated `SUBMITFARM_BUILD_DIR=".next-b07-verify" pnpm build` (158 routes, temp cleaned) passed immediately prior to the E2E wait-strategy edit (`tests/e2e/public-site.spec.ts`). Hosted migration 007 and live signed-in session start remain pending owner acceptance. |
+| Git baseline/commit | No Git repository found; no commit/hash or tracked working-tree diff available |
+| Exact next owner action | 1) Review and apply ONLY `supabase/migrations/202612060007_test_drive_challenges.sql` in the `SubmitFarm-dev` (`lwhwmuykcrdgncjxjhvd`) SQL Editor (do NOT replay `001–006`). 2) Test `/test-drive` (`http://localhost:3000/test-drive`): confirm non-published/own products cannot start sessions, and if testing live start right now, set one test non-own product `status = 'published', published_at = now()` in SQL Editor and verify Account 2 starts a signed 15-second session cleanly. 3) Confirm when ready to start **B08** (`POST /api/test-drive/complete` & launch credits). |
+
+### Existing work: do not rebuild blindly
+
+| Existing area | Evidence in repository | Status relative to final product |
+| --- | --- | --- |
+| Public UI and discovery | `app/`, `components/`, `lib/catalog.ts`, `lib/reference-pages.ts` | Existing preview; fixtures, not live account data |
+| Public Markdown | `middleware.ts`, `app/api/markdown/route.ts`, `lib/markdown.ts`, `lib/reference-markdown.ts` | Existing preview implementation; future routes/data need continued parity |
+| Local drafts | `lib/drafts.ts`, draft form/dashboard components | Existing browser-only behavior; server import/persistence pending |
+| Development DB foundation | `supabase/migrations/`, `supabase/tests/`, `supabase/README.md` | B02 applied to hosted dev; website is not wired to it and Clerk integration is pending |
+| Local directory prototype | `mcp/server.ts`, `mcp/workflow.ts`, `mcp/smoke.ts`, `lib/directories/catalog.ts` | Single API adapter plus browser packets, not full campaign automation |
+| Tests/scripts | `package.json`, `tests/`, Playwright/Vitest configs | Existing; re-establish baseline before claiming current pass results |
+| Implementation limits | [REBUILD_COVERAGE.md](REBUILD_COVERAGE.md), [mcp/README.md](mcp/README.md) | Explicit historical/current prototype boundaries |
+| Latest product plan | [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [PRD.md](PRD.md) | Target specification, not runtime implementation |
+
+Historical documentation records 23 unit tests, six browser tests, production build/typecheck/lint and MCP smoke passing on 2 December. These are dated results, not verification of the current tree. Old UI/Markdown includes superseded manual-service offers, spotlight copy and practice/farm experiments. Bring it into alignment as its corresponding units ship; never assume updating docs already updated the application.
+
+## Status and completion rules
+
+- Pending: not implemented/verified in this tracker.
+- In progress: an authorized unit has started; record actual files and remaining tasks before interruption.
+- Implemented, verification pending: code exists but required checks are incomplete or unavailable. This is not Done.
+- Done: acceptance criteria pass with recorded evidence and no missing requirement for that unit.
+- Needs owner input: name the exact absent configuration/decision and which independent work can still proceed.
+- Deferred: outside the current release or conditional on a later pilot decision.
+
+Keep code completion, test completion and deployment separate. A mock proves only the mocked behavior. A local migration file does not prove remote schema/RLS applied; a fake browser packet does not prove a directory submitted. Never use budget/context pressure as a reason to mark work Done.
+
+After each authorized unit, update this table, the current handoff, related specifications when behavior changed, and BUILD_LOG.md in the same work session. If incomplete, save the accurate partial state instead. Update after each unit inside an authorized multi-unit series; do not require a fresh permission question for every reversible action already authorized.
+
+## Build queue
+
+New build units begin Pending and change only with recorded work/evidence. The order is the recommended default, not authorization to execute. Dependencies are required before the unit can be called Done. A user can explicitly authorize a different sequence; record the dependency impact instead of silently bypassing it.
+
+| ID | Build unit | Depends on | Status | Completion evidence to record |
+| --- | --- | --- | --- | --- |
+| B01 | Verify current code/tooling baseline and configuration inventory | User authorization | Done | 5 December checks passed; versions/configuration/limitations and safe commands recorded in BUILD_LOG.md |
+| B02 | Core Supabase schema, identity mapping and permissions foundation | B01 | Done | 5 December: migrations 202612050001 and 202612050002 applied to lwhwmuykcrdgncjxjhvd; 61 assertions passed hosted and embedded; final counts/RLS verified, see BUILD_LOG.md |
+| B03 | Clerk sign-in, sessions and Supabase authorization integration | B02 | In progress | Sign-in/sign-out/callback/return flow, authenticated DB requests, ownership isolation and deletion-event policy tested |
+| B04 | Server product drafts and explicit browser-draft import | B03 webhook deferred explicitly | In progress | Save/restore/edit across sessions, consent/conflict handling, no cross-owner reads/writes |
+| B05 | Safe metadata scraping and approved asset upload | B04 | Implemented, verification pending | Canonical scrape contract, SSRF/redirect/body/time-budget checks, manual fallback and ownership-scoped storage validation |
+| B06 | Product moderation, ownership and duplicate handling | B05 | Implemented, verification pending | Server admin roles, approve/reject/edit/report flow, audit trail, no private-to-public leak; owner verified migration 006 + admin flow manually in dev (non-admin/multi-account checks pending) |
+| B07 | Trusted test-drive start/challenge lifecycle | B06 | Implemented, verification pending | Signed session-bound challenge, target eligibility, 15-second server interval, expiry and one-active-session behavior |
+| B08 | Feedback completion, launch credits and abuse handling | B07 | Pending | Atomic accepted test/credit/count transaction, replay/concurrency/UTC duplicates, negative feedback and invalidation cases |
+| B09 | UTC launch weeks, tier eligibility and transactional reservations | B08 | Pending | 35/10 configurable pools, 21-week horizon, cutoff/hold, first-product choice and credit/seat race tests |
+| B10 | Free booking, scheduled activation and cancellation | B09 | Pending | Assigned earliest Free week, reserved credits consumed once at activation, no extra first Free after Premium, missed-start recovery |
+| B11 | Voting, weekly closure and distinct all-time/test metrics | B10 | Pending | Unique no-self votes, in-week retract/recast, deterministic closure, later all-time votes, audited corrections and separate counters |
+| B12 | Live public launch/discovery pages and Markdown | B11 | Pending | Real shared cards/table/product/weekly/archive data; opt-in Upcoming teasers; protected twins; SEO/accessibility/mobile checks |
+| B13 | Maker launch dashboard and moderation/week/vote admin | B12 | Pending | Real readiness/bookings/feedback/actions, permitted edits, private workspace and audited admin exceptions |
+| B14 | Dodo one-time orders, webhooks and product Premium entitlement | B13 | Pending | Verified payment, snapshots, idempotent fulfillment, delayed/duplicate events, cancellation/refund paths and no renewal |
+| B15 | Premium calendar, Free upgrade, reschedule and lifetime status | B14 | Pending | Select only available Premium weeks; atomic moves preserve old seat; first paid does not bank Free; late-upgrade race; no second launch for post-launch upgrade |
+| B16 | Launch product pilot and release hardening | B15 | Pending | Authorized real-maker pilot, end-to-end permission/security/mobile checks, monitored job recovery, published commercial/privacy/refund terms |
+| B17 | Directory data model and 10 maintained pilot guides | B01; may follow launch work or be authorized separately | Pending | Relevance/eligibility/fees/badges/logins/fields/freshness/source recorded; no invented scores or production coverage claim |
+| B18 | Authenticated campaign/MCP foundation and product binding | B03, B17 | Pending | Versioned profiles, owner/product/campaign scope, revocable connector access, server quota and cross-account/product denial |
+| B19 | One-prompt planning and approved batch execution queue | B18 | Pending | Product facts review, named eligible targets, approval versions, atomic task claims and no repeated URL-by-URL owner commands |
+| B20 | Real assistant browser/API execution against pilot directories | B19 | Pending | Supported client setup tested with authorized products; actual form behavior; truthfully recorded confirmations, not packet-only success |
+| B21 | Owner-action queue, badges, verification and restart recovery | B20 | Pending | Waiting login/payment/badge tasks persist while others continue; explicit action approval, deployment/verification checks, checkpoints and deduplication |
+| B22 | Outcome reconciliation, quota, evidence and campaign dashboard | B21 | Pending | Unknown versus submitted/live/rejected states, only acknowledged delivery counted, private/redacted evidence, read-only reconciliation and export |
+| B23 | Campaign payments, product-bound licensing, upgrades and cancellations | B14, B22 | Pending | Verified campaign grants, remaining coverage, upgrade quote/delta, revoke/refund/expiry/in-flight handling and no second licence charge |
+| B24 | Paid 30-directory Starter readiness and release | B23 | Pending | Enough relevant tested coverage, owner-action/replacement terms, real supported-client pilot, economics/support checks and explicit release readiness |
+| B25 | 60/100-directory expansion | B24 plus demonstrated relevant coverage | Deferred | New tested guides/fit, quota/upgrade checks, support capacity and no padded irrelevant targets |
+| B26 | Buy-and-sell demand validation and introduction-only pilot | B16, B24 plus explicit user prioritization | Deferred | Buyer/seller demand evidence, ownership review, seller-reported finance labels, private inquiries/report/block; no escrow/closing claims |
+| B27 | Full marketplace transactions or other held extensions | Separate approved specification | Deferred | Not selected; no fees, agreements/escrow/transfer service or recurring plan inferred |
+
+B17 can be developed independently after its own authorization; B18 onward still needs real account boundaries. We do not need every editorial/tool/provider feature before piloting directory execution. B16 public Free release requires its weekly scheduling/vote contract; earlier direct-publication experiments stay private and labelled. B24 must not advertise paid coverage before it exists.
+
+## Acceptance detail and intended scope
+
+### B01 - baseline before editing
+
+Inspect workspace, AGENTS and source documents; identify uncommitted user changes, repository/commit status if Git is available, environment requirements and installed versions without printing secrets. Read `.env.example`, not secret values into logs. Establish actual current checks and the browser executable/server requirements. Do not reinstall/scaffold over the existing app. List pre-existing failures separately from any new failures. External project configuration can be requested when needed, not assumed available.
+
+### B02-B06 - trusted accounts and product workspace
+
+Use Clerk as planned identity, Supabase as PostgreSQL/storage, Next.js trusted services and server components by default. Validate Clerk subjects/tokens and map them deliberately; do not rely on a Supabase Auth UUID model. Keep admin roles server-controlled. Migrations are versioned and reviewed before applying to the explicitly selected hosted development project; production is separate. Use reproducible development-project tests rather than requiring Docker. Never apply to an unidentified database. Test real grants/RLS for anonymous, own-user, other-user and admin reads/writes, including storage where relevant. Authentication UI alone does not prove data authorization.
+
+Draft import is explicit, idempotent and conflict-aware. Scraping uses the canonical API and public-address protections; manual entry remains possible. Approval and ownership checks cannot be faked by a local flag. Add no public indexing of drafts or fixture counts.
+
+### B07-B08 - human feedback obligations
+
+Preserve the exact start/complete API contracts in AGENTS. At least 15 seconds is server-checked, not a human-attention claim. Signed session-bound one-use challenges, self-test exclusions, distinct-product credit allocation and UTC duplicate rules need concurrent/replay/early/expired/wrong-owner tests. Directory automation and votes never earn these credits. Count updates happen after server acceptance. Moderation must account for already-consumed credits rather than quietly inventing replacements.
+
+### B09-B13 - Free scheduled launch loop and real pages
+
+Follow WEEKLY_LAUNCHES.md for boundaries and booking. Reserve credits, first-product position and seat together, recheck at activation and consume once. The first product can choose either tier, but public paid behavior is disabled honestly until B14-B15. A first successful Premium publication still consumes the account's first-product position. No current-week partial launches, pool stealing or private Upcoming leakage. Vote state and test state are separate. Scheduled activation/closure jobs need safe retries and missed-start recovery. Update corresponding public HTML/Markdown and dashboard states together.
+
+### B14-B16 - launch commerce and pilot release
+
+Only provider-verified events grant entitlements. Use server offer snapshots and unique order/fulfillment keys; excess settlement is not a second product. Booking is not publication and redeeming a launch right does not expire lifetime Premium status. If Free activates while a delayed upgrade payment is pending, never create another launch week: owner explicitly chooses post-launch tier upgrade or refund. Set legal operator/contact, lifetime scope, vote retention/privacy, scheduling defaults and precise refund rules before public checkout. Verify actual test-mode scenarios before live payments and obtain whatever live deployment authorization applies to the session.
+
+### B17-B22 - assistant execution first, not only prepared forms
+
+One prompt starts product/profile/plan review and then routine approved sequential submissions. The assistant supplies model/browser execution; hosted tools provide current guides, scope, tasks and status. A local downloadable flag is not a quota enforcement boundary. Record a maintained guide and observed outcome for each tested destination; mock API tests alone cannot establish real browser coverage.
+
+Login, new accounts/OAuth scope, CAPTCHA/OTP, payments, badges, website edits, legal commitments and prominent launches have explicit owner-action boundaries. A waiting badge task does not stop independent approved destinations. If the assistant can edit the authorized repo/CMS it may prepare an approved badge change; otherwise the owner does it. Detect actual public deployment and destination verification, not just a chat saying done. Never collect passwords/session secrets or bypass directory restrictions.
+
+Unknown results remain reserved until reconciled. Retrying a transport failure cannot send twice or consume twice. Submitted/pending counts once; live is separate. Redact private evidence before upload, require consent and enforce retention/access. A closed local assistant does not imply cloud browser execution continues.
+
+### B23-B25 - managed campaigns, lifecycle and coverage
+
+Bind purchase to owner and approved product. A copied connector is not authorization; don't promise perfect prevention of deliberate account sharing or use outside our service. Scope access revocably and check active entitlement before each new task. Protect concurrent quota claims. Paid packages include the necessary MCP access; customer AI and destination fees remain separate.
+
+Upgrade the same campaign, retaining completed work. Under current proposed prices, upgrading 30-directory coverage to 60 is not a new full purchase: quote $30 extra for Starter $39 to Growth $69, $60 extra for Starter to Complete $99, or $30 extra for Growth to Complete. Calculate with order/offer versions and disclosed discount/tax rules, not a client-supplied amount. Grants increase only after verified payment. Downgrades/refunds must not create negative coverage or undo external submissions.
+
+Pause, disconnect, cancel, refund, expire and delete are distinct actions. Pause preserves work; disconnect revokes a connection; cancellation stops new work; refunds change unused entitlement; expiry/deletion still reconcile in-flight unknown outcomes. Never claim remote revocation uninstalls local software or erases exported material. Quota and remedy rules must be settled before paid release. Prove relevant supported coverage, not just a large URL catalog.
+
+### B26-B27 - later, gated scope
+
+Do not build a full acquisition platform as part of the directory or launch MVP. Validate buyer demand first. Initial sale listing/inquiry service does not handle acquisition funds, contractual close, escrow or asset transfer. Market fees and full transaction provider/process need a new explicit decision.
+
+## Inputs and decisions ledger
+
+No secret belongs in this file, logs, public Markdown or a handoff prompt. Record only configuration names, whether configured, and where the owner must set them.
+
+| Input / decision | Needed for | Current evidence/status | Safe handling |
+| --- | --- | --- | --- |
+| Clerk app, allowed domains/redirects, Google sign-in | B03 | B02 schema is applied to hosted dev; no Clerk app configuration or website SDK integration yet | Use environment settings; validate issuer/subject integration |
+| Supabase project/local DB, migrations/storage/RLS configuration | B02-B05 | SubmitFarm-dev (lwhwmuykcrdgncjxjhvd) verified and B02 applied/tested through SQL Editor, PostgreSQL 17.12. No programmatic DB/service credentials stored. Docker is not required | Version local changes; confirm target before remote mutations; do not log keys |
+| Dodo test credentials/webhook config | B14/B23 | B01 found no local service environment file or integration; remote configuration unknown | Server-only environment and raw webhook verification |
+| Hosting, durable scheduler, backups/monitoring and email | B10/B16/B24 | Not selected/verified | Evaluate current plan limits/compatibility; no deployment assumed |
+| Scheduling defaults | B09 and public launch release | 35/10 seats, 21 future weeks, 24-hour cutoff, 15-minute hold are planning defaults | Confirm/configure deliberately; no fabricated scarcity |
+| Premium price/lifetime/service and before/after-launch remedies | B14-B16 | $15 once/product planning price and scope documented; precise published terms pending | No live checkout before working delivery/terms |
+| Vote privacy/retention/deletion/abuse corrections | B11/B16 | Required policy, not finalized | Preserve safe public aggregate/private identity boundary |
+| Real product/owner authority and approved assets | B20 onward | Not supplied for any real directory campaign | Tests must not silently submit SubmitFarm or another product |
+| Supported assistant/browser setups | B20/B24 | No commercial compatibility matrix verified | Test real capability and documented owner takeover |
+| Directory prices, campaign access/support window, skips/replacements and partial remedy | B23-B24 | $39/$69/$99 and 90-day window/refund formula are proposals | Confirm before sale; no unlimited lifetime hosted campaign promise |
+| Marketplace price/providers | B26-B27 | Undecided/deferred | Do not invent fees or transaction support |
+
+If an input is absent, implement only independently testable authorized work and record the exact unverified part. Missing external credentials do not justify fake success or silently skipping required checks.
+
+## Update protocol after every build
+
+1. Before work: read this handoff, AGENTS, relevant specification and recent BUILD_LOG entries; inspect current code/user changes and confirm the authorized unit/series.
+2. Mark the authorized unit In progress, with a short current objective. Do not rewrite past log results.
+3. Implement the unit's bounded scope, preserving shared records, trusted invariants and private/public Markdown boundaries.
+4. Run relevant checks. Record exact commands, dates, environment and results; distinguish passed, failed, not run and unable to verify. Do not expose credentials. A migration applied only locally remains locally verified.
+5. Mark Done only if the acceptance criteria pass. Otherwise use the appropriate partial state and describe remaining work/blocker.
+6. Append a BUILD_LOG entry with files/contracts/migrations changed, checks, known issues, decisions and exact next action. Include a commit hash only if verified; commit/push/deployment is not automatically implied by updating the tracker.
+7. Refresh the current handoff and queue row with evidence links; update PRD/architecture/naming/security/testing if behavior or scope changed. If interrupted, preserve partial work and missing checks before yielding.
+8. Tell the owner what works, what was tested, what remains and the recommended next unit. Continue an explicitly authorized series within scope; otherwise wait for the next build instruction. Never treat a new assistant/session as fresh authorization.
+
+## Unit handoff template
+
+```text
+Unit ID / title:
+Status:
+Date:
+User-authorized scope:
+Delivered behavior:
+Changed files and migrations:
+Local/remote target (no secrets):
+Checks actually run, with outcomes:
+Checks not run / unavailable:
+Unfinished tasks / known issues:
+Decisions made / still needed:
+Verified commit or working-tree state:
+Running processes / side effects still active:
+Exact next step:
+Inputs needed:
+```
+
+## Prompt for continuing in another assistant
+
+```text
+Continue the SubmitFarm project from the repository, not from assumptions about this chat.
+
+Read AGENTS.md, BUILD_PLAN.md (especially current handoff and queue), recent BUILD_LOG.md entries,
+PRD.md, WEEKLY_LAUNCHES.md, END_TO_END_PLAN.md, and the relevant architecture/security/testing docs.
+Inspect the current code, migrations, configuration availability and uncommitted changes before editing.
+
+Explain the real current state, next eligible unit, missing inputs and required checks.
+Do not rebuild existing preview work, claim planned controls already exist, print secrets,
+rewrite unrelated user changes, enable unreleased offers or make real external submissions without authority.
+
+I authorize: [fill in a specific build unit or series].
+If this field is not filled and I have not otherwise authorized implementation, plan only and wait.
+
+After each authorized unit, update BUILD_PLAN.md status/current handoff and append BUILD_LOG.md.
+Record actual files, migrations, test commands/results, unfinished work and exact next action.
+Never mark a unit Done because code exists while required integration/testing is incomplete.
+```
+
+Another tool needs access to this repository or these files; the chat does not automatically transfer project state or secrets. For a documentation-only handoff, provide the latest files and enough source context. No passwords/API keys belong in the prompt.
+
+
+## 5 December — Unfair visual direction
+
+User authorized site-wide restyling and design documentation. Inter and Instrument Serif installed pinned; shared palette migrated, productsfarm.css renamed interface.css, canonical theme.css added and imported last. Agent/design/reference/code-style docs updated. Exact That That New Pixel webfont requires an owner-supplied licensed asset. Browser review, build verification and legacy CSS consolidation remain pending. B03 authentication verification remains in progress; this design change does not complete B03.
+
+6 December handoff: shared redesign implemented, verification partial. 36 tests pass; production compilation/static generation pass, lint does not (missing @next/eslint-plugin-next after react-hooks repair). Browser review and exact licensed font remain pending. See latest BUILD_LOG entry.
+
+
+Latest handoff: lint dependency issue repaired; final isolated production build passed. Pricing aligned with current planning. Local browser connectivity still blocks reliable visual acceptance; do not mark visual redesign Done. Use scripts/review-design.mjs against review server, inspect actual successful screenshots, then fix remaining responsive differences. Font licensing remains pending.
+
+
+6 December wordmark update: Farm now uses canonical action blue in shared navbar/footer and authentication branding. Source checked; browser acceptance remains pending.
+
+B03 latest live check (6 December): email links still disabled (email_code only); webhook signing secret missing. Owner must save both email-link options in the configured Clerk development app and configure reachable signed user.deleted webhook. Then run real custom Google/email flows and second-account isolation. No B04 started.
+
+
+Email callback repair and blue development templates applied 6 December. Next: request a NEW link from the running updated app and verify same-browser completion; do not reuse old email. B03 remains in progress until live flow/isolation/webhook verification.
+
+
+Custom callback fallback corrected: incomplete ordinary email callback now returns to our /signin form, not Clerk /signin/verify. Real email completion remains unverified; retain B03 In progress.
+
+
+Latest auth direction: use email CODES in our custom form, not magic links. Next: verify owner receives and enters a new code, session persists, then second-account/webhook checks. Do not retry magic links as the primary flow.
+
+
+Owner confirmed email-code sign-in success. Verification state now hides duplicate email input and uses quiet resend control. Remaining B03: refresh/sign-out/custom Google/new-account coverage, second-account isolation and signed deletion webhook.
+
+
+Real browser verification now recorded: both signed-in profiles return distinct own-account IDs; second account cannot select first account through profileId parameter on /api/account. No admin access. Do not describe this as direct PostgREST write testing. Webhook setup/delivery remains pending.
+
+
+## B04 authorized 6 December
+
+User authorized starting B04 while retaining B03 webhook delivery as pending. Account draft API/UI and versioned migration 004 implemented. Local TypeScript and targeted lint pass; three boundary tests and embedded policy suite pass. Hosted migration NOT applied. Deployment/live browser CRUD/import/reload/cross-owner verification remain pending. Do not call account saves live until migration applied.
+
+B04 current handoff supersedes earlier unattempted notes: migration 004 APPLIED to hosted SubmitFarm-dev; rollback test ran successfully and count confirmed zero. Build/types/targeted lint and four tests passed. Real private dashboard loads on localhost:3100, but first UI save failed. B04 IN PROGRESS; investigate POST response before calling storage working. Do not rerun migration. Existing localhost:3000 server serves older app; preview session 68129 runs .next-b04 on 3100. B03 webhook delivery pending.
+
+B04 latest: LIVE SAVE BLOCKER RESOLVED on configured localhost:3000. Real browser POST 200, dashboard list and full-refresh persistence verified. pnpm dev/start now use localhost. Account forms no longer load browser drafts automatically. Private disposable B04 verification draft retained. B04 hardened on 6 December for edit/delete/import retry/conflict edge cases and automated route boundary tests (9/9 in tests/account-drafts.test.ts), plus typecheck, lint, 45/45 Vitest, isolated build, and 6/6 Playwright E2E passing against http://localhost:3000. B04 still In progress awaiting live signed-in browser acceptance for edit/delete, 409 conflicts, import retry, cross-account isolation, and cross-device restoration. B03 deletion-webhook delivery remains deferred. Migrations 001–004 are applied; do NOT replay them.
+
+## ProductsFarm journey alignment — 6 December 2026
+
+User requested public competitor review and relevant Markdown alignment, not runtime implementation. Read PRODUCTSFARM_WORKFLOW_REVIEW.md before continuing. B04 remains In progress (live save/list/reload verified; edit/delete/import/cross-owner acceptance pending), B03 webhook deferred. Next implementation stays finish B04, then B05 URL-first extraction/manual fallback/images; B06 review; B07/B08 feedback; B09–B13 scheduling/votes/live discovery. Acceptance must connect these into a founder journey, not unrelated placeholder pages. Default homepage is weekly vote board, not test-count ranking; feedback discovery stays separately labelled. Do not change prices, replace feedback tests with votes, require Free badges, add relaunches/awards or revert blue design based on competitor observations.
+
+## Latest owner design correction — 6 December 2026
+
+CORRECTION from owner: Unfair.so is the DESIGN reference; ProductsFarm is the WORKFLOW reference. The earlier appearance-switch interpretation was wrong. Keep blue Farm/actions and defer pixel work. Read corrected DESIGN_SYSTEM and ANTIGRAVITY_HANDOFF. B04 and deferred B03 status unchanged.

@@ -1,0 +1,319 @@
+# SubmitFarm - Build and Handoff Log
+
+Append new dated entries after this introduction. Keep historical results intact; corrections should explain what changed rather than rewriting a past test as if it had been run. Current queue and next action: [BUILD_PLAN.md](BUILD_PLAN.md). Scope and weekly rules: [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md).
+
+## 5 December 2026 - tracker initialized, planning only
+
+- Authorization: user explicitly requested no implementation yet; plan how to build one unit at a time and maintain progress for other tools.
+- Delivered: BUILD_PLAN.md with current-state inventory, B01-B27 dependency queue, acceptance conditions, required inputs, completion rules and continuation prompt; this append-only log; tracker links/update obligations in project entry documents.
+- Current implementation evidence: public Next.js preview, local drafts, shared fictional catalog, Markdown handling, local MCP workflow and existing tests/scripts were inventoried. No `supabase/` migrations directory was found. Remote Clerk/Supabase/Dodo configuration and current Git baseline were not established.
+- Not delivered: no new application code, dependency installation, database migration, service connection, real submission, payment flow or deployment. This is not a completed B01 implementation baseline check.
+- Verification: local Python documentation audit passed across 62 project/research Markdown files with zero missing local links; queue check confirmed unique ordered B01-B27, 24 Pending, 3 Deferred and 0 new Done units. A separate reader review found no material authorization/status/dependency/handoff contradictions. These were documentation checks only. No application build, unit/browser tests or service integrations were rerun in this task. Historical checks elsewhere remain dated evidence, not a new pass.
+- Remaining: all new B01-B24 units Pending; B25-B27 Deferred. Proposed prices/defaults/terms are not released offers.
+- Next: wait for user instruction; recommend B01 to verify tooling/current implementation and identify safe configuration steps before editing.
+- Running processes: none started by this planning task; any pre-existing preview/process has not been revalidated.
+
+## Future entry format
+
+For every authorized unit or interrupted attempt, append date, unit ID/status, authorized scope, behavior delivered, changed files/migrations, actual check commands/results, checks not run, known issues/inputs, verified commit or working-tree state, process/side-effect handoff and exact next unit. Use the full template in BUILD_PLAN.md when it helps. Never paste secrets.
+
+
+## 5 December 2026 - B01 baseline verification started
+
+- Authorized scope: user said "okay lets start" after B01 was identified as the recommended next unit; baseline checks and tracker updates. No remote project mutations or submissions.
+- Actual tooling: Node v24.17.0, pnpm 11.6.0; existing node_modules, Next.js 15.5.29 build, pnpm lockfile and Playwright executable present. No Git repository detected, so no commit/uncommitted-change baseline can be reported.
+- Configuration inventory: only .env.example found at project root, containing app URL/indexing settings; no local Clerk/Supabase/Dodo environment file. Those SDKs/integrations and supabase migrations are absent. No secret values were read or logged.
+- Checks completed so far: pnpm lint passed; pnpm test:run passed (23 tests, 2 files); pnpm mcp:build passed; pnpm mcp:smoke passed with no external writes. Production build and subsequent type/browser checks not yet complete at this checkpoint.
+- Local database tooling: Docker CLI installed but docker info cannot find Docker Desktop Linux engine pipe; engine unavailable. Supabase CLI and psql not found on PATH. No installation/start/remote DB action performed.
+- B01 remains In progress until remaining checks are recorded.
+
+
+## 5 December 2026 - B01 Done: existing baseline verified
+
+- Authorized scope: B01 baseline verification and tracker/documentation updates. No application source changes, dependency installations, migrations, remote project operations, real payments or directory submissions.
+- Versions: Node v24.17.0; pnpm 11.6.0; production Next build 15.5.29. Manifest pins React/React DOM 19.2.9, TypeScript 5.7.3, Playwright 1.58.2, MCP server/client 2.4.0. Dependencies were already installed; lockfile exists. No Git repository found, hence no verified commit or tracked working-tree diff.
+- Passed commands: `pnpm lint`; `pnpm test:run` (23 tests in 2 files); `pnpm build` (160 static pages); `pnpm typecheck`; `pnpm mcp:build`; `pnpm mcp:smoke` (stdio tools/API discovery/invalid submission checks; no external writes).
+- Browser verification: `pnpm start` followed by `$env:PLAYWRIGHT_EXECUTABLE_PATH='C:/Users/preet/AppData/Local/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-win64/chrome-headless-shell.exe'; pnpm test:e2e`. All 6 tests passed in 32.0 seconds against the production preview, covering shared product views/filtering, local drafts, Markdown/private boundaries, 320/375/768 layouts, directory brief preparation and page/tool/prefill behavior. Host-network execution was required for preview/browser verification. Default Playwright browser download was not attempted.
+- Configuration inventory: root contains only .env.example with application URL/indexing settings. No local Clerk/Supabase/Dodo environment file, corresponding app integrations or Supabase migrations directory found. Remote account/project state is unknown, not asserted absent. No secret values were read or logged.
+- Local database tooling result: Docker executable is installed, but `docker info --format '{{.ServerVersion}}'` failed because the Docker Desktop Linux engine pipe does not exist. Supabase CLI and psql are not on PATH. This is a B02 test prerequisite, not a failure of existing application tests. No Docker startup or tool installation was performed.
+- Known current-state gaps: sample/preview public data, local drafts/practice screens, old manual-service and spotlight HTML/Markdown copy, no trusted launch/weekly/vote/payment implementation, and local MCP browser packets rather than full execution. Passing preview tests does not verify future DB RLS, Clerk, payments, booking/voting or real directory forms. Dependency audit and production security certification were not performed.
+- Documentation changed: BUILD_PLAN.md, BUILD_LOG.md, AGENTS.md, PRD.md, END_TO_END_PLAN.md, README.md and TESTING.md reflect actual authorization/progress/evidence. Generated .next/dist/test-results artifacts may change from verification and are ignored by the project's ignore rules.
+- Process handoff: production preview remains at http://127.0.0.1:3000, started in command session 61002. It is not a public deployment. No test/build process remains active. A new tool/session must revalidate server availability; command session IDs are not portable process guarantees.
+- Next unit: B02 - versioned core Supabase schema, Clerk identity mapping, grants/RLS and real PostgreSQL permission tests. Pending authorization of that unit and a usable local test DB runtime for full verification. Remote migrations, real credentials, payments and external submissions are not authorized by this completed baseline.
+
+
+## Hosted development database decision - after B01
+
+- Owner chose hosted Supabase development instead of local Supabase/Docker. Suggested project name: submitfarm-dev; actual creation and connection not verified.
+- B02 remains pending. Keep versioned migrations and real permission tests, targeting only the identified development project. Production remains separate. Docker is not a prerequisite for the chosen path.
+- No remote database, account, schema or credential was accessed or changed by recording this decision. Configuration secrets must be supplied through local environment settings or an authorized secure connection, never this log/chat.
+
+
+## 5 December 2026 - B02 Done: hosted schema and permissions verified
+
+- Authorization: owner said "okay start" for B02, selected hosted SQL Editor, then explicitly confirmed "Apply migrations and run permission tests" for SubmitFarm-dev project `lwhwmuykcrdgncjxjhvd`. No other remote project was modified. The dashboard's default branch label is main/PRODUCTION, but the explicitly selected project itself is the owner's development project, not a separate production application project.
+- Migration files: `supabase/migrations/202612050001_core_foundation.sql` and `202612050002_category_taxonomy.sql`. Created public profiles/products/categories/product_categories/product_assets plus private identities/staff_members, constraints/indexes, column grants, RLS policies and narrowly scoped policy helpers. Clerk text subjects map to private internal UUID identities. Service-only profile provisioning is idempotent and inaccessible to browser roles.
+- Data boundaries: public profile fields only, no email/Clerk subject/staff role in public profile rows; published/non-sample/non-future products and approved assets are public; owners/staff have scoped review access. Browser cannot alter ownership, counters, status, timestamps or asset approval. Product URLs are shape-checked, not yet DNS/SSRF validated. No buckets/upload service, live Clerk login, launch gate mutation, order, votes or campaign schema is claimed.
+- Seed: 20 categories generated from existing catalog taxonomy; no fictional product/maker/activity data inserted. Tests use temporary fixture data and roll back.
+- Test tooling: pinned dev-only `@electric-sql/pglite` 0.6.1 installed; `pnpm test:db` added; `tests/database/core-permissions.test.ts` applies the same B02 SQL against embedded PostgreSQL with explicit Supabase role/auth.jwt() shims. No production imports of the test engine. `supabase/tests/b02_permissions.sql` contains 61 role/constraint assertions and final rollback; `b02_verify.sql` is a read-only postflight query.
+- Local checks actually passed: targeted B02 Vitest run, then `pnpm test:run` (24 tests in 3 files), `pnpm lint`, `pnpm typecheck`. Full suite includes cross-owner isolation, protected mutation denial, public visibility, disabled/unprovisioned identities, service-only provisioning, asset/URL constraints and rollback verification. No B02 production build/e2e rerun because runtime pages were not changed; earlier B01 results remain dated.
+- Hosted execution: native Chrome SQL Editor UI in the verified dev project, logged-in owner. Read-only preflight showed postgres user, no app_private schema and 0 public tables. Core migration succeeded, category migration succeeded, full rollback-only permission test returned "B02 permissions completed; all test fixtures/helpers rolled back." Final read-only checks: categories 20; products 0; profiles 0; identities 0; staff 0; temporary helpers 0; RLS-enabled target tables 7; authenticated identity-provision RPC access false; authenticated test-counter UPDATE privilege false; PostgreSQL version 17.12.
+- SQL Editor caveat: files were applied manually, not through the Supabase CLI, so its migration-history UI may still say no migrations. Reconcile applied versions through the documented repair process if introducing the CLI; do not blindly rerun the core CREATE schema/table migration. Migration bodies are versioned locally. No secret values/keys were read or copied, and the Supabase dashboard account email was not stored in schema/docs.
+- Browser recovery: restored the already-open minimized development-project window using the documented computer-use API; no browser session credentials or external API calls were used to bypass the UI. Permission-changing Run action was preceded by the required explicit owner confirmation. The editor's set-value behavior appended at first, so subsequent queries were explicitly select-all/replaced and line counts checked before Run; core SQL was not accidentally rerun.
+- Files changed: package.json/pnpm-lock.yaml, migrations/tests/README under supabase, new database test, and progress/architecture/security/testing/status docs. Website remains the existing fixture/local-draft preview.
+- Not verified: end-to-end Clerk token issuer/signature/PostgREST integration, real Storage policies/uploads, feedback publication gate, weekly booking/voting, payments or directory browser automation. These are later units, not missing B02 schema assertions.
+- Next: B03 - configure a Clerk application/native Supabase third-party integration and implement sign-in/session/validated-subject access. Apply no new build unit solely because B02 is Done. SQL Editor remains on read-only post-apply results; no SQL request remains in flight. Pre-existing local production preview session 61002 remains listed but was not revalidated here. No Git repository/commit is available.
+
+- B02 final local command verification: `pnpm test:db` passed (1 database suite); documentation audit passed across 63 Markdown files with zero missing local links. Test engine is dev-only and has no app/component/lib/MCP production imports. B03 remains Pending.
+
+## 5 December 2026 - B03 local implementation; hosted verification pending
+
+- Authorization: owner requested B03. Owner has signed into Clerk but did not yet confirm creation/configuration of a SubmitFarm application. Explained creating a Development application with Google sign-in; no secret values requested in chat or read from local environment.
+- Pinned dependencies: @clerk/nextjs 7.12.0, @supabase/supabase-js 2.120.0 and server-only 0.0.1. Removed installer-added minimumReleaseAgeExclude exceptions; existing build approvals/PostCSS override retained.
+- Implemented conditional ClerkProvider, path-routed sign-in/sign-up, safe return paths, server session checks, explicit public-name/handle bootstrap, scoped account read endpoint, real account/profile states and sign-out controls. Both Clerk keys absent retains honest local preview; partial configuration fails closed. Private account responses use no-store, public Markdown bypasses session processing, signup/signin have twins, private dashboard/auth completion remain excluded. Public catalog/products and local drafts remain fixtures/browser-local.
+- Database client uses per-request native Clerk token and publishable key under RLS, without elevated read fallback. Server-only secret is restricted by code to verified profile provisioning and verified deletion events. Bootstrap requires same-origin JSON, strict input, verified session plus live Clerk user, bounded body, idempotent RPC and user-scoped readback. SDK verifies raw deletion webhook signatures; bounded input, error/retry responses, no raw payload logging.
+- Added unapplied migration 202612050003_clerk_account_lifecycle.sql: private identity tombstones, own-context RPC, disabled identity checks, idempotent service-only deletion and provisioning with shared advisory locks. Prevents late bootstrap/retry from reviving a deleted identity. Access revocation is distinct from full content/data erasure. Local test found and fixed a PL/pgSQL ON CONFLICT parameter/column ambiguity before any hosted application.
+- Added tests/auth.test.ts and rollback-only supabase/tests/b03_identity_lifecycle.sql, integrated with the existing embedded database test. Covers config failure modes, redirect/origin/body boundaries, private Markdown exclusion, native-token SQL context, metadata-role rejection, idempotent provision/delete, unmapped isolation and deletion-before-provision. Simulated claims do not verify actual Clerk issuer/signatures/PostgREST.
+- Actual checks passed: pnpm test:run (30 tests in four files), pnpm typecheck, pnpm lint, pnpm build (156 static pages plus dynamic routes), pnpm test:e2e (six Chromium tests against fresh production preview, including responsive routes, local drafts and Markdown). No real Clerk login was simulated as success. Renaming the DB test description afterward did not change behavior. Existing production server 61002 stopped before build; new local production preview session 61908 remains running at 127.0.0.1:3000.
+- Setup/handoff: AUTH_SETUP.md, .env.example, DOCS_INDEX.md, supabase/README.md and BUILD_PLAN.md updated. No hosted B03 migration, provider-security setting, credential, webhook endpoint or real account was created/changed. B02 applied migration history remains unchanged. No Git repository/commit available.
+- Remaining for B03 Done: owner Clerk application, private local credentials, native Clerk/Supabase provider setup, action-time approval/application of migration 003 plus hosted rollback test, real two-account Google sign-in/session/return/sign-out/ownership tests, and genuine signed deletion webhook/retry/revocation verification. Keep B03 In progress; do not start B04 without completing dependencies/authorization.
+
+## 5 December 2026 - B03 owner application verified
+
+- Owner confirmed creating the Clerk application. Read-only dashboard inspection verified SubmitFarm Development, application app_3N3NIp5LhaACgqUQ5k1B5B8nHbb, instance ins_3N3NIo2PYgx8nrTQf5beK87IrF2, verified development domain calm-shad-8767.clerk.accounts.dev. No keys revealed/copied and no authentication settings changed.
+- Opened Developer > Integrations and located the Supabase switch for the owner. Native Windows skill forbids changing in-app security/privacy settings; owner must enable the integration. Prior instructions treating confirmation alone as sufficient for that UI action were incomplete.
+- Prepared .env.local only if absent, using the blank example; never overwrote/read existing local secrets. Await owner native integration and privately supplied local keys. B03 remains In progress.
+
+- B03 follow-up: owner enabled the Clerk Supabase integration. Read-only Clerk setup page verified Status: Enabled for SubmitFarm Development and issuer https://calm-shad-8767.clerk.accounts.dev. Supabase-side third-party provider setup remains pending; no settings changed by the assistant.
+
+- B03 credentials follow-up: owner reports Supabase third-party provider connected and Clerk keys added. Runtime environment presence/prefix check confirmed paired Clerk development keys without printing values. Supabase publishable/secret and webhook signing values remain absent. Stopped stale production session 61908 and started pnpm dev session 32077 to load new configuration. In-app browser navigation timed out before rendering sign-in; no successful live sign-in claimed.
+
+## 5 December 2026 - B03 hosted migration applied
+
+- Owner added Supabase keys; presence/prefix checks pass for both development Clerk keys, Supabase publishable/secret keys and expected project URL. No values logged. Clerk Backend API /v1/instance returned 200. Initial anonymous account RPC lookup returned PGRST202, confirming migration 003 absent before applying.
+- Owner explicitly approved applying B03 migration and rollback-only test. Via identified SubmitFarm-dev SQL Editor, applied 202612050003_clerk_account_lifecycle.sql successfully, then ran the exact b03_identity_lifecycle.sql test with successful final assertion result. Read-only postflight: profiles 0, identities 0, blocks 0, temporary B03 helpers 0. No fixtures retained. SQL Editor migration-history caveat still applies.
+- Local sign-in browser navigation timed out twice; real session/Google flow and PostgREST ownership still unverified. Webhook signing secret absent; real deletion delivery unverified. B03 remains In progress.
+
+- Local preview recovery: restarted Next on hostname localhost (session 84443), matching configured app origin. Escalated local HTTP check returned 200 for /signin; in-app browser reload rendered the Clerk form with Continue with Google and email sign-in. Earlier 127.0.0.1 server produced localhost proxy resets. Real login remains pending owner interaction. No key values exposed.
+
+## 5 December 2026 - B03 real-account verification and Markdown correction
+
+- Owner completed Google sign-in and public profile setup, then requested checking the signed-in launch form. Observed real database-backed profile and dashboard through the user session; profile survives a hard reload. Authenticated /api/account returns ready with the own profile and isAdmin false. No emails, session tokens or secret keys were extracted. Browser returned to /submit afterward; no draft/product content was created or removed.
+- Separate cookie-free local HTTP request /api/account returned 401 with Cache-Control private, no-store. This confirms missing-session rejection, not successful sign-out or two-account ownership isolation.
+- Found runtime Markdown defect in development rewrites: request query path was lost and /products/margin.md and /dashboard/profile.md fell back to the public homepage with 200. No private profile was exposed. Forwarded the normalized target through a request header and made the public Markdown route consume it. Rechecked: /products/margin.md returns 200 and Margin content; /dashboard/profile.md returns 404. Direct API query paths already worked. Added two route regression tests.
+- Removed obsolete sign-in-unavailable claims from draft form, dashboard and Markdown preview notices; launches remain browser-local and unpublished. Existing test expectation updated to the current factual preview text.
+- Verification: all 32 tests across five files passed. Typecheck/lint status recorded below when complete. Prior production build/six-browser run predate this correction; not claimed as rerun. Development server session 84443 remains on localhost:3000, with owner signed in.
+- B03 remains In progress: actual sign-out, second real account isolation and genuine signed deletion webhook delivery/replay/revocation are not yet verified; webhook signing configuration remains absent. Launch form still saves only local drafts; server product drafts/import belong to B04. Do not describe all features as live or B03 fully Done.
+- Final verification for this correction: pnpm typecheck and pnpm lint both exited successfully; all 32 unit/database/route tests passed.
+
+## 5 December 2026 - B03 sign-out verified
+
+- Owner authorized continuing. Clicked the existing sign-out control in the owner session. Subsequent same-browser /api/account returns SIGN_IN_REQUIRED; private profile navigation redirects to sign-in. No profile/draft was deleted.
+- Found generic dashboard-layout redirect dropped the requested resource path. Removed that duplicate redirect; each existing dashboard resource already calls accountForPage with its exact path and performs server-side session/profile authorization. Invalid configuration remains fail-closed in the layout. Future dashboard resources must call that helper before accessing private data.
+- Second real account and webhook checks remain pending. Next owner action: sign in using a different email/account they control, choose a distinct public handle if prompted, then return control for isolation testing. Do not delete the primary owner account to test deletion.
+- Confirmed in real browser that /dashboard/profile now redirects to /signin?returnTo=%2Fdashboard%2Fprofile. Typecheck passed after the layout correction.
+- Lint also passed after the return-path correction; B03 remains In progress awaiting the second controlled account and signed webhook checks.
+
+## 5 December 2026 - Custom Google sign-in design
+
+- Owner requested replacing duplicate welcome/Clerk cards with SubmitFarm's own UI and Clerk backend, in the ProductsFarm style. This steers the pending second-account login test; no second login completed during this redesign.
+- Read ProductsFarm public login with agent-reach/Jina: single heading, Google action, email-link option and account/legal note. Chosen SubmitFarm scope is the previously proposed Google-only main screen. Applied interface-design guidance, existing type/brand palette, one 410px card, 48px Google action, loading/error/focus states, small account/legal copy. No copied competitor assets or promotional claims.
+- New components/auth/google-access.tsx uses Clerk Core 3 signIn.sso and safe return paths. New private /auth/callback and SsoCallback use HandleSSOCallback; verified sessions still pass through existing server-side profile setup. Additional verification/missing fields route to reserved /signin/verify and /signup/verify prebuilt UI, preserving a security fallback instead of hiding errors or bypassing requirements. No remote provider settings/keys changed.
+- Observed custom single heading and enabled Google button in real browser after reload; visually checked desktop and 375px mobile and reset viewport. No nested Clerk card/development footer on the regular screen. No Google authentication dialog automated; new custom OAuth callback still needs a real user login to verify end to end. Previously verified login/sign-out apply to the earlier prebuilt flow and are not claimed as new-flow proof.
+- Checks: lint and all 32 tests passed before final small type-import/CSS corrections; production build in progress. Initial typecheck identified a removed Metadata import, now restored. Add final build evidence below. Updated AUTH_SETUP and public Markdown account copy. B03 remains In progress (new OAuth recheck, second account and signed deletion webhook); B04 not started.
+- Final custom-auth verification: pnpm build passed, including lint/type validation and new /auth/callback route (156 static pages plus dynamic routes). All 32 tests passed. New production preview session 56745 is running on localhost:3000; old development session 84443 was stopped before build. Real custom-flow login still needs the owner; do not mark B03 Done.
+- After production restart, the existing in-app tab remained on a connection-error page and browser navigation was blocked on its internal data URL. Stopped automatic retries; no internal error-page or handshake data copied into repository. Independent localhost /signin HTTP check returned 200. Owner must reopen the clean sign-in URL and complete a real OAuth check; do not claim custom-flow login success.
+
+## 5 December 2026 - Email sign-in and personalized Clerk templates
+
+- Owner supplied reference screenshot and explicitly requested email login and personalized verification email. Added EmailAccess, email flow helper and private /auth/email-verify UI. Updated single-card layout to center brand/title, retain Google, add labelled email field/pink send-link button, and move legal note below card. No personal email persisted in URL/local storage, and no plaintext password/token accepted by our backend.
+- Existing/new-account flow uses SDK email-link methods, only known missing-identifier errors permit sign-up. Send success is shown only after SDK acknowledgement; wait/finalize handles verified state, security fallback and safe destination. Invalid/expired/same-browser mismatch states are explicit. Resend UI cooldown plus Clerk rate limits. Added four boundary tests; all 36 tests and typecheck passed.
+- Read official Clerk docs and live templates/config through authenticated Backend API/public Frontend API, without printing keys. Exact instance guard protects script. Live public email configuration: first_factors [email_code], verifications [email_code]; email links NOT enabled yet. Owner must change that authentication setting; assistant did not change it or send test email.
+- Prepared reviewable email HTML and Revolvapp sources. First preview returned 422 because subject was missing; corrected preview payload, both returned 200. Applied requested branding to magic_link_sign_in and magic_link_sign_up via official API, retaining delivery by Clerk, required magic_link and existing sender settings; readback confirmed both. Backups stored under ignored .submitfarm/clerk-template-backups. No emails sent, no production template changed.
+- Updated AUTH_SETUP and Markdown account copy. Production build/lint final status recorded below. B03 remains In progress: owner must enable email links, test real delivery/verification/new and existing users, and complete second-account/deletion-webhook checks. No B04 server drafts implemented by this change.
+- Read-only native UI inspection located exact owner settings: Clerk Users > User & authentication > Email; unchecked Email verification link under Verify at sign-up and disabled Email verification link under Sign-in with email. Left the page open; asked owner to enable both, preserve existing code and same-browser options. No security switch clicked by assistant.
+- Final email-login checks: pnpm build passed (including lint/type validation), separate pnpm lint passed, and all 36 unit/database/route tests passed. New production preview session 87350 is running on localhost:3000. Fresh in-app tab 3 resolved the old error-tab state; desktop and 375px mobile screenshots confirm the centered single-card Google/email form and legal note outside. Viewport reset; no mail request submitted.
+- Owner reports enabling both email-link options; live configuration verification follows.
+- Owner replied both email-link options enabled, but two subsequent public environment checks still reported no email_link in first_factors or verifications. Do not claim provider activation or delivery success. Native reinspection was interrupted by minimized window/user input, so stopped UI input rather than interfere. Exact next action is owner saving both email-link settings in the verified development instance, then recheck API and initiate an owner-controlled email request.
+
+
+## 5 December — Unfair visual direction
+
+User authorized site-wide restyling and design documentation. Inter and Instrument Serif installed pinned; shared palette migrated, productsfarm.css renamed interface.css, canonical theme.css added and imported last. Agent/design/reference/code-style docs updated. Exact That That New Pixel webfont requires an owner-supplied licensed asset. Browser review, build verification and legacy CSS consolidation remain pending. B03 authentication verification remains in progress; this design change does not complete B03.
+
+## 6 December — redesign verification
+36 tests passed across six files. Direct Next production build compiled and generated 156 pages, but its lint phase reported missing react-hooks plugin. Added pinned eslint-plugin-react-hooks 5.2.0; standalone lint then exposed missing @next/eslint-plugin-next. Lint remains blocked by dependency resolution; do not call this a clean build. Browser visual review remains pending. Next: repair Next ESLint plugin resolution, rerun lint/build and review desktop/mobile routes. Exact pixel font still requires licensed owner asset.
+
+
+## 6 December — continued redesign repair
+Installed pinned @next/eslint-plugin-next 15.5.29; standalone lint passes. Isolated production build with SUBMITFARM_BUILD_DIR=.next-review passes compilation, lint, types and generation of 156 pages. Added configurable distDir to prevent concurrent preview/build corruption, ignored review output, and added a browser review script that rejects non-2xx pages. Replaced stale pricing page tractor/manual offers with current proposed Free/Premium and automated campaign plans, purchases disabled. Updated visual authority notices in PRD, END_TO_END_PLAN, PRODUCT and REBUILD_COVERAGE. Browser attempts encountered generated-file collisions, then local connection timeouts; error screenshots are NOT visual acceptance evidence. Desktop/mobile review remains unverified. Exact pixel font needs licensed asset. 36-test result from earlier this session remains valid; no authentication behavior changed.
+
+
+## 6 December — blue Farm wordmark
+
+User requested blue Farm in navbar and footer. Updated canonical theme selector .brand-accent and .access-brand span to var(--green), #0033ff. Navbar/footer both use shared Logo, authentication uses matching span. Verified source wiring and token; no behavior changed. Browser review remains pending.
+
+## 6 December — B03 configuration recheck
+Read live Clerk public environment: HTTP 200; email first_factors and verifications both remain email_code only. Email links are not enabled in the configured instance despite prior owner report. Clerk and Supabase key presence verified without logging values. CLERK_WEBHOOK_SIGNING_SECRET absent; signed deletion delivery cannot yet be tested. No mail sent, remote settings changed or accounts deleted. B03 remains in progress.
+
+
+## 6 December — email callback and blue templates
+Owner supplied delivered-mail/error screenshots. Removed premature missing-verification failure; callback now invokes Clerk handleEmailLinkVerification when hook result is absent, retaining SDK-owned verification, safe return paths and security fallback. This is a proposed fix requiring a fresh owner-controlled live test, not proof of successful sign-in. Updated both email HTML/markup sources to #0033ff/neutral palette. Applied magic_link_sign_in and magic_link_sign_up templates to guarded development instance with backups and successful readback. Existing delivered messages retain old colours. No test email sent.
+
+
+## 6 December — custom email fallback redirect correction
+Owner screenshot showed Clerk prebuilt form. Cause: previous handleEmailLinkVerification redirectUrl explicitly targeted /signin/verify, which renders the security fallback even for an incomplete ordinary email attempt. Changed only that ordinary redirect to safe signInPath(target), our Google/email form. Successful verified completion still targets server account completion. Real session-task/security fallback remains intentional, not bypassed. This fixes wrong presentation; does not establish successful email authentication. Live new-link retest remains required.
+
+
+## 6 December — switch to custom email codes
+User requested codes after repeated email-link failures. Replaced ordinary custom email sending/wait flow with Clerk Core 3 emailCode.sendCode/verifyCode and signUp.verifications.sendEmailCode/verifyEmailCode. Custom six-digit input, resend cooldown, verified complete-only finalization and safe server completion retained. No remote authentication settings changed; live code delivery and completion require owner test. Magic-link routes remain for old messages but are no longer initiated by the ordinary form. B03 stays In progress.
+
+
+## 6 December — code sign-in confirmed and form cleanup
+Owner reports email-code sign-in worked. Hide email label/input after successful code send; retain resend action as quiet text control below verification. Updated inbox guidance. This confirms owner's code sign-in only, not all new/existing-account/isolation/webhook cases. B03 remains In progress.
+
+
+## 6 December — account isolation evidence audit
+Reviewed own-account GET and readAccount: server obtains validated Clerk session, uses token-scoped Supabase my_account_context, selects only its returned profile UUID, and never accepts a caller-supplied owner ID or falls back to service role. Re-ran auth and embedded B02/B03 policy suite. Two-account real browser sessions cannot currently be inspected with available browser tools; no cookies or session tokens extracted. User reports both accounts opened/tested. Real Clerk-to-PostgREST cross-owner verification remains unproven; do not conflate simulated JWT SQL checks with that acceptance criterion.
+
+
+## 6 December — real two-browser account check
+Recovered Windows UI access via official computer-use skill and @oai/sky in node_repl; inspected both existing Chrome profiles without extracting cookies/tokens. Both /api/account requests returned ready with different profile IDs/handles, each isAdmin false. In second browser, navigating /api/account?profileId=<first profile UUID> still returned second browser own profile; confirmed settled URL and response. This verifies real session separation and account API owner-override resistance, not direct PostgREST arbitrary-resource writes. Embedded cross-owner SQL tests separately pass. No accounts modified/deleted. Remaining B03 signed deletion webhook delivery is unconfigured; future B04 drafts require dedicated ownership checks.
+
+
+## 6 December — B04 account drafts implementation
+
+Added private account_drafts RLS table migration 202612060004, maker default from validated Clerk identity, owner-only policies, duplicate-import key, revision trigger and bounded JSON. Added token-scoped /api/account/drafts GET/POST/DELETE, strict product-fact validation, same-origin mutations and optimistic save/delete conflicts. No service-role writes, publication, credit changes or scraping. Account dashboard supports list/edit/delete/create and explicit browser import retaining local copy. Signed-in submission saves account drafts; guest preview stays local. Import retries reuse per-browser-draft UUID and never overwrite another account draft. Local typecheck and targeted lint pass; three boundary tests and embedded cross-owner/revision/anonymous tests pass. Hosted migration unattempted; build and live UI checks pending. B03 webhook remains pending by user agreement.
+
+B04 hosted update: owner explicitly approved migration/test. Applied migration 004 through verified SubmitFarm-dev SQL Editor, success. Ran b04_drafts.sql (transaction ends rollback) after expected SQL warning confirmation; no SQL error, returned claim row. Final production build passed; one pre-existing unused variable warning removed afterward. Live browser CRUD/import acceptance still pending.
+
+B04 final live attempt: newly built preview localhost:3100 loaded real signed-in account and private draft dashboard without error. Filled disposable verification draft through native UI and attempted save; UI returned account-save failure. No success claimed. Final HEAD table check after rollback was 200 with count 0. Cause of live save failure not yet established; preserve form text and investigate POST response/port origin before B04 completion. Hosted migration is applied: do NOT replay 004. Next: diagnose live POST then verify reload/edit/delete/import and cross-owner denial.
+
+## 6 December — B04 live save corrected
+
+Captured original POST as 401, with server reporting no verified session on the alternate localhost:3100 preview. Did not relax authentication/origin checks. Verified/restarted only this checkout Next processes on configured localhost:3000, updated pnpm dev/start to bind localhost consistently, and retried through the already signed-in native browser. POST /api/account/drafts returned 200; UI confirmed Draft saved to your account. Dashboard listed B04 private verification draft; full reload retained it. Test draft intentionally remains private, never published. Also fixed account form useEffect to skip reading browser-local draft (explicit import only). Removed temporary auth-state logs; DB failures log code only. Boundary/auth/embedded permission tests: 10 pass; typecheck and targeted lint pass. Existing B04 build passed before these fixes; latest fixes exercised in dev. Remaining B04 acceptance: live edit/delete, import retry/conflict, second-account draft access and cross-device restoration. B03 webhook remains deferred. Automatic approval review rejected broad user/session enumeration diagnostic; no token minted or account selected through that approach; script removed and used existing native session instead.
+
+## 6 December — ProductsFarm public workflow review and documentation alignment
+
+Reviewed public home/submit/rules/FAQ/catalog/upcoming/weeks/top/categories/founders/directories/offer/tools/SERP/compare/product/terms via web reader. Some results cached; login/dashboard/portfolios unavailable; no competitor account created, votes submitted, checkout or private transaction exercised. Jina reader produced no usable body. Created PRODUCTSFARM_WORKFLOW_REVIEW with sources, retrieval limits, page jobs, gap matrix and build sequence. Found public pricing conflict (offer 99/149/249 vs FAQ 59/99/199); preserved our own proposed automation prices. Updated AGENTS, PRD, END_TO_END_PLAN, ARCHITECTURE, DESIGN_SYSTEM, WEEKLY_LAUNCHES, BUILD_PLAN, FRONTEND_REFERENCES, DOCS_INDEX and historical research index. Corrected stale auth/draft implementation prose in core sources. No runtime files or database modified by this review. Existing feedback gate, Free assignment/Premium selection, no required badge, blue design and deferred relaunch/awards/marketplace remain. B04 completion and B03 webhook status unchanged.
+
+## 6 December — actual website workflow comparison
+Inspected homepage/submit/account-draft/auth/catalog routes, reference-page config and complete app/api inventory. Fresh browser verified home and URL-prefilled submit 200 and URL retention; local HTTP upcoming/pricing 200. Confirmed manual draft editor, fixture/test-count feed, empty upcoming and proposed-only pricing. No connected scrape/eligibility/booking/voting/publication/checkout flow. Updated workflow review with actual implementation gap; did not claim visual similarity implies behavior parity. No runtime files changed.
+
+
+## 6 December — primary visual reference corrected for Antigravity
+
+Owner explicitly states ProductsFarm is the main reference and current appearance does not match. Replaced canonical Unfair design instructions, added latest-direction notices to agent/spec/reference docs, updated workflow review and wrote ANTIGRAVITY_HANDOFF. Preserved blue Farm/actions, business constraints and accurate B03/B04 status. No runtime redesign or new test claim in this docs-only change.
+
+## 6 December — owner clarification of reference roles
+
+Owner explicitly corrected the preceding interpretation: DESIGN remains Unfair.so; ProductsFarm is workflow reference. Corrected canonical design/agent/spec notices, workflow review, build tracker and Antigravity handoff. Prior log entry is historical assistant misunderstanding, not current direction. Blue Farm/actions retained, pixel work deferred. No runtime code changed.
+
+
+## 6 December — B04 edit/delete/import hardening and verification pass
+
+- Inspected current files and running server on `http://localhost:3000` (existing `next/dist/server/lib/start-server.js` process PID 8684; no migrations replayed; `.env.local` kept private).
+- Hardened B04 API and UI edge cases without altering Unfair.so visual direction or blue Farm branding:
+  - `app/api/account/drafts/route.ts`: added `413 REQUEST_TOO_LARGE` handling for `BodyTooLarge` on `POST` and `DELETE`, added `415 JSON_REQUIRED` Content-Type guard on `DELETE`, and rejected mixed `id` + `importKey` payloads (`400 INVALID_DRAFT`).
+  - `components/account-drafts.tsx`: validated UUID format on `submitfarm:draft-import-key:<savedAt>` before import, explicitly surfaced `alreadyImported`, `409 IMPORT_RETRY`, `400 INVALID_DRAFT`, `401 SIGN_IN_REQUIRED`, and `403 ORIGIN_REJECTED` states, avoided overwriting failed list reloads with false success banners, reloaded the draft list on `409` delete conflicts while keeping the conflict notice, and added an explicit `Delete browser copy` control alongside `Import browser draft to this account`.
+  - `components/product-draft-form.tsx`: updated the privacy link text to `How account drafts work` when `account` mode is active.
+  - `playwright.config.ts` & `tests/e2e/public-site.spec.ts`: aligned Playwright `baseURL` and `webServer.url` to `http://localhost:3000` (matching `pnpm dev --hostname localhost`) and updated the local-draft E2E test to pass cleanly when Clerk auth redirects `/dashboard` to `/signin?returnTo=%2Fdashboard`.
+  - `tests/account-drafts.test.ts`: expanded from 3 schema checks to 9 unit/route boundary tests covering `GET`/`POST`/`DELETE`, revision increments, `409` stale/cross-owner conflicts, idempotent `importKey` retries (`alreadyImported: true`), `23505` -> `409 IMPORT_RETRY`, `403` cross-origin, `415` non-JSON, `413` oversized body, and `401` unauthenticated denial (with Clerk/Supabase mocked at the service boundary).
+- Verification actually run after final code/test edits:
+  - `pnpm typecheck` (`tsc --noEmit`): passed.
+  - `pnpm lint` (`eslint .`): passed.
+  - `pnpm test:run` (`vitest run`): 7 files, 45 tests passed (including `tests/database/core-permissions.test.ts` executing `b04_drafts.sql` in embedded PGlite).
+  - Isolated production build (`SUBMITFARM_BUILD_DIR=.next-b04-verify pnpm build`): passed (156 routes compiled/generated; temporary `.next-b04-verify` directory and `tsconfig.json` include entry cleaned up afterward).
+  - `pnpm test:e2e` (`PLAYWRIGHT_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` against `http://localhost:3000`): 6/6 tests passed.
+  - Live HTTP boundary checks on `http://localhost:3000/api/account/drafts`: `GET` unauthenticated -> `401 SIGN_IN_REQUIRED`; `POST` cross-origin -> `403 ORIGIN_REJECTED`; `DELETE` non-JSON -> `415 JSON_REQUIRED`.
+- Remaining work / status:
+  - B04 remains **In progress**. Live signed-in browser acceptance for edit/delete, 2-tab `409` revision conflicts, browser-import retry/conflict, second-account isolation against hosted PostgREST, and cross-device restoration requires interactive Clerk sign-in in a real browser (not automatable without user sign-in or token minting, which is disallowed).
+  - B03 signed deletion-webhook delivery remains explicitly deferred.
+- Exact next step:
+  - Run live B04 acceptance on `http://localhost:3000` with two real Clerk accounts (and a fresh browser context for cross-device restore), verify edit/delete/import retry/409/isolation, mark B04 Done, and proceed to **B05** (safe URL metadata scraping and approved asset upload).
+- UI contrast & spacing fix (`app/theme.css`, `components/account-drafts.tsx`): fixed low-contrast `.form-aside h2` (`#d3e1c8` inherited from `globals.css` → `#1a1a1a`), restored crisp `--line` borders and `--ink`/`--muted` colors on draft inputs/labels, and added spacing around `.account-drafts-back` and `.account-drafts-list`. Re-verified `pnpm typecheck`, `pnpm lint`, `pnpm test:run` (7 files / 45 tests), and `http://localhost:3000/submit` (200) after the edit.
+
+
+## 6 December — B05 metadata scraping & draft asset upload implementation
+
+- Kept **B04** paused at `In progress` and **B03** deletion-webhook delivery deferred per explicit owner instruction (`"lets start bo5 keep this b04 pause for now"`). No hosted migrations were replayed (`001–004`) or applied remotely (`005`); `.env.local` kept private.
+- Implemented **B05** metadata scraping, URL-first launch entry, and private asset storage:
+  - `lib/scraper/ssrf.ts`: zero-dependency IPv4/IPv6/IPv4-mapped CIDR blocklist (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `100.64.0.0/10`, `fc00::/7`, `fe80::/10`, `::1`, etc.), scheme/credential checks, `localhost`/`.local`/`.internal` block, and DNS lookup validation returning a pinned public IP.
+  - `lib/scraper/extract.ts` & `lib/scraper/fetch.ts`: HTML entity decoding and `<title>`/`og:title`/`og:description`/`description`/`twitter:description`/icon/`og:image` extraction with `javascript:`/`data:` rejection, 5,000 ms total budget, max 4 redirects with SSRF re-validation per hop, IP-pinned `http`/`https` transport, 512 KB / `</head>` early-stop streaming, and HTML Content-Type enforcement.
+  - `lib/scraper/rate-limit.ts` & `app/api/scrape/route.ts`: Node runtime `POST /api/scrape` enforcing same-origin (`403`), `application/json` (`415`), 4 KB body cap (`413`), and sliding-window rate limit (`429`), returning `{ title, tagline, description, favicon, ogImage }`.
+  - `lib/assets/validate-image.ts` & `app/api/account/drafts/assets/route.ts`: magic-byte inspection (`PNG`, `JPEG`, `WebP`, `AVIF`), 5 MB max limit, deterministic `${profileId}/${draftId}/${assetId}.${ext}` paths (rejecting SVG/HTML/spoofed files), Clerk + `account_drafts` ownership verification via user-scoped RLS DB before service-role `storage.from('draft-assets')` upload/signed URL/delete with storage rollback on DB insert failure and graceful `503 ASSETS_NOT_CONFIGURED` until migration 005 is applied.
+  - `supabase/migrations/202612060005_draft_assets.sql`, `supabase/tests/b05_draft_assets.sql`, and `types/auth-database.ts`: `public.draft_assets` table with owner-only `select`/`delete` RLS, path-prefix check constraint, and private `'draft-assets'` bucket (`public = false`, 5 MB, allowed MIME types). Verified locally in embedded PGlite (`tests/database/core-permissions.test.ts`).
+  - `components/product-draft-form.tsx`, `components/draft-assets.tsx`, and `app/theme.css`: added URL-first `Fetch details` bar (with 8s client `AbortController` safeguard), `?url=` auto-scrape, `favicon`/`ogImage` preview strip, `?url=` preservation across `/signin?returnTo=/submit?url=...`, uninterrupted manual fallback, and private `DraftAssets` upload panel for saved account drafts while keeping Unfair.so styling and blue Farm accents.
+  - `tests/scraper.test.ts` (7 tests), `tests/draft-assets.test.ts` (6 tests), `tests/e2e/public-site.spec.ts` (7 E2E tests including URL-first unsafe-URL verification and reliable hydration/viewport checks), and `eslint.config.mjs` (`.next*/**` ignore).
+- Verification actually run after final code/test edits:
+  - Restarted a stale wedged `next dev` process (`PID 8684`) cleanly on `http://localhost:3000`.
+  - `pnpm typecheck` (`tsc --noEmit`): passed.
+  - `pnpm lint` (`eslint .`): passed.
+  - `pnpm test:run` (`vitest run`): 9 files, 58/58 tests passed (including `tests/scraper.test.ts` 7/7, `tests/draft-assets.test.ts` 6/6, `tests/account-drafts.test.ts` 9/9, and PGlite `tests/database/core-permissions.test.ts` executing `b05_draft_assets.sql`).
+  - `$env:PLAYWRIGHT_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"; pnpm test:e2e --reporter=list`: 7/7 tests passed (`5.2m`) against `http://localhost:3000`.
+  - Isolated production build (`SUBMITFARM_BUILD_DIR=".next-b05-verify" pnpm build`): passed (156 routes built; `.next-b05-verify` removed and `tsconfig.json` restored).
+  - Live HTTP verification on `http://localhost:3000`: `GET /submit` -> `200`, `POST /api/scrape` with `http://127.0.0.1:3000` -> `400 UNSAFE_URL`, `GET /api/account/drafts/assets` -> `401 SIGN_IN_REQUIRED`.
+- Remaining work / status:
+  - **B05** is **Implemented, verification pending**: `supabase/migrations/202612060005_draft_assets.sql` has not been applied to hosted `SubmitFarm-dev` (`lwhwmuykcrdgncjxjhvd`) yet (awaiting owner SQL Editor execution), and live signed-in image upload/delete + live external URL scrape in the browser remain to be verified against the hosted bucket.
+  - **B04** remains **In progress** (paused awaiting interactive two-account/cross-device checks); **B03** deletion-webhook delivery remains deferred.
+- Exact next step:
+  - Apply ONLY `supabase/migrations/202612060005_draft_assets.sql` in the `SubmitFarm-dev` SQL Editor (never replay `001–004`), run live browser checks for URL autofill and signed-in draft asset upload/delete on `http://localhost:3000/submit` and `/dashboard`, and complete paused B04 two-account acceptance before marking B04/B05 Done and starting **B06** (moderation).
+
+## 6 December — B05 live dev cache recovery & Node `autoSelectFamily` scraper lookup fix
+
+- Diagnosed owner screenshot showing unstyled `/submit` (`Checking session...` stuck): `next dev` `.next` cache hit `InvariantError: Expected clientReferenceManifest to be defined`, causing `/_next/static/css/app/layout.css` and JS chunks to return `404`. Cleared `.next`, restarted `pnpm dev` cleanly on `http://localhost:3000`, and confirmed `/`, `/submit`, `/dashboard`, CSS, and all 8 `/submit` JS chunks returned `200`.
+- Diagnosed owner screenshot showing `"Could not reach that website."` on `https://www.zipora.online` (`POST /api/scrape` `422` in `94ms`): Node 20+ Happy Eyeballs (`autoSelectFamily`) calls custom DNS `lookup` with `{ all: true }` and expects `[{ address, family }]`, so our original `cb(null, address, family)` threw `ERR_INVALID_IP_ADDRESS`.
+- Fixed `lib/scraper/fetch.ts` by extracting `createPinnedLookup` (supporting both `{ all: true }` array callbacks and single-address callbacks) and added a unit test in `tests/scraper.test.ts`.
+- Verification after the fix:
+  - `pnpm typecheck`: passed.
+  - `pnpm lint`: passed.
+  - `pnpm test:run`: 9 files, 59/59 tests passed (`tests/scraper.test.ts` 8/8).
+  - Live `POST http://localhost:3000/api/scrape` for `https://www.zipora.online`: returned `HTTP 200` with extracted `title` (`Zipora`), `description`, `favicon`, and `ogImage`.
+  - Filtered Playwright E2E `-g "URL-first submit"`: 1/1 passed (`7.9s`).
+- Remaining work / next step:
+  - Owner confirmed migration `005` was added in Supabase; remaining live check is saving an account draft and uploading/deleting an image asset on `http://localhost:3000`, plus paused B04 two-account checks when ready.
+
+## 6 December — B06 moderation, duplicate canonical URL guard, ownership transfer & product reports
+
+- Kept **B04** (`In progress`) and **B05** (`Implemented, verification pending`) live browser checks paused per owner sequence; **B03** webhook delivery remains deferred. Migration `006` has NOT been applied remotely to `SubmitFarm-dev`.
+- Implemented **B06**:
+  - `supabase/migrations/202612060006_moderation_and_submissions.sql` & `supabase/tests/b06_moderation.sql`: added `products.canonical_url`, `products.source_draft_id`, partial unique active index `products_active_canonical_url_idx` (`pending_review`, `approved`, `published`, non-sample), `public.moderation_events` (owner + admin select only), `public.moderation_internal_notes` (admin-only RLS, isolated from makers and anon), `public.product_reports` (reporter + admin select, unique open-report constraint per product/reporter/reason, no self-resolution), and private `'product-assets'` Storage bucket setup. Verified locally in embedded PostgreSQL PGlite via `tests/database/core-permissions.test.ts`.
+  - `lib/products/canonical-url.ts` & `lib/products/moderation.ts`: canonical host/path normalization (`www.` and default port/query/hash stripping), schema-safe slug generation and collision suffixing, Zod schemas for reports and admin moderation commands, and graceful `isMissingModerationSetup` fallback detection.
+  - `app/api/account/submissions/route.ts`: lists signed-in maker's submitted `public.products` + assets + `moderation_events`; promotes saved `account_drafts` (+ copies attached `draft_assets` into `product-assets` / `public.product_assets`) or edits & resubmits `draft`/`rejected` products into `pending_review`; detects duplicate active canonical URLs (`409 DUPLICATE_URL` with minimal `{ id, name, canonicalUrl }` conflict summary and zero private maker leakage).
+  - `app/api/reports/route.ts`: lets signed-in users file structured duplicate/ownership/spam/broken-link/misleading reports (`POST`) and view their own report statuses (`GET`).
+  - `app/api/admin/moderation/route.ts`: server-enforced `account.isAdmin` gate (`401`/`403`) supporting queue filtering (`GET`) and audited `approve`, `reject`, `hide`, `restore`, `edit`, `asset_status`, `transfer_ownership`, and `resolve_report` actions (`POST`), writing `moderation_events` and optional admin-only `moderation_internal_notes`.
+  - `components/account-drafts.tsx`, `app/dashboard/page.tsx`, `app/admin/page.tsx`, `components/admin/moderation-console.tsx`, `middleware.ts`, `lib/auth/navigation.ts`, `app/theme.css`, and `types/auth-database.ts`: added draft "Submit for review", duplicate conflict report panel, maker moderation status + "Edit & resubmit", staff `/admin` console, allowed `/admin` in `safeReturnPath`, excluded `/admin`, `/api/admin`, and `/api/reports` with `private, no-store` + `noindex`, and kept Unfair.so styling and blue Farm accents.
+  - Added `tests/moderation.test.ts` (4 unit/route boundary tests), updated `tests/markdown-route.test.ts` (`/admin.md` 404), updated `tests/e2e/public-site.spec.ts` (8th E2E test for `/admin` + `/api/admin/moderation` + `/api/account/submissions` + `/api/reports` auth & Markdown exclusion), and set `timeout: 60_000` in `playwright.config.ts` to cover lazy dev compilation.
+- Verification run after final code/test edits:
+  - `pnpm typecheck` (`tsc --noEmit`): passed.
+  - `pnpm lint` (`eslint .`): passed.
+  - `pnpm test:run` (`vitest run`): 10 files, 63/63 tests passed (including PGlite `b06_moderation.sql` assertions and `tests/moderation.test.ts` 4/4).
+  - `SUBMITFARM_BUILD_DIR=".next-b06-verify" pnpm build`: passed (157 routes built cleanly; temp artifacts and `tsconfig.json` include cleaned up).
+  - `$env:PLAYWRIGHT_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"; pnpm test:e2e --reporter=list`: 8/8 Playwright Chromium tests passed (`5.1m`) against `http://localhost:3000`.
+  - Live `http://localhost:3000` checks: `/admin.md` not found, `/admin` -> `307 /signin?returnTo=%2Fadmin`, `/api/admin/moderation` -> `SIGN_IN_REQUIRED` / cross-origin `ORIGIN_REJECTED`, `/api/account/submissions` -> `SIGN_IN_REQUIRED`, `/api/reports` -> `SIGN_IN_REQUIRED`.
+- Remaining work / status:
+  - **B06** is **Implemented, verification pending**: apply `202612060006_moderation_and_submissions.sql` in hosted `SubmitFarm-dev`, insert one test staff row into `app_private.staff_members`, and run live signed-in browser acceptance for draft submission, duplicate URL conflict + report, `/admin` moderation actions, and non-admin `403` denial.
+  - **B05** (`Implemented, verification pending`) and **B04** (`In progress`) live browser checks remain open.
+- Exact next step:
+  - Apply `202612060006_moderation_and_submissions.sql` on `SubmitFarm-dev`, assign a test admin in `app_private.staff_members`, and run live browser acceptance for B04–B06 before starting **B07** (trusted test-drive start/challenge lifecycle).
+
+## 6 December — B07 trusted test-drive start & signed challenge lifecycle
+
+- Kept **B04** (`In progress`) and **B05**/**B06** (`Implemented, verification pending` after owner confirmed `006` + `/admin` working in dev); **B03** deletion-webhook delivery remains deferred. Migration `007` has NOT been applied remotely to `SubmitFarm-dev`.
+- Implemented **B07**:
+  - `supabase/migrations/202612060007_test_drive_challenges.sql` & `supabase/tests/b07_test_drives.sql`: added `public.test_challenges`, partial unique index `test_challenges_one_active_per_tester_idx` (enforcing one active session per tester), server 15-second/expiry/consumption constraints, column-level grants excluding `nonce_hash`, `challenge_signature`, and `clerk_session_id` from browser PostgREST reads, and transactional service-only RPC `public.issue_test_challenge` (advisory lock per tester, self-test rejection, published non-sample non-future target validation, B08 `test_drives` daily-UTC duplicate check when present, 5s clock-skew protection, and atomic invalidation of prior active sessions). Verified locally in embedded PostgreSQL PGlite via `tests/database/core-permissions.test.ts`.
+  - `lib/test-drive/challenge.ts` & `lib/auth/account.ts`: exposed `sessionId` on `VerifiedSession`, added fail-closed server HMAC challenge generation/binding verification (`TEST_DRIVE_SIGNING_SECRET` / domain-separated server key fallback) and cookie parsing helpers (`sf_td_challenge`).
+  - `app/api/test-drive/start/route.ts`, `middleware.ts`, & `types/auth-database.ts`: implemented canonical `POST /api/test-drive/start` returning `{ sessionId, targetUrl, minimumSeconds: 15, expiresAt, startedAt, minimumReadyAt, challengeToken }` with `HttpOnly` cookie and `private, no-store` / `noindex` guards; added `GET /api/test-drive/start` returning active countdown state and eligible published non-own targets.
+  - `app/test-drive/page.tsx`, `components/test-drive/live-session.tsx`, `components/account-drafts.tsx`, `lib/markdown.ts`, & `app/theme.css`: added `/test-drive` live session launcher + countdown workspace, dashboard link (`Test other products`), and static public `/test-drive.md` Markdown documentation without exposing private sessions.
+  - Added `tests/test-drive.test.ts` (3 cryptographic binding + route-contract tests), updated `tests/e2e/public-site.spec.ts` (9th E2E test verifying `/test-drive` auth redirect, `/api/test-drive/start` `401` denial, `/test-drive.md` `200`, and `/submit` hydration stability).
+- Verification run:
+  - `pnpm typecheck` (`tsc --noEmit`): passed after final edits.
+  - `pnpm lint` (`eslint .`): passed after final edits.
+  - `pnpm test:run` (`vitest run`): 11 files, 66/66 tests passed after final edits (including PGlite `b07_test_drives.sql` assertions and `tests/test-drive.test.ts` 3/3).
+  - `pnpm test:e2e --reporter=list` (using Chrome on `http://localhost:3000`): 9/9 Playwright tests passed (`4.7m`) after final edits.
+  - `SUBMITFARM_BUILD_DIR=".next-b07-verify" pnpm build`: passed (158 routes built cleanly before the final `tests/e2e/public-site.spec.ts` wait-strategy edit; temp dir cleaned and `tsconfig.json` restored).
+  - Live `http://localhost:3000` checks after final edits: `GET /api/test-drive/start` -> `SIGN_IN_REQUIRED`, cross-origin `POST /api/test-drive/start` -> `ORIGIN_REJECTED`, `GET /test-drive` -> `307 /signin?returnTo=%2Ftest-drive`.
+- Remaining work / status:
+  - **B07** is **Implemented, verification pending**: apply `202612060007_test_drive_challenges.sql` in hosted `SubmitFarm-dev` and verify starting a live challenge + rejecting own/unpublished targets before implementing **B08** (`POST /api/test-drive/complete` & launch credits).
+- Exact next step:
+  - Apply ONLY `supabase/migrations/202612060007_test_drive_challenges.sql` in `SubmitFarm-dev`, verify live `/test-drive` behavior if ready, and start **B08** (feedback completion, launch credits, and abuse handling).

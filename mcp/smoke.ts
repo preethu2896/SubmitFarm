@@ -1,0 +1,5 @@
+import { strict as assert } from 'node:assert';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport, getDefaultEnvironment } from '@modelcontextprotocol/client/stdio';
+async function main(){const client=new Client({name:'submitfarm-smoke',version:'1.0.0'});try{await client.connect(new StdioClientTransport({command:process.execPath,args:['dist/mcp/server.js'],env:getDefaultEnvironment()}));const {tools}=await client.listTools();assert.equal(tools.length,4);const result=await client.callTool({name:'submitfarm_list_directories',arguments:{method:'api'}});assert.ok(!result.isError);const data=result.structuredContent as {directories:{id:string}[]};assert.equal(data.directories[0].id,'curlship');const invalid=await client.callTool({name:'submitfarm_submit_approved',arguments:{intentId:'not-a-uuid',reviewDigest:'invalid',ownerApproved:false}});assert.equal(invalid.isError,true);console.error('MCP stdio smoke passed: tools listed, API destination found, invalid submission rejected. No external writes.');}finally{await client.close();}}
+main().catch(e=>{console.error(e);process.exitCode=1;});

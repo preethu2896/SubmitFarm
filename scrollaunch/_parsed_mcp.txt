@@ -1,0 +1,284 @@
+﻿MCP server - tools for AI agents | ScrollLaunch
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+MCP server
+Public, read-only tools for AI agents - search live products, weekly + directories DR leaderboards, product detail by slug. No API key.
+Ask AI
+ChatGPT
+·
+Claude
+·
+Perplexity
+·
+Grok
+Open endpoint
+Connect agents to the live catalog
+Point any MCP client at our HTTP transport. The same four tools are registered in-browser via WebMCP when the site loads.
+POST /api/mcp
+Read llms.txt
+AI snapshot
+www.scrolllaunch.com /api/mcp
+Public tools
+4
+API key
+None
+Access
+Read-only
+Transport
+HTTP
+Connect
+Endpoints
+Point your MCP client at the HTTP transport. The server card is the machine-readable discovery document.
+MCP transport
+POST JSON-RPC 2.0 · GET returns a short discovery stub
+/api/mcp
+MCP discovery
+Streamable HTTP endpoint + SEP-1960 manifest
+/.well-known/mcp.json
+Server card
+SEP-1649 card - Streamable HTTP, tools, capabilities
+/.well-known/mcp/server-card.json
+AI discovery snapshot
+Bounded JSON: this week's board + recently live
+/api/ai
+Tools
+Four public tools
+Same catalog as the server card and the in-browser WebMCP registration.
+01
+search_products
+Keyword search across the live product directory.
+Args:
+query (required), limit 1-25 (default 10)
+02
+get_weekly_leaderboard
+Ranked launches for an ISO week (defaults to the current week).
+Args:
+week? (YYYY-Www), limit 1-50 (default 20)
+03
+get_product
+Full public metadata for one product by slug.
+Args:
+slug (required)
+04
+get_directories_dr_leaderboard
+Highest-DR indexable startup directories (Ahrefs Domain Rating).
+Args:
+limit 1-100 (default 25)
+05
+get_launch_stats
+Live launch counts for a year, quarter, or month, plus one optional facet and the canonical URL.
+Args:
+year?, month? or quarter?, and one of category, country, pricing, platform, audience, tech
+Examples
+JSON-RPC over HTTP
+Stateless - no sessions, no SSE. Send one JSON-RPC object per POST.
+initialize
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "initialize",
+"params": {
+"protocolVersion": "2024-11-05",
+"capabilities": {},
+"clientInfo": { "name": "example-agent", "version": "1.0.0" }
+}
+}
+tools/call - search_products
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "search_products",
+"arguments": { "query": "ai saas", "limit": 5 }
+}
+}
+Also supported:
+ping ,
+tools/list . Rate-limited; public catalog data only.
+Related
+Other agent surfaces
+MCP is one door. Prefer the lightest surface that answers your question.
+llms.txt
+Curated site map for assistants
+llms-full.txt
+Full-content mirror of live products + blog
+ai.txt
+Permissions, restrictions, attribution
+Markdown catalog
+Every public page also has a .md twin
+Agent skills index
+Discoverable skill manifests
+API catalog
+RFC 9727 linkset of public JSON endpoints
+OpenAPI
+OpenAPI 3.1 contract for GET /v1
+CLI and public API
+npx scrolllaunch plus REST docs
+FAQ
+Common questions
+Do I need an API key?
+No. The MCP endpoint and
+/api/ai
+snapshot are public and read-only. Mutations (submit a product, upvote) still require a signed-in user - see
+auth.md .
+How is this different from scraping the site?
+Don't scrape. Use
+/api/ai
+for a bounded cached snapshot,
+/api/mcp
+for tool calls, or any page's
+.md
+twin /
+Accept: text/markdown . Those surfaces are rate-limited and designed for agents.
+Where should I start as an agent?
+Read
+llms.txt
+first, then hit
+/api/ai
+for this week's leaderboard, then use MCP tools for search and product detail.
+Start with the lightest surface
+Agents: read llms.txt, grab /api/ai for a bounded snapshot, then call MCP tools for search and detail. Prefer HTTP for server-side agents; WebMCP mirrors the same tools in-browser.
+Read llms.txt
+Open MCP endpoint
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy

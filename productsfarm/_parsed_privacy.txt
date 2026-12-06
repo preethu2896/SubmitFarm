@@ -1,0 +1,217 @@
+﻿Skip to content
+Black Friday :
+we submit your product to directories from $ 79 , until
+Monday, November 30 .
+See the plans
+Products Farm
+This week
+All products
+Portfolios
+Upcoming
+More
+100
+directories
+· from $79
+Launch
+Sign in
+Loading
+Launch in the founding month. Keep a Founding badge for good.
+Submit your product
+Products Farm
+Launch your product, get upvoted, get found .
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Categories
+Tags
+Tech stack
+Founders
+Portfolios
+Countries
+Launch directories
+New launch
+Dashboard
+Submit to directories
+Free tools
+DR checker
+Bulk DR checker
+DR4 checker
+On-page audit
+GEO checker
+Keyword ideas
+SEO compare
+AI agent prompts
+Open Graph checker
+Dofollow checker
+llms.txt generator
+SERP preview
+All free tools
+Alternatives
+Product Hunt alternatives
+BetaList alternatives
+Uneed alternatives
+DevHunt alternatives
+Indie Hackers alternatives
+AlternativeTo alternatives
+ListingBott alternatives
+Submit Juice alternatives
+Ahrefs alternatives
+Semrush alternatives
+Moz Pro alternatives
+SE Ranking alternatives
+Ubersuggest alternatives
+Screaming Frog alternatives
+Canva alternatives
+Notion alternatives
+All alternatives
+Resources
+Blog
+Ranking rules
+Questions
+Research
+Directory submission guide
+Privacy
+Terms
+llms.txt
+ai.txt
+Sitemap
+Categories
+AI
+Developer tools
+Productivity
+Design
+Marketing
+Sales and CRM
+Analytics
+Finance
+E-commerce
+Education
+Health and fitness
+Communication
+Writing and content
+Video and audio
+Security and privacy
+No-code
+Social and community
+Hiring and HR
+Customer support
+Consumer apps
+©
+2026
+ProductsFarm
+Support:
+kanisshka12@gmail.com
+Founded by
+Rohan
+@ rohangotwal
+Kanisshka
+@ kanisshka12
+Privacy policy
+What ProductsFarm collects, why, who else handles it and how to get it deleted. We keep only what the site needs to run.
+Last updated
+October 30, 2026
+On this page
+01 Who we are
+02 What we collect
+03 How we use it
+04 What's public
+05 Who else handles it
+06 Cookies and browser storage
+07 How long we keep it
+08 Your choices and rights
+09 Age
+10 Changes
+01
+Who we are
+ProductsFarm
+( productsfarm.com ) is run by
+Rohan Gotwal
+in
+India , who is responsible for your personal data on this site. In this policy, "we" means
+Rohan Gotwal . For any privacy question or request, email
+kanisshka12@gmail.com .
+02
+What we collect
+When you sign in
+With Google: your name, email address, profile picture and Google account ID. We never see your Google password.
+With an email link: your email address.
+What you add
+Your profile: username, name, bio, website, social links, country and the other details you choose to fill in.
+Product listings: the details, images and links you submit, and the launch week you book.
+Your votes and comments.
+When you use the site
+Views of product pages and clicks through to product websites. We store the product, whether it was a view or a click, the domain of the site that sent you and whether you came from an AI assistant such as ChatGPT. To count each visit once, we also store a one-way hash of your IP address, browser details, the product and a 30-minute time slot. We don't store your IP address or browser details with these counts.
+Records of requests per IP address or account, kept for up to two days to stop spam and abuse.
+Standard request logs, including IP addresses, which our hosting provider keeps for a short time for security and debugging.
+When you pay
+Dodo Payments handles Premium payments and collects your card and billing details. We receive the payment ID, amount, currency, status and which listing it was for. We never see your card number.
+03
+How we use it
+To run your account and show your profile, listings, votes and comments.
+To count votes and rank launches under the published
+ranking rules .
+To show makers how many views and clicks their products get.
+To draft launch pages. When you paste a website, we read that site's public pages and send their text to Anthropic's Claude to write a draft. We send the site's content, not your personal data.
+To take Premium payments and give refunds.
+To stop spam, fake accounts and vote manipulation, and to keep the site secure.
+To email you: sign-in links, news about your own listings (review, launch week, stats and results), comments on them, and a weekly digest of new launches and winners. Turn off anything but sign-in and review emails in account settings or with the link in each email. We don't send ads or sell your address.
+We don't sell your personal data, show ads or use advertising trackers.
+04
+What's public
+Your profile page: username, name, picture, bio and the links and details you add.
+Products you made, once approved, with you listed as a maker.
+Your comments, with your name and picture.
+Vote totals for each launch. We don't show who voted for what.
+Public pages can be indexed by search engines and read by AI assistants. That is part of what
+ProductsFarm
+is for.
+05
+Who else handles it
+These services handle data for us, each only for its own job:
+Supabase: our database and sign-in. Data is stored in the EU (Ireland).
+Vercel: hosts the site.
+AnalyzeUser: our site analytics. It records which pages are visited, where visitors came from and their browser and device type, so we can see how the site is used.
+Anthropic: drafts launch pages from the website you paste.
+Dodo Payments: processes Premium payments as the merchant of record.
+Google sign-in: only if you sign in with Google.
+Google's favicon service: your browser loads product icons from Google, including the icon of a website you type into a launch box, so Google sees your IP address and which icons load.
+Some of them process data outside India and the EU, including in the United States. We also share information when the law requires it, or to protect people from fraud or harm.
+06
+Cookies and browser storage
+We use cookies only to keep you signed in. There are no advertising cookies.
+Our analytics (AnalyzeUser) sets no cookies. It keeps a random visitor and session ID in your browser's local storage to count visits, and doesn't follow you to other sites.
+While you prepare a launch, your unsent draft is saved in your browser's local storage so you don't lose it. It stays on your device and is cleared when you launch, or after a week.
+07
+How long we keep it
+Your account, profile, listings, votes and comments: until you delete them or your account.
+Deleted comments disappear from the site right away. We keep their text until your account is deleted, so we can handle abuse reports.
+Payment records: as long as tax and accounting law requires, even after your account is deleted.
+Records of requests per IP address or account: two days.
+View and click counts: kept as statistics for each product. They don't identify you.
+08
+Your choices and rights
+Edit your profile at any time in
+settings , and delete your own comments.
+To get a copy of your data, correct it or delete your account, email
+kanisshka12@gmail.com
+from the address you sign in with. Deleting your account removes your profile, listings, votes and comments. We reply within 30 days.
+Depending on where you live, including under India's Digital Personal Data Protection Act and the EU and UK GDPR, you can also object to or limit how we use your data, withdraw consent, and complain to your data protection authority.
+Grievance officer:
+Rohan Gotwal ,
+kanisshka12@gmail.com .
+09
+Age
+You must be at least 18 to create an account. If you think someone younger has signed up, email
+kanisshka12@gmail.com
+and we'll delete the account.
+10
+Changes
+We post any changes on this page and update the date at the top. Payments and refunds are covered in the
+terms of service . Questions about this policy:
+kanisshka12@gmail.com .
+Privacy policy · ProductsFarm

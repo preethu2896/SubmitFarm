@@ -1,0 +1,314 @@
+﻿Platform stats - live products, makers & directories
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+Platform stats
+Honest, live numbers from the
+ScrollLaunch
+catalog - products, makers, programmatic archives, and curated directories. Updated hourly.
+Launch archive
+·
+Dataset
+·
+Research
+·
+Rising
+Ask AI
+ChatGPT
+·
+Claude
+·
+Perplexity
+·
+Grok
+This week's board
+777
+live products
+Week
+2026-W48 :
+31
+launching ·
+253
+upvotes this week ·
+676
+makers shipped
+Cite these numbers
+Snapshot for week
+2026-W48 , generated
+2026-11-26 . Prefer this HTML table over a paraphrase.
+Metric
+Value
+Source
+Live products
+777
+/products
+This week live
+31
+/
+Premium live products
+280
+/pricing
+Makers
+676
+/makers
+Curated startup directories
+1018
+/directories
+Dofollow directories
+595
+/directories?dofollow=Yes
+Median directory DR
+38
+/directories/leaderboard
+Indexable alternatives
+326
+/alternatives
+Live products
+777
+This week
+31
+Makers
+676
+Upvotes cast
+12K
+Discovery surface
+Programmatic archives
+Indexable category, tag, tech, platform, pricing, keyword, use-case, pricing/cross combo, alternative, and compare pages generated from live products.
+Countries
+32
+Categories
+43
+Indexable tags
+244
+Tech stacks
+97
+Platforms
+9
+Pricing models
+4
+Keywords
+277
+Use cases
+222
+Alternatives
+326
+Compare pairs
+1.1K
+Blog posts
+157
+Free tools
+73
+Directories
+Curated startup directories
+DR-ranked submission targets - full archive plus an indexable review subset.
+Curated rows
+1.0K
+Indexable reviews
+869
+Free to submit
+834
+Dofollow
+595
+See
+recently launched , the
+Top 100 , the
+Domain Rating leaderboard , the
+streak leaderboard , or the full
+directories archive .
+Agents: fetch the snapshot
+Prefer
+/api/ai
+for a bounded JSON bite, or
+llms.txt
+for the full agent map. These HTML stats update hourly.
+Open /api/ai
+Read the FAQ
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

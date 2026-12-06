@@ -1,0 +1,254 @@
+﻿Skip to content
+Black Friday :
+we submit your product to directories from $ 79 , until
+Monday, November 30 .
+See the plans
+Products Farm
+This week
+All products
+Portfolios
+Upcoming
+More
+100
+directories
+· from $79
+Launch
+Sign in
+Loading
+Launch in the founding month. Keep a Founding badge for good.
+Submit your product
+Products Farm
+Launch your product, get upvoted, get found .
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Categories
+Tags
+Tech stack
+Founders
+Portfolios
+Countries
+Launch directories
+New launch
+Dashboard
+Submit to directories
+Free tools
+DR checker
+Bulk DR checker
+DR4 checker
+On-page audit
+GEO checker
+Keyword ideas
+SEO compare
+AI agent prompts
+Open Graph checker
+Dofollow checker
+llms.txt generator
+SERP preview
+All free tools
+Alternatives
+Product Hunt alternatives
+BetaList alternatives
+Uneed alternatives
+DevHunt alternatives
+Indie Hackers alternatives
+AlternativeTo alternatives
+ListingBott alternatives
+Submit Juice alternatives
+Ahrefs alternatives
+Semrush alternatives
+Moz Pro alternatives
+SE Ranking alternatives
+Ubersuggest alternatives
+Screaming Frog alternatives
+Canva alternatives
+Notion alternatives
+All alternatives
+Resources
+Blog
+Ranking rules
+Questions
+Research
+Directory submission guide
+Privacy
+Terms
+llms.txt
+ai.txt
+Sitemap
+Categories
+AI
+Developer tools
+Productivity
+Design
+Marketing
+Sales and CRM
+Analytics
+Finance
+E-commerce
+Education
+Health and fitness
+Communication
+Writing and content
+Video and audio
+Security and privacy
+No-code
+Social and community
+Hiring and HR
+Customer support
+Consumer apps
+©
+2026
+ProductsFarm
+Support:
+kanisshka12@gmail.com
+Founded by
+Rohan
+@ rohangotwal
+Kanisshka
+@ kanisshka12
+Directory submission guide (2026) · ProductsFarm
+Directory submission in 2026: where to list your product, and how
+Directory submission means listing your product on launch platforms and product directories, each a page that links to your site. This guide covers what to prepare, where to start and what to avoid, with numbers from the 134 directories we track.
+Last updated
+October 2026
+On this page
+01 What directory submission is
+02 Is it still worth it in 2026?
+03 Get your listing ready first
+04 Where to start
+05 How to submit, step by step
+06 Dofollow, nofollow and badges
+07 Mistakes to avoid
+08 How long it takes
+09 Questions
+01
+What directory submission is
+Directory submission is listing your product on sites that catalog products: launch platforms like Product Hunt, startup and SaaS directories, and AI tool lists. Each listing is a page about your product, usually with a link to your site.
+ProductsFarm tracks 134 of them, ranked by Ahrefs Domain Rating. 91% are free to list on, 37% give every listing a dofollow link, and their median DR is 66.
+02
+Is it still worth it in 2026?
+For a new product, yes. A listing gives you a link from an established site, a few early visitors, and one more place where search engines and AI assistants can find your product. It won't replace word of mouth, and most listings send a handful of visitors, not a flood.
+The link is the lasting part. A dofollow link from a site with a high Domain Rating counts toward your own; a nofollow link still brings visitors and helps search engines find your pages. Of the 134 directories we track, 56 have a DR of 70 or more.
+03
+Get your listing ready first
+Write it once and reuse it everywhere, so every listing says the same thing:
+Your product's name, spelled the same way on every site.
+A tagline under 60 characters that says what it does.
+A short description of about 160 characters, and a longer one of two or three paragraphs.
+A square logo of at least 256 by 256 pixels, and two or three screenshots.
+Its categories, its pricing and the platforms it runs on.
+An email address at your own domain: some directories ask for one to confirm the site is yours.
+A sheet to note each directory, the date you submitted, its status and the listing's link.
+04
+Where to start
+Start with the directories that are free and give every listing a dofollow link, highest Domain Rating first. 43 of the 134 on our list are both. These are the top 10:
+1
+SourceForge
+SaaS directory
+DR
+93
+2
+Startup Fame
+Startup directory
+DR
+85
+3
+Fazier
+Launch platform
+DR
+84
+4
+Twelve Tools
+Launch platform
+DR
+83
+5
+Turbo0
+SaaS directory
+DR
+81
+6
+SaaSHub
+SaaS directory
+DR
+80
+7
+ToolPilot
+AI directory
+DR
+79
+8
+PeerPush
+Launch platform
+DR
+78
+9
+StackShare
+SaaS directory
+DR
+78
+10
+Smol Launch
+Launch platform
+DR
+76
+Then work through our lists, starting with the one made for your kind of product:
+Dofollow 50 directories
+Free 122 directories
+AI tools 21 directories
+SaaS 36 directories
+Launch platforms 50 directories
+DR 70+ 56 directories
+See all
+134
+directories, ranked by DR
+05
+How to submit, step by step
+1
+Open the directory's submit page. Many ask you to sign up first.
+2
+Paste in your listing, trimmed to the form's limits. Keep the name and tagline the same as everywhere else.
+3
+Pick the closest category, add your logo and screenshots, and submit.
+4
+Confirm the email most directories send, or the listing may never reach review.
+5
+Note the date in your sheet, and check back in a week or two for the live listing and its link.
+6
+If a directory offers a dofollow link for its badge on your site, decide whether it's worth it, then add the badge.
+06
+Dofollow, nofollow and badges
+37% of the directories we track give every listing a dofollow link. Another 16% follow the link only when you qualify: with their badge on your site, a top 3 finish or enough votes. The rest use nofollow, or we haven't confirmed their link yet.
+A badge is a small image that links back to the directory. It takes a minute to add, in your footer or on a press page.
+07
+Mistakes to avoid
+Paying for a listing without checking the site's Domain Rating first. It changes over time.
+A different name or tagline on every site, so your listings don't match.
+Skipping the confirmation email, so the listing never goes live.
+Submitting to dozens in a day and losing track of them. Keep the sheet.
+Expecting traffic from every listing. Most send a few visitors; the link is what lasts.
+08
+How long it takes
+About 30 minutes a directory once your listing is ready, counting the sign-up, the confirmation email and the form: about 15 hours for 30 directories and 50 for 100. Directories then review on their own schedule, from a day to a few weeks.
+Or have us do it
+We submit your product by hand to
+30, 60 or 100
+directories, highest Domain Rating first, and track every listing in your dashboard. From $ 79 , one time.
+Submit for me
+09
+Questions
+What is directory submission?
+Listing your product on sites that catalog products, such as launch platforms and startup, SaaS and AI tool directories. Each listing is a page about your product that usually links to your site.
+How many directories should I submit to?
+Start with the 20 to 30 free, dofollow directories with the highest Domain Rating, then add the ones made for your kind of product. Past that, pick by fit, not by count.
+Is directory submission free?
+Mostly. 91% of the 134 directories we track let you list for free; some of those sell paid upgrades, such as a featured spot or a faster review.
+Do directory backlinks help SEO?
+Dofollow links from sites with a high Domain Rating count toward your own. Nofollow links still bring visitors and help search engines find your pages. 37% of the directories we track give every listing a dofollow link.
+How long until my listings go live?
+Most directories review new listings first, which takes from a day to a few weeks. Some publish at once.

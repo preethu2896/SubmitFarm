@@ -1,0 +1,501 @@
+﻿Free Ahrefs DR Checker & SEO Tools | ScrollLaunch
+Skip to main content
+25 % off everything
+Black Friday:
+25 % off everything
+ends 1 Dec
+See the offer
+Scrolllaunch Logo
+ScrollLaunch
+New Launch
+New Launch
+Search…
+Ctrl
+K
+Explore
+Home
+Products
+MakeItLast
+Pricing
+Your workspace
+Dashboard
+Products
+Analytics
+Streaks
+Profile
+Settings
+Visit
+Best startup directories
+1,018 + places to list your SaaS or AI product - ranked by
+DR
+with free submission options.
+Browse
+1,018 + startup directories
+DR leaderboard (Top 100)
+Home
+/
+Tools
+Free SEO & Website Tools for Startups
+73
+free founder utilities - GEO / AI citation checker, Ahrefs DR checker, website SEO checker, PageSpeed Insights, keyword generator, WHOIS / domain age, meta tags, SERP preview, sitemap suite, Markdown converters, name generator, title testers, robots.txt, UTM builder, launch checklist, and more. No signup.
+Ask AI
+ChatGPT
+·
+Claude
+·
+Perplexity
+·
+Grok
+Launch free
+SEO tools built for launch week - not enterprise dashboards.
+Validate the idea, compare websites, check Domain Rating, ship clean titles and OG tags, then list on ScrollLaunch for a lasting
+dofollow product page
+and browse
+high-DR directories .
+Validate startup idea
+SEO compare
+Ahrefs DR checker
+Free tools
+73
+No signup
+Categories
+5
+Authority → launch
+Live Ahrefs DR
+Yes
+Public API
+Dofollow launch
+1
+Per live product
+Start here
+Most-used free SEO tools
+High-intent utilities founders open the week before launch.
+GEO / AI Citation Checker
+llms.txt, ai.txt, robots, JSON-LD readiness
+Ahrefs DR Checker
+Live Domain Rating for any domain
+On-Page SEO Audit
+On-page audit for any URL
+Keyword Generator
+Questions, commercial, and long-tail ideas
+Sitemap suite
+Find, validate, and ship XML sitemaps
+Ten tools that share one fetch pipeline - start with the checker, then count, extract, or generate.
+Sitemap Finder & Checker
+Find and validate sitemaps on any website - robots.txt discovery, validity, and URL totals.
+Sitemap Validator
+Validate XML sitemaps for fetch errors, soft limits, and bad loc/lastmod/changefreq/priority values.
+Sitemap Link Counter
+Free sitemap link counter - count URLs in XML sitemaps and sitemap indexes, including gzipped files.
+Sitemap URL Extractor
+Extract all <loc> URLs from a sitemap or sitemap index - copy or download CSV.
+XML Sitemap Generator
+Generate a urlset XML sitemap from a pasted URL list - optional changefreq, priority, and lastmod.
+Sitemap Index Generator
+Build a sitemapindex XML file from a list of child sitemap URLs.
+Sitemap Split / Merge
+Split large URL lists into chunked sitemaps or merge multiple lists - emits an index when needed.
+Sitemap Compare
+Compare two XML sitemaps to see added, removed, and unchanged URLs.
+Sitemap Analytics
+Analyse sitemap URL patterns - path depth, extensions, and top prefixes.
+Sitemap Frequency Analyzer
+Analyse changefreq and priority distributions in your XML sitemap with practical tips.
+After your sitemap is live, add a Sitemap: line with the
+robots.txt generator .
+Workflow
+How to use these SEO tools before launch
+A practical sequence from branding to backlink targets - then ship.
+1
+Validate the idea
+Score problem, demand, and go-to-market before you name or build.
+Validate idea
+Name generator
+Tagline
+Favicon
+2
+On-page SEO
+Ship title, meta, OG image, robots.txt, then verify your sitemap.
+Keyword ideas
+Meta tags
+SERP preview
+SEO checker
+GEO checker
+PageSpeed
+Sitemap checker
+3
+Authority check
+Compare DR and on-page SEO vs competitors or directories.
+DR checker
+Bulk DR
+WHOIS / age
+SEO compare
+4
+Launch week
+Checklist, UTMs, QR codes, ISO week - then list on ScrollLaunch.
+Checklist
+Press kit
+Show HN title
+UTM builder
+SPF / DMARC
+QR code
+ISO week
+Category
+Authority & backlinks
+Ahrefs DR checker (single or bulk), WHOIS / domain age, dofollow audits, and backlink value before outreach.
+Ahrefs DR Checker
+Free Ahrefs DR checker - live DR3 and DR4 Domain Rating for any website, no signup.
+SEO Compare
+Free website comparison tool - compare on-page SEO, Ahrefs DR, titles, meta, H1, OG tags, and more side by side.
+Dofollow / Nofollow Checker
+Free dofollow/nofollow checker - audit outbound links and rel attributes on any page.
+Backlink Value Calculator
+Estimate relative backlink value from Domain Rating, dofollow vs nofollow, and traffic.
+Bulk Domain Rating Checker
+Free bulk Ahrefs DR checker - paste up to 25 domains, sort by Domain Rating, export CSV.
+WHOIS Lookup & Domain Age
+Free WHOIS and domain age checker - registration date, expiry, registrar, and nameservers via RDAP.
+Category
+Name & branding
+Generate startup names, taglines, favicons, and clean URL slugs before you print the brand.
+URL Slug Generator
+Turn a title into a clean, SEO-friendly URL slug - lowercase, hyphenated, no junk characters.
+Startup Name Generator
+Generate brandable SaaS and startup name ideas from keywords - plus domain-style hints.
+Tagline Generator
+Turn a product name and one-liner into punchy website taglines for hero sections and launches.
+Favicon Generator
+Free favicon generator - PNG from initials in 16, 32, 180, and 512 sizes.
+Category
+On-page & technical SEO
+Titles, meta, OG, FAQ schema, GEO / AI citation checker, robots.txt, redirects, headers, SSL, DNS, llms.txt, and copy diagnostics. Sitemap tools live in the suite above.
+Looking for sitemaps? Jump to the
+sitemap suite .
+Meta Description Tester
+Write a meta description, see character/pixel estimates, and preview a Google-style SERP snippet.
+Open Graph Preview
+Preview Facebook and X-style link cards and generate og: title, description, and image tags.
+Word Counter
+Count words, characters, sentences, and estimated reading time for blogs, taglines, and launch copy.
+Title Tag Generator
+Build SEO title tags under ~60 characters from a keyword, brand, and page type.
+Robots.txt Generator
+Build a clean robots.txt with sitemap URL, disallow paths, and optional AI-scraper blocks.
+Redirect Checker
+Free redirect checker - trace 301/302/307/308 chains, meta refresh, and the final landing URL.
+HTTP Header Checker
+Free HTTP header checker - inspect status, security headers, caching, and X-Robots-Tag.
+Canonical URL Checker
+Free canonical URL checker - verify <link rel="canonical"> matches the final URL.
+Broken Link Checker
+Free broken link checker - scan a page’s outbound links for 4xx/5xx failures.
+robots.txt Tester
+Free robots.txt tester - fetch live rules, list sitemaps, and test if a path is allowed.
+DNS Lookup
+Free DNS lookup - A, AAAA, CNAME, MX, NS, TXT, and SOA records for any domain.
+SSL Checker
+Free SSL checker - certificate validity, expiry, issuer, and SAN names.
+llms.txt Generator
+Generate llms.txt and a draft ai.txt so answer engines can understand your site.
+FAQ Schema Generator
+Turn Q&A pairs into valid FAQPage JSON-LD for Google rich results - copy a ready <script> tag.
+Keyword Density Checker
+Paste draft copy to see word count, top phrases, and density % - spot stuffing before you publish.
+Reading Time Calculator
+Estimate minutes-to-read from any draft - same ~200 wpm style used on ScrollLaunch blog cards.
+OG Image Generator
+Design a 1200×630 Open Graph image in the browser - title, brand, accent - then download PNG.
+Keyword Generator
+Free keyword generator - questions, commercial, comparison, and long-tail ideas from a seed.
+Keyword Difficulty Estimator
+Free keyword difficulty estimator - heuristic 0-100 from length and modifiers (not Ahrefs KD).
+SERP Preview
+Free Google snippet preview - title, URL, and meta description with desktop and mobile width estimates.
+On-Page SEO Audit
+Free on-page SEO audit - title, meta, H1, and checklist for any URL.
+Schema Markup Checker
+Free JSON-LD extractor - list schema.org types and raw structured data from any page.
+Heading Analyzer
+Free heading analyzer - outline H1-H6, flag missing or multiple H1s, copy as Markdown.
+Hreflang Checker
+Free hreflang checker - list alternate language URLs and flag missing x-default.
+Readability Checker
+Free readability checker - Flesch Reading Ease and grade level from pasted copy.
+Image Alt Checker
+Free image alt checker - list img tags on a page and flag missing alt attributes.
+Meta Tags Checker
+Free meta tags checker - extract title, description, robots, OG, Twitter, and every meta name/property.
+Website Down Checker
+Free website down checker - see if a URL is up from our server, with HTTP status and response time.
+SPF DKIM DMARC Checker
+Free SPF, DKIM, and DMARC checker - plus MX - so founder email is less likely to land in spam.
+301 Redirect Generator
+Free 301 / 302 redirect generator - Apache, Nginx, Vercel, Next.js, Netlify, and Cloudflare snippets.
+PageSpeed Insights Checker
+Free Google PageSpeed Insights checker - Lighthouse scores, Core Web Vitals, and CrUX field data.
+ai.txt Generator
+Free ai.txt generator - identity, permissions, and restrictions for answer engines. No signup.
+llms.txt Validator
+Free llms.txt checker - fetch /llms.txt and validate headings, summary, and links.
+IndexNow Tester
+Free IndexNow ping tester - verify your key file, then notify search engines of URL changes.
+mcp.json Generator
+Free mcp.json and agent-skills generator - discovery files for a public MCP endpoint.
+GEO / AI Citation Checker
+Free AI citation readiness checker - llms.txt, ai.txt, robots, JSON-LD, markdown twins. No fake ChatGPT rankings.
+Category
+Markdown & content
+Convert HTML, JSON, CSV, XML, paste, and webpages to Markdown - plus email signatures and privacy / terms / cookie drafts.
+HTML to Markdown
+Convert HTML to clean Markdown in your browser - headings, links, lists, and code.
+JSON to Markdown
+Convert JSON into readable Markdown lists and tables.
+CSV to Markdown
+Convert CSV into a GitHub-flavoured Markdown table.
+XML to Markdown
+Convert XML documents into structured Markdown bullets.
+Paste to Markdown
+Clean messy pasted text into readable Markdown-friendly copy.
+Webpage to Markdown
+Fetch any public webpage and convert its HTML to Markdown.
+Email Signature Generator
+Build a simple HTML + plain-text email signature for founder outreach.
+Privacy Policy Generator
+Free privacy policy generator - markdown draft for a SaaS. Not legal advice.
+Terms of Service Generator
+Free terms of service generator - markdown draft for a SaaS. Not legal advice.
+Cookie Policy Generator
+Free cookie policy generator - markdown draft for analytics and essential cookies. Not legal advice.
+Category
+Launch week
+Idea validation, launch checklists, press kits, Show HN titles, UTM links, QR codes, and ISO week planning.
+Validate Startup Idea
+Free scorecard to validate a startup idea - problem, demand, willingness to pay, and go-to-market experiments for this week.
+SaaS Launch Checklist
+Interactive pre-launch, launch-day, and post-launch checklist for indie SaaS founders.
+UTM Link Builder
+Build campaign URLs with utm_source, medium, campaign, content, and term - then copy in one click.
+ISO Week Finder
+Find the current ISO week or convert any date to YYYY-Www - the calendar ScrollLaunch launches use.
+QR Code Generator
+Create a PNG QR code for your product, UTM link, or launch page - download or open full size.
+Press Kit Generator
+Free press kit generator - boilerplate, facts, quote, and a ScrollLaunch badge snippet.
+Show HN Title Scorer
+Free Show HN title scorer - prefix, length, and hype-word checks. Not a ranking predictor.
+Why these tools
+Built for launch SEO, not vanity dashboards
+Most SEO suites bury founders in crawl reports. These free SEO tools answer the questions you hit the week before launch: What is this directory's DR? How does my site compare on-page? Will my meta description truncate? Is my OG image ready? Which ISO week am I launching in?
+Use them together with ScrollLaunch's
+curated directory list
+(ranked by Ahrefs Domain Rating) and a free
+dofollow product page
+so the equity you earn compounds after launch day.
+Found something to fix? Hand it to your coding agent with a
+copy-paste prompt
+for llms.txt, MCP, programmatic SEO, lifecycle email, proof badges, sitemaps, or a launch audit.
+Prefer a single competitor check? Start with
+SEO Compare . Need only Domain Rating? Use the
+Ahrefs DR checker . For the full launch playbook, read
+how to launch a SaaS ,
+best SaaS directories , or
+Product Hunt alternatives .
+Questions
+Free SEO tools FAQ
+What free SEO tools does ScrollLaunch offer?
+73
+utilities across authority, branding, on-page SEO, Markdown converters, and launch week - including a free
+how to validate a startup idea
+scorecard,
+SEO Compare ,
+Ahrefs DR checker ,
+website SEO checker ,
+WHOIS / domain age ,
+PageSpeed Insights , a
+sitemap suite , Markdown converters, robots.txt, UTM builder, and a SaaS launch checklist.
+What is in the sitemap suite?
+Finder/checker, validator, link counter, URL extractor, generator, index generator, split/merge, compare, analytics, and frequency analyzer - start with the
+sitemap checker , then wire the URL into
+robots.txt .
+Are these SEO tools really free?
+Yes. Every tool on /tools is free with no account required. Domain Rating, Bulk DR, SEO Checker, PageSpeed, SEO Compare, and Validate Startup Idea are rate-limited to protect upstream APIs and fair use.
+What is the best tool to compare two websites?
+Use
+SEO Compare
+for a full website comparison (on-page SEO score, Ahrefs DR, titles, meta, H1, Open Graph, robots.txt sitemap, and more). Use
+Ahrefs DR checker
+for a single-domain lookup.
+Where does Domain Rating data come from?
+Live Domain Rating comes from Ahrefs' free public Domain Rating API. Results are attributed as
+Domain Rating by Ahrefs .
+Who are these website tools for?
+Indie makers and SaaS founders preparing a launch - naming the product, shipping on-page SEO, checking DR before
+directory submissions , and planning ISO launch weeks on ScrollLaunch.
+Do I need to sign up to use them?
+No. Tools run in the browser (or via public APIs for Domain Rating, SEO Checker, WHOIS, and SEO Compare). Create an account only when you are ready to
+launch a product .
+How should I use these tools before launch?
+Follow the workflow on this page: validate the idea → on-page SEO → authority compare → launch checklist / UTMs / ISO week - then list on ScrollLaunch for a lasting dofollow product page.
+Tools done. Launch next.
+Launch free on ScrollLaunch and get a canonical dofollow backlink from your product page - the same equity founders chase on high-DR directories.
+Start free launch
+See pricing
+ScrollLaunch
+ScrollLaunch
+- go home
+The Product Hunt alternative. Get found on Google and AI.
+Built with
+SuperFast
+Categories
+Productivity
+AI
+Marketing
+SaaS
+DevTool
+Analytics Tool
+All categories
+Alternatives
+Product Hunt
+Canva
+BetaList
+Notion
+Ahrefs
+Hootsuite
+All alternatives
+Launch
+This week's feed
+All products
+Upcoming launches
+Recently launched
+Top 100
+Week archives
+Compare
+Tags
+Tech stack
+Makers
+Countries
+Streaks
+New Launch
+Dashboard
+Free tools
+DR Checker
+Bulk DR
+On-Page Audit
+GEO Checker
+Keyword Ideas
+SEO Compare
+All free tools
+AI agent prompts
+Resources
+Why launch here
+Product Hunt alternatives
+Best SaaS directories
+Newsletter
+Feeds
+Embed widget
+Blog
+FAQ
+MCP
+CLI & API
+Company
+Pricing
+Advertise
+Affiliates
+Stats
+Research
+Directories
+DR leaderboard
+About
+Contact
+Support
+Ask AI about
+ScrollLaunch
+ChatGPT
+Claude
+Perplexity
+Grok
+For agents
+llms.txt
+·
+llms-full.txt
+·
+ai.txt
+·
+AI snapshot
+·
+MCP docs
+·
+MCP server card
+·
+MCP discovery
+·
+Markdown catalog
+·
+API catalog
+·
+OpenAPI
+·
+Public REST
+·
+CLI
+·
+auth.md
+From the maker
+Kalash Vasaniya
+·
+SuperFast
+·
+MakeItLast
+·
+SEO it is
+·
+IndieHackers
+·
+SoloFounders
+·
+Track My Subscriptions
+·
+Wedding Photos
+·
+TypeReads
+Partners
+Nick Launches
+·
+Launch Llama
+©
+2026
+ScrollLaunch . Built by
+Kalash Vasaniya .
+Terms of Service
+·
+Privacy Policy
+·
+Refund Policy
+·
+Cookie Policy
+64K+
+DR
+Visit
+MakeItLast
+Submit once, stay discoverable longer. (dr 48+)
+Promoted
+Your ad here
+From $ 29
+per ISO week
+Last week's best
+Seek
+1
+A smarter Finder for your Mac
+55
+ProHoster
+2
+High-Performance NVMe Hosting, Scalable VPS, Dedicated Servers & No-Logs VPN
+49
+Notify.domains
+3
+Know the moment a domain opportunity appears
+43
+MakeItLast
+Ad
+Submit once, stay discoverable longer. (dr 48+)
+Visit

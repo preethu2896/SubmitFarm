@@ -1,0 +1,23 @@
+﻿# dropyoururl
+
+> dropyoururl is a free product launch site where your launch never expires. Paste your URL and your product lands as a box in one shared drop zone that never resets, so it stays easy to find for as long as it is listed.
+
+Makers drop their product's URL. dropyoururl reads the homepage for the name, logo and description, and the product lands as a box on top of one shared pile. Visitors browse, open boxes, visit the sites and vote (once a day per product, signed in). There is no daily or weekly reset: older boxes stay in the pile, and a re-drop puts a box back on top.
+
+## Key facts
+
+- Free to launch. A small "dropped on dropyoururl" badge on the product's site earns a free box a verified label; without it the box stays, marked not verified. The badge link may carry rel="nofollow".
+- Boosts make a box bigger and unlock every style and drop animation: Day $10, Week $50, Month $149, Year $999 (10 spots). Prices in USD. Boosts never renew by themselves.
+- Re-drop to the top: $10, or free with every 100 votes.
+- Views, clicks, site visits and votes are public for every box.
+- One box per product. Scams, adult content and anything against the Acceptable Use Policy are removed.
+- Contact: support@dropyoururl.app
+
+## Pages
+
+- [How it works](https://dropyoururl.app/how-it-works): the full launch flow and rules
+- [Pricing](https://dropyoururl.app/pricing): free and boosted boxes
+- [Hall of fame](https://dropyoururl.app/halloffame): products ranked by votes and visits
+- [dropyoururlBot](https://dropyoururl.app/bot): the crawler that checks dropped sites
+- [Terms, privacy and policies](https://dropyoururl.app/legal)
+
