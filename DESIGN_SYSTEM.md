@@ -14,7 +14,7 @@ Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5.
 
 ## Implementation
 
-Canonical theme: app/theme.css imported last by app/layout.tsx. Shared structures: app/interface.css and app/auth.css. Older globals/redesign/scout layers must not introduce a competing visual direction. Consolidate cascade conflicts as pages are refined. Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
+Canonical stylesheet: app/theme.css is the only application CSS import in app/layout.tsx. It contains Tailwind directives, shared structures, authentication rules and the Unfair-inspired tokens. The former globals/redesign/scout/interface/auth imports were consolidated during the audit repair; 707 exact overridden declarations were removed. Further unused-selector cleanup requires browser acceptance. Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
 
 ## Workflow reference
 

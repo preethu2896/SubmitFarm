@@ -4,6 +4,7 @@ import { useSignIn, useUser } from '@clerk/nextjs';
 import Link from 'next/link';
 import { useState } from 'react';
 import { completionPath, safeReturnPath } from '@/lib/auth/navigation';
+import { authFailureMessage } from '@/lib/auth/email-flow';
 import { EmailAccess } from './email-access';
 
 export function GoogleAccess({ returnTo, createAccount = false }: { returnTo: string; createAccount?: boolean }): React.JSX.Element {
@@ -22,7 +23,7 @@ export function GoogleAccess({ returnTo, createAccount = false }: { returnTo: st
         redirectUrl: destination,
         redirectCallbackUrl: `/auth/callback?returnTo=${encodeURIComponent(safeReturnPath(returnTo))}`,
       });
-      if (result.error) setError('Google sign-in could not start. Please try again.');
+      if (result.error) setError(authFailureMessage(result.error, 'Google sign-in could not start. Please try again.'));
     } catch { setError('We could not reach Google sign-in. Check your connection and try again.'); }
     finally { setPending(false); }
   }

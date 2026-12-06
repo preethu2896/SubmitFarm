@@ -2,7 +2,7 @@
 
 import { useSignIn, useSignUp, useUser } from '@clerk/nextjs';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { beginEmailFlow, clerkErrorCode } from '@/lib/auth/email-flow';
+import { beginEmailFlow, authFailureMessage } from '@/lib/auth/email-flow';
 import { completionPath, safeReturnPath } from '@/lib/auth/navigation';
 
 export function EmailAccess({ returnTo }: { returnTo: string }): React.JSX.Element {
@@ -39,8 +39,7 @@ export function EmailAccess({ returnTo }: { returnTo: string }): React.JSX.Eleme
       });
       if (attempt !== generation.current) return;
       if (result.error) {
-        const code = clerkErrorCode(result.error);
-        setError(code === 'form_param_value_invalid' || code === 'strategy_for_user_invalid' ? 'Email codes are not available yet. Please continue with Google.' : 'We could not send a code. Check your email address or try again shortly.');
+        setError(authFailureMessage(result.error, 'We could not send a code. Please try again shortly.'));
         return;
       }
       setFlow(result.flow); setSent(true); setRemaining(30);

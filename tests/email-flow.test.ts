@@ -1,5 +1,11 @@
 import { expect, test, vi } from 'vitest';
-import { beginEmailFlow, clerkErrorCode } from '@/lib/auth/email-flow';
+import { authFailureMessage, beginEmailFlow, clerkErrorCode } from '@/lib/auth/email-flow';
+
+test('authentication diagnostics expose provider codes without raw personal data', () => {
+  expect(authFailureMessage({ errors: [{ code: 'captcha_invalid', message: 'private@example.com' }] }, 'Failed')).toContain('Reference: captcha_invalid');
+  expect(authFailureMessage({ code: 'private@example.com' }, 'Failed')).toBe('Failed');
+  expect(authFailureMessage({ message: 'secret request payload' }, 'Failed')).toBe('Failed');
+});
 
 test('existing account sends one sign-in email without creating a sign-up attempt', async () => {
   const createSignUp = vi.fn();

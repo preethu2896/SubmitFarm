@@ -89,7 +89,7 @@ describe('/api/test-drive/start route contracts and guards', () => {
   beforeEach(() => {
     vi.resetModules();
     vi.doMock('server-only', () => ({}));
-    process.env.TEST_DRIVE_SIGNING_SECRET = 'unit-test-b07-route-secret';
+    process.env.TEST_DRIVE_SIGNING_SECRET = 'unit-test-b07-route-signing-secret-material';
   });
 
   it('enforces auth, origin, target eligibility, self-test, daily duplicate, and canonical start output', async () => {

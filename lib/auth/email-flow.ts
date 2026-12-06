@@ -27,3 +27,18 @@ export async function beginEmailFlow(actions: EmailActions): Promise<{ flow: Ema
 export function emailVerificationPath(flow: EmailFlow, returnTo: string): string {
   return `/auth/email-verify?flow=${flow}&returnTo=${encodeURIComponent(returnTo)}`;
 }
+
+/** Provider codes only: never expose raw responses, identifiers or request payloads. */
+export function authFailureMessage(error: unknown, fallback: string): string {
+  const code = clerkErrorCode(error);
+  if (!code || !/^[a-z][a-z0-9_]{1,79}$/.test(code)) return fallback;
+  const messages: Record<string, string> = {
+    too_many_requests: 'Too many attempts. Wait a moment before trying again.',
+    captcha_invalid: 'Browser verification failed. Refresh and try again.',
+    captcha_not_enabled: 'Browser verification is not configured. Please contact support.',
+    form_param_value_invalid: 'This sign-in method is unavailable. Please try the other method.',
+    strategy_for_user_invalid: 'This sign-in method is unavailable for your account.',
+    session_exists: 'You already have a session. Refresh to continue.',
+  };
+  return `${messages[code] ?? fallback} (Reference: ${code})`;
+}

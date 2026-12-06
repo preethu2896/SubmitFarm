@@ -4,6 +4,18 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Audit repair override — 6 December 2026
+
+The owner authorized the audit repairs ("okay lets do it"). This section supersedes older handoff claims below while repair acceptance is in progress.
+
+- **Do not apply migration 007 yet.** Commit `740f481` contains only `wha`, not SQL. The previous B07 readiness/test claims do not establish that committed implementation. A replacement migration is now under local verification; no hosted application has occurred.
+- Current work: restore B07 trusted issuance/RLS; correct directory offers and Markdown, legal preview accuracy, reported URL aliases and MCP path; consolidate CSS; diagnose deployed authentication.
+- B07 now requires a dedicated `TEST_DRIVE_SIGNING_SECRET` (random, at least 32 characters). Clerk/Supabase keys are no longer reused. Configure privately before signed-in start acceptance.
+- Hosted login remains **unresolved**. Muse observed email-code errors; owner reported Google failure. The app URL was previously corrected to the Vercel domain. New safe provider-code diagnostics are implemented locally, not deployed. Do not assert an origin/key/provider cause without the actual response.
+- Current Git baseline: branch `main`, checkpoint `740f481`, remote `https://github.com/preethu2896/SubmitFarm.git`. These repairs are local and uncommitted until explicitly recorded otherwise.
+- B03 deletion webhook remains deferred; B04–B06 live acceptance remains incomplete. B08 is not started. No payments, publications, account deletion or directory submissions are authorized by this repair pass.
+- Local validation: 68/68 tests passed (single worker, 15-second test timeout); lint passed; isolated production build passed, including final type validation and 161 static pages. Browser navigation timed out, so visual/E2E acceptance is pending. Details are in `AUDIT_REPAIRS.md` and BUILD_LOG.md.
+
 ## Read this first: current handoff
 
 | Field | Current value |
@@ -248,3 +260,6 @@ User requested public competitor review and relevant Markdown alignment, not run
 ## Latest owner design correction — 6 December 2026
 
 CORRECTION from owner: Unfair.so is the DESIGN reference; ProductsFarm is the WORKFLOW reference. The earlier appearance-switch interpretation was wrong. Keep blue Farm/actions and defer pixel work. Read corrected DESIGN_SYSTEM and ANTIGRAVITY_HANDOFF. B04 and deferred B03 status unchanged.
+
+
+Publishing authorization (6 December 2026): owner approved pushing this repair patch and future completed authorized changes automatically to origin/main, including the resulting Vercel deployments. Hosted migrations still require their own applicable approval.

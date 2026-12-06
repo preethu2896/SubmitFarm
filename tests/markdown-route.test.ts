@@ -19,3 +19,16 @@ test('rewritten private paths stay excluded without returning homepage fallback'
     expect(await response.text()).not.toContain('Preetham');
   }
 });
+
+
+test('pricing and directory Markdown agree on current automated offers', async () => {
+  for (const path of ['/pricing', '/submit-to-directories', '/directory-service']) {
+    const response = GET(new NextRequest(`http://localhost:3000${path}.md`, {
+      headers: { 'x-submitfarm-markdown-path': path },
+    }));
+    const body = await response.text();
+    expect(response.status).toBe(200);
+    for (const price of ['$39', '$69', '$99']) expect(body).toContain(price);
+    expect(body).not.toMatch(/manual service|35 manual|75 manual|Day spotlight/);
+  }
+});

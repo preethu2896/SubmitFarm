@@ -13,12 +13,9 @@ export class MissingSigningKeyError extends Error {
 }
 
 function resolveSigningKey(): Buffer {
-  const base =
-    process.env.TEST_DRIVE_SIGNING_SECRET?.trim() ||
-    process.env.CLERK_SECRET_KEY?.trim() ||
-    process.env.SUPABASE_SECRET_KEY?.trim();
+  const base = process.env.TEST_DRIVE_SIGNING_SECRET?.trim();
 
-  if (!base) {
+  if (!base || base.length < 32) {
     throw new MissingSigningKeyError();
   }
 

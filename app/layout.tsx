@@ -6,11 +6,6 @@ import { StructuredData } from '@/components/structured-data';
 import { absoluteUrl, allowIndexing } from '@/lib/site';
 import '@fontsource-variable/inter';
 import '@fontsource/instrument-serif/400.css';
-import './globals.css';
-import './redesign.css';
-import './scout.css';
-import './interface.css';
-import './auth.css';
 import './theme.css';
 
 export const metadata: Metadata = {

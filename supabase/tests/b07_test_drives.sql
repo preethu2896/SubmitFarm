@@ -186,4 +186,22 @@ select app_private._b07_expect_error(
 );
 reset role;
 
+-- Service-role execution and disabled-identity denial, beyond owner/superuser tests.
+set local role service_role;
+select app_private._b07_assert(
+ (select count(*) = 1 from public.issue_test_challenge(
+ 'b0700000-0000-4000-a000-000000000014',
+ 'b0700000-0000-4000-8000-000000000003',
+ 'b0700000-0000-4000-9000-000000000001', 'sess_3',
+ repeat('a',64), repeat('b',64), now(), now() + interval '30 minutes')),
+ 'service role can issue challenge');
+reset role;
+update app_private.identities set disabled_at = now() where clerk_subject = 'user_b07_other';
+select app_private._b07_expect_error(
+ $q$select * from public.issue_test_challenge(
+ 'b0700000-0000-4000-a000-000000000015',
+ 'b0700000-0000-4000-8000-000000000003',
+ 'b0700000-0000-4000-9000-000000000001', 'sess_3',
+ repeat('a',64), repeat('b',64), now(), now() + interval '30 minutes')$q$,
+ 'P0001', 'disabled tester denied');
 rollback;

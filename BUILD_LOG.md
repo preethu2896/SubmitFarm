@@ -317,3 +317,32 @@ Owner explicitly corrected the preceding interpretation: DESIGN remains Unfair.s
   - **B07** is **Implemented, verification pending**: apply `202612060007_test_drive_challenges.sql` in hosted `SubmitFarm-dev` and verify starting a live challenge + rejecting own/unpublished targets before implementing **B08** (`POST /api/test-drive/complete` & launch credits).
 - Exact next step:
   - Apply ONLY `supabase/migrations/202612060007_test_drive_challenges.sql` in `SubmitFarm-dev`, verify live `/test-drive` behavior if ready, and start **B08** (feedback completion, launch credits, and abuse handling).
+
+
+## 6 December 2026 — Audit repair pass (local; acceptance partial)
+
+Owner authorized repairs after the Muse report. Verified `git show HEAD:supabase/migrations/202612060007_test_drive_challenges.sql` returns only `wha` at checkpoint `740f481`; this is a real committed defect, not a clone-only observation. Restored B07 schema/RLS/service-only issuance, serialized tester starts and eligibility guards; extended rollback SQL checks for service-role execution and disabled identities. Hosted migration 007 remains unapplied.
+
+Changed directory/pricing HTML and Markdown to shared proposed automated offers in `lib/offers.ts`; corrected account/privacy/cookie/refund preview copy; added reported legacy URL redirects and Markdown aliases; replaced personal public MCP paths. Moved public interaction demo to `design/`. Consolidated six CSS imports into `app/theme.css`, removing 707 exact overridden declarations; removed hidden hero markup, restored blue accent and removed phantom pixel font name. See DESIGN_SYSTEM.md. Comprehensive visual acceptance remains outstanding.
+
+Test-drive signing now requires dedicated `TEST_DRIVE_SIGNING_SECRET` (at least 32 characters), documented without a value in `.env.example`. Added safe Clerk provider-code UI diagnostics; no secrets, identifiers or raw error response displayed. This is not a confirmed fix for hosted sign-in. No email was sent, no account was created/deleted, no hosted setting/schema was changed, no publication/payment/directory submission occurred.
+
+Actual checks:
+- Initial migration restoration: installed Vitest runner, all 66 existing tests passed including embedded PostgreSQL.
+- Final `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --no-file-parallelism --testTimeout=15000`: **11 files / 68 tests passed**, including extended SQL and new Markdown/auth diagnostics. Default 5-second runs under concurrent compile load timed out; a shorter signing test fixture was also corrected. No production timeout/security validation was relaxed.
+- `node node_modules/typescript/bin/tsc --noEmit`: passed before the final small diagnostics/test additions; production build runs final type validation separately.
+- `node node_modules/eslint/bin/eslint.js .`: passed after removing temporary diagnostic scripts from ignored `.submitfarm/` (initial lint found their CommonJS imports).
+- First production build failed on a Windows-written non-UTF-8 directory page; normalized it and BUILD_PLAN.md to UTF-8. The subsequent isolated build compiled successfully; final build completion is recorded in the following entry when available.
+- Browser probes (hosted and local) failed DNS/navigation timeouts; the local server did log homepage HTTP 200. No screenshot, responsive, E2E or hosted-login success is claimed. Native browser read confirmed existing email error and canonical footer links; no authentication action taken.
+
+Handoff: `AUDIT_REPAIRS.md` lists implemented repairs, pending findings and limitations. BUILD_PLAN override supersedes its historical B07-ready/apply-now instructions. Finish production build and browser acceptance, review/publish local patch if authorized, capture actual hosted Clerk error codes, then obtain approval before applying migration 007. B03 deletion webhook deferred; B04–B07 live acceptance remains pending; B08 not started. Local changes are uncommitted and not pushed/deployed.
+
+
+### Audit repair final local validation
+
+Isolated `SUBMITFARM_BUILD_DIR=.next-audit node node_modules/next/dist/bin/next build` completed successfully (exit 0): compilation, lint/type validation, 161 static pages and build traces. Next temporarily added `.next-audit/types/**/*.ts` to tsconfig; removed that machine-specific generated include after verification. Production-browser navigation at 127.0.0.1:3002 also timed out at 30 seconds, so screenshots/E2E were not obtained. No further speculative login/provider changes were made. All 68 tests and build pass; hosted authentication, visual/browser acceptance and hosted migration remain open. Patch remains local/uncommitted; pushing main would publish through Vercel and needs owner approval for this repair patch.
+
+
+### Owner-approved publishing — 6 December 2026
+
+Owner approved pushing the audit repair patch and instructed automatic commit/push after future completed authorized changes, without repeated publishing questions. Recorded in AGENTS.md and current handoff. Existing local validation: 68 tests, lint and production build passed; browser/hosted login and migration application remain pending. Commit/push outcome is reported in the chat after remote verification.

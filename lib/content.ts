@@ -55,24 +55,24 @@ export const contentPages: Record<string, ContentPage> = {
     sections: [{ title: 'What must be finalized.', paragraphs: ['Before launch, the operator must publish eligibility, content licensing, moderation and appeals, account termination, service limits, payment terms, governing law, and contact details.', 'This page is a build-stage notice, not a completed legal agreement.'] }],
   },
   privacy: {
-    title: 'Privacy — preview notice.', description: 'What this SubmitFarm preview stores and what remains to be configured.', lead: 'This build keeps its working draft on your device. It does not create a live account.',
+    title: 'Privacy — preview notice.', description: 'What this SubmitFarm preview stores and what remains to be configured.', lead: 'This preview supports Clerk sign-in and private account drafts in Supabase. Guests may also save a draft on their device. Payments and live publication are not available.',
     sections: [
-      { title: 'Local draft storage.', paragraphs: ['If you save a product draft, the form fields are stored in this browser’s local storage. They are not sent to an application database. You can delete the draft from the submission page or dashboard.', 'Browsing requests are handled by the hosting environment. This preview does not install third-party analytics or advertising pixels.'] },
-      { title: 'Before accounts go live.', paragraphs: ['The operator must document the actual data collected, processors, purposes, retention periods, deletion process, backup handling, and a working privacy contact before enabling the live service.'] },
+      { title: 'Local draft storage.', paragraphs: ['If you save a product draft, the form fields are stored in this browser’s local storage. Guest drafts stay on this device. Signed-in account drafts are sent to Supabase; importing a browser draft requires your choice. You can delete the draft from the submission page or dashboard.', 'Browsing requests are handled by the hosting environment. This preview does not install third-party analytics or advertising pixels.'] },
+      { title: 'Accounts and service providers.', paragraphs: ['Clerk processes sign-in details and session identity. Supabase stores profiles, private account drafts and uploaded draft assets when used. Hosting handles web requests. Retention periods, backup handling and a working privacy contact remain to be finalized before public release. Automated account-deletion webhook delivery is not yet verified.'] },
     ],
   },
   'refund-policy': {
     title: 'Refunds — before checkout opens.', description: 'SubmitFarm planned refund principles and checkout availability.', lead: 'No payments are accepted in this preview.',
     sections: [
-      { title: 'Planned spotlight protection.', paragraphs: ['An undeliverable paid placement or a listing rejected before delivery receives a full refund. Remaining cancellation and partial-delivery terms will be published before checkout is enabled.'] },
-      { title: 'Directory work.', paragraphs: ['The manual directory service requires published capacity, delivery scope, turnaround, and cancellation terms before sale. A submission is not a guarantee of acceptance, backlinks, traffic, or sales.'] },
+      { title: 'Before paid launches.', paragraphs: ['An undeliverable paid placement or a listing rejected before delivery receives a full refund. Remaining cancellation and partial-delivery terms will be published before checkout is enabled.'] },
+      { title: 'Directory work.', paragraphs: ['Proposed automated directory campaigns require published delivery scope, access windows, cancellation and partial-delivery terms before sale. A submission is not a guarantee of acceptance, backlinks, traffic, or sales.'] },
     ],
   },
   cookies: {
     title: 'Cookies and browser storage.', description: 'Browser storage used in the SubmitFarm public-interface preview.', lead: 'No advertising cookies or third-party analytics are installed by this preview.',
     sections: [
-      { title: 'Preferences and drafts.', paragraphs: ['The farm/directory preference and an optional product draft are saved in local storage on your device. Clear the draft from the dashboard or submission form; your browser settings can remove all site storage.'] },
-      { title: 'Future sign-in.', paragraphs: ['Live authentication is not enabled. Actual session cookies and any future analytics must be documented before those features are released.'] },
+      { title: 'Preferences and drafts.', paragraphs: ['The cards/directory preference and an optional product draft are saved in local storage on your device. Clear the draft from the dashboard or submission form; your browser settings can remove all site storage.'] },
+      { title: 'Sign-in sessions.', paragraphs: ['Clerk uses authentication and session cookies when sign-in is configured. Signing out ends the active application session; browser settings can clear site cookies and local storage. No advertising or analytics consent is implied by signing in.'] },
     ],
   },
 };
