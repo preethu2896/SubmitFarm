@@ -273,3 +273,12 @@ CORRECTION from owner: Unfair.so is the DESIGN reference; ProductsFarm is the WO
 
 
 Publishing authorization (6 December 2026): owner approved pushing this repair patch and future completed authorized changes automatically to origin/main, including the resulting Vercel deployments. Hosted migrations still require their own applicable approval.
+
+
+## 7 December — Hosted B07 drift and corrective migration 008
+
+Owner supplied SQL Editor evidence: table/RPC exist, but rollback permission test failed because a disabled tester was permitted. Supplied hosted function definition lacks the active-identity/tombstone guard. Added `202612070008_test_drive_active_identity.sql`: inject the missing guard into the existing RPC, preserve its other checks and table/data, reassert service-only execution; repeat application is safe. Hosted application is still pending. Do not replay 007.
+
+Local embedded PostgreSQL test passed after deliberately removing the guard, applying 008 twice, and running all B07 permission assertions including disabled-tester denial. Command: installed Vitest runner for tests/database/core-permissions.test.ts (1 passed, no retained fixtures). No hosted changes were executed by the agent. Next owner step: run only migration 008 in SubmitFarm-dev, then rerun the entire rollback-only b07_test_drives.sql. Stop on any error. Live session-start acceptance remains pending.
+
+Owner reports live draft create/list/refresh/edit/delete all working. Cross-account and browser-import acceptance remain pending.

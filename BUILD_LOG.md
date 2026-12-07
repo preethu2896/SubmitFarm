@@ -355,3 +355,12 @@ Owner requested fixes with minimal repeated auditing and authorized automatic pu
 LiveTestDriveWorkspace now bounds its state request, tracks loading/failure independently, hides misleading zero/empty content until successful loading, and offers retry for unavailable/unconfigured state. Setup copy explicitly says public maker pages are unavailable. Comparison scroll container is constrained/focusable with an accessible label; menu height/position constrained; heading tracking/word spacing relaxed. Did not claim a globally proven missing-space cause or bypass private profile publication policy.
 
 Checks: `node node_modules/typescript/bin/tsc --noEmit` passed; targeted ESLint passed; full Vitest `--maxWorkers=1 --no-file-parallelism --testTimeout=15000` passed, 12 files/70 tests. Initial sandbox Vitest config loader hit Access denied, then the same suite passed outside sandbox. Added two workspace request tests for uncached bounded reads, HTTP errors, empty data and malformed JSON. No full production build or browser/live acceptance claimed for this pass. No dependency installation, hosted mutation, authentication action, email or directory submission. Next: deployed signed-in loading/empty/retry acceptance and 958px/mobile visual checks; migration 007 and signing-secret setup remain separate pending hosted actions.
+
+
+## 7 December — Hosted B07 drift and corrective migration 008
+
+Owner supplied SQL Editor evidence: table/RPC exist, but rollback permission test failed because a disabled tester was permitted. Supplied hosted function definition lacks the active-identity/tombstone guard. Added `202612070008_test_drive_active_identity.sql`: inject the missing guard into the existing RPC, preserve its other checks and table/data, reassert service-only execution; repeat application is safe. Hosted application is still pending. Do not replay 007.
+
+Local embedded PostgreSQL test passed after deliberately removing the guard, applying 008 twice, and running all B07 permission assertions including disabled-tester denial. Command: installed Vitest runner for tests/database/core-permissions.test.ts (1 passed, no retained fixtures). No hosted changes were executed by the agent. Next owner step: run only migration 008 in SubmitFarm-dev, then rerun the entire rollback-only b07_test_drives.sql. Stop on any error. Live session-start acceptance remains pending.
+
+Owner reports live draft create/list/refresh/edit/delete all working. Cross-account and browser-import acceptance remain pending.

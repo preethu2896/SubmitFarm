@@ -27,6 +27,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
       '202612060005_draft_assets.sql',
       '202612060006_moderation_and_submissions.sql',
       '202612060007_test_drive_challenges.sql',
+      '202612070008_test_drive_active_identity.sql',
     ]);
     for (const file of files) await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
     await db.exec(await readFile('supabase/tests/b02_permissions.sql', 'utf8'));
@@ -34,6 +35,16 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     await db.exec(await readFile('supabase/tests/b04_drafts.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/b05_draft_assets.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/b06_moderation.sql', 'utf8'));
+    // Reproduce hosted drift (RPC missing its guard), then exercise the corrective migration.
+    const definition = await db.query<{ body: string }>(
+      "select pg_get_functiondef('public.issue_test_challenge(uuid,uuid,uuid,text,text,text,timestamptz,timestamptz)'::regprocedure) as body",
+    );
+    const unguarded = definition.rows[0].body.replace(/ if not exists \(select 1 from app_private\.identities[\s\S]*? end if;\n/, '');
+    expect(unguarded).not.toContain('ACCOUNT_DISABLED');
+    await db.exec(unguarded);
+    const repair = await readFile('supabase/migrations/202612070008_test_drive_active_identity.sql', 'utf8');
+    await db.exec(repair);
+    await db.exec(repair); // Retry is safe; it must not duplicate the guard.
     await db.exec(await readFile('supabase/tests/b07_test_drives.sql', 'utf8'));
     const blocks = await db.query<{ count: number }>('select count(*)::integer as count from app_private.identity_blocks');
     expect(blocks.rows[0].count).toBe(0);
