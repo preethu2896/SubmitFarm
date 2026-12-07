@@ -35,7 +35,11 @@ describe('public Markdown boundaries', () => {
     expect(body).toContain('fictional');
   });
   it('never exposes private paths or unknown records', () => {
-    for (const path of ['/dashboard', '/admin', '/dashboard/orders/1', '/products/not-found', '/categories/not-found']) expect(markdownFor(path)).toBeNull();
+    for (const path of ['/dashboard', '/admin', '/dashboard/orders/1', '/products/not-found', '/categories/not-found', '/portfolios', '/portfolios/margin']) expect(markdownFor(path)).toBeNull();
+  });
+  it('preserves founders HTML/Markdown discovery while omitting portfolios', () => {
+    expect(markdownFor('/founders')).toContain('Independent founders');
+    expect(markdownFor('/founders/margin')).toContain('Alex Chen');
   });
 });
 describe('local draft validation', () => {

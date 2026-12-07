@@ -17,7 +17,6 @@ export const extraPages: Record<string, { title: string; lead: string; kind: str
   top: { title: 'Most tested products', lead: 'Sample products ordered by completed test-drives. Payment never changes organic order.', kind: 'top' },
   upcoming: { title: 'Upcoming launches', lead: 'Approved launches will appear here when publishing is connected. Private drafts are never exposed.', kind: 'empty' },
   weeks: { title: 'Launch archives', lead: 'Browse the publication history of the sample catalog. Weekly scheduling is not enabled.', kind: 'weeks' },
-  portfolios: { title: 'Meet the makers', lead: 'Fictional maker profiles and the products they are building.', kind: 'makers' },
   founders: { title: 'Independent founders', lead: 'Explore the people behind the fictional sample products.', kind: 'makers' },
   tags: { title: 'Browse product tags', lead: 'Find tools by category and pricing model.', kind: 'tags' },
   'tech-stack': { title: 'Technology and platforms', lead: 'The sample catalog records platforms. Framework detection is not connected.', kind: 'platforms' },

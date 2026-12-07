@@ -29,19 +29,18 @@
     }
   },
   "include": [
+    "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next-b04-check/types/**/*.ts",
-    ".next-b04/types/**/*.ts",
-    ".next-review/types/**/*.ts",
-    ".next/types/**/*.ts",
-    "next-env.d.ts"
+    ".next/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
     ".agents",
     ".codex",
-    ".shared"
+    ".shared",
+    ".next-*",
+    ".next-*/**"
   ]
 }

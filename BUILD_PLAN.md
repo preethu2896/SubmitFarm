@@ -32,17 +32,17 @@ The owner authorized the audit repairs ("okay lets do it"). This section superse
 
 | Field | Current value |
 | --- | --- |
-| Current phase | Workflow/doc alignment; coding paused by owner. Draft CRUD owner-verified; B04 remaining isolation/import, B05/B06 journey and B07 real signed start pending; B03 webhook deferred. |
-| Next unit | Planning only: follow WORKFLOW_ALIGNMENT.md; settle initial eligible targets and connect preparation/workspace/review before subsequent authorized build. Do not replay 007/008; owner applied corrective 008 and permission test passed. Real signed start remains unverified. |
-| Last completed work | B02: two versioned migrations, 7 RLS tables, 20 categories, 61 hosted permission/constraint assertions and zero retained fixtures; local 24-test suite/lint/typecheck passed |
-| Current application | Development Clerk account/draft workspace; public fictional catalogue; scrape/assets/moderation and signed-start code exist, incomplete live journeys. Corrective hosted RPC 008 applied by owner; no real publication/booking/commerce yet. |
+| Current phase | Repository hygiene and portfolio removal verified locally; B03–B07 live acceptance remaining. Draft CRUD owner-verified; B04 remaining isolation/import, B05/B06 journey and B07 real signed start pending; B03 webhook deferred. |
+| Next unit | Wait for owner authorization. Decide cold-start eligible targets and finish B04–B07 live acceptance before authorizing B08. Do not replay 001–008. |
+| Last completed work | 7 December: Repository hygiene (`tsconfig.json`, `package.json` typecheck via `next typegen && tsc --noEmit`, cleanup of stale `.next*` artifacts) and removal of obsolete `/portfolios` exposure per `WORKFLOW_ALIGNMENT.md`; full local suite verified. |
+| Current application | Development Clerk account/draft workspace; public fictional catalogue (with `/portfolios` retired to 404 and `/founders` preserved); scrape/assets/moderation and signed-start code exist, incomplete live journeys. Corrective hosted RPC 008 applied by owner; no real publication/booking/commerce yet. |
 | Missing core integrations | Complete preparation/media/review journey; cross-account/import acceptance; real signed start; B08 completion/credits; booking/activation/public records/votes; payments; deletion webhook deferred. |
 | Missing directory product | Product-bound hosted entitlements, complete assistant browser workflow, synchronized checkpoint/evidence tracking, campaign lifecycle and paid coverage |
-| Marketplace | Later proposal only; no fees, escrow or acquisition transaction service selected |
-| Work in progress | Workflow planning/documentation only. Preserve existing implementation; do not replay 007 or mark B07 complete from SQL tests alone. See WORKFLOW_ALIGNMENT.md. |
-| Current verification | Owner: Google sessions and draft CRUD live; hosted corrective 008 success and B07 permission script without error; zero-target page settled. Local: full 70-test suite passed before 008, targeted SQL regression passed after CRLF repair. Real signed live start, complete media/review and browser layout acceptance remain unverified. |
-| Git baseline/commit | Repository main; runtime repair checkpoint b980c13. This documentation alignment is a subsequent commit; see Git history for current hash. |
-| Exact next owner action | Review canonical workflow and decide cold-start eligibility; no SQL replay, artificial publication, new feature implementation or hosted mutation is authorized by this planning pass. |
+| Marketplace | Later proposal only; omitted from initial navigation (`portfolios` removed); no fees, escrow or acquisition transaction service selected |
+| Work in progress | None (7 Dec hygiene and portfolio-removal task completed). Preserve existing implementation; do not replay 001–008 or mark B03–B07 Done from local automated tests alone. |
+| Current verification | Owner: Google sessions and draft CRUD live; hosted corrective 008 success and B07 permission script without error; zero-target page settled. Local (7 Dec): `pnpm typecheck`, `pnpm lint`, `pnpm test:run` (12 files / 71 tests), `pnpm build` (154 static pages), post-build `pnpm typecheck`, `pnpm test:e2e` (9/9 Chromium tests verifying 404 on `/portfolios*`), `pnpm mcp:build`, and `pnpm mcp:smoke` all passed. Real signed live start, complete media/review and hosted cross-account acceptance remain unverified. |
+| Git baseline/commit | Repository `main` (updated from `d213735`; see Git history for current hash). |
+| Exact next owner action | Decide cold-start eligible-target policy (and set local `TEST_DRIVE_SIGNING_SECRET` if testing B07 locally), then complete B04–B07 live acceptance before authorizing B08. |
 
 ### Existing work: do not rebuild blindly
 

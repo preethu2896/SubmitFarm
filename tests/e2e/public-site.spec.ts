@@ -78,7 +78,10 @@ test('directory filtering and local brief preparation work without submission', 
 });
 test('reference page families and browser tools are usable', async ({ page, request }) => {
   test.setTimeout(120_000);
-  for (const path of ['/portfolios','/founders/margin','/upcoming','/recent','/top','/weeks/2026-48','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
+  for (const retired of ['/portfolios', '/portfolios.md', '/portfolios/margin', '/portfolios/margin.md']) {
+    expect((await request.get(retired)).status()).toBe(404);
+  }
+  for (const path of ['/founders','/founders/margin','/upcoming','/recent','/top','/weeks/2026-48','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
     expect((await request.get(path)).status()).toBe(200);
     const md=await request.get(`${path}.md`);
     expect(md.status()).toBe(200);
