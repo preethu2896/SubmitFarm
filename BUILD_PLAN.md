@@ -32,17 +32,17 @@ The owner authorized the audit repairs ("okay lets do it"). This section superse
 
 | Field | Current value |
 | --- | --- |
-| Current phase | Repository hygiene and portfolio removal verified locally; B03–B07 live acceptance remaining. Draft CRUD owner-verified; B04 remaining isolation/import, B05/B06 journey and B07 real signed start pending; B03 webhook deferred. |
-| Next unit | Wait for owner authorization. Decide cold-start eligible targets and finish B04–B07 live acceptance before authorizing B08. Do not replay 001–008. |
-| Last completed work | 7 December: Repository hygiene (`tsconfig.json`, `package.json` typecheck via `next typegen && tsc --noEmit`, cleanup of stale `.next*` artifacts) and removal of obsolete `/portfolios` exposure per `WORKFLOW_ALIGNMENT.md`; full local suite verified. |
-| Current application | Development Clerk account/draft workspace; public fictional catalogue (with `/portfolios` retired to 404 and `/founders` preserved); scrape/assets/moderation and signed-start code exist, incomplete live journeys. Corrective hosted RPC 008 applied by owner; no real publication/booking/commerce yet. |
-| Missing core integrations | Complete preparation/media/review journey; cross-account/import acceptance; real signed start; B08 completion/credits; booking/activation/public records/votes; payments; deletion webhook deferred. |
+| Current phase | Founding launch strategy & development plan aligned (7 Dec); repository hygiene completed (b9fefc0); B03–B06 live acceptance remaining. B03 webhook deferred; B07 preserved & deferred behind initial public launch. |
+| Next unit | Wait for owner authorization. Complete outstanding B03–B06 live acceptance (email-code, B04 isolation/import/conflicts, B05 uploads, B06 admin/maker review), then start founding-phase eligibility and B09 weekly scheduling. |
+| Last completed work | 7 December: Founding launch policy alignment across WORKFLOW_ALIGNMENT, PRD, WEEKLY_LAUNCHES, END_TO_END_PLAN, BUILD_PLAN, and BUILD_LOG (preceded by repository hygiene & portfolio removal at b9fefc0). |
+| Current application | Development Clerk account/draft workspace; public fictional catalogue (with `/portfolios` retired to 404 and `/founders` preserved); scrape/assets/moderation and B07 signed-start code exist, incomplete live journeys. Corrective hosted RPC 008 applied by owner; no real publication/booking/commerce yet. |
+| Missing core integrations | Complete B03–B06 live acceptance; founding-phase eligibility & B09/B10 weekly booking/activation; B12 live public catalog & Markdown; B11/B13 voting & dashboards; B14/B15 Dodo/Premium; B07 live start & B08 completion/credits; owner-approved credit activation; deletion webhook deferred. |
 | Missing directory product | Product-bound hosted entitlements, complete assistant browser workflow, synchronized checkpoint/evidence tracking, campaign lifecycle and paid coverage |
 | Marketplace | Later proposal only; omitted from initial navigation (`portfolios` removed); no fees, escrow or acquisition transaction service selected |
-| Work in progress | None (7 Dec hygiene and portfolio-removal task completed). Preserve existing implementation; do not replay 001–008 or mark B03–B07 Done from local automated tests alone. |
+| Work in progress | None (7 Dec founding-launch documentation alignment completed). Preserve existing B07 implementation; do not replay 001–008 or mark B03–B07 Done from local automated tests alone. |
 | Current verification | Owner: Google sessions and draft CRUD live; hosted corrective 008 success and B07 permission script without error; zero-target page settled. Local (7 Dec): `pnpm typecheck`, `pnpm lint`, `pnpm test:run` (12 files / 71 tests), `pnpm build` (154 static pages), post-build `pnpm typecheck`, `pnpm test:e2e` (9/9 Chromium tests verifying 404 on `/portfolios*`), `pnpm mcp:build`, and `pnpm mcp:smoke` all passed. Real signed live start, complete media/review and hosted cross-account acceptance remain unverified. |
-| Git baseline/commit | Repository `main` (updated from `d213735`; see Git history for current hash). |
-| Exact next owner action | Decide cold-start eligible-target policy (and set local `TEST_DRIVE_SIGNING_SECRET` if testing B07 locally), then complete B04–B07 live acceptance before authorizing B08. |
+| Git baseline/commit | Repository `main` (updated from `b9fefc0`; see Git history for current hash). |
+| Exact next owner action | Authorize completing outstanding B03–B06 live acceptance next, and confirm pending founding-phase tier-parity & booking transition rules before B09/B14 implementation. |
 
 ### Existing work: do not rebuild blindly
 
@@ -72,28 +72,55 @@ Keep code completion, test completion and deployment separate. A mock proves onl
 
 After each authorized unit, update this table, the current handoff, related specifications when behavior changed, and BUILD_LOG.md in the same work session. If incomplete, save the accurate partial state instead. Update after each unit inside an authorized multi-unit series; do not require a fresh permission question for every reversible action already authorized.
 
+## Reorganized dependency-aware implementation sequence (7 December 2026)
+
+Under the owner's founding launch strategy, the initial cold-start problem is solved by disabling the mandatory three-credit requirement during an initial founding launch phase (covering at least the first launch week) instead of using admin bootstrap listings, fictional products, fake engagement, or automatic publication upon moderation approval. Existing `B07` challenge-start code is preserved, and `B07`–`B08` verification/completion + mandatory credit activation move after initial real-product publication:
+
+| Step | Milestone / scope | Mapped units | Depends on | Current status |
+| --- | --- | --- | --- | --- |
+| 1 | Repository hygiene & obsolete portfolio removal | Hygiene (`b9fefc0`) | Owner authorization | Done (local verified & pushed) |
+| 2 | Founding launch policy alignment | Docs alignment (7 Dec) | Step 1 | Done in this pass |
+| 3 | Complete outstanding `B03`–`B06` live acceptance | `B03`–`B06` (`B03` webhook deferred) | Steps 1–2 | In progress / verification pending |
+| 4 | Founding-phase launch eligibility (server-controlled 0-credit exemption; completeness, moderation, ownership, first-product checks still mandatory) | `B09` prerequisite | Step 3 | Pending |
+| 5 | Weekly scheduling, booking and activation (Free queue, UTC weeks, Monday 00:00 UTC activation, 0-credit founding-phase reservation support) | `B09`, `B10` | Steps 3–4 | Pending |
+| 6 | Real public product discovery and Markdown parity (replace fictional catalog on main surfaces with real published products, profiles, assets, `/upcoming`, `/weeks`, `/founders`, `/u/[handle]`) | `B12` | Step 5 | Pending |
+| 7 | Weekly voting, rankings, results and maker/admin launch dashboards | `B11`, `B13` | Steps 5–6 | Pending |
+| 8 | Premium launches, Dodo one-time payments and pilot hardening | `B14`, `B15`, `B16` | Steps 5–7, Dodo config, final terms & tier-parity confirmation | Pending |
+| 9 | Complete and verify `B07`–`B08` feedback and launch-credit functionality against real published products | `B07`, `B08` | Step 6 (`B07` preserved; `B08` pending) | `B07` implemented, verification pending; `B08` Pending |
+| 10 | Activate mandatory three-credit launch requirement | Post-`B08` policy gate | Step 9 + adequate real target pool + explicit owner approval & transition/grandfathering confirmation | Pending (requires explicit owner approval) |
+| 11 | Directory automation pilot and commercial campaigns | `B17`–`B24` (`B25` deferred) | `B01`/`B03` (`B23` also needs `B14`) | Pending |
+| 12 | Deferred Marketplace | `B26`–`B27` | `B16`, `B24` & explicit prioritization | Deferred |
+
+### Dependencies required for this sequence to work safely
+
+- **Database schema decoupling (`B09`/`B10` before `B08`):** `launch_bookings`, `book_launch_week`, and `activate_launch_week` must not require `launch_credits` or `test_drives` tables to exist or be populated during the founding phase. Bookings must snapshot a server-authoritative `required_credits` (`0` during founding phase vs `3` post-activation) so confirmed founding-phase bookings remain valid across Step 10 credit activation.
+- **Public approved asset & profile exposure (`B12`):** `public.products` already limits `anon` reads to `status = 'published' AND is_sample = false AND published_at <= now()`, while `product-assets` storage is currently private (signed URLs in maker/admin APIs). `B12` must expose approved assets of published products safely without exposing pending/rejected assets or private `account_drafts` / `moderation_internal_notes`.
+- **Durable UTC scheduler (`B10`/`B11`):** Production hosting/cron infrastructure (not yet selected) must run Monday `00:00 UTC` activation and weekly vote closure idempotently with missed-start recovery and without double-consuming entitlements.
+- **UI/API consistency while `B08` is deferred:** `/submit` and `/dashboard` readiness panels must derive requirements from server state (showing completeness, moderation, and tier/week eligibility during the founding phase without fake credit blockers), while preserving `/test-drive` and `B07` challenge issuance without claiming credits are already earned or required.
+- **Security invariants:** Founding-phase credit exemption must live strictly in server-side configuration/policy snapshots (never client flags); `/api/admin/moderation` must remain strictly `approved` (never auto-publishing); `B03`–`B06` live isolation, uploads, and non-admin `403` boundaries must be verified before real user scheduling opens.
+
 ## Build queue
 
-New build units begin Pending and change only with recorded work/evidence. The order is the recommended default, not authorization to execute. Dependencies are required before the unit can be called Done. A user can explicitly authorize a different sequence; record the dependency impact instead of silently bypassing it.
+New build units begin Pending and change only with recorded work/evidence. Dependencies below reflect the reorganized 7 December founding-launch sequence; no unit is marked Done merely because it was reordered. A user can explicitly authorize a different sequence; record the dependency impact instead of silently bypassing it.
 
 | ID | Build unit | Depends on | Status | Completion evidence to record |
 | --- | --- | --- | --- | --- |
 | B01 | Verify current code/tooling baseline and configuration inventory | User authorization | Done | 5 December checks passed; versions/configuration/limitations and safe commands recorded in BUILD_LOG.md |
 | B02 | Core Supabase schema, identity mapping and permissions foundation | B01 | Done | 5 December: migrations 202612050001 and 202612050002 applied to lwhwmuykcrdgncjxjhvd; 61 assertions passed hosted and embedded; final counts/RLS verified, see BUILD_LOG.md |
-| B03 | Clerk sign-in, sessions and Supabase authorization integration | B02 | In progress | Sign-in/sign-out/callback/return flow, authenticated DB requests, ownership isolation and deletion-event policy tested |
+| B03 | Clerk sign-in, sessions and Supabase authorization integration | B02 | In progress | Sign-in/sign-out/callback/return flow, authenticated DB requests, ownership isolation and deletion-event policy tested (webhook deferred) |
 | B04 | Server product drafts and explicit browser-draft import | B03 webhook deferred explicitly | In progress | Save/restore/edit across sessions, consent/conflict handling, no cross-owner reads/writes |
 | B05 | Safe metadata scraping and approved asset upload | B04 | Implemented, verification pending | Canonical scrape contract, SSRF/redirect/body/time-budget checks, manual fallback and ownership-scoped storage validation |
 | B06 | Product moderation, ownership and duplicate handling | B05 | Implemented, verification pending | Server admin roles, approve/reject/edit/report flow, audit trail, no private-to-public leak; owner verified migration 006 + admin flow manually in dev (non-admin/multi-account checks pending) |
-| B07 | Trusted test-drive start/challenge lifecycle | B06 | Implemented, verification pending | Signed session-bound challenge, target eligibility, 15-second server interval, expiry and one-active-session behavior |
-| B08 | Feedback completion, launch credits and abuse handling | B07 | Pending | Atomic accepted test/credit/count transaction, replay/concurrency/UTC duplicates, negative feedback and invalidation cases |
-| B09 | UTC launch weeks, tier eligibility and transactional reservations | B08 | Pending | 35/10 configurable pools, 21-week horizon, cutoff/hold, first-product choice and credit/seat race tests |
-| B10 | Free booking, scheduled activation and cancellation | B09 | Pending | Assigned earliest Free week, reserved credits consumed once at activation, no extra first Free after Premium, missed-start recovery |
-| B11 | Voting, weekly closure and distinct all-time/test metrics | B10 | Pending | Unique no-self votes, in-week retract/recast, deterministic closure, later all-time votes, audited corrections and separate counters |
-| B12 | Live public launch/discovery pages and Markdown | B11 | Pending | Real shared cards/table/product/weekly/archive data; opt-in Upcoming teasers; protected twins; SEO/accessibility/mobile checks |
-| B13 | Maker launch dashboard and moderation/week/vote admin | B12 | Pending | Real readiness/bookings/feedback/actions, permitted edits, private workspace and audited admin exceptions |
-| B14 | Dodo one-time orders, webhooks and product Premium entitlement | B13 | Pending | Verified payment, snapshots, idempotent fulfillment, delayed/duplicate events, cancellation/refund paths and no renewal |
+| B07 | Trusted test-drive start/challenge lifecycle | B06 (live start verification moves to Step 9 after real published products exist) | Implemented, verification pending | Signed session-bound challenge, target eligibility, 15-second server interval, expiry and one-active-session behavior |
+| B08 | Feedback completion, launch credits and abuse handling (mandatory enforcement gated behind explicit Step 10 owner approval) | B07, B12 (real published targets) | Pending | Atomic accepted test/credit/count transaction, replay/concurrency/UTC duplicates, negative feedback and invalidation cases |
+| B09 | Founding-phase eligibility, UTC launch weeks, tier eligibility and transactional reservations | B06 live acceptance, founding-phase eligibility policy | Pending | Server-enforced founding-phase credit exemption (`0` required credits initially, `3` post-activation), 35/10 configurable pools, 21-week horizon, cutoff/hold, first-product choice and seat/credit race tests |
+| B10 | Free booking, scheduled activation and cancellation | B09 | Pending | Assigned earliest Free week, Monday 00:00 UTC idempotent activation (`0` credits consumed for founding-phase bookings; `3` post-activation), no extra first Free after Premium, missed-start recovery |
+| B11 | Voting, weekly closure and distinct all-time/test metrics | B10, B12 | Pending | Unique no-self votes, in-week retract/recast, deterministic closure, later all-time votes, audited corrections and separate counters |
+| B12 | Live public launch/discovery pages and Markdown | B10 | Pending | Real shared cards/table/product/weekly/archive/founder data; opt-in Upcoming teasers; protected twins; SEO/accessibility/mobile checks |
+| B13 | Maker launch dashboard and moderation/week/vote admin | B11, B12 | Pending | Real readiness/bookings/actions, permitted edits, private workspace and audited admin exceptions |
+| B14 | Dodo one-time orders, webhooks and product Premium entitlement | B09, B13, Dodo config & terms | Pending | Verified payment, snapshots, idempotent fulfillment, delayed/duplicate events, cancellation/refund paths and no renewal |
 | B15 | Premium calendar, Free upgrade, reschedule and lifetime status | B14 | Pending | Select only available Premium weeks; atomic moves preserve old seat; first paid does not bank Free; late-upgrade race; no second launch for post-launch upgrade |
-| B16 | Launch product pilot and release hardening | B15 | Pending | Authorized real-maker pilot, end-to-end permission/security/mobile checks, monitored job recovery, published commercial/privacy/refund terms |
+| B16 | Launch product pilot and release hardening | B10–B15 (Free founding launch needs B09–B13 + hardening; commercial Premium adds B14–B15) | Pending | Authorized real-maker pilot, end-to-end permission/security/mobile checks, monitored job recovery, published commercial/privacy/refund terms |
 | B17 | Directory data model and 10 maintained pilot guides | B01; may follow launch work or be authorized separately | Pending | Relevance/eligibility/fees/badges/logins/fields/freshness/source recorded; no invented scores or production coverage claim |
 | B18 | Authenticated campaign/MCP foundation and product binding | B03, B17 | Pending | Versioned profiles, owner/product/campaign scope, revocable connector access, server quota and cross-account/product denial |
 | B19 | One-prompt planning and approved batch execution queue | B18 | Pending | Product facts review, named eligible targets, approval versions, atomic task claims and no repeated URL-by-URL owner commands |
@@ -120,13 +147,13 @@ Use Clerk as planned identity, Supabase as PostgreSQL/storage, Next.js trusted s
 
 Draft import is explicit, idempotent and conflict-aware. Scraping uses the canonical API and public-address protections; manual entry remains possible. Approval and ownership checks cannot be faked by a local flag. Add no public indexing of drafts or fixture counts.
 
-### B07-B08 - human feedback obligations
+### B07-B08 - human feedback obligations (deferred activation)
 
-Preserve the exact start/complete API contracts in AGENTS. At least 15 seconds is server-checked, not a human-attention claim. Signed session-bound one-use challenges, self-test exclusions, distinct-product credit allocation and UTC duplicate rules need concurrent/replay/early/expired/wrong-owner tests. Directory automation and votes never earn these credits. Count updates happen after server acceptance. Moderation must account for already-consumed credits rather than quietly inventing replacements.
+Preserve the exact start/complete API contracts in AGENTS and existing B07 challenge-issuance code. At least 15 seconds is server-checked, not a human-attention claim. Signed session-bound one-use challenges, self-test exclusions, distinct-product credit allocation and UTC duplicate rules need concurrent/replay/early/expired/wrong-owner tests once real published products exist (Step 9). Directory automation and votes never earn these credits. Count updates happen after server acceptance. Moderation must account for already-consumed credits rather than quietly inventing replacements. Mandatory three-credit enforcement activates only in Step 10 after explicit owner approval.
 
-### B09-B13 - Free scheduled launch loop and real pages
+### B09-B13 - founding-phase Free scheduled launch loop and real pages
 
-Follow WEEKLY_LAUNCHES.md for boundaries and booking. Reserve credits, first-product position and seat together, recheck at activation and consume once. The first product can choose either tier, but public paid behavior is disabled honestly until B14-B15. A first successful Premium publication still consumes the account's first-product position. No current-week partial launches, pool stealing or private Upcoming leakage. Vote state and test state are separate. Scheduled activation/closure jobs need safe retries and missed-start recovery. Update corresponding public HTML/Markdown and dashboard states together.
+Follow WEEKLY_LAUNCHES.md for boundaries and booking, with the 7 December founding-phase credit exemption. Server configuration (never client state) disables the three-credit requirement during the founding launch phase (at least week 1) while enforcing completeness, moderation approval, ownership, first-product position and seat reservations together, rechecking at Monday 00:00 UTC activation and consuming reserved credits (`0` for founding-phase bookings; `3` once owner-activated post-founding). The first product can choose either tier, with public paid checkout disabled honestly until B14-B15. A first successful Premium publication still consumes the account's first-product position. No current-week partial launches, pool stealing, auto-publication on moderation approval, fictional products, admin bootstrap listings or private Upcoming leakage. Vote state and test state are separate. Scheduled activation/closure jobs need safe retries and missed-start recovery. Update corresponding public HTML/Markdown and dashboard states together.
 
 ### B14-B16 - launch commerce and pilot release
 
@@ -163,6 +190,7 @@ No secret belongs in this file, logs, public Markdown or a handoff prompt. Recor
 | Dodo test credentials/webhook config | B14/B23 | B01 found no local service environment file or integration; remote configuration unknown | Server-only environment and raw webhook verification |
 | Hosting, durable scheduler, backups/monitoring and email | B10/B16/B24 | Not selected/verified | Evaluate current plan limits/compatibility; no deployment assumed |
 | Scheduling defaults | B09 and public launch release | 35/10 seats, 21 future weeks, 24-hour cutoff, 15-minute hold are planning defaults | Confirm/configure deliberately; no fabricated scarcity |
+| Founding-phase credit exemption & future activation | B09, B10, B14, Step 10 | Founding phase (at least week 1) disables mandatory 3-credit gate; Free + Premium exemption parity proposed; exact activation threshold and confirmed-booking transition/grandfathering rule pending owner confirmation | Server-controlled policy snapshot on booking; never auto-activate credits without explicit owner approval |
 | Premium price/lifetime/service and before/after-launch remedies | B14-B16 | $15 once/product planning price and scope documented; precise published terms pending | No live checkout before working delivery/terms |
 | Vote privacy/retention/deletion/abuse corrections | B11/B16 | Required policy, not finalized | Preserve safe public aggregate/private identity boundary |
 | Real product/owner authority and approved assets | B20 onward | Not supplied for any real directory campaign | Tests must not silently submit SubmitFarm or another product |

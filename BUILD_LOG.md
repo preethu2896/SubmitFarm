@@ -394,3 +394,20 @@ Updated canonical root specs, execution handoff and docs index to reference that
   - `PLAYWRIGHT_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe" pnpm test:e2e --reporter=list`: passed — 9/9 Chromium tests against `http://localhost:3000` (4.6m).
 - Unverified / remaining: local `.env.local` still lacks `TEST_DRIVE_SIGNING_SECRET` and `CLERK_WEBHOOK_SIGNING_SECRET` (secrets untouched); B03 email-code/webhook live checks, B04 cross-account/import/conflict live acceptance, B05 live Storage upload/delete, B06 live non-admin/moderation journey, and B07 real signed start remain pending hosted verification and cold-start target decision.
 - Exact next step: confirm cold-start eligible-target policy (and set `TEST_DRIVE_SIGNING_SECRET` in `.env.local` if running local B07 tests), then complete live B04–B07 acceptance before authorizing B08.
+
+
+## 7 December 2026 — Founding launch strategy and development plan alignment (docs only)
+
+- Authorized scope: documentation and planning alignment only (`WORKFLOW_ALIGNMENT.md`, `PRD.md`, `WEEKLY_LAUNCHES.md`, `END_TO_END_PLAN.md`, `BUILD_PLAN.md`, and `BUILD_LOG.md`). No application code, database migrations, hosted settings, products, payments, or B08 implementation.
+- Policy change recorded:
+  - SubmitFarm resolves cold start through an initial **founding launch phase** (at least the first launch week) during which the mandatory three-credit launch requirement is disabled (`0` credits required), rather than using admin bootstrap listings, fictional products, fake engagement/credits/votes, or automatic publication upon moderation approval.
+  - Completeness, admin moderation/approval, ownership/security checks, first-product Free/Premium rules, and weekly booking/Monday `00:00 UTC` scheduling/activation remain mandatory.
+  - Existing `B07` signed test-drive challenge code is preserved, and `B08` completion/credit functionality remains in the roadmap.
+  - Mandatory credit enforcement activates only after SubmitFarm has an adequate pool of real eligible published products and verified `B07`–`B08` functionality, with **explicit owner approval** (never automatically from completing week 1, first Premium payment, user count, or unapproved product thresholds).
+  - Unresolved policy decisions kept explicitly open for owner confirmation: Free+Premium founding-phase credit exemption parity (proposed), exact credit-activation readiness criteria, and exact booking transition/grandfathering rules so confirmed founding-phase bookings remain valid when credits activate.
+- Roadmap reorganization in `BUILD_PLAN.md`:
+  - Preserved all `B01`–`B27` IDs and honest `B03`–`B07` statuses; reordered dependencies so `B09`–`B13` (founding eligibility, UTC scheduling/activation, real public discovery/Markdown, voting/dashboards) and `B14`–`B16` (Premium/Dodo/pilot hardening) precede Step 9 (`B07` live verification + `B08` feedback completion/credits) and Step 10 (owner-approved mandatory credit activation).
+  - Documented required schema/API/UI/security decoupling (booking-time `required_credits` snapshot without requiring `B08` tables first, safe public approved-asset delivery for `B12`, durable UTC scheduler, server-authoritative founding-phase flag, and `approved` != `published` moderation boundary).
+- `DESIGN_SYSTEM.md` left unchanged (noted minor workflow-summary wording on line 21 referencing the three-feedback-test gate, which remains SubmitFarm's product direction post-founding).
+- Checks: documentation-only pass (local Markdown link check, contradiction grep across updated specs, and `git diff` review; no runtime code or tests modified).
+- Exact next step: wait for owner authorization to complete outstanding `B03`–`B06` live acceptance, and confirm open founding-phase tier-parity and booking transition policies before `B09`/`B14`.

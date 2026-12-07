@@ -8,7 +8,7 @@
 
 > Workflow alignment: 5 December 2026. This is the complete target workflow plan; [PRD](PRD.md) defines scope and proposed offers. Existing previews and unimplemented commercial features are explicitly distinguished.
 
-Updated: 5 December 2026. Status: reviewable implementation plan, not a claim that planned features are live. Weekly booking/voting/lifetime Premium details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md).
+Updated: 7 December 2026. Status: reviewable implementation plan, not a claim that planned features are live. Weekly booking/voting/lifetime Premium and founding-phase credit-exemption details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md) and [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md).
 
 ## 1. What we are building
 
@@ -37,7 +37,7 @@ Do not relabel local drafts as submitted products, a practice timer as an accept
 | Main interface | Product-focused launch feed, full public navigation, supporting rail, consistent detail pages | Current direction |
 | First product | Owner chooses Free or $15 one-time lifetime Premium; no free second product if first launches as Premium | Latest direction; not implemented |
 | Additional products | $15 once per product; lifetime product-specific Premium status | Planning baseline; not released |
-| Publication gate | Approval plus three unused eligible tests of distinct other makers' products, for every launch | Required; payment cannot bypass |
+| Publication gate | Completeness, moderation approval, ownership/first-product checks; three eligible feedback credits required after explicit post-founding activation | Disabled during founding phase (at least week 1); payment never bypasses active gate |
 | Directory fulfillment | Customer's assistant submits through its browser or permitted API, with persistent tracking | Latest direction |
 | Directory packages | Starter $39/30, Growth $69/60, Complete $99/100, one product per campaign | Price hypotheses; validate before release |
 | Directory acceptance | Directory decides; package sells relevant submission work, not acceptance or rankings | Required |
@@ -101,19 +101,19 @@ Cancellation, denied consent, expired sessions, duplicate handles, inaccessible 
 
 ### Earn eligibility and obtain approval
 
-6. Show three separate requirements: listing completeness, moderation approval and three available eligible test credits. Tier/entitlement and seat availability are separate requirements; the first product can optionally choose Premium.
-7. Maker tests three distinct products owned by other makers. See section 7.
-8. Submit the draft for moderation. Approval and earning credits can occur in either order. Private pending content is not public discovery or an Upcoming entry.
+6. Show active requirements together: listing completeness, moderation approval, ownership/first-product eligibility, and (once mandatory credits are activated post-founding) three available eligible test credits. During the founding launch phase (at least the first launch week), mandatory feedback credits are disabled so approved products are ready to book immediately; moderation approval never auto-publishes. Tier/entitlement and seat availability are separate requirements; the first product can optionally choose Premium.
+7. Once `B08` and mandatory credits are active, maker tests three distinct products owned by other makers. See section 7.
+8. Submit the draft for moderation. Approval and (post-activation) earning credits can occur in either order. Private pending content is not public discovery or an Upcoming entry.
 9. On rejection, explain the reason and permitted edits/resubmission. Do not charge for a rejected launch.
 
 ### Choose tier, book and activate
 
 10. First product may choose Free or $15 one-time Premium. Each later product requires Premium. Lifetime status is for this product, not an unlimited account licence or permanent reserved homepage seat.
 11. Record first successful publication regardless of tier. A first Premium publication does not bank Free for a second product. Cancelled drafts/rejections do not consume it; deletion after publication does not reset it. Only one pending initial-product booking per account is permitted in the pilot.
-12. Once approved with three eligible unused credits, Free is assigned the earliest open Free week; Premium chooses an available Premium week. Proposed pools: 35 Free/10 Premium per full future UTC week, next 21 weeks, 24-hour booking cutoff. Show exact dates and capacity without inventing demand.
-13. Reserve seat, credits and first-publication marker where applicable atomically; Premium gets a proposed 15-minute checkout hold. Verified one-time payment grants entitlement and confirms the held booking. Free booking confirms without payment. Full details and race recovery are in WEEKLY_LAUNCHES.md.
+12. Once approved and meeting active eligibility checks (zero credits required during founding phase; three eligible unused credits once owner activates mandatory credits), Free is assigned the earliest open Free week; Premium chooses an available Premium week. Proposed pools: 35 Free/10 Premium per full future UTC week, next 21 weeks, 24-hour booking cutoff. Show exact dates and capacity without inventing demand.
+13. Reserve seat, first-publication marker where applicable, and (post-activation only) three distinct-product credits atomically; Premium gets a proposed 15-minute checkout hold. Verified one-time payment grants entitlement and confirms the held booking. Free booking confirms without payment. Confirmed founding-phase bookings record zero required credits so later credit activation does not invalidate them. Full details and race recovery are in WEEKLY_LAUNCHES.md.
 14. A late payment after hold expiry rechecks capacity: confirm only if the future week is still before its booking cutoff and all seat/eligibility checks pass; otherwise ask for another available week or refund. No overbooking or silent date change. Upgrade Free to Premium before launch by paying once and atomically moving to a selected Premium seat; retain the old confirmed booking until the move succeeds. If the old booking activates before a delayed upgrade payment settles, do not confirm a second week: offer an explicitly accepted post-launch tier upgrade or full refund of the upgrade payment, and release the new seat.
-15. At Monday 00:00 UTC the trusted activation job rechecks eligibility, consumes reserved credits/entitlement once, records first publication and activates the product/weekly entry. Actual publication, not the booking screen, changes the public catalog. Blocked/missed starts require explicit recovery/refund, not fake live status.
+15. At Monday 00:00 UTC the trusted activation job rechecks eligibility, consumes any reserved credits/entitlement once (zero credits consumed for founding-phase bookings), records first publication and activates the product/weekly entry. Actual publication, not the booking screen, changes the public catalog. Blocked/missed starts require explicit recovery/refund, not fake live status.
 16. Weekly voting ends the next Monday 00:00 UTC. Freeze weekly results, retain all-time voting separately, archive the board, and end that launch-week Sponsored window. Product page and lifetime Premium status remain. A post-launch Premium upgrade does not create a second launch week or reset votes. Publication redemption consumes a one-time right, not the lifetime tier; store those states separately.
 
 Upcoming is opt-in approved teaser content from confirmed bookings, not full private drafts. Premium can reschedule to available paid seats before cutoff without another Premium purchase, through atomic moves. Free cannot choose dates without upgrading. Cancellation releases pre-publication reservations; refunded benefits cannot authorize activation. Relaunch/transfer rules remain deferred.
@@ -134,7 +134,7 @@ Detailed booking, voting, cancellation, payment and lifetime rules: [WEEKLY_LAUN
 
 One accepted test per tester/product/UTC day; each publication consumes three unused credits covering distinct other products. Recommendations use fewer tests first and randomized ties; Most tested uses count descending, publication time descending, then ID. Sponsored placements remain separate. No guaranteed review total or waiting time.
 
-If fewer than three eligible targets exist, show a pending state. Explicit admin bootstrap listings may supply real test targets and confer no launch credits or awards on their owners. Moderators can invalidate abuse, remove affected public counts, revoke unused credits and flag already-consumed credits for review.
+If insufficient eligible targets exist, show a pending state rather than using fictional fixtures or admin bootstrap listings to mint credits. Moderators can invalidate abuse, remove affected public counts, revoke unused credits and flag already-consumed credits for review.
 
 ## 8. Directory automation purchase workflow
 
@@ -414,13 +414,15 @@ Execution source: [BUILD_PLAN.md](BUILD_PLAN.md) is the current unit queue and h
 
 Update source-of-truth docs, remove contradictory manual-service offers from the target model, map every existing route, define public/private data, and settle the open commercial terms. Application copy changes are a separate implementation pass. Do not enable new prices from docs alone.
 
-### Phase B - live free launch loop
+### Phase B - founding-phase Free launch loop
 
-Build Supabase schema/RLS, Clerk Google sign-in, draft import/server persistence, safe scraping/uploads, ownership/duplicate review, test challenges/feedback/credits, moderation, transactional publication and honest click recording. Release real discovery with both views and Markdown. Ten pilot makers must complete the loop; payment cannot compensate for broken eligibility. First-product accounting is required before charging for additional products. Public Free release also requires minimum UTC week/Free-seat booking, voting and scheduled activation/closure; direct publication experiments remain a labelled private pilot until those promises work.
+Complete `B03`–`B06` live acceptance, founding-phase launch eligibility (server-controlled credit exemption while keeping completeness, moderation, ownership and first-product rules mandatory), UTC Free week booking/activation, real public discovery/Markdown parity (`B12`), weekly voting/archive (`B11`), and maker/admin workspace (`B13`). Earlier direct-publication experiments stay a labelled private pilot; public Free release requires the promised weekly booking/activation/voting flow and honest click recording. No fictional products, fake engagement or admin bootstrap listings are used.
 
-### Phase C - trusted one-time launch commerce
+### Phase C - trusted one-time launch commerce, feedback completion & credit activation
 
-Extend the working Free weekly loop with Premium seat/calendar selection and Dodo orders/webhooks/refunds for lifetime Premium, atomic reservations and rescheduling/upgrades. Old extra spotlight proposals remain held. Verify concurrent first-free publication, repeated webhooks, cancelled checkout, moderation changes and undeliverable placement refunds. No recurring billing.
+Extend the working Free weekly loop with Premium seat/calendar selection and Dodo orders/webhooks/refunds for lifetime Premium (`B14`–`B15`), atomic reservations and rescheduling/upgrades, and launch pilot hardening (`B16`). Old extra spotlight proposals remain held. Verify concurrent first-free publication, repeated webhooks, cancelled checkout, moderation changes and undeliverable placement refunds. No recurring billing.
+
+Once real eligible published products exist, verify `B07` live signed test-drive starts and implement/verify `B08` feedback completion and launch credits (`test_drives`, `launch_credits`). Activate the mandatory three-credit launch requirement only on **explicit owner approval** after confirming tier parity (proposed: Free and Premium exempt during founding, both gated afterward) and transition/grandfathering rules for confirmed founding-phase bookings.
 
 ### Phase D - directory execution pilot
 
@@ -457,5 +459,7 @@ Confirm buyer interest, add moderated sale listings, ownership review, private i
 3. Confirm whether a voluntarily skipped fee/badge/login target is replaced within the same package and what happens when no relevant replacements remain. Never quietly count it as delivered.
 4. Select the canonical public maker route and handle redirects before replacing sample records.
 5. Marketplace remains later: validate buyer demand, decide public/private financial fields and only then choose a listing fee. No success-fee promise now.
+
+6. Confirm founding-phase credit exemption parity (Free and Premium exempt during founding, both gated afterward), exact owner-approved activation criteria for turning on mandatory credits, and transition/grandfathering behavior for existing confirmed founding-phase bookings.
 
 This plan replaces the manual-directory and farm-game directions. It does not assert that pending commercial decisions are approved, that any current preview purchase works, or that every page should be exposed/indexed before its data and workflow are ready.

@@ -8,7 +8,7 @@
 
 > Workflow alignment: 5 December 2026. This document defines product scope and proposed offers; the [end-to-end plan](END_TO_END_PLAN.md) maps journeys and pages. Proposals are not released features.
 
-Version: 3.2.0 | Updated: 2026-12-06 | Status: live development authentication/account draft storage, public fixture catalog; launch/publication/commerce pending
+Version: 3.3.0 | Updated: 2026-12-07 | Status: live development authentication/account draft storage, public fixture catalog (obsolete `/portfolios` removed); founding launch phase policy aligned, launch/publication/commerce pending
 
 Source of truth for product scope and proposed offers. [END_TO_END_PLAN.md](END_TO_END_PLAN.md) specifies journeys, all existing page families, proposed private/admin routes, failure handling and release gates. [NAMING_SYSTEM.md](NAMING_SYSTEM.md) defines vocabulary; [ARCHITECTURE.md](ARCHITECTURE.md) defines trusted contracts.
 
@@ -24,7 +24,7 @@ Help founders launch, exchange useful feedback, distribute products through thei
 
 Two core workflows:
 
-- On-site launch: product URL -> reviewed draft -> account -> three eligible feedback tests and moderation -> first-product Free/Premium or later-product Premium -> assigned/chosen launch week -> scheduled activation -> weekly votes and feedback/dashboard.
+- On-site launch: product URL -> reviewed draft -> account -> moderation approval (plus three eligible feedback credits once mandatory credits are activated after the founding phase) -> first-product Free/Premium or later-product Premium -> assigned/chosen launch week -> scheduled activation -> weekly votes and feedback/dashboard.
 - External directory automation: product URL -> campaign purchase/access -> connect browser-capable assistant -> approved facts/list -> automatic sequential submissions -> owner-action pauses -> resumed work and tracked outcomes.
 
 Marketplace sale listings and buyer inquiries are a later extension, not a dependency of launch or directory automation.
@@ -33,13 +33,15 @@ Marketplace sale listings and buyer inquiries are a later extension, not a depen
 
 - Only the first product is eligible for Free, and its owner may instead choose Premium. First successful publication records the account's first-product position regardless of tier; choosing Premium first does not bank a free second product. Draft/rejection/pre-publication cancellation does not consume it, deletion after publication does not restore it. Reserve/consume transactionally; one pending initial-product booking per account in the pilot.
 - Premium is optional for the first product and required for each additional product, proposed $15 one-time per product. Premium status is lifetime for that product while its listing/service remains available, subject to moderation/terms; it is not an account-wide unlimited licence or permanent homepage slot. Edits do not recharge. Relaunch/ownership-transfer rules remain deferred.
-- Booking requires moderation approval and three eligible unused credits covering distinct other makers' products. Reserve credits/seat at booking and consume credits/publication entitlement atomically once on scheduled activation, rechecking eligibility. Free/Premium follow the same gate.
+- **Founding launch phase and future credit activation:** During SubmitFarm's initial founding launch phase (covering at least the first launch week), the mandatory three-credit launch requirement is disabled so early makers can launch real products organically without a cold-start deadlock. Product completeness, admin moderation/approval, account ownership, security checks, first-product eligibility rules, and the full weekly booking, scheduling and Monday 00:00 UTC activation workflow remain mandatory. Moderation approval never automatically publishes a product, and no fictional products, fake engagement, artificial credits, fake votes or admin bootstrap listings are used.
+- **Deferred three-credit enforcement:** The three-credit feedback system (`B07` signed challenges preserved; `B08` completion/credits planned) is deferred, not removed. Mandatory credits activate only after SubmitFarm has an adequate pool of real eligible published products and verified feedback functionality, and only upon **explicit owner approval** (never automatically from completing week one, receiving a Premium payment, user count, or an unapproved product threshold). Proposed policy (pending owner confirmation): exempt both Free and Premium launches during the founding phase and require three credits from both after activation; finalize transition behavior before implementation so existing confirmed founding-phase bookings never become invalid upon credit activation.
+- Booking requires moderation approval and, once mandatory credits are active post-founding, three eligible unused credits covering distinct other makers' products. Reserve any required credits, seat and first-publication marker at booking and consume them atomically once on scheduled activation, rechecking eligibility. Free and Premium follow the same active gate rules.
 - Google sign-in and sessions use Clerk; Supabase PostgreSQL/storage integrate with the authenticated Clerk identity and explicit authorization/RLS. Drafts remain private. Import browser drafts only with owner consent and safe conflict handling.
 - Fetch available title/tagline/description/favicon/OpenGraph metadata within a five-second safe fetch budget. Manual editing remains possible if metadata is missing. Allow owner-scoped approved screenshot uploads.
 - Start and complete via canonical test-drive APIs. Challenges are signed, session-bound, single-use, with at least 15 server-measured seconds and a required feedback tag; comments optional.
 - Reject self-tests, forged/expired/replayed challenges, ineligible targets and tester/product same-UTC-day duplicates. A new challenge invalidates the previous active challenge. Negative feedback counts equally.
 - Elapsed time does not prove human attention or cross-origin usage. Directory automation cannot fulfill the maker's human feedback duties.
-- Recommend published under-reviewed products, randomize ties and exclude own/tested-today targets. If fewer than three are eligible, show Pending; explicit admin bootstrap listings may supply real targets without credits/awards for their owners.
+- Recommend published under-reviewed products, randomize ties and exclude own/tested-today targets. If insufficient eligible targets exist, show Pending rather than using fictional fixtures or admin bootstrap listings to mint credits.
 - Completion creates feedback/credit and updates counts in one trusted transaction. Never optimistically increment accepted counters. Moderation can invalidate abuse, revoke unused credits and flag consumed-credit cases for review.
 
 ## Discovery, dashboard and public content
@@ -57,7 +59,7 @@ Marketplace sale listings and buyer inquiries are a later extension, not a depen
 
 [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md) is the detailed schedule/vote contract. Weeks run Monday 00:00 UTC to the next Monday 00:00 UTC, with only full future weeks bookable initially. Planning defaults: 35 Free seats plus 10 reserved Premium seats per week, next 21 future weeks, 24-hour booking cutoff and 15-minute checkout holds. These are configurable pilot defaults, not deployed capacity.
 
-Free receives the earliest available Free week without a date picker. Premium chooses an available Premium week, potentially nearer than the Free queue, but never displaces a confirmed booking. Only approved/credit-ready products can reserve seats; safe availability previews can appear earlier. A verified payment confirms Premium booking; late payment rechecks capacity and offers explicit rescheduling/refund if the seat is gone. Do not oversell or silently move paid bookings. Atomic pre-launch upgrade/rescheduling retains the old booking until the new one succeeds. A launched Free product may buy lifetime Premium without receiving another voting week.
+Free receives the earliest available Free week without a date picker. Premium chooses an available Premium week, potentially nearer than the Free queue, but never displaces a confirmed booking. Only approved products meeting active eligibility requirements (and three credits once mandatory credits are activated post-founding) can reserve seats; safe availability previews can appear earlier. A verified payment confirms Premium booking; late payment rechecks capacity and offers explicit rescheduling/refund if the seat is gone. Do not oversell or silently move paid bookings. Atomic pre-launch upgrade/rescheduling retains the old booking until the new one succeeds. A launched Free product may buy lifetime Premium without receiving another voting week.
 
 Lifetime Premium status remains after its launch week; separately labelled Sponsored exposure lasts its launch week and never changes organic order. Public Upcoming requires owner consent and confirmed safe teasers; full product details wait for activation. Scheduled jobs activate/close launches idempotently; no recurring charge. Service-caused missed starts need explicit rescheduling/refund handling rather than an unannounced partial week.
 
@@ -69,8 +71,8 @@ All prices USD; all payments one-time through Dodo when released. No subscriptio
 
 | Offer | Proposed price | Deliverable | Release condition |
 | --- | --- | --- | --- |
-| First product Free option | $0 | First product only; permanent page, assigned available Free week | Working live launch/booking/exchange loop |
-| Premium launch | $15 per product, one time | Optional for first, required for later products; lifetime Premium status, selectable available Premium week and launch-week Sponsored presentation | Working booking, entitlement, payment/activation/refund flow; final terms |
+| First product Free option | $0 | First product only; permanent page, assigned available Free week | Working live founding-phase launch/booking/activation/voting loop |
+| Premium launch | $15 per product, one time | Optional for first, required for later products; lifetime Premium status, selectable available Premium week and launch-week Sponsored presentation | Working booking, entitlement, payment/activation/refund flow; final terms (and owner confirmation of founding-phase credit exemption) |
 | Legacy day/week spotlight proposals | $9 / $29 historical | Optional additional advertising only if distinct inventory/value is later approved | Held; not the current primary paid launch offer |
 | Directory Starter | $39 | One product campaign, up to 30 relevant acknowledged submissions | Proven coverage and campaign commerce |
 | Directory Growth | $69 | Same automation, up to 60 | Proven relevant supported coverage |
@@ -113,11 +115,11 @@ Full refund for undeliverable paid launch/placement or rejected listing before d
 
 ## Release sequence
 
-1. Align docs and commercial decisions; retain explicit preview truth.
-2. Real accounts, drafts, safe scraping/uploads, exchange/moderation and minimum Free week booking/voting with scheduled activation/closure and first-product accounting. Unscheduled backend publication experiments stay in a labelled private pilot; public Free launches require the promised weekly flow.
-3. Verified one-time lifetime Premium commerce, selectable Premium seats, safe pre-launch upgrades/rescheduling/refunds and owner/admin recovery. Ten pilot makers exercise the full applicable loop before release. Legacy spotlights remain held.
-4. In parallel with backend work where practical, test directory execution against 10 authorized real destinations/products, including failures and resume.
-5. Release paid Starter only after relevant 30-directory coverage, scoped access, evidence/quota and support/refund terms work. Larger packages follow proven capacity.
-6. Marketplace introduction pilot later; acquisition transactions later still.
+1. Align docs, hygiene and founding-phase policy; retain explicit preview truth.
+2. Complete `B03`–`B06` live acceptance, founding-phase eligibility, UTC Free week booking/activation, real public discovery/Markdown parity, and weekly voting/results (`B09`–`B13`). Earlier direct-publication experiments stay private and labelled; public Free release requires the promised weekly scheduling/voting flow.
+3. Verified one-time lifetime Premium commerce (`B14`–`B15`), selectable Premium seats, safe pre-launch upgrades/rescheduling/refunds and launch pilot hardening (`B16`). Legacy spotlights remain held.
+4. Verify `B07` and implement/verify `B08` feedback completion/launch credits against real published products; activate the mandatory three-credit gate only on explicit owner approval once real target coverage and transition rules are confirmed.
+5. In parallel where practical after `B03`–`B06` acceptance, test directory execution against 10 authorized real destinations/products (`B17`–`B22`), then release paid Starter (`B23`–`B24`) only after relevant 30-directory coverage, scoped access, evidence/quota and support/refund terms work. Larger packages (`B25`) follow proven capacity.
+6. Marketplace introduction pilot (`B26`) later; acquisition transactions (`B27`) later still.
 
 Defer live AI-generated comparisons, newsletters, awards, relaunch schedules, extra spotlight offers, elaborate animation and automatic inbox verification. Weekly launch booking/voting is now planned rather than deferred. Detailed weekly rules: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md). Full route map, edge cases, phases and open decisions: [END_TO_END_PLAN.md](END_TO_END_PLAN.md).

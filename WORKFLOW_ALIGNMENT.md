@@ -1,6 +1,6 @@
 # SubmitFarm — Canonical connected workflow
 
-Updated 7 December 2026. Owner authorized documentation alignment to the supplied ProductsFarm PDF and URL inventory. This is the target workflow, not a claim of completed implementation. No application changes are authorized by this update.
+Updated 7 December 2026. Owner authorized documentation alignment to the supplied ProductsFarm PDF and URL inventory, and subsequently approved the founding launch phase policy (7 December 2026) disabling the mandatory three-credit gate during the initial launch phase. This is the target workflow and planning alignment, not a claim of completed implementation. No application changes are authorized by this update.
 
 ## Authority and latest scope
 
@@ -34,13 +34,13 @@ URL counts including index routes: compare 1,173; product 589; maker `/u/` 496; 
 2. **Details:** edit title/name, tagline, description, category, pricing/access, logo/media and website. Label inferred content and preview the eventual listing. Required media/field policy must be explicit, not invented from a competitor summary.
 3. **Account:** sign in only when account persistence/continuation needs it. Return to the same draft; explicit local-draft import, no silent overwrite. Saved means private, not submitted or published.
 4. **Product workspace:** show saved product immediately in Your products. Overview, Details, Preview, Review, Launch and Results are logical sections/tabs, not duplicate independent systems.
-5. **Requirements:** completeness, moderation approval and three available eligible feedback credits are visible together. Review and feedback progress independently. Show plan/week availability early if helpful, but do not charge/reserve before eligibility.
+5. **Requirements:** completeness, moderation approval and (once mandatory credits are activated post-founding) three available eligible feedback credits are visible together. During the founding launch phase (covering at least the first launch week), the mandatory three-credit requirement is disabled so approved products proceed directly to booking; completeness, moderation approval, ownership and first-product eligibility remain mandatory. Review and feedback progress independently. Show plan/week availability early if helpful, but do not charge/reserve before eligibility.
 6. **Review:** owner confirms submission; status becomes In review with submitted revision. Staff approve, request changes or reject with reasons; owner edits/resubmits. Approval is not publication. Material changes may require re-review.
-7. **Feedback:** choose eligible other-maker product, start signed session, visit website, return after server minimum, provide verdict/tag and optional comment. Server accepts once and issues credit atomically. Negative feedback counts; no required vote or positive comment.
+7. **Feedback:** the signed feedback exchange (`B07` challenge start preserved; `B08` completion/credits planned) remains part of SubmitFarm's product direction. When active/enabled, choose an eligible other-maker product, start signed session, visit website, return after server minimum, provide verdict/tag and optional comment. Server accepts once and issues credit atomically. Negative feedback counts; no required vote or positive comment. Mandatory credit gating activates only after explicit owner approval following `B07`–`B08` verification and an adequate pool of real published products.
 8. **Launch setup:** once eligible, server determines tier. First product Free or $15 once Premium; later products Premium. Free presents earliest eligible Free week for explicit confirmation; Premium selects available Premium week.
-9. **Booking:** reserve seat, three distinct-product credits and first-publication position atomically. Free confirms without payment. Premium holds at most 15 minutes/before cutoff; signed payment event confirms product entitlement and booking, never browser redirect alone.
-10. **Scheduled:** show confirmed UTC/local interval, tier, reserved credits, preview, permitted edits and cancellation/reschedule controls. Optional limited Upcoming announcement; full listing stays private until activation.
-11. **Activation:** Monday 00:00 UTC recheck eligibility and activate idempotently; consume reserved credits once, record first publication, publish shared record and weekly entry. Explicit recovery/refund if the window cannot be honoured; no silent partial-week launch or date change.
+9. **Booking:** reserve seat, first-publication position and (post-activation only) three distinct-product credits atomically. During the founding phase, confirmed bookings reserve zero credits. Free confirms without payment. Premium holds at most 15 minutes/before cutoff; signed payment event confirms product entitlement and booking, never browser redirect alone.
+10. **Scheduled:** show confirmed UTC/local interval, tier, reserved credits (0 during founding phase), preview, permitted edits and cancellation/reschedule controls. Optional limited Upcoming announcement; full listing stays private until activation.
+11. **Activation:** Monday 00:00 UTC recheck eligibility and activate idempotently; consume any reserved credits once (none for founding-phase bookings), record first publication, publish shared record and weekly entry. Explicit recovery/refund if the window cannot be honoured; no silent partial-week launch or date change.
 12. **Live/results:** shared public listing appears across weekly board, All products/card/table, applicable filters and maker collection. Voting closes next Monday; freeze weekly archive, retain permanent product page and lifetime tier. No automatic relaunch.
 
 ## Page contract
@@ -77,7 +77,7 @@ Displayed state derives from separate preparation, moderation, credit, entitleme
 | Draft | Continue details |
 | In review | View submission |
 | Changes requested / Rejected | Edit/resubmit where allowed / view reason |
-| Approved, credits missing | Earn feedback credits |
+| Approved, credits missing | Earn feedback credits (post-activation only; founding-phase approved products proceed to Ready to book) |
 | Ready to book | Choose tier/week |
 | Payment pending | View/reconcile payment |
 | Scheduled | View confirmed details |
@@ -88,7 +88,7 @@ Bound loading; preserve inputs on error; provide retry, true empty states and cl
 
 ## Rules we retain instead of copying blindly
 
-- Three server-accepted feedback tests, not the competitor's three visited-product upvotes. At least 15 seconds; written comment optional; elapsed time is not attention proof. Votes/tests/credits/clicks/growth are distinct. Growth uses accepted completed-test counts.
+- Server-accepted feedback tests (not competitor visited-product upvotes) remain SubmitFarm's feedback model: at least 15 seconds; written comment optional; elapsed time is not attention proof. The mandatory three-credit launch requirement is deferred during the founding launch phase (at least the first launch week) and activates later only on explicit owner approval. Votes/tests/credits/clicks/growth remain distinct; growth uses accepted completed-test counts.
 - First successful publication consumes first-product eligibility; drafts/rejection/pre-publication cancellation do not; deleting a publication does not restore it. One pending first-product booking initially.
 - 35 Free/10 Premium planning pools, 21 future full UTC weeks, 24-hour cutoff, bounded holds. Free assigned / Premium selectable; no current-week entry in initial scope.
 - $15 lifetime per product; no paid organic advantage. Labelled launch-week Sponsored presentation separate from ranking; no perpetual homepage placement, required badge or paid dofollow promise.
@@ -96,26 +96,43 @@ Bound loading; preserve inputs on error; provide retry, true empty states and cl
 - Directory $39/30, $69/60, $99/100 are proposed automated campaigns with included MCP access, not manual offers. Validate inventory before purchase; acknowledged evidence-backed unique submissions fulfil quota; live verification never double-counts. Owner decides login/verification/fees/badges; no blind unknown retries or credential collection.
 - Directory purchases do not require a SubmitFarm launch or feedback credits. Marketplace buy/sell is separate later scope; no chosen fee, escrow or acquisition checkout.
 
-## Cold start — decision still open
+## Founding launch phase and credit-activation policy (7 December 2026)
 
-Current trusted eligibility requires published non-sample products from other makers. The PDF does not resolve our stricter gate. Existing PRD mentioned explicit admin bootstrap listings; this is not permission to publish customer products or waive gates silently. Approved opted-in pre-launch feedback previews are an alternative PROPOSAL, not implemented/approved. Agree on a real consenting initial target pool before promising the first end-to-end launch. Never use fictional fixtures to earn credits or silently bypass tests for first founders.
+SubmitFarm resolves the cold-start problem with an initial **founding launch phase** rather than admin bootstrap listings, fictional products, artificial credits, fake votes or automatic publication on moderation approval.
+
+During the founding phase (covering at least the first launch week):
+- The mandatory three-credit launch requirement is disabled.
+- Completeness requirements, admin moderation/approval, account ownership, security checks, first-product Free/Premium accounting and the full weekly booking, scheduling and Monday 00:00 UTC activation workflow remain mandatory.
+- Moderation approval never automatically publishes a product.
+- Existing `B07` signed test-drive challenge code is preserved, and `B08` feedback completion/credit functionality remains in the roadmap.
+
+Mandatory feedback credits activate only after SubmitFarm has an adequate pool of real eligible published products and verified `B07`–`B08` functionality, with **explicit owner approval**. Activation must never trigger automatically from completion of the first launch week, receipt of the first Premium payment, an arbitrary registered-user count, or an unapproved product-count threshold.
+
+Policy decisions still requiring explicit owner confirmation before implementation/activation:
+- **Tier scope (proposed):** exempt both Free and Premium launches during the founding phase and require three credits from both after activation.
+- **Activation criteria:** exact owner-approved readiness threshold to turn on mandatory credits.
+- **Transition behavior:** precise handling so existing confirmed founding-phase bookings do not unexpectedly become invalid when mandatory credits are activated (e.g., grandfathering confirmed pre-activation bookings).
 
 ## Verified foundations versus missing journey
 
 Owner-reported live: Google sign-in/session/sign-out; private draft create/list/refresh/edit/delete. Owner screenshots: hosted challenge table/RPC exist, corrective 008 succeeded, subsequent B07 rollback permission test completed without error. Owner reports signing secret added to Vercel and redeployed; actual secret not inspected. Live test-drive page settles to valid zero-target empty state. A successful signed live start remains unverified.
 
-Code/local verification: scrape/assets/moderation APIs and local MCP prototype exist; last full suite 70 passed before migration-008 changes; targeted embedded migration regression passed after CRLF repair. These do not prove every hosted journey.
+Code/local verification: repository hygiene (`tsconfig.json`, `next typegen && tsc --noEmit`, removal of obsolete `/portfolios` exposure) and full local test/build/E2E/MCP suite passed on 7 December 2026 (`b9fefc0`). Scrape/assets/moderation APIs and local MCP prototype exist. These do not prove every hosted journey.
 
-Still pending: cross-account/import acceptance, full scrape/media/review journey, real test-drive start, B08 completion/credits, booking/activation, live public records, voting/archive, payments, real maker journey and commercial campaign execution. Existing public portfolio/compare/fixture shells are not completed target workflows. Email-code acceptance and deletion-webhook delivery remain unverified/deferred respectively.
+Still pending: cross-account/import acceptance, full scrape/media/review journey, real test-drive start, founding-phase eligibility/scheduling/booking/activation, live public records, voting/archive, payments, `B08` completion/credits, real maker journey and commercial campaign execution. Existing compare/fixture shells are not completed target workflows. Email-code acceptance and deletion-webhook delivery remain unverified/deferred respectively.
 
 ## Complete-journey implementation order (not authorization to code)
 
-1. **Preparation/workspace/review:** URL extraction/manual fallback, draft preservation/account save, editor/media/preview, owner submission, staff decision and resubmission. Product visible with accurate status and next action; ownership boundaries pass.
-2. **Feedback:** settle initial targets; real eligible signed start, accepted feedback, atomic credits, replay/concurrency/expiry/self/disabled protection and no-target recovery. Existing B07 verification remains explicit; implement B08 only when authorized.
-3. **First Free launch plus public discovery:** eligibility, week confirmation, reservations, activation and immediate real homepage/catalog/product/maker visibility with Markdown. Publication is not accepted without public discovery working in the same milestone.
-4. **Weekly voting/results:** valid authenticated voting, independent test/credit metrics, week close and immutable archive with audit corrections.
-5. **Premium commerce:** first/later product rules, holds, signed payment, receipts, upgrades/reschedules/cancellation/late payment/refund recovery; never bypass review/credits.
-6. **Directory pilot then commerce:** one product-bound approved assistant campaign, owner-action/resume, acknowledgement/evidence, quotas/revocation and validated coverage before selling.
-7. **Expansion:** useful comparison/tag/stack/editorial depth as real data supports it. Marketplace remains deferred; no portfolio milestone.
+1. **Repository hygiene & founding policy alignment:** hygiene completed (`b9fefc0`); founding launch policy aligned in docs (this pass).
+2. **Complete `B03`–`B06` live acceptance:** finish live email-code, cross-account draft isolation/import/conflict, storage asset upload/delete and `/admin` moderation acceptance (`B03` deletion webhook deferred).
+3. **Founding-phase launch eligibility (`B09` prerequisite):** server-controlled founding-phase credit exemption while enforcing completeness, moderation approval, ownership and first-product rules.
+4. **Weekly scheduling, booking and activation (`B09`–`B10`):** UTC launch weeks, Free assignment, first-product position reservation, Monday 00:00 UTC idempotent activation and recovery without blocking on `B08` credits.
+5. **Real public discovery & Markdown parity (`B12`):** replace fictional fixtures on main discovery with real published records across homepage, All products/cards/table, `/products/[slug]`, `/upcoming`, `/weeks`, `/founders`, `/u/[handle]`, categories/tags/stacks and `.md` twins.
+6. **Weekly voting, rankings, results & workspace (`B11`, `B13`):** authenticated weekly/all-time voting, week close/immutable archive, maker dashboard and moderation/week/vote admin.
+7. **Premium launches & Dodo payments (`B14`–`B16`):** one-time `$15` Premium checkout, verified webhooks, selectable Premium weeks, atomic upgrades/reschedules, refunds and launch pilot hardening.
+8. **Feedback completion & credit system (`B07`–`B08`):** verify live `B07` against real published products and implement/verify `B08` completion, atomic launch credits and abuse handling.
+9. **Activate mandatory credits (post-`B08`, explicit owner approval):** enforce the three-credit requirement for new bookings per owner-approved tier scope and transition/grandfathering rules.
+10. **Directory automation pilot & commercial campaigns (`B17`–`B24`, `B25` deferred):** product-bound assistant campaign pilot, owner-action/resume, acknowledgement/evidence, quotas/revocation and validated coverage before selling.
+11. **Expansion & deferred Marketplace (`B26`–`B27`):** comparison/tag/stack/editorial depth as real data supports it; buy/sell Marketplace remains deferred with no portfolio milestone.
 
 Reuse working foundations. Mark a milestone complete only after its entire browser journey and relevant failure/recovery/permissions checks pass. Do not reset reported verified work to unbuilt or call mocks/SQL tests a live launch. Preserve historical BUILD_LOG entries as dated evidence, not current instructions.
