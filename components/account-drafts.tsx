@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { workspaceJson } from '@/lib/workspace-request';
 import { useCallback, useEffect, useState } from 'react';
 import { Flag, Send, Shield } from 'lucide-react';
 import { ProductDraftForm } from '@/components/product-draft-form';
@@ -49,6 +50,9 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
   const [reports, setReports] = useState<ReportItem[]>([]);
   const [local, setLocal] = useState<ProductDraft | null>(null);
   const [message, setMessage] = useState('Loading account drafts…');
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [extrasError, setExtrasError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<AccountDraft | null>(null);
   const [creating, setCreating] = useState(false);
@@ -69,30 +73,26 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
   });
 
   const load = useCallback(async (options?: { preserveMessage?: boolean }): Promise<boolean> => {
+    setLoading(true);
+    setLoadError(false);
+    setExtrasError(false);
+    // Optional panels must never block draft access. Failures remain visible.
+    void workspaceJson<{ submissions: SubmissionItem[] }>('/api/account/submissions')
+      .then(result => setSubmissions(result.submissions ?? [])).catch(() => setExtrasError(true));
+    void workspaceJson<{ reports: ReportItem[] }>('/api/reports')
+      .then(result => setReports(result.reports ?? [])).catch(() => setExtrasError(true));
     try {
-      const [draftsRes, subsRes, reportsRes] = await Promise.all([
-        fetch('/api/account/drafts', { cache: 'no-store' }),
-        fetch('/api/account/submissions', { cache: 'no-store' }),
-        fetch('/api/reports', { cache: 'no-store' }),
-      ]);
-      const draftsJson = await draftsRes.json();
-      if (!draftsRes.ok) throw new Error();
-      setDrafts(draftsJson.drafts);
-
-      if (subsRes.ok) {
-        const subsJson = await subsRes.json();
-        setSubmissions(subsJson.submissions ?? []);
-      }
-      if (reportsRes.ok) {
-        const reportsJson = await reportsRes.json();
-        setReports(reportsJson.reports ?? []);
-      }
-
+      const result = await workspaceJson<{ drafts: AccountDraft[] }>('/api/account/drafts');
+      if (!Array.isArray(result.drafts)) throw new Error('INVALID_RESPONSE');
+      setDrafts(result.drafts);
       if (!options?.preserveMessage) setMessage('');
       return true;
     } catch {
-      setMessage('Account drafts are unavailable. Your browser draft has not been changed.');
+      setLoadError(true);
+      setMessage('Account drafts could not load. Please retry. Your browser draft has not been changed.');
       return false;
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -395,6 +395,9 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
         {message}
       </p>
 
+      {loadError && <button type="button" className="button button-secondary" disabled={loading} onClick={() => void load()}>Retry loading drafts</button>}
+      {extrasError && <p role="status">Submissions or reports could not load. Your drafts are available separately. <button type="button" disabled={loading} onClick={() => void load()}>Retry workspace</button></p>}
+      {!loading && !loadError && drafts.length === 0 && <div className="notice-box"><h3>No account drafts yet</h3><p>Create a private draft to prepare your launch.</p></div>}
       <div className="account-drafts-list">
         {drafts.map(draft => {
           const activeSubmission = submissions.find(

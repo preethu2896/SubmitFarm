@@ -4,6 +4,16 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Current repair handoff — 7 December 2026
+
+Owner authorized fixing the second Muse audit and automatic push. Google login is now owner-reported working and Muse-observed with profile creation, session refresh and sign-out. Email-code live acceptance is still pending. This supersedes the historical login-unresolved summary below for Google only.
+
+- Fixed code-level workspace loading issues: draft loading no longer waits on submissions/reports; requests and body parsing have a 12-second deadline; empty drafts, optional-panel failures and retry actions are visible. Test-drive initial loading is separate from empty/error/not-configured states, with bounded fetch and retry.
+- Removed any implication that a public maker page is available during setup. No private profile publication or new public route was added.
+- Comparison table containment/keyboard scrolling, bounded More menu and heading word spacing adjusted. Rendered visual acceptance remains pending; no claim that all reported missing spaces share one verified cause.
+- Verification: typecheck and targeted lint passed; all 70 tests passed (12 files, including workspace request tests). Hosted signed-in retest remains required. No hosted migrations, settings, records or secret values changed.
+- Next: verify account drafts/empty/error/retry in the deployed signed-in workspace, plus layout at 958px/mobile. Then complete B04–B06 acceptance and approved hosted B07 setup/start checks before B08. B03 webhook remains deferred.
+
 ## Audit repair override — 6 December 2026
 
 The owner authorized the audit repairs ("okay lets do it"). This section supersedes older handoff claims below while repair acceptance is in progress.

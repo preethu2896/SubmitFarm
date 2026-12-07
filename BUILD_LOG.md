@@ -346,3 +346,12 @@ Isolated `SUBMITFARM_BUILD_DIR=.next-audit node node_modules/next/dist/bin/next 
 ### Owner-approved publishing — 6 December 2026
 
 Owner approved pushing the audit repair patch and instructed automatic commit/push after future completed authorized changes, without repeated publishing questions. Recorded in AGENTS.md and current handoff. Existing local validation: 68 tests, lint and production build passed; browser/hosted login and migration application remain pending. Commit/push outcome is reported in the chat after remote verification.
+
+
+## 7 December 2026 — Second audit: bounded workspace loading and focused UX repairs
+
+Owner requested fixes with minimal repeated auditing and authorized automatic pushes. Found AccountDrafts awaited a Promise.all of drafts/submissions/reports, so an ancillary stalled request blocked drafts. Split optional requests from primary draft loading. Added `lib/workspace-request.ts` with uncached fetch and a 12-second AbortSignal deadline covering body parsing, error/empty states and retries. Optional submissions/reports failures are visible. This fixes a concrete loading coupling and recovery gap; hosted API/RLS success is not thereby proven.
+
+LiveTestDriveWorkspace now bounds its state request, tracks loading/failure independently, hides misleading zero/empty content until successful loading, and offers retry for unavailable/unconfigured state. Setup copy explicitly says public maker pages are unavailable. Comparison scroll container is constrained/focusable with an accessible label; menu height/position constrained; heading tracking/word spacing relaxed. Did not claim a globally proven missing-space cause or bypass private profile publication policy.
+
+Checks: `node node_modules/typescript/bin/tsc --noEmit` passed; targeted ESLint passed; full Vitest `--maxWorkers=1 --no-file-parallelism --testTimeout=15000` passed, 12 files/70 tests. Initial sandbox Vitest config loader hit Access denied, then the same suite passed outside sandbox. Added two workspace request tests for uncached bounded reads, HTTP errors, empty data and malformed JSON. No full production build or browser/live acceptance claimed for this pass. No dependency installation, hosted mutation, authentication action, email or directory submission. Next: deployed signed-in loading/empty/retry acceptance and 958px/mobile visual checks; migration 007 and signing-secret setup remain separate pending hosted actions.

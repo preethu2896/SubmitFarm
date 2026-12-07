@@ -30,7 +30,7 @@ export function AccountSetup({ returnTo }: { returnTo: string }): React.JSX.Elem
     finally { setPending(false); }
   }
   return <form onSubmit={submit} className="account-setup-form">
-    <p>Choose the name and handle you want shown on your maker profile. Your email and sign-in identity stay private.</p>
+    <p>Choose the name and handle you want shown on your maker profile. Public maker pages are not available yet. Your email and sign-in identity stay private.</p>
     <label htmlFor="profile-display-name">Public display name</label>
     <input id="profile-display-name" name="displayName" autoComplete="nickname" required maxLength={80} />
     <label htmlFor="profile-handle">Public handle</label>

@@ -28,16 +28,20 @@ export function LiveTestDriveWorkspace(): React.JSX.Element {
   const [active, setActive] = useState<ActiveSession | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [status, setStatus] = useState('Loading eligible products…');
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const loadState = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    setFailed(false);
     try {
-      const response = await fetch('/api/test-drive/start', { cache: 'no-store' });
+      const response = await fetch('/api/test-drive/start', { cache: 'no-store', signal: AbortSignal.timeout(12000) });
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'TEST_DRIVE_NOT_CONFIGURED') {
         setUnavailable(true);
-        setStatus('Test-drive session storage is not enabled yet (migration 007 pending).');
+        setStatus('Live test-drives are not configured yet. Please try again after setup is complete.');
         return;
       }
       if (!response.ok) throw new Error();
@@ -47,7 +51,10 @@ export function LiveTestDriveWorkspace(): React.JSX.Element {
       setNowMs(Date.now());
       setStatus('');
     } catch {
-      setStatus('Could not load live test-drive state right now.');
+      setFailed(true);
+      setStatus('Could not load live test-drives. Please retry.');
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -99,13 +106,14 @@ export function LiveTestDriveWorkspace(): React.JSX.Element {
 
   return (
     <div className="test-drive-workspace">
+      {(failed || unavailable) && <button type="button" className="button button-secondary" disabled={loading} onClick={() => void loadState()}>Retry loading test-drives</button>}
       {status && (
         <p className="form-status" role="status" aria-live="polite">
           {status}
         </p>
       )}
 
-      {!unavailable && active && !expired && (
+      {!loading && !failed && !unavailable && active && !expired && (
         <section className="notice-box test-drive-active-card" aria-label="Active test-drive session">
           <div className="moderation-card-head">
             <div>
@@ -139,7 +147,7 @@ export function LiveTestDriveWorkspace(): React.JSX.Element {
         </section>
       )}
 
-      {!unavailable && (
+      {!loading && !failed && !unavailable && (
         <section className="moderation-section">
           <h2>Eligible published products ({products.length})</h2>
           {products.length === 0 ? (
