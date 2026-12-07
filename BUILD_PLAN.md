@@ -282,3 +282,6 @@ Owner supplied SQL Editor evidence: table/RPC exist, but rollback permission tes
 Local embedded PostgreSQL test passed after deliberately removing the guard, applying 008 twice, and running all B07 permission assertions including disabled-tester denial. Command: installed Vitest runner for tests/database/core-permissions.test.ts (1 passed, no retained fixtures). No hosted changes were executed by the agent. Next owner step: run only migration 008 in SubmitFarm-dev, then rerun the entire rollback-only b07_test_drives.sql. Stop on any error. Live session-start acceptance remains pending.
 
 Owner reports live draft create/list/refresh/edit/delete all working. Cross-account and browser-import acceptance remain pending.
+
+
+7 December migration 008 retry: owner SQL Editor run stopped at the explicit format guard, with no change applied. Normalized stored CRLF to LF before matching the function body. Embedded regression now installs the unguarded function with CRLF, applies repair twice, and passes B07 permission assertions (1 database test passed). Owner must rollback any failed transaction, rerun the updated 008, then rerun the rollback-only B07 test. Hosted application and acceptance remain pending.

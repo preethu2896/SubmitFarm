@@ -14,6 +14,8 @@ declare
 $guard$;
 begin
   definition := pg_get_functiondef('public.issue_test_challenge(uuid,uuid,uuid,text,text,text,timestamptz,timestamptz)'::regprocedure);
+  -- SQL Editor may retain CRLF line endings in the stored function body.
+  definition := replace(definition, E'\r\n', E'\n');
   if position('ACCOUNT_DISABLED' in definition) = 0 then
     if definition !~ E'\n[ \t]*begin[ \t]*\n' then
       raise exception 'Unexpected B07 function format; no change applied';

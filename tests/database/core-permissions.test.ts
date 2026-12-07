@@ -41,7 +41,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     );
     const unguarded = definition.rows[0].body.replace(/ if not exists \(select 1 from app_private\.identities[\s\S]*? end if;\n/, '');
     expect(unguarded).not.toContain('ACCOUNT_DISABLED');
-    await db.exec(unguarded);
+    await db.exec(unguarded.replace(/\n/g, '\r\n'));
     const repair = await readFile('supabase/migrations/202612070008_test_drive_active_identity.sql', 'utf8');
     await db.exec(repair);
     await db.exec(repair); // Retry is safe; it must not duplicate the guard.
