@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 > Workflow review (6 December 2026): [PRODUCTSFARM_WORKFLOW_REVIEW.md](PRODUCTSFARM_WORKFLOW_REVIEW.md) defines the latest page-interaction gap analysis and explicit differences. Follow the URL-first guided launch journey; retain the existing feedback gate, scheduling, one-time offers and blue design system. This is requirements alignment, not implemented functionality.
 
 # SubmitFarm - Architecture and Planned Contracts

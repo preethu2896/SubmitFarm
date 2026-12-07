@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 # ProductsFarm workflow review and SubmitFarm implementation alignment
 
 Reviewed 6 December 2026. This document separates public evidence, our requirements, and unverified private behavior. It updates workflow interpretation, not runtime functionality. Owner clarification: ProductsFarm is the WORKFLOW reference; Unfair.so remains the DESIGN reference. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Blue branding remains and pixel work is deferred.
@@ -6,7 +8,7 @@ Reviewed 6 December 2026. This document separates public evidence, our requireme
 
 Public homepage, submit entry, rules, FAQ, products, upcoming, weeks, top, categories, founders, directories, directory offer, tools index, SERP preview, comparison entry, representative product detail and terms. Sources were web-rendered text; some are cached with different crawl dates. This was not a complete desktop/mobile visual audit or a traversal of every product/tool record. Agent Reach Jina reader returned no usable body; public web-reader results supplied evidence.
 
-Login, dashboard and portfolios could not be retrieved with the web reader. No competitor account was created, product submitted, vote cast or checkout purchased. Private editor fields, dashboard actions and checkout internals are NOT independently verified. Never describe the review as a completed end-to-end transaction.
+Historical 6 December review: login, dashboard and portfolios could not be retrieved with the web reader. The supplied 7 December report now adds reported signed-in account observations; see WORKFLOW_ALIGNMENT.md for limits and revised conclusions. No competitor account was created, product submitted, vote cast or checkout purchased. Private editor fields, dashboard actions and checkout internals are NOT independently verified. Never describe the review as a completed end-to-end transaction.
 
 ## Public evidence
 
@@ -46,7 +48,7 @@ A weekly product-launch service with a short, guided preparation flow. The defau
 | `/top`, `/recent` | Explicit all-time vote ranking versus approval/publication recency. Most tested is separate and labelled. | Do not relabel existing completed-test ordering as vote ranking. |
 | Category/tag/stack/country/maker pages | Filtered views of the same approved public records with valid counts and empty states; no fabricated taxonomy metrics. | Wire as part of B13; only public opted-in profile fields. |
 | `/compare` | If released, compare factual shared attributes with source links. | Static factual comparison can be planned; live AI comparison remains deferred. |
-| Portfolios | Public opted-in profile/product collection if released. | No private competitor dashboard/portfolio behavior verified; no invented portfolio fee. |
+| Portfolios (competitor only) | Report describes a separate five-step personal-site wizard and leaderboard, not maker profiles. | Owner excludes portfolios from SubmitFarm; future buy/sell Marketplace instead. |
 | `/directories` | Useful search/filter catalog, reviewed eligibility, last-checked date and clear free/paid/unknown fields. | Maintained catalog and provider evidence needed; never fake DR. |
 | `/submit-to-directories`, campaign dashboard | One-product URL intake, facts approval, scoped assistant execution, owner decision queue, statuses/evidence/export. Must work without buying a SubmitFarm launch. | Automated campaign product, not competitor's manual agency; B17 onward. |
 | Tools | Input → actionable result → limits/data source → copy/export where meaningful. No placeholder provider numbers. | Keep local calculators distinct from disconnected external lookups. |

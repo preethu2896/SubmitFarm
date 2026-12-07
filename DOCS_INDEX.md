@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 # SubmitFarm - Documentation Index
 
 > Workflow alignment: 5 December 2026. This index separates current requirements from implementation snapshots and historical competitor research. Installed skill/dependency documentation is tooling, not our product plan.
@@ -99,3 +101,5 @@ The audit checks local documentation links, workflow markers and source-of-truth
 [PRODUCTSFARM_WORKFLOW_REVIEW.md](PRODUCTSFARM_WORKFLOW_REVIEW.md): public competitor evidence, page-by-page workflow gaps, deliberate differences and implementation acceptance.
 
 [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md): current reference, implementation state, run instructions and continuation boundaries.
+
+| [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) | Current connected workflow, supplied PDF comparison, Marketplace replacement and actual verification boundaries |

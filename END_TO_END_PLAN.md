@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 > Owner clarification (6 December 2026): Unfair.so is the DESIGN reference (visual style, typography hierarchy, colours, spacing and components). ProductsFarm is the WORKFLOW reference (page jobs, launch steps, weekly discovery and dashboard journeys). Do not replace the Unfair design with ProductsFarm styling. Keep the blue Farm wordmark/actions; pixel-font work remains deferred. See DESIGN_SYSTEM.md and ANTIGRAVITY_HANDOFF.md.
 
 > Workflow review (6 December 2026): [PRODUCTSFARM_WORKFLOW_REVIEW.md](PRODUCTSFARM_WORKFLOW_REVIEW.md) defines the latest page-interaction gap analysis and explicit differences. Follow the URL-first guided launch journey; retain the existing feedback gate, scheduling, one-time offers and blue design system. This is requirements alignment, not implemented functionality.
@@ -275,8 +277,8 @@ These are route families in the repository, not proof that their future workflow
 | `/tags`, `/tags/[slug]` | Tag discovery -> filtered products | Currently category-backed; do not imply independent tags until modeled |
 | `/tech-stack`, `/tech-stack/web` | Filter by recorded platform/technology -> products | Only declared platforms now; no inferred framework claims |
 | `/countries` | Opt-in public maker locations -> relevant makers/products | No fixture locations; honest empty state |
-| `/portfolios`, `/portfolios/[handle]` | Maker directory and public portfolio -> published products | Existing sample slugs are product-based; migrate to unique maker handles with redirects |
-| `/founders`, `/founders/[handle]` | Same maker records as portfolios; choose a canonical profile route before real launch | Existing duplicate sample families; redirect aliases instead of duplicate indexing |
+| `/marketplace` (later; not initial navigation) | Buy/sell product listings and inquiries; separate future policy | Replaces portfolios in intended scope; no implementation/fee now |
+| `/founders`, `/u/[handle]` | Public maker discovery and handle-based maker profile with published products; empty profile allowed | Separate from products and future Marketplace; only chosen public facts |
 | `/compare` | Compare selected public attributes from the same product records | Existing sample table; live AI-generated comparisons deferred |
 | `/alternatives`, `/alternatives/[slug]` | Original editorial comparisons, dated sources, links to relevant discovery | Existing guides; never fabricate competitor details or mass-generate thin pages |
 | `/submit` | URL -> draft/sign-in -> eligibility -> first Free/Premium or later Premium -> assigned/chosen week -> booking/payment -> scheduled activation | Browser-local now; target section 6 and WEEKLY_LAUNCHES.md |

@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 # SubmitFarm - Weekly Launch, Voting and Premium Plan
 
 Updated 5 December 2026. Target specification, not an implemented feature. This supersedes earlier deferred-week-booking notes and temporary Premium interpretations in project docs. See [PRD.md](PRD.md) and [END_TO_END_PLAN.md](END_TO_END_PLAN.md). Directory campaigns remain independent purchases.

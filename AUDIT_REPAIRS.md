@@ -1,3 +1,5 @@
+> Current workflow authority (7 December 2026): [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md) aligns the supplied ProductsFarm report with our actual state. ProductsFarm = workflow; Unfair.so = design. No portfolios: future buy/sell Marketplace replaces that planned area and is omitted initially. Maker profiles/Founders remain. This supersedes older conflicting workflow/status notes; it does not make planned features live.
+
 # Audit repair handoff — 6 December 2026
 
 Owner authorization: “okay lets do it” after reviewing the Muse audit. Reference checkpoint: `740f481`. This is a local repair pass, not evidence of deployment or hosted migration application.

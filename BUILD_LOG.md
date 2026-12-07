@@ -367,3 +367,10 @@ Owner reports live draft create/list/refresh/edit/delete all working. Cross-acco
 
 
 7 December migration 008 retry: owner SQL Editor run stopped at the explicit format guard, with no change applied. Normalized stored CRLF to LF before matching the function body. Embedded regression now installs the unguarded function with CRLF, applies repair twice, and passes B07 permission assertions (1 database test passed). Owner must rollback any failed transaction, rerun the updated 008, then rerun the rollback-only B07 test. Hosted application and acceptance remain pending.
+
+
+## 7 December — Owner-requested PDF/workflow documentation alignment only
+
+Reviewed the full extracted text of the supplied 44-page ProductsFarm report and counted all 2,836 unique companion URLs. Did not claim fresh competitor transaction/visual verification. Created WORKFLOW_ALIGNMENT.md with evidence limits, route-family analysis, current-versus-target gap matrix, full founder/page/state/recovery contracts, existing business-rule differences, pending cold-start decision and complete-journey milestones. Owner explicitly replaces portfolios with later buy/sell Marketplace; omit it from initial navigation, retain separate maker profiles/Founders.
+
+Updated canonical root specs, execution handoff and docs index to reference that authority; corrected END_TO_END_PLAN portfolio/profile mapping, outdated research interpretation, PRD draft verification and BUILD_PLAN apply-007 next action. Historical log and dated assertions remain history; newest canonical workflow/status supersedes them. Owner screenshots establish 008 application and hosted rollback-test success; no real signed test-drive start claimed. No application code, UI, database, dependency, hosted settings or public data changed. Documentation validation only: local link existence, route/rule consistency and git diff whitespace checks. No runtime tests necessary for this docs-only change. Automatic commit/push authorized.
