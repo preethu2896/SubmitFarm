@@ -191,6 +191,7 @@ export interface AuthDatabase {
           description: string;
           website_url: string;
           canonical_url: string | null;
+          source_draft_id: string | null;
           audience: string;
           features: string[];
           pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';

@@ -170,7 +170,13 @@ export async function POST(request: Request): Promise<Response> {
   } catch (error) {
     return error instanceof BodyTooLarge
       ? reply({ error: 'REQUEST_TOO_LARGE' }, 413)
-      : reply({ error: 'INVALID_SUBMISSION' }, 400);
+      : reply(
+          {
+            error: 'INVALID_SUBMISSION',
+            message: 'Check product name (2–60), tagline (5–120), description (20–2000), category, pricing, and public URL.',
+          },
+          400,
+        );
   }
 
   if (Boolean(input.draftId) === Boolean(input.productId)) {
@@ -263,10 +269,12 @@ export async function POST(request: Request): Promise<Response> {
       return reply({ error: 'PRODUCT_LOCKED', message: 'Product status changed; reload and check.' }, 409);
     }
 
-    await serviceDb.from('product_categories').delete().eq('product_id', updated.data.id);
-    await serviceDb
+    const delCat = await serviceDb.from('product_categories').delete().eq('product_id', updated.data.id);
+    if (delCat.error) return reply({ error: 'RESUBMIT_FAILED' }, 503);
+    const insCat = await serviceDb
       .from('product_categories')
       .insert({ product_id: updated.data.id, category_slug: input.data.category });
+    if (insCat.error) return reply({ error: 'RESUBMIT_FAILED' }, 503);
 
     await serviceDb.from('moderation_events').insert({
       product_id: updated.data.id,
@@ -304,7 +312,7 @@ export async function POST(request: Request): Promise<Response> {
     .from('products')
     .select('id,status')
     .eq('source_draft_id', draftRes.data.id)
-    .in('status', ['pending_review', 'approved', 'published'])
+    .in('status', ['draft', 'pending_review', 'approved', 'published', 'rejected'])
     .limit(1)
     .maybeSingle();
 
@@ -316,8 +324,14 @@ export async function POST(request: Request): Promise<Response> {
   if (existingFromDraft.data) {
     return reply(
       {
-        error: 'DRAFT_ALREADY_SUBMITTED',
-        message: 'This draft already has an active submission under moderation or approved.',
+        error:
+          existingFromDraft.data.status === 'rejected' || existingFromDraft.data.status === 'draft'
+            ? 'DRAFT_HAS_EXISTING_SUBMISSION'
+            : 'DRAFT_ALREADY_SUBMITTED',
+        message:
+          existingFromDraft.data.status === 'rejected' || existingFromDraft.data.status === 'draft'
+            ? 'This draft already has a submission below. Use Edit & resubmit on that submission.'
+            : 'This draft already has an active submission under moderation or approved.',
       },
       409,
     );

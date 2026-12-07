@@ -46,7 +46,7 @@ test('Markdown parity, content negotiation, and private path exclusion', async (
 });
 test('small screens have no document overflow', async ({ page }) => {
   test.setTimeout(300_000);
-  for (const path of ['/', '/products', '/products/margin', '/categories', '/submit', '/pricing', '/test-drive/margin', '/dashboard/inbox', '/dashboard/profile', '/directories', '/submit-to-directories', '/tools/serp-preview', '/mcp']) {
+  for (const path of ['/', '/products', '/products/margin', '/categories', '/submit', '/signin', '/signup', '/pricing', '/test-drive/margin', '/dashboard/inbox', '/dashboard/profile', '/directories', '/submit-to-directories', '/tools/serp-preview', '/mcp']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     for (const width of [320, 375, 768]) {
       await page.setViewportSize({ width, height: 812 });
@@ -95,6 +95,10 @@ test('reference page families and browser tools are usable', async ({ page, requ
   await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('https://example.org');
   await page.locator('.reference-hero').getByRole('button', { name: 'Prepare a launch', exact: true }).click();
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
+  const signInLink = page.getByRole('link', { name: /Sign in to save to your account/i });
+  if (await signInLink.count()) {
+    await expect(signInLink).toHaveAttribute('href', /returnTo=%2Fsubmit%3Furl%3Dhttps/);
+  }
 });
 
 test('URL-first submit blocks unsafe scrape targets without blocking manual entry', async ({ page, request }) => {

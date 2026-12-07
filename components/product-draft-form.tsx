@@ -55,13 +55,17 @@ export function ProductDraftForm({
   const [message, setMessage] = useState('');
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [hasBrowserDraft, setHasBrowserDraft] = useState(false);
   const autoScrapedRef = useRef(false);
 
   useEffect(() => {
-    if (account) return;
     try {
       const value = localStorage.getItem(DRAFT_KEY);
       const previous = value ? parseDraft(JSON.parse(value)) : null;
+      if (account) {
+        setHasBrowserDraft(Boolean(previous));
+        return;
+      }
       if (previous) {
         setDraft(current => (normalizedInitial && current.website === normalizedInitial ? current : previous));
         if (!normalizedInitial) {
@@ -70,8 +74,10 @@ export function ProductDraftForm({
         }
       }
     } catch {
-      setError(true);
-      setMessage('This browser could not load local storage. You can still fill out the form, but saving may be unavailable.');
+      if (!account) {
+        setError(true);
+        setMessage('This browser could not load local storage. You can still fill out the form, but saving may be unavailable.');
+      }
     }
   }, [account, normalizedInitial]);
 
@@ -406,6 +412,15 @@ export function ProductDraftForm({
             )}
           </form>
 
+        {account && hasBrowserDraft && !initialDraft && (
+          <p className="field-help">
+            You also have a saved draft on this browser.{' '}
+            <Link href="/dashboard" className="quiet-link">
+              Review or import it in your dashboard
+            </Link>
+            .
+          </p>
+        )}
         {account && <DraftAssets draftId={cloud?.id} />}
       </div>
 

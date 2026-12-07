@@ -40,6 +40,7 @@ describe('B06 submission, moderation, and report route boundaries', () => {
     const insertedNotes: Array<Record<string, unknown>> = [];
     let currentProductStatus = 'pending_review';
     let currentMakerId = PROFILE_ID;
+    let lastTransferPayload: Record<string, unknown> | null = null;
 
     vi.doMock('@/lib/auth/account', () => ({
       verifiedSession: vi.fn(async () =>
@@ -111,7 +112,10 @@ describe('B06 submission, moderation, and report route boundaries', () => {
                   select: () => ({
                     single: async () => {
                       if (typeof payload.status === 'string') currentProductStatus = payload.status;
-                      if (typeof payload.maker_id === 'string') currentMakerId = payload.maker_id;
+                      if (typeof payload.maker_id === 'string') {
+                        currentMakerId = payload.maker_id;
+                        lastTransferPayload = payload;
+                      }
                       return {
                         data: {
                           id: PRODUCT_ID,
@@ -268,6 +272,175 @@ describe('B06 submission, moderation, and report route boundaries', () => {
     );
     expect(transferred.status).toBe(200);
     expect(currentMakerId).toBe(OTHER_PROFILE_ID);
+    expect(lastTransferPayload).toMatchObject({ maker_id: OTHER_PROFILE_ID, source_draft_id: null });
+  });
+
+  it('prevents duplicate product rows for rejected drafts and supports rejected resubmission', async () => {
+    const events: Array<Record<string, unknown>> = [];
+    vi.doMock('@/lib/auth/account', () => ({
+      verifiedSession: vi.fn(async () => ({ userId: 'user_a', getToken: async () => 'jwt' })),
+      readAccount: vi.fn(async () => ({
+        state: 'ready',
+        isAdmin: false,
+        profile: {
+          id: PROFILE_ID,
+          handle: 'maker-a',
+          display_name: 'Maker A',
+          bio: '',
+          avatar_url: null,
+          country_code: null,
+          created_at: '',
+          updated_at: '',
+        },
+      })),
+    }));
+
+    vi.doMock('@/lib/supabase/server', () => ({
+      createUserDatabase: vi.fn(() => ({
+        from: (table: string) => {
+          if (table === 'account_drafts') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  maybeSingle: async () => ({
+                    data: {
+                      id: DRAFT_ID,
+                      maker_id: PROFILE_ID,
+                      data: {
+                        website: 'https://zipora.online',
+                        name: 'Zipora',
+                        tagline: 'Clean tagline for product',
+                        description: 'Detailed product description with at least twenty characters.',
+                        category: 'productivity',
+                        pricing: 'Free',
+                      },
+                    },
+                    error: null,
+                  }),
+                }),
+              }),
+            };
+          }
+          if (table === 'products') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    maybeSingle: async () => ({
+                      data: { id: PRODUCT_ID, maker_id: PROFILE_ID, status: 'rejected' },
+                      error: null,
+                    }),
+                  }),
+                }),
+              }),
+            };
+          }
+          return {};
+        },
+      })),
+      createServiceDatabase: vi.fn(() => ({
+        from: (table: string) => {
+          if (table === 'products') {
+            return {
+              select: (cols: string) => {
+                if (cols === 'id,status') {
+                  return {
+                    eq: () => ({
+                      in: () => ({
+                        limit: () => ({ maybeSingle: async () => ({ data: { id: PRODUCT_ID, status: 'rejected' }, error: null }) }),
+                      }),
+                    }),
+                  };
+                }
+                return {
+                  eq: () => ({
+                    eq: () => ({
+                      in: () => ({
+                        neq: () => ({
+                          limit: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
+                        }),
+                      }),
+                    }),
+                  }),
+                };
+              },
+              update: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    in: () => ({
+                      select: () => ({
+                        maybeSingle: async () => ({
+                          data: {
+                            id: PRODUCT_ID,
+                            slug: 'zipora',
+                            name: 'Zipora',
+                            status: 'pending_review',
+                            canonical_url: 'zipora.online',
+                          },
+                          error: null,
+                        }),
+                      }),
+                    }),
+                  }),
+                }),
+              }),
+            };
+          }
+          if (table === 'product_categories') {
+            return {
+              delete: () => ({ eq: async () => ({ error: null }) }),
+              insert: async () => ({ error: null }),
+            };
+          }
+          if (table === 'moderation_events') {
+            return {
+              insert: async (row: Record<string, unknown>) => {
+                events.push(row);
+                return { error: null };
+              },
+            };
+          }
+          return {};
+        },
+      })),
+    }));
+
+    const { POST } = await import('@/app/api/account/submissions/route');
+    const dupDraftSubmit = await POST(
+      new Request('http://localhost:3000/api/account/submissions', {
+        method: 'POST',
+        headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' },
+        body: JSON.stringify({ draftId: DRAFT_ID }),
+      }),
+    );
+    expect(dupDraftSubmit.status).toBe(409);
+    expect((await dupDraftSubmit.json()).error).toBe('DRAFT_HAS_EXISTING_SUBMISSION');
+
+    const resubmit = await POST(
+      new Request('http://localhost:3000/api/account/submissions', {
+        method: 'POST',
+        headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' },
+        body: JSON.stringify({
+          productId: PRODUCT_ID,
+          data: {
+            website: 'https://zipora.online',
+            name: 'Zipora Updated',
+            tagline: 'Updated product tagline',
+            description: 'Updated description explaining what changed after review feedback.',
+            category: 'productivity',
+            pricing: 'Freemium',
+          },
+        }),
+      }),
+    );
+    expect(resubmit.status).toBe(200);
+    expect((await resubmit.json()).product.status).toBe('pending_review');
+    expect(events[0]).toMatchObject({
+      product_id: PRODUCT_ID,
+      action: 'submitted',
+      from_status: 'rejected',
+      to_status: 'pending_review',
+    });
   });
 
   it('blocks duplicate canonical URL submissions without leaking private maker fields and supports reports', async () => {

@@ -411,3 +411,31 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - `DESIGN_SYSTEM.md` left unchanged (noted minor workflow-summary wording on line 21 referencing the three-feedback-test gate, which remains SubmitFarm's product direction post-founding).
 - Checks: documentation-only pass (local Markdown link check, contradiction grep across updated specs, and `git diff` review; no runtime code or tests modified).
 - Exact next step: wait for owner authorization to complete outstanding `B03`–`B06` live acceptance, and confirm open founding-phase tier-parity and booking transition policies before `B09`/`B14`.
+
+
+## 7 December 2026 — B03–B06 inspection, defect fixes, and local regression verification
+
+- Authorized scope: B03–B06 verification and defect resolution, bounded by Task 6 (no hosted writes without explicit owner approval of test accounts/records/storage objects/cleanup plan, no migrations 001–008 replay or new migrations, no B07–B27 implementation, no product publication).
+- Code & security defects found and fixed:
+  - `lib/scraper/ssrf.ts`: blocked unsupported custom ports in `parseCandidateUrl` (per `SECURITY.md`) and blocked IPv4-compatible IPv6 (`::/96`), discard-only (`100::/64`), Teredo (`2001::/32`), and non-public 6to4 (`2002::/16`) addresses in `isPublicIpv6`.
+  - `components/auth/email-access.tsx`: removed DOM `maxLength={6}` on OTP input and sliced `.slice(0, 6)` after stripping non-digits so pasting formatted 6-digit codes (e.g. `123 456`) does not lose the 6th digit.
+  - `app/api/account/submissions/route.ts`: prevented creating duplicate `products` rows when resubmitting a `draftId` that already has a `rejected` or `draft` submission (`409 DRAFT_HAS_EXISTING_SUBMISSION`), checked `.error` on `product_categories` delete/insert during resubmission, and returned descriptive validation error copy on `400 INVALID_SUBMISSION`.
+  - `components/account-drafts.tsx`: added the missing `Pricing model` selector and inline validation/error banner inside the `Edit & resubmit` form, rendered submitted product `assets` and their review statuses, and replaced `Submit for review` with `Edit & resubmit` on draft cards linked to a `rejected` or `draft` submission.
+  - `app/api/admin/moderation/route.ts` & `types/auth-database.ts`: checked `.error` on `approvePendingAssets` and admin `edit` category updates, and cleared `source_draft_id: null` when transferring product ownership (`types/auth-database.ts` `products.Update` updated accordingly).
+  - `components/admin/moderation-console.tsx`: added `loading` / `loadError` states with bounded 12s fetch and `Retry loading queue` button, added `role="tab"` + `aria-selected` on queue tabs, and split hidden-product `Restore` into explicit `Restore to review` (`pending_review`) and `Restore to approved` (`approved`) controls.
+  - `components/product-draft-form.tsx`: added a quiet link to `/dashboard` when signed in (`account`) and a browser-local draft exists (without auto-loading or overwriting).
+  - `app/theme.css`: added `min-width: 0` on `.dashboard-workspace>*`, `.moderation-console>*`, `.account-drafts-list>*` and `overflow-wrap: anywhere` on `.moderation-card` for 320px/375px overflow protection.
+- Regression tests added:
+  - `tests/scraper.test.ts`: assertions for `::127.0.0.1`, `::10.0.0.1`, `100::1`, `2001::1`, `2002:7f00:1::1`, public `2002:5db8:d822::1`, and custom port rejection (`:8443`, `:25`).
+  - `tests/moderation.test.ts`: assertions for `409 DRAFT_HAS_EXISTING_SUBMISSION` on rejected-draft resubmission, `productId` `rejected -> pending_review` resubmission + audit event, and `source_draft_id: null` on `transfer_ownership`.
+  - `tests/e2e/public-site.spec.ts`: added `/signin` and `/signup` to 320/375/768px zero-overflow assertions and verified `returnTo` preservation on `/submit` sign-in link.
+- Actual local checks passed after all code/test edits:
+  - `pnpm typecheck` (`next typegen && tsc --noEmit`): passed (exit 0).
+  - `pnpm lint` (`eslint .`): passed (exit 0).
+  - `pnpm test:run` (`vitest run`): 12 files, 72/72 tests passed (mocked routes + embedded PGlite SQL suite).
+  - `pnpm mcp:build` & `pnpm mcp:smoke`: passed (exit 0; stdio only, zero external writes).
+  - `pnpm build` (`next build`): passed (exit 0; 154 static pages).
+  - Post-build `pnpm typecheck`: passed (exit 0).
+  - `PLAYWRIGHT_EXECUTABLE_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe" pnpm test:e2e --reporter=list`: 9/9 Chromium tests passed (`6.3m`).
+- Hosted operations performed: none (per Task 6, hosted writes and interactive OTP verification require explicit owner approval of exact test accounts, records, storage objects, and cleanup plan). `B03`–`B06` statuses remain unchanged (`In progress` / `Implemented, verification pending`) until hosted acceptance finishes.
+- Exact next step: review and approve the hosted verification & cleanup plan (and run interactive Clerk Google/email-code OTP steps) to complete hosted `B03`–`B06` acceptance before starting `B09`.

@@ -763,10 +763,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:640px){.scrape-input-row{flex-wrap:wrap;padding:8px}.scrape-input-row button{width:100%}}
 .dashboard-workspace,.moderation-console{display:grid;gap:28px}
+.dashboard-workspace>*,.moderation-console>*,.account-drafts-list>*{min-width:0}
 .moderation-header-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .moderation-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .moderation-section{display:grid;gap:14px;padding-top:12px;border-top:1px solid var(--line)}
-.moderation-card{display:grid;gap:12px}
+.moderation-card{display:grid;gap:12px;overflow-wrap:anywhere}
 .moderation-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .status-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;text-transform:capitalize;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .status-approved,.status-published,.status-resolved{background:#ecfdf3;color:#067647;border-color:#abefc6}

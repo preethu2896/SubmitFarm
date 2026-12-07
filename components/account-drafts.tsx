@@ -7,7 +7,7 @@ import { Flag, Send, Shield } from 'lucide-react';
 import { ProductDraftForm } from '@/components/product-draft-form';
 import { categories } from '@/lib/catalog';
 import type { AccountDraft } from '@/lib/account-drafts';
-import { DRAFT_KEY, parseDraft, type ProductDraft } from '@/lib/drafts';
+import { DRAFT_KEY, isPublicWebUrl, parseDraft, type ProductDraft } from '@/lib/drafts';
 import { REPORT_REASONS, type ProductStatus, type ReportReason } from '@/lib/products/moderation';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -63,6 +63,7 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
   const [reportEvidence, setReportEvidence] = useState('');
 
   const [resubmitting, setResubmitting] = useState<SubmissionItem | null>(null);
+  const [resubmitError, setResubmitError] = useState('');
   const [resubmitForm, setResubmitForm] = useState({
     website: '',
     name: '',
@@ -71,6 +72,19 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
     category: categories[0].slug,
     pricing: 'Free' as 'Free' | 'Freemium' | 'Paid' | 'Open source',
   });
+
+  function openResubmit(item: SubmissionItem): void {
+    setResubmitError('');
+    setResubmitting(item);
+    setResubmitForm({
+      website: item.websiteUrl,
+      name: item.name,
+      tagline: item.tagline,
+      description: item.description,
+      category: item.categories[0] ?? categories[0].slug,
+      pricing: item.pricing,
+    });
+  }
 
   const load = useCallback(async (options?: { preserveMessage?: boolean }): Promise<boolean> => {
     setLoading(true);
@@ -255,12 +269,28 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
 
   async function saveResubmission(): Promise<void> {
     if (!resubmitting || busy) return;
+    setResubmitError('');
+    const website = resubmitForm.website.trim();
+    const name = resubmitForm.name.trim();
+    const tagline = resubmitForm.tagline.trim();
+    const description = resubmitForm.description.trim();
+    if (!isPublicWebUrl(website)) {
+      setResubmitError('Enter a valid public HTTP or HTTPS website URL without embedded credentials.');
+      return;
+    }
+    if (name.length < 2 || tagline.length < 5 || description.length < 20) {
+      setResubmitError('Provide a product name (2+ chars), tagline (5+ chars), and description (20+ chars).');
+      return;
+    }
     setBusy(true);
     try {
       const response = await fetch('/api/account/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: resubmitting.id, data: resubmitForm }),
+        body: JSON.stringify({
+          productId: resubmitting.id,
+          data: { ...resubmitForm, website, name, tagline, description },
+        }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -268,9 +298,11 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
       }
       setResubmitting(null);
       await load({ preserveMessage: true });
-      setMessage(`“${resubmitForm.name}” was resubmitted for moderation review.`);
+      setMessage(`“${name}” was resubmitted for moderation review.`);
     } catch (failure) {
-      setMessage(failure instanceof Error ? failure.message : 'Could not resubmit product.');
+      const msg = failure instanceof Error ? failure.message : 'Could not resubmit product.';
+      setResubmitError(msg);
+      setMessage(msg);
     } finally {
       setBusy(false);
     }
@@ -400,9 +432,13 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
       {!loading && !loadError && drafts.length === 0 && <div className="notice-box"><h3>No account drafts yet</h3><p>Create a private draft to prepare your launch.</p></div>}
       <div className="account-drafts-list">
         {drafts.map(draft => {
-          const activeSubmission = submissions.find(
-            s => s.sourceDraftId === draft.id && ['pending_review', 'approved', 'published'].includes(s.status),
+          const linkedSubmission = submissions.find(
+            s =>
+              s.sourceDraftId === draft.id &&
+              ['draft', 'pending_review', 'approved', 'published', 'rejected'].includes(s.status),
           );
+          const needsResubmit =
+            linkedSubmission && (linkedSubmission.status === 'rejected' || linkedSubmission.status === 'draft');
           return (
             <article className="reference-card" key={draft.id}>
               <h3>{draft.data.name}</h3>
@@ -411,15 +447,26 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
                 <button className="button button-secondary" onClick={() => setEditing(draft)}>
                   Edit draft
                 </button>
-                <button
-                  className="button"
-                  type="button"
-                  disabled={busy || Boolean(activeSubmission)}
-                  onClick={() => void submitDraft(draft)}
-                >
-                  <Send size={14} />{' '}
-                  {activeSubmission ? `Submitted (${activeSubmission.status.replace('_', ' ')})` : 'Submit for review'}
-                </button>
+                {needsResubmit ? (
+                  <button
+                    className="button"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => openResubmit(linkedSubmission)}
+                  >
+                    <Send size={14} /> Edit &amp; resubmit ({linkedSubmission.status})
+                  </button>
+                ) : (
+                  <button
+                    className="button"
+                    type="button"
+                    disabled={busy || Boolean(linkedSubmission)}
+                    onClick={() => void submitDraft(draft)}
+                  >
+                    <Send size={14} />{' '}
+                    {linkedSubmission ? `Submitted (${linkedSubmission.status.replace('_', ' ')})` : 'Submit for review'}
+                  </button>
+                )}
                 <button className="button button-secondary" disabled={busy} onClick={() => void remove(draft)}>
                   Delete draft
                 </button>
@@ -447,6 +494,25 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
                     <span className={`status-pill status-${item.status}`}>{item.status.replace('_', ' ')}</span>
                   </div>
                   <p>{item.tagline}</p>
+                  {item.assets.length > 0 && (
+                    <div className="asset-grid">
+                      {item.assets.map(asset => (
+                        <div className="asset-card" key={asset.id}>
+                          {asset.signedUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={asset.signedUrl} alt={`${item.name} ${asset.kind}`} />
+                          ) : (
+                            <div className="asset-placeholder">{asset.kind}</div>
+                          )}
+                          <div className="asset-meta">
+                            <span>
+                              {asset.kind} · {asset.status}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {latestNote && (
                     <p className="field-help">
                       <strong>Moderator feedback:</strong> {latestNote}
@@ -457,17 +523,7 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
                       <button
                         type="button"
                         className="button button-small button-secondary"
-                        onClick={() => {
-                          setResubmitting(item);
-                          setResubmitForm({
-                            website: item.websiteUrl,
-                            name: item.name,
-                            tagline: item.tagline,
-                            description: item.description,
-                            category: item.categories[0] ?? categories[0].slug,
-                            pricing: item.pricing,
-                          });
-                        }}
+                        onClick={() => openResubmit(item)}
                       >
                         Edit &amp; resubmit
                       </button>
@@ -527,6 +583,29 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
               onChange={e => setResubmitForm({ ...resubmitForm, description: e.target.value })}
             />
           </label>
+          <label className="form-field">
+            Pricing model
+            <select
+              value={resubmitForm.pricing}
+              onChange={e =>
+                setResubmitForm({
+                  ...resubmitForm,
+                  pricing: e.target.value as 'Free' | 'Freemium' | 'Paid' | 'Open source',
+                })
+              }
+            >
+              {['Free', 'Freemium', 'Paid', 'Open source'].map(p => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+          {resubmitError && (
+            <p className="form-status error" role="alert">
+              {resubmitError}
+            </p>
+          )}
           <div className="form-actions">
             <button type="button" className="button button-small" disabled={busy} onClick={() => void saveResubmission()}>
               Resubmit for review
@@ -534,7 +613,10 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
             <button
               type="button"
               className="button button-small button-secondary"
-              onClick={() => setResubmitting(null)}
+              onClick={() => {
+                setResubmitting(null);
+                setResubmitError('');
+              }}
             >
               Cancel
             </button>

@@ -85,12 +85,21 @@ function expandIpv6(ip: string): number[] | null {
 export function isPublicIpv6(ip: string): boolean {
   const groups = expandIpv6(ip);
   if (!groups) return false;
-  const allZeroExceptLast = groups.slice(0, 7).every(g => g === 0);
-  if (allZeroExceptLast && (groups[7] === 0 || groups[7] === 1)) return false; // :: or ::1
+  // ::/96 IPv4-compatible IPv6 (including :: and ::1)
+  if (groups.slice(0, 6).every(g => g === 0)) return false;
   // ::ffff:0:0/96 IPv4-mapped IPv6
   if (groups.slice(0, 5).every(g => g === 0) && groups[5] === 0xffff) {
     const v4 = `${groups[6] >> 8}.${groups[6] & 0xff}.${groups[7] >> 8}.${groups[7] & 0xff}`;
     return isPublicIpv4(v4);
+  }
+  // 100::/64 Discard-Only (RFC 6666)
+  if (groups[0] === 0x0100 && groups[1] === 0 && groups[2] === 0 && groups[3] === 0) return false;
+  // 2001::/32 Teredo
+  if (groups[0] === 0x2001 && groups[1] === 0) return false;
+  // 2002::/16 6to4 (block when embedded IPv4 is non-public)
+  if (groups[0] === 0x2002) {
+    const v4 = `${groups[1] >> 8}.${groups[1] & 0xff}.${groups[2] >> 8}.${groups[2] & 0xff}`;
+    if (!isPublicIpv4(v4)) return false;
   }
   // 64:ff9b::/96 and 64:ff9b:1::/48 NAT64
   if (groups[0] === 0x0064 && groups[1] === 0xff9b && groups[2] <= 1) return false;
@@ -127,6 +136,9 @@ export function parseCandidateUrl(rawUrl: string): URL {
   }
   if (!['http:', 'https:'].includes(parsed.protocol)) {
     throw new UnsafeUrlError('Only HTTP and HTTPS URLs are allowed.');
+  }
+  if (parsed.port !== '') {
+    throw new UnsafeUrlError('Custom ports are not allowed.');
   }
   if (parsed.username || parsed.password) {
     throw new UnsafeUrlError('URLs with embedded credentials are not allowed.');

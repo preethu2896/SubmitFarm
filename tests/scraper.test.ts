@@ -20,15 +20,23 @@ describe('SSRF protections', () => {
       '::ffff:169.254.169.254',
       'fc00::1',
       'fe80::1',
+      '::127.0.0.1',
+      '::10.0.0.1',
+      '100::1',
+      '2001::1',
+      '2002:7f00:1::1',
     ]) {
       expect(isPublicIpAddress(ip)).toBe(false);
     }
     expect(isPublicIpAddress('93.184.216.34')).toBe(true);
     expect(isPublicIpAddress('2606:2800:220:1:248:1893:25c8:1946')).toBe(true);
+    expect(isPublicIpAddress('2002:5db8:d822::1')).toBe(true);
   });
 
-  it('rejects unsafe schemes, credentials, localhost, and DNS resolving to internal IPs', async () => {
+  it('rejects unsafe schemes, custom ports, credentials, localhost, and DNS resolving to internal IPs', async () => {
     await expect(assertSafePublicUrl('file:///etc/passwd')).rejects.toBeInstanceOf(UnsafeUrlError);
+    await expect(assertSafePublicUrl('https://example.com:8443')).rejects.toBeInstanceOf(UnsafeUrlError);
+    await expect(assertSafePublicUrl('http://example.com:25')).rejects.toBeInstanceOf(UnsafeUrlError);
     await expect(assertSafePublicUrl('https://user:pass@example.com')).rejects.toBeInstanceOf(UnsafeUrlError);
     await expect(assertSafePublicUrl('http://localhost:3000')).rejects.toBeInstanceOf(UnsafeUrlError);
     await expect(assertSafePublicUrl('http://metadata.internal')).rejects.toBeInstanceOf(UnsafeUrlError);

@@ -83,6 +83,8 @@ export function ModerationConsole(): React.JSX.Element {
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [reports, setReports] = useState<AdminReport[]>([]);
   const [statusMessage, setStatusMessage] = useState('Loading moderation queue…');
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [makerNotes, setMakerNotes] = useState<Record<string, string>>({});
@@ -93,9 +95,12 @@ export function ModerationConsole(): React.JSX.Element {
   const [editForm, setEditForm] = useState<EditBuffer | null>(null);
 
   const loadQueue = useCallback(async (targetFilter: 'all' | ProductStatus): Promise<void> => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const response = await fetch(`/api/admin/moderation?status=${encodeURIComponent(targetFilter)}`, {
         cache: 'no-store',
+        signal: AbortSignal.timeout(12_000),
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'MODERATION_NOT_CONFIGURED') {
@@ -111,7 +116,10 @@ export function ModerationConsole(): React.JSX.Element {
       setReports(result.reports ?? []);
       setStatusMessage('');
     } catch (failure) {
+      setLoadError(true);
       setStatusMessage(failure instanceof Error ? failure.message : 'Moderation queue unavailable.');
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -164,6 +172,8 @@ export function ModerationConsole(): React.JSX.Element {
           <button
             key={status}
             type="button"
+            role="tab"
+            aria-selected={filterStatus === status}
             className={`button button-small ${filterStatus === status ? '' : 'button-secondary'}`}
             onClick={() => setFilterStatus(status)}
           >
@@ -173,9 +183,21 @@ export function ModerationConsole(): React.JSX.Element {
       </div>
 
       {statusMessage && (
-        <p className="form-status" role="status" aria-live="polite">
+        <p className={`form-status ${loadError ? 'error' : ''}`} role="status" aria-live="polite">
           {statusMessage}
         </p>
+      )}
+      {loadError && (
+        <div>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={loading}
+            onClick={() => void loadQueue(filterStatus)}
+          >
+            Retry loading queue
+          </button>
+        </div>
       )}
 
       {!unavailable && (
@@ -441,25 +463,46 @@ export function ModerationConsole(): React.JSX.Element {
                           <EyeOff size={14} /> Hide
                         </button>
                       ) : (
-                        <button
-                          type="button"
-                          className="button button-small button-secondary"
-                          disabled={busy}
-                          onClick={() =>
-                            void sendCommand(
-                              {
-                                command: 'restore',
-                                productId: product.id,
-                                toStatus: 'approved',
-                                makerNote: makerNotes[product.id] ?? '',
-                                internalNote: internalNotes[product.id] ?? '',
-                              },
-                              `${product.name} restored to approved.`,
-                            )
-                          }
-                        >
-                          <RotateCcw size={14} /> Restore
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            className="button button-small button-secondary"
+                            disabled={busy}
+                            onClick={() =>
+                              void sendCommand(
+                                {
+                                  command: 'restore',
+                                  productId: product.id,
+                                  toStatus: 'pending_review',
+                                  makerNote: makerNotes[product.id] ?? '',
+                                  internalNote: internalNotes[product.id] ?? '',
+                                },
+                                `${product.name} restored to pending review.`,
+                              )
+                            }
+                          >
+                            <RotateCcw size={14} /> Restore to review
+                          </button>
+                          <button
+                            type="button"
+                            className="button button-small button-secondary"
+                            disabled={busy}
+                            onClick={() =>
+                              void sendCommand(
+                                {
+                                  command: 'restore',
+                                  productId: product.id,
+                                  toStatus: 'approved',
+                                  makerNote: makerNotes[product.id] ?? '',
+                                  internalNote: internalNotes[product.id] ?? '',
+                                },
+                                `${product.name} restored to approved.`,
+                              )
+                            }
+                          >
+                            <RotateCcw size={14} /> Restore to approved
+                          </button>
+                        </>
                       )}
                     </div>
 

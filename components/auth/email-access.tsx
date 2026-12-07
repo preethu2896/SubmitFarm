@@ -67,7 +67,7 @@ export function EmailAccess({ returnTo }: { returnTo: string }): React.JSX.Eleme
 
   return <>
     <div className="access-divider"><span>or use email</span></div>
-    {sent && <form className="access-email" onSubmit={verify}><label htmlFor="email-code">Verification code</label><input id="email-code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} /><button disabled={sending || code.length !== 6}>Verify and sign in</button></form>}
+    {sent && <form className="access-email" onSubmit={verify}><label htmlFor="email-code">Verification code</label><input id="email-code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" required value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} /><button disabled={sending || code.length !== 6}>Verify and sign in</button></form>}
     <form className={`access-email${sent ? ' access-resend' : ''}`} onSubmit={submit}>
       {!sent && <>
       <label htmlFor="access-email">Email</label>

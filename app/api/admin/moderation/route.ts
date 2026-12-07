@@ -352,11 +352,12 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     if (command.command === 'approve' && command.approvePendingAssets) {
-      await serviceDb
+      const assetsUpdate = await serviceDb
         .from('product_assets')
         .update({ status: 'approved' })
         .eq('product_id', current.id)
         .eq('status', 'pending');
+      if (assetsUpdate.error) return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
     }
 
     await recordAudit({
@@ -407,10 +408,12 @@ export async function POST(request: Request): Promise<Response> {
       return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
     }
 
-    await serviceDb.from('product_categories').delete().eq('product_id', current.id);
-    await serviceDb
+    const delCat = await serviceDb.from('product_categories').delete().eq('product_id', current.id);
+    if (delCat.error) return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
+    const insCat = await serviceDb
       .from('product_categories')
       .insert({ product_id: current.id, category_slug: command.data.category });
+    if (insCat.error) return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
 
     await recordAudit({
       productId: current.id,
@@ -461,7 +464,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const transferred = await serviceDb
     .from('products')
-    .update({ maker_id: targetProfile.data.id })
+    .update({ maker_id: targetProfile.data.id, source_draft_id: null })
     .eq('id', current.id)
     .select('id,maker_id,status')
     .single();
