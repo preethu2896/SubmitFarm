@@ -11,28 +11,68 @@ test('discover products in both views and filter on the server', async ({ page }
   await expect(page.locator('.product-card')).toHaveCount(1);
   await expect(page.locator('.product-card').getByRole('heading', { name: 'Patchwork', exact: true })).toBeVisible();
 });
-test('a local draft is saved, restored, and deleted without publication', async ({ page }) => {
-  test.setTimeout(90_000);
+test('browser preparation wizard walks 4 steps, recovers on refresh, preserves across auth return, and clears cleanly', async ({ page }) => {
+  test.setTimeout(150_000);
   await page.goto('/submit');
-  await page.getByLabel('Product website').fill('https://example.com');
+
+  // 1. Fresh /submit shows URL-only entry (not full form yet)
+  await expect(page.getByLabel('Product website URL')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Prepare product', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Tagline', { exact: true })).toHaveCount(0);
+
+  // 2. Invalid URL displays an actionable error without entering wizard
+  await page.getByLabel('Product website URL').fill('not a valid url');
+  await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
+  await expect(page.locator('.wizard-entry-form [role="alert"]')).toContainText('HTTP or HTTPS');
+  await expect(page.getByLabel('Tagline', { exact: true })).toHaveCount(0);
+
+  // 3. Valid URL enters Step 1 (Website); manual editing works even if scrape is blocked/fails
+  await page.getByLabel('Product website URL').fill('https://example.org');
+  await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
+  await expect(page.getByRole('navigation', { name: 'Launch preparation steps' })).toBeVisible();
+  await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
   await page.getByLabel('Product name', { exact: true }).fill('Pilot project');
-  await page.getByLabel('One-line description').fill('A small useful tool for makers.');
+  await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();
+
+  // 4. Step 2 (Product): Tagline renamed with 120-char limit & description preserved
+  const taglineInput = page.getByLabel('Tagline', { exact: true });
+  await expect(taglineInput).toHaveAttribute('maxlength', '120');
+  await taglineInput.fill('A small useful tool for makers.');
   await page.getByLabel('About your product', { exact: true }).fill('A sample description with enough detail to explain the project and its audience.');
-  await page.getByRole('button', { name: 'Save local draft' }).click();
-  await expect(page.locator('.product-form [role="status"]')).toContainText('Nothing has been submitted');
+  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+
+  // 5. Step 3 (Details): Category and Pricing preserved when stepping back and forward
+  await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
+  await page.getByLabel('Pricing model', { exact: true }).selectOption('Open source');
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(page.getByLabel('Tagline', { exact: true })).toHaveValue('A small useful tool for makers.');
+  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await expect(page.getByLabel('Category', { exact: true })).toHaveValue('developer-tools');
+  await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
+
+  // 6. Step 4 (Launch): Truthful summary, no booking/payment/publish buttons, automatic recovery on refresh
+  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
+  await expect(page.locator('.wizard-summary-card')).toContainText('Preparation summary — not published');
+  await expect(page.getByRole('button', { name: /Book|Pay|Publish now/i })).toHaveCount(0);
+
   await page.reload();
-  await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('Pilot project');
+  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
+  await expect(page.locator('.wizard-step-tab.is-active')).toContainText('Launch');
+
+  // 7. Sign-in link preserves returnTo URL and browser preparation survives returning from /signin
+  const signInCta = page.getByRole('link', { name: /Sign in to save & submit/i });
+  await expect(signInCta).toHaveAttribute('href', /returnTo=%2Fsubmit%3Furl%3Dhttps/);
+  await signInCta.click();
+  await expect(page).toHaveURL(/\/signin\?returnTo=%2Fsubmit%3Furl%3Dhttps/, { timeout: 30_000 });
+  await page.goto('/submit?url=https%3A%2F%2Fexample.org');
+  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
+
+  // 8. Clearing browser preparation returns cleanly to URL-only entry and leaves dashboard empty
+  await page.getByRole('button', { name: 'Clear browser preparation', exact: true }).click();
+  await expect(page.getByLabel('Product website URL')).toBeVisible();
   await page.goto('/dashboard');
   if (page.url().includes('/signin')) {
-    await expect(page).toHaveURL(/\/signin\?returnTo=%2Fdashboard/);
-    await page.goto('/submit');
-    await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('Pilot project');
-    await page.getByRole('button', { name: 'Delete draft', exact: true }).click();
-    await expect(page.locator('.product-form [role="status"]')).toContainText('Local draft deleted');
-  } else {
-    await expect(page.getByText('Pilot project', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Delete', exact: true }).click();
-    await expect(page.getByText('Pilot project', { exact: true })).toHaveCount(0);
+    await expect(page).toHaveURL(/\/signin\?returnTo=%2Fdashboard/, { timeout: 30_000 });
   }
 });
 test('Markdown parity, content negotiation, and private path exclusion', async ({ request }) => {
@@ -46,13 +86,20 @@ test('Markdown parity, content negotiation, and private path exclusion', async (
 });
 test('small screens have no document overflow', async ({ page }) => {
   test.setTimeout(300_000);
-  for (const path of ['/', '/products', '/products/margin', '/categories', '/submit', '/signin', '/signup', '/pricing', '/test-drive/margin', '/dashboard/inbox', '/dashboard/profile', '/directories', '/submit-to-directories', '/tools/serp-preview', '/mcp']) {
+  for (const path of ['/', '/products', '/products/margin', '/categories', '/submit', '/submit?url=https%3A%2F%2Fexample.org', '/signin', '/signup', '/pricing', '/test-drive/margin', '/dashboard/inbox', '/dashboard/profile', '/directories', '/submit-to-directories', '/tools/serp-preview', '/mcp']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     for (const width of [320, 375, 768]) {
       await page.setViewportSize({ width, height: 812 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
   }
+  await page.setViewportSize({ width: 1024, height: 812 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.header-actions').getByRole('link', { name: 'Launch', exact: true })).toBeVisible();
+  await expect(page.locator('.header-actions').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator('.mobile-navigation summary').click();
+  await expect(page.locator('.mobile-navigation nav').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
 });
 
 
@@ -95,16 +142,12 @@ test('reference page families and browser tools are usable', async ({ page, requ
   await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('https://example.org');
   await page.locator('.reference-hero').getByRole('button', { name: 'Prepare a launch', exact: true }).click();
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
-  const signInLink = page.getByRole('link', { name: /Sign in to save to your account/i });
-  if (await signInLink.count()) {
-    await expect(signInLink).toHaveAttribute('href', /returnTo=%2Fsubmit%3Furl%3Dhttps/);
-  }
 });
 
 test('URL-first submit blocks unsafe scrape targets without blocking manual entry', async ({ page, request }) => {
   await page.goto('/submit');
-  await page.getByLabel('Start with your product URL').fill('http://127.0.0.1:3000');
-  await page.getByRole('button', { name: 'Fetch details', exact: true }).click();
+  await page.getByLabel('Product website URL').fill('http://127.0.0.1:3000');
+  await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
   await expect(page.locator('.scrape-bar [role="status"]')).toContainText(/not allowed|manually/i, { timeout: 15_000 });
   await expect(page.getByLabel('Product name', { exact: true })).toBeEnabled();
   const unsafe = await request.post('/api/scrape', {

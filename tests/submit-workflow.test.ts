@@ -1,0 +1,196 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { accountDraftData } from '@/lib/account-drafts';
+import { normalizeInputUrl, parseWizardRecoveryState } from '@/lib/drafts';
+
+(globalThis as unknown as { React: typeof React }).React = React;
+
+describe('Phase 1 submission schema and recovery helpers', () => {
+  it('normalizes bare domains while preserving valid HTTP(S) URLs', () => {
+    expect(normalizeInputUrl('yourproduct.com')).toBe('https://yourproduct.com');
+    expect(normalizeInputUrl('https://zipora.online/tools')).toBe('https://zipora.online/tools');
+    expect(normalizeInputUrl('not a url')).toBe('not a url');
+  });
+
+  it('retains the 120-character tagline limit and introduces no duplicate tagline field', () => {
+    expect(Object.keys(accountDraftData.shape).sort()).toEqual([
+      'category',
+      'description',
+      'name',
+      'pricing',
+      'tagline',
+      'website',
+    ]);
+
+    const base = {
+      website: 'https://example.com',
+      name: 'Example Tool',
+      description: 'A clear description with at least twenty characters.',
+      category: 'productivity',
+      pricing: 'Free',
+    };
+
+    expect(accountDraftData.safeParse({ ...base, tagline: 'a'.repeat(120) }).success).toBe(true);
+    expect(accountDraftData.safeParse({ ...base, tagline: 'a'.repeat(121) }).success).toBe(false);
+  });
+
+  it('validates wizard recovery snapshots cleanly without storing secrets', () => {
+    const valid = parseWizardRecoveryState({
+      entered: true,
+      step: 3,
+      website: 'https://example.com',
+      inferred: { name: true, tagline: false },
+      updatedAt: '2026-12-07T12:00:00Z',
+    });
+    expect(valid).toEqual({
+      entered: true,
+      step: 3,
+      website: 'https://example.com',
+      inferred: { name: true, tagline: false },
+      updatedAt: '2026-12-07T12:00:00Z',
+    });
+    expect(parseWizardRecoveryState({ entered: true, step: 5, website: 'https://example.com', updatedAt: '' })).toBeNull();
+    expect(parseWizardRecoveryState({ entered: 'yes', step: 1, website: '', updatedAt: '' })).toBeNull();
+  });
+});
+
+describe('/submit server continuation and signed-out header navigation', () => {
+  beforeEach(() => {
+    vi.resetModules();
+  });
+
+  it('exposes URL-first entry and owned draft continuation without auto-opening a draft', async () => {
+    const draftA = {
+      id: '11111111-1111-4111-8111-111111111111',
+      data: {
+        website: 'https://alpha.example.com',
+        name: 'Alpha App',
+        tagline: 'Alpha tagline for testing',
+        description: 'Alpha description with at least twenty characters.',
+        category: 'productivity',
+        pricing: 'Free' as const,
+      },
+      revision: 2,
+      updated_at: '2026-12-07T10:00:00Z',
+    };
+    const draftB = {
+      id: '22222222-2222-4222-8222-222222222222',
+      data: {
+        website: 'https://beta.example.com',
+        name: 'Beta Tool',
+        tagline: 'Beta tagline for testing',
+        description: 'Beta description with at least twenty characters.',
+        category: 'developer-tools',
+        pricing: 'Paid' as const,
+      },
+      revision: 1,
+      updated_at: '2026-12-06T10:00:00Z',
+    };
+
+    vi.doMock('@/lib/auth/account', () => ({
+      verifiedSession: vi.fn(async () => ({ userId: 'user_a', getToken: async () => 'jwt' })),
+      readAccount: vi.fn(async () => ({
+        state: 'ready',
+        isAdmin: false,
+        profile: { id: 'prof-1', handle: 'maker-a', display_name: 'Maker A' },
+      })),
+    }));
+
+    vi.doMock('@/lib/supabase/server', () => ({
+      createUserDatabase: vi.fn(() => ({
+        from: () => ({
+          select: () => ({
+            order: () => ({
+              limit: async () => ({ data: [draftA, draftB], error: null }),
+            }),
+          }),
+        }),
+      })),
+    }));
+
+    const { default: SubmitPage } = await import('@/app/submit/page');
+
+    // Fresh visit: shows URL-first entry + both existing drafts, without auto-opening draftA
+    const freshHtml = renderToStaticMarkup(await SubmitPage({ searchParams: Promise.resolve({}) }));
+    expect(freshHtml).toContain('Start with your product website');
+    expect(freshHtml).toContain('Continue an existing account draft');
+    expect(freshHtml).toContain('Alpha App');
+    expect(freshHtml).toContain('Beta Tool');
+    expect(freshHtml).toContain('Manage all drafts in dashboard');
+    expect(freshHtml).not.toContain('Step 1 of 4');
+
+    // Explicit draft selection: opens that specific draft in Step 1 of the wizard
+    const resumeHtml = renderToStaticMarkup(
+      await SubmitPage({ searchParams: Promise.resolve({ draft: draftB.id }) }),
+    );
+    expect(resumeHtml).toContain('Step 1 of 4');
+    expect(resumeHtml).toContain('Beta Tool');
+
+    // Unowned / unknown draft UUID: never opens or leaks; falls back cleanly to URL-first entry
+    const unknownHtml = renderToStaticMarkup(
+      await SubmitPage({ searchParams: Promise.resolve({ draft: '99999999-9999-4999-8999-999999999999' }) }),
+    );
+    expect(unknownHtml).toContain('Start with your product website');
+    expect(unknownHtml).not.toContain('Step 1 of 4');
+  });
+
+  it('exposes visible Sign in next to Launch for signed-out desktop and mobile visitors', async () => {
+    vi.doMock('@clerk/nextjs', () => ({
+      useUser: () => ({ isLoaded: false, isSignedIn: false }),
+      useClerk: () => ({ signOut: vi.fn() }),
+    }));
+
+    const { SiteHeader } = await import('@/components/site-shell');
+    const html = renderToStaticMarkup(React.createElement(SiteHeader, { authEnabled: true }));
+
+    expect(html).toContain('href="/submit">Launch</a>');
+    expect(html).toContain('href="/signin">Sign in</a>');
+    expect(html).not.toContain('Checking session');
+    expect(html).not.toContain('/portfolios');
+  });
+
+  it('renders ProductDraftForm wizard without booking, payment, or auto-publish controls', async () => {
+    const { ProductDraftForm } = await import('@/components/product-draft-form');
+
+    const signedOutHtml = renderToStaticMarkup(
+      React.createElement(ProductDraftForm, {
+        account: false,
+        initialWebsite: 'https://example.com',
+      }),
+    );
+    expect(signedOutHtml).toContain('Website');
+    expect(signedOutHtml).toContain('Product');
+    expect(signedOutHtml).toContain('Details');
+    expect(signedOutHtml).toContain('Launch');
+    expect(signedOutHtml).not.toContain('Book week');
+    expect(signedOutHtml).not.toContain('Checkout');
+
+    const signedInHtml = renderToStaticMarkup(
+      React.createElement(ProductDraftForm, {
+        account: true,
+        initialDraft: {
+          id: '11111111-1111-4111-8111-111111111111',
+          data: {
+            website: 'https://first.example.com',
+            name: 'Draft One',
+            tagline: 'First tagline',
+            description: 'A long enough product description for unit testing.',
+            category: 'productivity',
+            pricing: 'Free',
+          },
+          revision: 1,
+          updated_at: '2026-12-06T00:00:00.000Z',
+        },
+      }),
+    );
+    expect(signedInHtml).toContain('first.example.com');
+    expect(signedInHtml).toContain('Step 1 of 4');
+    expect(signedInHtml).toContain('Continue to Product');
+    expect(signedInHtml).toContain('Product logo');
+    expect(signedInHtml).toContain('Nothing is submitted or published automatically.');
+    expect(signedInHtml).not.toContain('Book week');
+    expect(signedInHtml).not.toContain('Checkout');
+    expect(signedInHtml).not.toContain('Publish now');
+  });
+});

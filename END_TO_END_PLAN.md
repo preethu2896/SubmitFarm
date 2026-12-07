@@ -93,10 +93,10 @@ Cancellation, denied consent, expired sessions, duplicate handles, inaccessible 
 
 ### Prepare
 
-1. Maker enters a product URL from the homepage or `/submit`. The target first step is a URL field, not a long manual form. The B04 editor is temporary until B05 supplies extraction.
+1. Maker enters a product URL from the homepage or the URL-only initial entry on `/submit`, which opens a four-step guided wizard (`1. Website`, `2. Product`, `3. Details`, `4. Launch`). Unsaved browser preparation recovers automatically across page refresh and sign-in redirects without creating or overwriting account drafts silently. Signed-in makers with existing account drafts see a discoverable draft-continuation list on `/submit` without auto-opening their last draft.
 2. Validate and scrape only public metadata within the canonical five-second fetch budget. Missing metadata is not a blocker: allow manual entry.
-3. Present a generated, editable preview and progress/error state. Maker reviews name, tagline, description, canonical URL, categories, pricing/access restrictions, logo, screenshots and the question they want testers to answer. Label inferred facts; allow manual fallback without a successful scrape.
-4. Save as a private draft. Sign in to persist it across devices; preserve local edits through sign-in.
+3. Show detected metadata preview and progress/error states on Step 1 and inline inferred labels on edited fields. Maker reviews URL, name, logo (Step 1), `Tagline` (120 characters, Step 2), description (Step 2), category, pricing model, screenshots (Step 3), and truthful readiness checklist & preparation summary (Step 4). Allow manual fallback without a successful scrape.
+4. Explicit save/submit on Step 4 (`Launch`): saving creates or updates a private account draft (`POST /api/account/drafts`) with explicit consent/no silent overwrite, and submitting enters moderation review (`POST /api/account/submissions`) with no booking, payment, or automatic publication. Signed-out desktop and mobile visitors see `Sign in` alongside `Launch` in the header and a `Sign in to save & submit` CTA with `returnTo` preservation in Step 4.
 5. Verify authority to represent the product, detect duplicate canonical domains/listings and provide an ownership dispute/claim process. Do not create a second free entitlement by editing a URL or transferring a listing.
 
 ### Earn eligibility and obtain approval
@@ -281,7 +281,7 @@ These are route families in the repository, not proof that their future workflow
 | `/founders`, `/u/[handle]` | Public maker discovery and handle-based maker profile with published products; empty profile allowed | Separate from products and future Marketplace; only chosen public facts |
 | `/compare` | Compare selected public attributes from the same product records | Existing sample table; live AI-generated comparisons deferred |
 | `/alternatives`, `/alternatives/[slug]` | Original editorial comparisons, dated sources, links to relevant discovery | Existing guides; never fabricate competitor details or mass-generate thin pages |
-| `/submit` | URL -> draft/sign-in -> eligibility -> first Free/Premium or later Premium -> assigned/chosen week -> booking/payment -> scheduled activation | Browser-local now; target section 6 and WEEKLY_LAUNCHES.md |
+| `/submit` | URL-only entry -> 4-step preparation wizard (`Website -> Product -> Details -> Launch`) -> explicit account draft save & moderation submit; later eligibility/week booking & activation | Phase 1 wizard + B04/B05/B06 connected; booking/scheduling/payments remain planned (`B09`–`B15`) |
 | `/signin`, `/login` | Google sign-in, return destination, recoverable errors; login alias | Preview availability notice; no real sessions |
 | `/test-drive/[slug]` | Access requirements -> trusted start -> timer interval -> feedback -> server result | Local practice only until backend released |
 | `/pricing` | Separate SubmitFarm launch offers and directory automation packages, honest availability/exclusions -> eligible checkout | Old preview copy needs replacing; no checkout now |

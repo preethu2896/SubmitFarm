@@ -21,7 +21,13 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function DraftAssets({ draftId }: { draftId?: string }): React.JSX.Element {
+export function DraftAssets({
+  draftId,
+  mode = 'all',
+}: {
+  draftId?: string;
+  mode?: 'all' | 'logo' | 'screenshots';
+}): React.JSX.Element {
   const [assets, setAssets] = useState<DraftAssetItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -115,18 +121,29 @@ export function DraftAssets({ draftId }: { draftId?: string }): React.JSX.Elemen
 
   const logos = assets.filter(a => a.kind === 'logo');
   const screenshots = assets.filter(a => a.kind === 'screenshot');
+  const showLogo = mode === 'all' || mode === 'logo';
+  const showScreenshots = mode === 'all' || mode === 'screenshots';
+  const visibleAssets = mode === 'logo' ? logos : mode === 'screenshots' ? screenshots : assets;
+  const heading =
+    mode === 'logo' ? 'Product logo' : mode === 'screenshots' ? 'Product screenshots' : 'Logo & screenshots';
+  const emptyGuidance =
+    mode === 'logo'
+      ? 'Save this preparation as an account draft in Step 4 to attach a private logo (PNG, JPEG, WebP, or AVIF up to 5 MB).'
+      : mode === 'screenshots'
+        ? 'Save this preparation as an account draft in Step 4 to attach up to 4 private screenshots (PNG, JPEG, WebP, or AVIF up to 5 MB each).'
+        : 'Save your account draft first to attach a logo and up to 4 screenshots.';
 
   return (
-    <section className="asset-upload-panel" aria-labelledby="draft-assets-heading">
+    <section className="asset-upload-panel" aria-labelledby={`draft-assets-heading-${mode}`}>
       <div className="asset-upload-header">
         <div>
-          <h3 id="draft-assets-heading">Logo &amp; screenshots</h3>
+          <h3 id={`draft-assets-heading-${mode}`}>{heading}</h3>
           <p>PNG, JPEG, WebP, or AVIF up to 5 MB. Private to your account until published.</p>
         </div>
       </div>
 
       {!draftId ? (
-        <p className="field-help">Save your account draft first to attach a logo and up to 4 screenshots.</p>
+        <p className="field-help">{emptyGuidance}</p>
       ) : unavailable ? (
         <p className="field-help">
           Draft image storage is not enabled on this database yet (migration 005 pending). Your text draft is safely saved.
@@ -134,39 +151,43 @@ export function DraftAssets({ draftId }: { draftId?: string }): React.JSX.Elemen
       ) : (
         <>
           <div className="asset-upload-controls">
-            <label className={`button button-secondary asset-picker ${logos.length >= 1 || busy ? 'is-disabled' : ''}`}>
-              <ImagePlus size={15} />
-              <span>{logos.length >= 1 ? 'Logo attached (1/1)' : 'Upload logo'}</span>
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/avif"
-                disabled={logos.length >= 1 || busy}
-                onChange={e => void handleUpload('logo', e)}
-                className="sr-only"
-              />
-            </label>
-            <label
-              className={`button button-secondary asset-picker ${screenshots.length >= 4 || busy ? 'is-disabled' : ''}`}
-            >
-              <ImagePlus size={15} />
-              <span>
-                {screenshots.length >= 4
-                  ? 'Screenshots full (4/4)'
-                  : `Upload screenshot (${screenshots.length}/4)`}
-              </span>
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/avif"
-                disabled={screenshots.length >= 4 || busy}
-                onChange={e => void handleUpload('screenshot', e)}
-                className="sr-only"
-              />
-            </label>
+            {showLogo && (
+              <label className={`button button-secondary asset-picker ${logos.length >= 1 || busy ? 'is-disabled' : ''}`}>
+                <ImagePlus size={15} />
+                <span>{logos.length >= 1 ? 'Logo attached (1/1)' : 'Upload logo'}</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
+                  disabled={logos.length >= 1 || busy}
+                  onChange={e => void handleUpload('logo', e)}
+                  className="sr-only"
+                />
+              </label>
+            )}
+            {showScreenshots && (
+              <label
+                className={`button button-secondary asset-picker ${screenshots.length >= 4 || busy ? 'is-disabled' : ''}`}
+              >
+                <ImagePlus size={15} />
+                <span>
+                  {screenshots.length >= 4
+                    ? 'Screenshots full (4/4)'
+                    : `Upload screenshot (${screenshots.length}/4)`}
+                </span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
+                  disabled={screenshots.length >= 4 || busy}
+                  onChange={e => void handleUpload('screenshot', e)}
+                  className="sr-only"
+                />
+              </label>
+            )}
           </div>
 
-          {assets.length > 0 && (
+          {visibleAssets.length > 0 && (
             <div className="asset-grid">
-              {assets.map(asset => (
+              {visibleAssets.map(asset => (
                 <div className="asset-card" key={asset.id}>
                   {asset.signedUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
