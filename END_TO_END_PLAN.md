@@ -274,12 +274,12 @@ These are route families in the repository, not proof that their future workflow
 | `/weeks`, `/weeks/[week]` | Actual launch cohorts and closed weekly vote results -> public products | Sample archive now; target vote archives, not automatic awards/relaunches |
 | `/categories`, `/categories/[slug]` | Descriptions, search/filter results -> products | Existing; retain useful empty states |
 | `/c/[slug]` | Legacy category redirect | Existing alias; canonical category path |
-| `/tags`, `/tags/[slug]` | Tag discovery -> filtered products | Currently category-backed; do not imply independent tags until modeled |
+| `/tags`, `/tags/[slug]` | Tag discovery -> filtered products | Currently category-backed; deferred `B12` enhancement: distinct attribute tags (pricing model, open source, API availability, platform) instead of duplicating `/categories` |
 | `/tech-stack`, `/tech-stack/web` | Filter by recorded platform/technology -> products | Only declared platforms now; no inferred framework claims |
 | `/countries` | Opt-in public maker locations -> relevant makers/products | No fixture locations; honest empty state |
 | `/marketplace` (later; not initial navigation) | Buy/sell product listings and inquiries; separate future policy | Replaces portfolios in intended scope; no implementation/fee now |
 | `/founders`, `/u/[handle]` | Public maker discovery and handle-based maker profile with published products; empty profile allowed | Separate from products and future Marketplace; only chosen public facts |
-| `/compare` | Compare selected public attributes from the same product records | Existing sample table; live AI-generated comparisons deferred |
+| `/compare` | Compare selected public attributes from the same product records | Existing sample table; deferred `B12` enhancement: ProductsFarm-style two-product comparison picker without fake scores; live AI-generated comparisons deferred |
 | `/alternatives`, `/alternatives/[slug]` | Original editorial comparisons, dated sources, links to relevant discovery | Existing guides; never fabricate competitor details or mass-generate thin pages |
 | `/submit` | URL-only entry -> 4-step preparation wizard (`Website -> Product -> Details -> Launch`) -> explicit account draft save & moderation submit; later eligibility/week booking & activation | Phase 1 wizard + B04/B05/B06 connected; booking/scheduling/payments remain planned (`B09`–`B15`) |
 | `/signin`, `/login` | Google sign-in, return destination, recoverable errors; login alias | Preview availability notice; no real sessions |
@@ -290,7 +290,7 @@ These are route families in the repository, not proof that their future workflow
 | `/submit-to-directories` | Automation explanation, package fit/pricing, product URL -> authentication/purchase -> campaign | Existing local planner still requires copied briefs; target one-prompt execution |
 | `/mcp` | Supported hosts, setup, permission boundaries, connection check, sample launch prompt, troubleshooting -> private campaign | Existing local setup documentation; paid license flow pending |
 | `/directory-submission` | Original guide explaining relevance, preparation, approvals and honest outcomes -> automation offer | Existing guide |
-| `/tools` | List functional tools with provider-required labels -> tool detail | Existing twelve tools; do not gate free tools with paid directory purchase |
+| `/tools` | List functional tools with provider-required labels -> tool detail | Existing twelve tools; deferred `B12+` enhancement: honest availability labels distinguishing browser tools from provider-dependent tools (DR checker/Bulk DR/DR4); do not gate free tools with paid directory purchase |
 | `/blog`, `/blog/[slug]` | Original launch/feedback/automation guides with author/date -> useful next step | Existing three guides; review before indexing |
 | `/research`, `/research/product-directories`, `/research/indie-launches` | Sourced methodology, dataset date/size and limitations -> records | Fixture-derived counts now; not real market statistics |
 | `/how-it-works` | Explain launch and directory flows separately -> submit or automate | Existing old copy needs aligning |

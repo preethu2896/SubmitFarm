@@ -97,9 +97,24 @@ test('small screens have no document overflow', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.header-actions').getByRole('link', { name: 'Launch', exact: true })).toBeVisible();
   await expect(page.locator('.header-actions').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+  await expect(page.locator('.main-nav').getByRole('link', { name: 'Submit to directories', exact: true })).toBeVisible();
+
+  for (const w of [320, 360, 375, 390, 430]) {
+    await page.setViewportSize({ width: w, height: 812 });
+    await expect(page.locator('.mobile-header-bar').getByRole('link', { name: 'Launch', exact: true })).toBeVisible();
+    await expect(page.locator('.mobile-header-bar').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeVisible();
+  }
+
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.locator('.mobile-navigation summary').click();
-  await expect(page.locator('.mobile-navigation nav').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Site navigation' }).getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Site navigation' }).getByRole('link', { name: 'Compare', exact: true })).toBeVisible();
+  await expect(page.evaluate(() => document.body.style.overflow)).resolves.toBe('hidden');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toHaveCount(0);
+  await expect(page.evaluate(() => document.body.style.overflow)).resolves.toBe('');
 });
 
 
@@ -139,9 +154,57 @@ test('reference page families and browser tools are usable', async ({ page, requ
   await page.getByLabel('Description', { exact: true }).fill('A useful description for a preview.');
   await expect(page.locator('.serp-result')).toContainText('A useful launch title');
   await page.goto('/');
-  await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('https://example.org');
+  await expect(page.locator('.reference-hero')).toContainText(
+    'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
+  );
+  await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('example.org');
   await page.locator('.reference-hero').getByRole('button', { name: 'Prepare a launch', exact: true }).click();
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
+});
+
+test('Phase A navigation active state, More menu, resize scroll-lock cleanup, 320px wizard tabs, and skip-link behavior', async ({ page, request }) => {
+  test.setTimeout(150_000);
+
+  // Founding copy in HTML and Markdown
+  await page.goto('/how-it-works');
+  await expect(page.locator('.prose-content')).toContainText(
+    'Prepare your product and submit it for review. During the founding phase, no feedback credits are required.',
+  );
+  const homeMd = await request.get('/index.md');
+  expect(await homeMd.text()).toContain(
+    'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
+  );
+
+  // Active nav highlighting follows current route instead of sticking to Launch board
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/products');
+  await expect(page.locator('.main-nav a[href="/products"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.main-nav a[href="/"]')).not.toHaveClass(/is-active/);
+
+  // Desktop More dropdown opens, closes on Escape + outside click, and returns focus
+  const moreBtn = page.getByRole('button', { name: 'More', exact: true });
+  await moreBtn.click();
+  await expect(page.locator('#desktop-more-menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#desktop-more-menu')).toHaveCount(0);
+  await expect(moreBtn).toBeFocused();
+
+  // Resizing open mobile drawer to desktop releases scroll lock
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await expect(page.evaluate(() => document.body.style.overflow)).resolves.toBe('hidden');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toHaveCount(0);
+  await expect(page.evaluate(() => document.body.style.overflow)).resolves.toBe('');
+
+  // 320px wizard step tabs fit cleanly without internal clipping or overlap
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/submit?url=https%3A%2F%2Fexample.org');
+  const tabsFit = await page.evaluate(() => {
+    const tabs = Array.from(document.querySelectorAll('.wizard-step-tab'));
+    return tabs.every(t => t.scrollWidth <= t.clientWidth + 1);
+  });
+  expect(tabsFit).toBe(true);
 });
 
 test('URL-first submit blocks unsafe scrape targets without blocking manual entry', async ({ page, request }) => {

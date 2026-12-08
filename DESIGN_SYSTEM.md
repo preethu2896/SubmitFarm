@@ -10,15 +10,15 @@ Use https://unfair.so/ for appearance: white canvas, dark ink, electric blue act
 
 Body: self-hosted Inter Variable. Display: current self-hosted Instrument Serif 400 fallback, with light weight/tight tracking and responsive scale. Unfair's actual display font is That That New Pixel, but the owner has explicitly deferred pixel typography. Do not buy/download/implement it or treat licensing as a blocker. The current fallback is not an exact match.
 
-Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff. Submit stays ink; Farm stays blue in navbar, footer and auth. Controls have visible focus and comfortable touch targets; keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
+Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(42px, 6.2vw, 90px)`, page H1 `clamp(34px, 4.5vw, 68px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets; compact navigation (`60px` desktop / `58px` mobile) exposes `Launch` and `Sign in` across viewports with pathname-aware active highlighting and an accessible `<=850px` grouped mobile drawer. Keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
 
 ## Implementation
 
-Canonical stylesheet: app/theme.css is the only application CSS import in app/layout.tsx. It contains Tailwind directives, shared structures, authentication rules and the Unfair-inspired tokens. The former globals/redesign/scout/interface/auth imports were consolidated during the audit repair; 707 exact overridden declarations were removed. Further unused-selector cleanup requires browser acceptance. Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
+Canonical stylesheet: app/theme.css is the only application CSS import in app/layout.tsx. It is organized into 16 logical sections containing Tailwind directives, design tokens, base styles, navigation/drawer rules, shared discovery/product/wizard components, active `.scout-*` / preview dashboard & test-drive classes, and 5 responsive `@media` blocks (`79,410` bytes; unimported legacy `app/discovery.css` and `app/home-farm.css` removed in Phase A). Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
 
 ## Workflow reference
 
-Read PRODUCTSFARM_WORKFLOW_REVIEW.md for URL-first preparation, editable facts, account/eligibility, tier/week booking, weekly discovery and actionable dashboards. Implement these jobs using the Unfair-inspired design. Preserve our own three-feedback-test gate, assigned Free/chosen Premium weeks, automated directory campaigns and one-time offers. No mandatory badge or copied SEO guarantees.
+Read PRODUCTSFARM_WORKFLOW_REVIEW.md and WORKFLOW_ALIGNMENT.md for URL-first preparation, editable facts, account/eligibility, tier/week booking, weekly discovery and actionable dashboards. Implement these jobs using the Unfair-inspired design. Preserve our founding-phase credit exemption (mandatory three-credit feedback gate deferred until explicit post-founding owner approval), assigned Free/chosen Premium weeks, automated directory campaigns and one-time offers. No mandatory badge or copied SEO guarantees.
 
 ## Acceptance
 

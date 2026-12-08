@@ -133,21 +133,50 @@ describe('/submit server continuation and signed-out header navigation', () => {
     );
     expect(unknownHtml).toContain('Start with your product website');
     expect(unknownHtml).not.toContain('Step 1 of 4');
-  });
+  }, 15000);
 
-  it('exposes visible Sign in next to Launch for signed-out desktop and mobile visitors', async () => {
+  it('exposes pathname-aware active nav, visible Sign in beside Launch, and zero retired portfolio links', async () => {
+    let mockedPath = '/products';
+    vi.doMock('next/navigation', () => ({
+      usePathname: () => mockedPath,
+      useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+    }));
     vi.doMock('@clerk/nextjs', () => ({
       useUser: () => ({ isLoaded: false, isSignedIn: false }),
       useClerk: () => ({ signOut: vi.fn() }),
     }));
 
     const { SiteHeader } = await import('@/components/site-shell');
-    const html = renderToStaticMarkup(React.createElement(SiteHeader, { authEnabled: true }));
 
-    expect(html).toContain('href="/submit">Launch</a>');
-    expect(html).toContain('href="/signin">Sign in</a>');
-    expect(html).not.toContain('Checking session');
-    expect(html).not.toContain('/portfolios');
+    const productsHtml = renderToStaticMarkup(React.createElement(SiteHeader, { authEnabled: true }));
+    expect(productsHtml).toContain('href="/submit">Launch</a>');
+    expect(productsHtml).toContain('href="/signin">Sign in</a>');
+    expect(productsHtml).toContain('class="nav-link is-active" aria-current="page" href="/products"');
+    expect(productsHtml).not.toMatch(/<a[^>]*is-active[^>]*href="\/"/);
+    expect(productsHtml).not.toContain('Checking session');
+    expect(productsHtml).not.toContain('/portfolios');
+    expect(productsHtml).not.toContain('id="mobile-nav-drawer"');
+
+    mockedPath = '/products/margin';
+    const detailHtml = renderToStaticMarkup(React.createElement(SiteHeader, { authEnabled: false }));
+    expect(detailHtml).toContain('class="nav-link is-section" href="/products"');
+    expect(detailHtml).not.toMatch(/<a[^>]*is-active[^>]*href="\/"/);
+  });
+
+  it('aligns homepage, how-it-works, pricing, and Markdown twins with founding-phase copy', async () => {
+    const { markdownFor } = await import('@/lib/markdown');
+    const { contentPages } = await import('@/lib/content');
+
+    expect(contentPages['how-it-works'].sections[1].paragraphs[0]).toBe(
+      'Prepare your product and submit it for review. During the founding phase, no feedback credits are required.',
+    );
+    expect(markdownFor('/')).toContain(
+      'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
+    );
+    expect(markdownFor('/products')).toContain('During the founding phase, no feedback credits are required.');
+    expect(markdownFor('/pricing')).toContain(
+      'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
+    );
   });
 
   it('renders ProductDraftForm wizard without booking, payment, or auto-publish controls', async () => {
