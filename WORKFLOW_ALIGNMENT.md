@@ -1,6 +1,6 @@
 # SubmitFarm — Canonical connected workflow
 
-Updated 7 December 2026. Owner authorized documentation alignment to the supplied ProductsFarm PDF and URL inventory, and subsequently approved the founding launch phase policy (7 December 2026) disabling the mandatory three-credit gate during the initial launch phase. This is the target workflow and planning alignment, not a claim of completed implementation. No application changes are authorized by this update.
+Updated 8 December 2026 (Phase A closure at commit `b9777fe21048a5da46f0b2657a12cb777d5bdb22`). Owner authorized documentation alignment to the supplied ProductsFarm PDF and URL inventory, approved the founding launch phase policy (7 December 2026) disabling the mandatory three-credit gate during the initial launch phase, and completed Phase 1 submission foundation (`604a4f7`) and Phase A visual/responsive/navigation refinement (`b9777fe`). This remains the target workflow and planning alignment, not a claim that `B09`–`B27` or live `B03`–`B06` acceptance are complete.
 
 ## Authority and latest scope
 
@@ -22,7 +22,7 @@ URL counts including index routes: compare 1,173; product 589; maker `/u/` 496; 
 | Launch | URL, extracted draft, edit, account, week | Separate editor/API pieces | One resumable guided journey |
 | Dashboard | Owned drafts/launches, week, status, actions, results | Draft CRUD and partial submission panels | Product lifecycle and contextual next action |
 | Public product | Permanent page, maker, website, votes/discussion | Fictional catalogue | One authorized published record across all views |
-| Maker | Real handle profile, including empty profiles | No real public profile journey | `/u/[handle]`, chosen public data, never private identity |
+| Maker | Real handle profile, including empty profiles | Unresolved canonical route (`/u/[handle]` vs preview `/founders/[handle]`); no real public profile journey yet | Canonical handle route (`/u/[handle]` or `/founders/[handle]`), chosen public data, never private identity |
 | Portfolio | Separate personal-site wizard/leaderboard | Incorrectly modelled as maker collection | Exclude; owner chose deferred Marketplace instead |
 | Compare | Product-pair comparison routes | Wide all-fixture table | Pair selection and evidence-backed pair view, later expansion |
 | Tags | Attributes distinct from categories | Duplicate category surface | Distinct taxonomy over published records |
@@ -117,17 +117,17 @@ Policy decisions still requiring explicit owner confirmation before implementati
 
 Owner-reported live: Google sign-in/session/sign-out; private draft create/list/refresh/edit/delete. Owner screenshots: hosted challenge table/RPC exist, corrective 008 succeeded, subsequent B07 rollback permission test completed without error. Owner reports signing secret added to Vercel and redeployed; actual secret not inspected. Live test-drive page settles to valid zero-target empty state. A successful signed live start remains unverified.
 
-Code/local verification: repository hygiene (`tsconfig.json`, `next typegen && tsc --noEmit`, removal of obsolete `/portfolios` exposure) and full local test/build/E2E/MCP suite passed on 7 December 2026 (`b9fefc0`). Scrape/assets/moderation APIs and local MCP prototype exist. These do not prove every hosted journey.
+Code/local & live-parity verification: repository hygiene (`b9fefc0`), Phase 1 URL-first 4-step `/submit` wizard (`604a4f7`), and Phase A UI/CSS consolidation, responsive navigation, `320px` wizard/directory fixes, and founding-phase copy alignment (`b9777fe`) passed full local regression (`13` Vitest files / `79` tests, `10` Chromium Playwright tests) and live runtime parity checks on `https://submit-farm.vercel.app/` (`1440×900`, `390×844`, `320×568`; exact deployed Vercel SHA remains unverified via API; no physical mobile device testing performed). No backend, schema, or hosted configuration changes occurred in Phase A.
 
-Still pending: cross-account/import acceptance, full scrape/media/review journey, real test-drive start, founding-phase eligibility/scheduling/booking/activation, live public records, voting/archive, payments, `B08` completion/credits, real maker journey and commercial campaign execution. Existing compare/fixture shells are not completed target workflows. Email-code acceptance and deletion-webhook delivery remain unverified/deferred respectively.
+Still pending: hosted `B03`–`B06` multi-account/email-code/storage/moderation acceptance on `SubmitFarm-dev` (`B03` deletion-webhook delivery deferred), canonical maker route selection (`/u/[handle]` vs `/founders/[handle]`), founding-phase eligibility/scheduling/booking/activation (`B09`–`B10`), real public discovery & deferred `B12` (`BUG-7` distinct `/tags`, `BUG-8` `/compare` picker) / `B12+` (`/tools` availability labels), voting/archive (`B11`), maker/admin launch dashboards (`B13`), Dodo payments (`B14`–`B16`), `B07`–`B08` test-drive completion/credits, and commercial directory campaigns (`B17`–`B25`).
 
 ## Complete-journey implementation order (not authorization to code)
 
-1. **Repository hygiene & founding policy alignment:** hygiene completed (`b9fefc0`); founding launch policy aligned in docs (this pass).
-2. **Complete `B03`–`B06` live acceptance:** finish live email-code, cross-account draft isolation/import/conflict, storage asset upload/delete and `/admin` moderation acceptance (`B03` deletion webhook deferred).
-3. **Founding-phase launch eligibility (`B09` prerequisite):** server-controlled founding-phase credit exemption while enforcing completeness, moderation approval, ownership and first-product rules.
+1. **Repository hygiene, Phase 1 submission foundation & Phase A design/navigation closure:** completed and pushed (`b9fefc0`, `604a4f7`, `b9777fe` — local/live UI parity observed; `BUG-1`–`BUG-6` & `BUG-9` resolved; `BUG-7` & `BUG-8` deferred to `B12`; `/tools` availability labels deferred to `B12+`).
+2. **Complete `B03`–`B06` hosted acceptance:** finish live Google/email-code OTP, cross-account/concurrent/import draft persistence, storage asset upload/delete and `/admin` moderation acceptance against `SubmitFarm-dev` after explicit owner approval of test records/accounts/cleanup (`B03` deletion webhook deferred).
+3. **Founding-phase launch eligibility (`B09` prerequisite):** server-controlled credit exemption while enforcing completeness, moderation approval, ownership and first-product rules.
 4. **Weekly scheduling, booking and activation (`B09`–`B10`):** UTC launch weeks, Free assignment, first-product position reservation, Monday 00:00 UTC idempotent activation and recovery without blocking on `B08` credits.
-5. **Real public discovery & Markdown parity (`B12`):** replace fictional fixtures on main discovery with real published records across homepage, All products/cards/table, `/products/[slug]`, `/upcoming`, `/weeks`, `/founders`, `/u/[handle]`, categories/tags/stacks and `.md` twins.
+5. **Real public discovery, canonical maker route & Markdown parity (`B12`):** replace fictional fixtures on main discovery with real published records across homepage, All products/cards/table, `/products/[slug]`, `/upcoming`, `/weeks`, `/founders` / canonical `/u/[handle]`, categories/distinct attribute `/tags` (`BUG-7`), `/compare` pair picker (`BUG-8`), tech-stack and `.md` twins; (`B12+`) add `/tools` browser vs. provider availability labels.
 6. **Weekly voting, rankings, results & workspace (`B11`, `B13`):** authenticated weekly/all-time voting, week close/immutable archive, maker dashboard and moderation/week/vote admin.
 7. **Premium launches & Dodo payments (`B14`–`B16`):** one-time `$15` Premium checkout, verified webhooks, selectable Premium weeks, atomic upgrades/reschedules, refunds and launch pilot hardening.
 8. **Feedback completion & credit system (`B07`–`B08`):** verify live `B07` against real published products and implement/verify `B08` completion, atomic launch credits and abuse handling.

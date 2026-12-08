@@ -8,7 +8,7 @@
 
 > Workflow alignment: 5 December 2026. This is the complete target workflow plan; [PRD](PRD.md) defines scope and proposed offers. Existing previews and unimplemented commercial features are explicitly distinguished.
 
-Updated: 7 December 2026. Status: reviewable implementation plan, not a claim that planned features are live. Weekly booking/voting/lifetime Premium and founding-phase credit-exemption details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md) and [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md).
+Updated: 8 December 2026 (Phase A closure `b9777fe21048a5da46f0b2657a12cb777d5bdb22`). Status: reviewable implementation plan, not a claim that `B09`–`B27` or hosted `B03`–`B06` acceptance are complete. Weekly booking/voting/lifetime Premium and founding-phase credit-exemption details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md) and [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md).
 
 ## 1. What we are building
 
@@ -20,8 +20,8 @@ The directory product is automated execution by the customer's own browser-capab
 
 | Area | Exists now | Work still required |
 | --- | --- | --- |
-| Public website | Next.js pages, filters, fictional catalog, public Markdown twins | Real public records, editorial review and release controls |
-| Accounts and workspace | Clerk Google/email-code auth, token-scoped profiles, B02/B03 schema and B04 private account drafts; live save/list/reload verified | Remaining B04 edit/delete/import/cross-owner acceptance; reachable B03 deletion webhook; later product/campaign/order dashboard |
+| Public website | Next.js pages, filters, fictional catalog, consolidated `app/theme.css` & responsive desktop/mobile navigation (`b9777fe`), public Markdown twins (live Vercel parity observed; exact SHA unverified via API) | Real public records (`B12`), canonical maker route (`/u/[handle]` vs `/founders/[handle]`), deferred `B12` `/compare` picker & `/tags` taxonomy, deferred `B12+` `/tools` availability badges, editorial review and release controls |
+| Accounts and workspace | Clerk Google/email-code auth (`B03`), token-scoped profiles, URL-first 4-step `/submit` wizard (`604a4f7`), `B04` private account drafts, `B05` SSRF-safe scraping & `draft-assets` storage APIs, and `B06` submission/moderation/report APIs & console | Interactive hosted `B03`–`B06` multi-account, OTP, storage asset & moderation acceptance on `SubmitFarm-dev`; deferred `B03` deletion webhook; later product/campaign/order dashboard (`B13`) |
 | Launch exchange | Rules and a practice test screen | Trusted sessions, feedback, credits, moderation, publication, click recording |
 | Payments | Proposed offers displayed; no checkout | Server prices, released SKUs, Dodo checkout, webhook fulfillment and refunds |
 | Directories | Starter catalog and local brief preparation | Reviewed eligibility, maintained submission guides and tested coverage |
@@ -81,7 +81,7 @@ Empty and error states explain whether there are no matches, no real records yet
 ## 5. Account workflow
 
 1. Public actions link to `/signin` with an allowlisted internal return path. `/login` is an alias.
-2. Google and email-code sign-in use our custom Clerk-backed form; Supabase PostgreSQL uses Clerk-integrated authorization. Storage uploads remain planned. A server callback validates the session and returns to the intended page.
+2. Google and email-code sign-in use our custom Clerk-backed form; Supabase PostgreSQL and private `draft-assets` / `product-assets` storage integrate with Clerk-derived identity and RLS (`B05`/`B06` storage acceptance hosted-pending). A server callback validates the session and returns to the intended page.
 3. Profile setup collects a display name and unique handle; location is optional and publicly displayed only by choice.
 4. Offer to import an existing browser draft into the authenticated workspace. Do not upload it silently or overwrite a newer server draft.
 5. Dashboard becomes the home for products, feedback, directory campaigns, orders, profile and later sale listings.
@@ -278,11 +278,11 @@ These are route families in the repository, not proof that their future workflow
 | `/tech-stack`, `/tech-stack/web` | Filter by recorded platform/technology -> products | Only declared platforms now; no inferred framework claims |
 | `/countries` | Opt-in public maker locations -> relevant makers/products | No fixture locations; honest empty state |
 | `/marketplace` (later; not initial navigation) | Buy/sell product listings and inquiries; separate future policy | Replaces portfolios in intended scope; no implementation/fee now |
-| `/founders`, `/u/[handle]` | Public maker discovery and handle-based maker profile with published products; empty profile allowed | Separate from products and future Marketplace; only chosen public facts |
-| `/compare` | Compare selected public attributes from the same product records | Existing sample table; deferred `B12` enhancement: ProductsFarm-style two-product comparison picker without fake scores; live AI-generated comparisons deferred |
+| `/founders`, canonical maker profile (`/u/[handle]` vs preview `/founders/[handle]`) | Public maker discovery and handle-based maker profile with published products; empty profile allowed | Unresolved canonical route decision (`/u/[handle]` target vs current preview `/founders/[handle]`); keep plural/legacy path handling undecided until `B12`; only chosen public facts |
+| `/compare` | Compare selected public attributes from the same product records | Existing sample table (`BUG-8`); deferred `B12` enhancement: ProductsFarm-style two-product comparison picker without fake scores; live AI-generated comparisons deferred |
 | `/alternatives`, `/alternatives/[slug]` | Original editorial comparisons, dated sources, links to relevant discovery | Existing guides; never fabricate competitor details or mass-generate thin pages |
-| `/submit` | URL-only entry -> 4-step preparation wizard (`Website -> Product -> Details -> Launch`) -> explicit account draft save & moderation submit; later eligibility/week booking & activation | Phase 1 wizard + B04/B05/B06 connected; booking/scheduling/payments remain planned (`B09`–`B15`) |
-| `/signin`, `/login` | Google sign-in, return destination, recoverable errors; login alias | Preview availability notice; no real sessions |
+| `/submit` | URL-only entry -> 4-step preparation wizard (`Website -> Product -> Details -> Launch`) -> explicit account draft save & moderation submit; later eligibility/week booking & activation | Phase 1 wizard (`604a4f7`), Phase A `320px` tab/skip-link fixes (`b9777fe`), and `B04`/`B05`/`B06` routes wired; hosted acceptance pending; booking/scheduling/payments remain planned (`B09`–`B15`) |
+| `/signin`, `/login` | Google + email-code sign-in (`Clerk`), return destination, recoverable errors; `/login` alias | Connected to development Clerk authentication (Google sign-in/session/sign-out verified; email-code OTP, multi-account isolation & deferred deletion webhook pending hosted acceptance) |
 | `/test-drive/[slug]` | Access requirements -> trusted start -> timer interval -> feedback -> server result | Local practice only until backend released |
 | `/pricing` | Separate SubmitFarm launch offers and directory automation packages, honest availability/exclusions -> eligible checkout | Old preview copy needs replacing; no checkout now |
 | `/directories` | Search external destinations by fit, method, cost/requirements where verified; freshness/source -> directory detail or campaign plan | Starter catalog; never inflate to package coverage |
@@ -457,7 +457,7 @@ Confirm buyer interest, add moderated sale listings, ownership review, private i
 1. Confirm WEEKLY_LAUNCHES.md planning defaults (35 Free/10 Premium, 21 future weeks, 24-hour cutoff, 15-minute checkout hold), lifetime/refund terms and vote privacy/retention. No renewed Premium charge, paid rank or automatic relaunch.
 2. Confirm or change the $39/$69/$99 directory prices after a working pilot; select the campaign access/support period and exact partial-delivery remedy.
 3. Confirm whether a voluntarily skipped fee/badge/login target is replaced within the same package and what happens when no relevant replacements remain. Never quietly count it as delivered.
-4. Select the canonical public maker route and handle redirects before replacing sample records.
+4. Resolve the canonical public maker profile route (`/u/[handle]` target versus current `/founders/[handle]` preview route) and required redirects before `B12` replaces sample records.
 5. Marketplace remains later: validate buyer demand, decide public/private financial fields and only then choose a listing fee. No success-fee promise now.
 
 6. Confirm founding-phase credit exemption parity (Free and Premium exempt during founding, both gated afterward), exact owner-approved activation criteria for turning on mandatory credits, and transition/grandfathering behavior for existing confirmed founding-phase bookings.

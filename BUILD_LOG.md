@@ -486,3 +486,19 @@ Updated canonical root specs, execution handoff and docs index to reference that
   - `PLAYWRIGHT_EXECUTABLE_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe' pnpm test:e2e --reporter=list`: `10/10` Chromium tests passed (`5.6m`).
   - Fresh production-server Playwright verification (`audit-output/phase-a/verify-phase-a.mjs`, untracked): `48/48` unique routes returned HTTP `200`, `/portfolios` returned `404`, `0` overflow failures across `42` checks (`1920` down to `320`), `0` console/page errors, `2` complete rows (`3` partial) in desktop `1440×900` fold, `1` complete row (`2` partial) in mobile `390×844` fold, Markdown parity confirmed.
 - Exact next step: owner visual review of Phase A on Vercel; then host/interactive `B03`–`B06` acceptance before `B09`.
+
+
+## 8 December 2026 — Phase A Visual Acceptance Closure & B03–B06 Hosted Acceptance Preparation
+
+- Authorized scope: documentation closure and `B03`–`B06` hosted acceptance preparation only (`b9777fe21048a5da46f0b2657a12cb777d5bdb22` baseline). Zero code, CSS, routes, tests, database schemas, RLS, migrations (`001`–`008`), Clerk/Vercel settings, hosted records, or deployments were changed.
+- Phase A closure recorded across docs:
+  - Phase A (`b9777fe21048a5da46f0b2657a12cb777d5bdb22`) closed locally verified (`pnpm typecheck`, `pnpm lint`, `pnpm test:run` `79/79`, `pnpm mcp:build` & `pnpm mcp:smoke`, `pnpm build` `153` static pages, post-build `pnpm typecheck`, `pnpm test:e2e --reporter=list` `10/10` Chromium tests, and fresh production Playwright verification across `48` routes & `42` viewport checks) and live runtime parity verified on `https://submit-farm.vercel.app/` at `1440×900`, `390×844`, and `320×568` (`exact Vercel deployed SHA unverified via API`; no physical mobile device testing or hosted authenticated acceptance performed).
+  - Audit resolutions locked: `BUG-1`–`BUG-6` & `BUG-9` marked `Resolved`; `BUG-7` (`/tags` duplication) & `BUG-8` (`/compare` 2-product picker) marked `Deferred` (`B12`); `/tools` provider availability labels marked `Deferred` (`B12+`).
+- Stale documentation corrections (without rewriting historical logs):
+  - `WORKFLOW_ALIGNMENT.md`: refreshed verification checkpoint references from `b9fefc0` to `b9777fe` and preserved the unresolved canonical maker route (`/u/[handle]` vs `/founders/[handle]`), Phase 1 4-step wizard, founding-phase credit exemption, and explicit draft consent.
+  - `PRODUCTSFARM_WORKFLOW_REVIEW.md`: preserved historical 6 Dec evidence verbatim and added an explicit 8 Dec supersession banner covering the founding-phase exemption, Phase 1 4-step wizard, Phase A responsive nav/exclusions, and `WORKFLOW_ALIGNMENT.md` authority.
+  - `PRD.md`: replaced the stale claim that uploads, scraping, and moderation are unconnected with an accurate breakdown (`Implemented locally` vs `Previously observed working` vs `Hosted acceptance pending` vs `Not implemented`).
+  - `END_TO_END_PLAN.md`: updated `/signin` & `/login` from *"Preview availability notice; no real sessions"* to real development Clerk auth status (pending email-code multi-account & deferred deletion-webhook acceptance), updated storage/account status, and preserved `/u/[handle]` vs `/founders/[handle]` as an open `B12` decision.
+  - `BUILD_PLAN.md`: updated Current Handoff & step statuses; kept `B03`–`B06` (`In progress` / `Implemented, verification pending`) and `B09`+ (`Pending`/`Deferred`) incomplete; added explicit `B03`–`B06` hosted acceptance gate & cleanup rules.
+- Prepared complete `B03`–`B06` acceptance matrix and ready-to-paste Muse browser acceptance prompt for owner review/approval.
+- Exact next step: wait for owner approval of exact hosted test accounts/disposable records/cleanup before executing live `B03`–`B06` verification on `https://submit-farm.vercel.app/`, leaving `B09`+ untouched until `B03`–`B06` close.
