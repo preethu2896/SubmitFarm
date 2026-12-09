@@ -194,7 +194,8 @@ export function ProductDraftForm({
 }: ProductDraftFormProps): React.JSX.Element {
   const normalizedInitial = normalizeInputUrl(initialWebsite);
 
-  const [entered, setEntered] = useState<boolean>(() => Boolean(initialDraft || normalizedInitial));
+  const [entered, setEntered] = useState<boolean>(() => Boolean(initialDraft));
+  const [preparing, setPreparing] = useState<boolean>(() => Boolean(!initialDraft && normalizedInitial));
   const [step, setStep] = useState<WizardStep>(1);
   const [entryUrl, setEntryUrl] = useState<string>(normalizedInitial);
   const [entryError, setEntryError] = useState<string>('');
@@ -251,6 +252,8 @@ export function ProductDraftForm({
   const scrapeSeqRef = useRef(0);
   const inFlightUrlRef = useRef<string | null>(null);
   const autoScrapedRef = useRef(false);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
   const previewBtnRef = useRef<HTMLButtonElement>(null);
   const commentBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -309,11 +312,12 @@ export function ProductDraftForm({
   }, []);
 
   const fetchMetadata = useCallback(
-    async (rawUrl: string): Promise<void> => {
+    async (rawUrl: string, options?: { autoAdvance?: boolean }): Promise<void> => {
+      const autoAdvance = options?.autoAdvance ?? false;
       const candidate = normalizeInputUrl(rawUrl);
       if (!isPublicWebUrl(candidate)) {
         setScrapeError(true);
-        setScrapeMessage('Enter a valid public HTTP or HTTPS website URL, or fill in the details manually.');
+        setScrapeMessage('Enter a valid public HTTP or HTTPS website URL, or prepare manually.');
         return;
       }
       if (inFlightUrlRef.current === candidate) {
@@ -324,7 +328,7 @@ export function ProductDraftForm({
       inFlightUrlRef.current = candidate;
       setScraping(true);
       setScrapeError(false);
-      setScrapeMessage('Reading public website metadata (5-second safe budget)…');
+      setScrapeMessage('Reading your website…');
       setDraft(current => ({
         ...current,
         website: candidate,
@@ -345,52 +349,71 @@ export function ProductDraftForm({
 
         if (!response.ok) {
           throw new Error(
-            result.message || 'Could not fetch metadata from that website. Enter details manually or retry.',
+            result.message || 'Could not fetch details from that website. Retry or prepare manually.',
           );
         }
 
-        let extractedAny = false;
+        const base = draftRef.current;
+        const nextName = base.name.trim() ? base.name : result.title || '';
         const nextInferred: WizardInferredFields = { ...inferred };
+        if (!base.name.trim() && result.title) nextInferred.name = true;
+        if (!base.tagline.trim() && result.tagline) nextInferred.tagline = true;
+        if (!base.description.trim() && result.description) nextInferred.description = true;
+        const hasUsableName = nextName.trim().length >= 2;
+        const extractedAny = Boolean(result.title || result.tagline || result.description);
+
         setDraft(current => {
-          const nextName = current.name.trim() ? current.name : result.title || '';
-          const nextTagline = current.tagline.trim() ? current.tagline : result.tagline || '';
-          const nextDescription = current.description.trim() ? current.description : result.description || '';
-          if (!current.name.trim() && result.title) nextInferred.name = true;
-          if (!current.tagline.trim() && result.tagline) nextInferred.tagline = true;
-          if (!current.description.trim() && result.description) nextInferred.description = true;
-          extractedAny = Boolean(result.title || result.tagline || result.description);
-          const nextSlug =
-            !inferred.slugManual && nextName.trim()
-              ? slugifyProductName(nextName, candidate)
-              : current.slug || slugifyProductName(nextName, candidate);
+          const mergedName = current.name.trim() ? current.name : result.title || '';
           return {
             ...current,
             website: candidate,
-            name: nextName,
-            tagline: nextTagline,
-            description: nextDescription,
-            slug: nextSlug,
+            name: mergedName,
+            tagline: current.tagline.trim() ? current.tagline : result.tagline || '',
+            description: current.description.trim() ? current.description : result.description || '',
+            slug:
+              !inferred.slugManual && mergedName.trim()
+                ? slugifyProductName(mergedName, candidate)
+                : current.slug || slugifyProductName(mergedName, candidate),
           };
         });
         setInferred(nextInferred);
         setPreview(
           result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null,
         );
+
+        if (autoAdvance) {
+          if (!hasUsableName) {
+            setScrapeError(true);
+            setScrapeMessage(
+              extractedAny
+                ? 'We imported available details, but did not find a product name. Retry or prepare manually to add one.'
+                : 'We could not find usable product details on that website. Retry or prepare manually.',
+            );
+            return;
+          }
+          setScrapeError(false);
+          setScrapeMessage('');
+          setPreparing(false);
+          setEntered(true);
+          setStep(2);
+          return;
+        }
+
         setScrapeMessage(
           extractedAny
-            ? 'Website metadata loaded. Review and edit any prefilled fields below.'
-            : 'No title or description metadata tags were found. Enter your details manually below.',
+            ? 'Website details updated. Review and edit any prefilled fields below.'
+            : 'No title or description tags were found. Enter your details manually below.',
         );
       } catch (failure) {
         if (attempt !== scrapeSeqRef.current) return;
         setScrapeError(true);
         if (failure instanceof Error && failure.name === 'AbortError') {
-          setScrapeMessage('Metadata fetch timed out; enter details manually or retry.');
+          setScrapeMessage('Website preparation timed out. Retry or prepare manually.');
         } else {
           setScrapeMessage(
             failure instanceof Error
               ? failure.message
-              : 'Metadata could not be loaded; enter details manually or retry.',
+              : 'Website details could not be loaded. Retry or prepare manually.',
           );
         }
       } finally {
@@ -427,11 +450,13 @@ export function ProductDraftForm({
           setLastPickedCategory(parsedDraft.categories[0] ?? '');
           setStep(parsedWizard.step);
           setInferred(parsedWizard.inferred);
+          setPreparing(false);
           setEntered(true);
           setStatusMessage('Restored your browser preparation from this device.');
           autoScrapedRef.current = true;
         } else {
-          setEntered(true);
+          setEntered(false);
+          setPreparing(true);
           setStep(1);
           setDraft({
             ...emptyDraft,
@@ -444,6 +469,7 @@ export function ProductDraftForm({
         setLastPickedCategory(parsedDraft.categories[0] ?? '');
         setStep(parsedWizard.step);
         setInferred(parsedWizard.inferred);
+        setPreparing(false);
         setEntered(true);
         setStatusMessage('Restored your browser preparation from this device.');
       } else if (parsedDraft) {
@@ -460,7 +486,7 @@ export function ProductDraftForm({
   useEffect(() => {
     if (!recoveryReady || initialDraft || !normalizedInitial || autoScrapedRef.current) return;
     autoScrapedRef.current = true;
-    void fetchMetadata(normalizedInitial);
+    void fetchMetadata(normalizedInitial, { autoAdvance: true });
   }, [recoveryReady, initialDraft, normalizedInitial, fetchMetadata]);
 
   // Automatically save browser preparation when inside the new-product wizard.
@@ -702,9 +728,17 @@ export function ProductDraftForm({
     setCategoryError('');
     setTechError('');
     setStep(1);
-    setEntered(true);
+    setEntered(false);
+    setPreparing(true);
     autoScrapedRef.current = true;
-    void fetchMetadata(candidate);
+    void fetchMetadata(candidate, { autoAdvance: true });
+  }
+
+  function openManualPreparation(): void {
+    setScrapeError(false);
+    setPreparing(false);
+    setEntered(true);
+    setStep(1);
   }
 
   function resumeLegacyDraft(): void {
@@ -713,6 +747,7 @@ export function ProductDraftForm({
     setLastPickedCategory(legacyBrowserDraft.categories[0] ?? '');
     setInferred({});
     setLegacyBrowserDraft(null);
+    setPreparing(false);
     setStep(1);
     setEntered(true);
     setStatusMessage('Restored your browser preparation from this device.');
@@ -721,6 +756,7 @@ export function ProductDraftForm({
   function startNewProduct(): void {
     scrapeSeqRef.current += 1;
     inFlightUrlRef.current = null;
+    autoScrapedRef.current = false;
     setScraping(false);
     setScrapeMessage('');
     setScrapeError(false);
@@ -742,8 +778,12 @@ export function ProductDraftForm({
     setCategoryError('');
     setTechError('');
     setLegacyBrowserDraft(null);
+    setPreparing(false);
     setStep(1);
     setEntered(false);
+    if (typeof window !== 'undefined' && window.location.search) {
+      window.history.replaceState(null, '', '/submit');
+    }
   }
 
   function goToStep(target: WizardStep): void {
@@ -930,34 +970,122 @@ export function ProductDraftForm({
   const categoryNames =
     draft.categories.map(slug => categories.find(c => c.slug === slug)?.name ?? slug).join(', ') || 'None selected';
 
+  // Dedicated preparation screen while extracting website details or recovering from initial failure
+  if (!entered && preparing && !initialDraft) {
+    return (
+      <div className="wizard-entry-wrap preparation-screen">
+        <header className="wizard-entry-hero">
+          <h1 id="wizard-entry-heading">
+            Paste your website.
+            <br />
+            We’ll prepare your launch.
+          </h1>
+          <p className="field-help">
+            We’ll import your website details. You can edit everything before submitting.
+          </p>
+        </header>
+
+        <section className="preparation-card" aria-live="polite" aria-labelledby="wizard-entry-heading">
+          <div className="extraction-card-head">
+            <span className="extraction-host">
+              <Globe size={15} aria-hidden="true" />
+              <span>{draft.website}</span>
+            </span>
+            <span className="extraction-timer">
+              {scraping ? formatTimer(scrapeElapsed) : scrapeError ? 'Needs attention' : formatTimer(scrapeElapsed)}
+            </span>
+          </div>
+
+          <div className={`extraction-progress-track${scrapeError ? ' is-error' : ''}`} aria-hidden="true">
+            <div className={`extraction-progress-bar${scrapeError ? ' is-error' : ''}`} />
+          </div>
+
+          <ul className="extraction-status-list">
+            <li className={scraping ? 'is-active' : scrapeError ? 'is-error' : 'is-done'}>
+              {scraping ? (
+                <LoaderCircle size={13} className="spin" aria-hidden="true" />
+              ) : scrapeError ? (
+                <AlertCircle size={13} aria-hidden="true" />
+              ) : (
+                <Check size={13} aria-hidden="true" />
+              )}
+              <span>Reading your website</span>
+            </li>
+            <li className={scraping ? '' : scrapeError ? 'is-muted' : 'is-active'}>
+              <span className="status-dot" aria-hidden="true" />
+              <span>Preparing your product</span>
+            </li>
+          </ul>
+
+          {scraping && (
+            <div className="extraction-skeleton-card" aria-hidden="true">
+              <div className="skeleton-logo" />
+              <div className="skeleton-lines">
+                <span className="skeleton-line wide" />
+                <span className="skeleton-line medium" />
+                <span className="skeleton-line short" />
+              </div>
+            </div>
+          )}
+
+          {!scraping && scrapeError && (
+            <div className="preparation-fallback">
+              <p className="form-status error" role="alert">
+                {scrapeMessage}
+              </p>
+              <div className="preparation-fallback-actions">
+                <button
+                  type="button"
+                  className="button button-small"
+                  onClick={() => void fetchMetadata(draft.website, { autoAdvance: true })}
+                >
+                  Retry
+                </button>
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  onClick={openManualPreparation}
+                >
+                  Prepare manually
+                </button>
+                <button type="button" className="quiet-link" onClick={startNewProduct}>
+                  Change URL
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+    );
+  }
+
   // Initial URL-only entry screen
   if (!entered && !initialDraft) {
     return (
       <div className="wizard-entry-wrap">
         <header className="wizard-entry-hero">
-          <span className="page-context">Prepare your launch</span>
           <h1 id="wizard-entry-heading">
             Paste your website.
             <br />
-            We’ll prepare your product page.
+            We’ll prepare your launch.
           </h1>
           <p className="field-help">
-            Enter your public URL to read available metadata within a 5-second budget, then refine all details in four
-            clear steps.
+            We’ll import your website details. You can edit everything before submitting.
           </p>
         </header>
 
         <section className="wizard-entry-card" aria-labelledby="wizard-entry-heading">
           <form onSubmit={handleEntrySubmit} className="wizard-entry-form" noValidate>
             <label className="form-field">
-              Product website URL
+              <span className="sr-only">Product website URL</span>
               <div className="scrape-input-row">
                 <Globe size={16} aria-hidden="true" />
                 <input
                   type="text"
                   inputMode="url"
                   name="entryUrl"
-                  placeholder="https://yourproduct.com"
+                  aria-label="Product website URL"
+                  placeholder="yourproduct.com"
                   maxLength={2048}
                   value={entryUrl}
                   onChange={e => {
@@ -1080,13 +1208,12 @@ export function ProductDraftForm({
                 <span className="page-context">Step 1 of 4</span>
                 <h1 id="wizard-step-1-heading">Let’s start with your website.</h1>
                 <p className="field-help">
-                  Review your website URL, product name, logo, and screenshots. Extraction uses a 5-second safe fetch
-                  budget and always allows manual editing.
+                  Review your website URL, product name, logo, and screenshots.
                 </p>
               </div>
 
               {scraping && (
-                <div className="extraction-card" aria-live="polite" aria-label="Extracting public website metadata">
+                <div className="extraction-card" aria-live="polite" aria-label="Reading website details">
                   <div className="extraction-card-head">
                     <span className="extraction-host">
                       <Globe size={14} aria-hidden="true" />
@@ -1098,24 +1225,15 @@ export function ProductDraftForm({
                     <div className="extraction-progress-bar" />
                   </div>
                   <ul className="extraction-status-list">
-                    <li>
-                      <Check size={13} aria-hidden="true" /> Validating public URL safety
+                    <li className="is-active">
+                      <LoaderCircle size={13} className="spin" aria-hidden="true" />
+                      <span>Reading your website</span>
                     </li>
                     <li>
-                      <LoaderCircle size={13} className="spin" aria-hidden="true" /> Fetching HTML metadata (up to 5s)
-                    </li>
-                    <li>
-                      <span>Waiting: fill editable fields below</span>
+                      <span className="status-dot" aria-hidden="true" />
+                      <span>Preparing your product</span>
                     </li>
                   </ul>
-                  <div className="extraction-skeleton-card" aria-hidden="true">
-                    <div className="skeleton-logo" />
-                    <div className="skeleton-lines">
-                      <span className="skeleton-line wide" />
-                      <span className="skeleton-line medium" />
-                      <span className="skeleton-line short" />
-                    </div>
-                  </div>
                 </div>
               )}
 

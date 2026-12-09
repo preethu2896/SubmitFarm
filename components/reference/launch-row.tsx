@@ -1,9 +1,11 @@
-import { useId } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Compass, FileText, Globe, MessageSquare, Search } from 'lucide-react';
+import { ArrowUpRight, Compass, FileText, MessageSquare, Search } from 'lucide-react';
 import { ProductLogo } from '@/components/product-card';
+import { LaunchUrlForm } from '@/components/launch-url-form';
 import type { Product } from '@/types/product';
 import { getCategory, type PopulatedCategory } from '@/lib/catalog';
+
+export { LaunchUrlForm };
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -76,28 +78,6 @@ export function LaunchRow({ product }: { product: Product }): React.JSX.Element 
         <span>tests</span>
       </Link>
     </article>
-  );
-}
-
-export function LaunchUrlForm(): React.JSX.Element {
-  const inputId = useId();
-  return (
-    <form action="/submit" method="get" className="launch-url-form">
-      <label htmlFor={inputId}>
-        <Globe size={19} aria-hidden="true" />
-        <span className="sr-only">Your product website</span>
-        <input
-          id={inputId}
-          type="text"
-          inputMode="url"
-          name="url"
-          required
-          placeholder="yourproduct.com"
-          aria-label="Your product website"
-        />
-      </label>
-      <button type="submit">Prepare a launch</button>
-    </form>
   );
 }
 

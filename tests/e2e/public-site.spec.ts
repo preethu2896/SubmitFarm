@@ -26,10 +26,20 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await expect(page.locator('.wizard-entry-form [role="alert"]')).toContainText('HTTP or HTTPS');
   await expect(page.getByLabel('Tagline', { exact: true })).toHaveCount(0);
 
-  // 3. Valid URL enters Step 1 (Website); manual editing works even if scrape is blocked/fails
+  // 3. Valid URL enters dedicated Preparation screen; automatic transition reaches Step 2 (or Prepare manually on fallback)
+  await expect(page.locator('.preview-bar')).toBeHidden();
   await page.getByLabel('Product website URL').fill('https://example.org');
   await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
+  await expect(page.locator('.preparation-card, #wizard-step-2-heading').first()).toBeVisible({ timeout: 15_000 });
+  const reachedStep2OrFallback = page.locator('#wizard-step-2-heading, button:has-text("Prepare manually")').first();
+  await expect(reachedStep2OrFallback).toBeVisible({ timeout: 20_000 });
+  if (await page.getByRole('button', { name: 'Prepare manually', exact: true }).isVisible()) {
+    await page.getByRole('button', { name: 'Prepare manually', exact: true }).click();
+  }
   await expect(page.getByRole('navigation', { name: 'Launch preparation steps' })).toBeVisible();
+  if (await page.locator('#wizard-step-2-heading').isVisible()) {
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+  }
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
   await page.getByLabel('Product name', { exact: true }).fill('Pilot project');
   await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();
@@ -160,6 +170,14 @@ test('reference page families and browser tools are usable', async ({ page, requ
   );
   await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('example.org');
   await page.locator('.reference-hero').getByRole('button', { name: 'Prepare a launch', exact: true }).click();
+  await expect(page).toHaveURL(/\/submit\?url=example\.org/);
+  const landed = page.locator('#wizard-step-2-heading, button:has-text("Prepare manually")').first();
+  await expect(landed).toBeVisible({ timeout: 20_000 });
+  if (await page.getByRole('button', { name: 'Prepare manually', exact: true }).isVisible()) {
+    await page.getByRole('button', { name: 'Prepare manually', exact: true }).click();
+  } else {
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+  }
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
 });
 
@@ -201,9 +219,13 @@ test('Phase A navigation active state, More menu, resize scroll-lock cleanup, 32
   // 320px wizard step tabs fit cleanly without internal clipping or overlap
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/submit?url=https%3A%2F%2Fexample.org');
+  await expect(page.locator('#wizard-step-2-heading, button:has-text("Prepare manually")').first()).toBeVisible({ timeout: 20_000 });
+  if (await page.getByRole('button', { name: 'Prepare manually', exact: true }).isVisible()) {
+    await page.getByRole('button', { name: 'Prepare manually', exact: true }).click();
+  }
   const tabsFit = await page.evaluate(() => {
     const tabs = Array.from(document.querySelectorAll('.wizard-step-tab'));
-    return tabs.every(t => t.scrollWidth <= t.clientWidth + 1);
+    return tabs.length === 4 && tabs.every(t => t.scrollWidth <= t.clientWidth + 1);
   });
   expect(tabsFit).toBe(true);
 });
@@ -212,7 +234,9 @@ test('URL-first submit blocks unsafe scrape targets without blocking manual entr
   await page.goto('/submit');
   await page.getByLabel('Product website URL').fill('http://127.0.0.1:3000');
   await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
-  await expect(page.locator('.scrape-bar [role="status"]')).toContainText(/not allowed|manually/i, { timeout: 15_000 });
+  await expect(page.locator('.preparation-fallback [role="alert"]')).toContainText(/not allowed|retry|manually/i, { timeout: 15_000 });
+  await page.getByRole('button', { name: 'Prepare manually', exact: true }).click();
+  await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('http://127.0.0.1:3000');
   await expect(page.getByLabel('Product name', { exact: true })).toBeEnabled();
   const unsafe = await request.post('/api/scrape', {
     headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' },
@@ -277,6 +301,13 @@ test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold
   await expect(page.locator('.how-step-card')).toHaveCount(3);
   await expect(page.locator('.why-launch-card')).toHaveCount(4);
 
+  // Invalid URL on homepage shows inline error without navigating
+  await page.locator('.reference-closing input[name="url"]').fill('not a valid url');
+  await page.locator('.reference-closing button[type="submit"]').click();
+  await expect(page.locator('.reference-closing .launch-url-error')).toContainText(/HTTP or HTTPS/i);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('.preview-bar')).toBeVisible();
+
   // Bottom CTA URL form works independently
   await page.locator('.reference-closing input[name="url"]').fill('closing-example.com');
   await page.locator('.reference-closing button[type="submit"]').click();
@@ -318,8 +349,9 @@ test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold
 
 test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, launch comment, slug check, and 320px layout', async ({ page }) => {
   test.setTimeout(120_000);
-  await page.route('**/api/scrape', route =>
-    route.fulfill({
+  await page.route('**/api/scrape', async route => {
+    await new Promise(r => setTimeout(r, 350));
+    return route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
@@ -329,8 +361,8 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
         favicon: null,
         ogImage: null,
       }),
-    }),
-  );
+    });
+  });
   await page.route('**/api/products/slug-check*', route => {
     const reqUrl = new URL(route.request().url());
     const slug = reqUrl.searchParams.get('slug') ?? '';
@@ -351,15 +383,24 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/submit', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#wizard-entry-heading')).toContainText('Paste your website.');
+  await expect(page.locator('.preview-bar')).toBeHidden();
   await page.getByLabel('Product website URL').fill('launchpad.example.com');
   await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
 
-  // Desktop 2-column layout with live preview sidebar, screenshots in Step 1, footer hidden inside active wizard
+  // Dedicated preparation screen appears first, then auto-advances directly to Step 2 Product
+  await expect(page.locator('.preparation-card')).toBeVisible();
+  await expect(page.locator('#wizard-step-2-heading')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('.wizard-step-tab').first()).toHaveClass(/is-complete/);
   await expect(page.locator('.wizard-preview-rail')).toBeVisible();
   await expect(page.locator('.wizard-bottom-bar')).toBeVisible();
   await expect(page.locator('.site-footer')).toBeHidden();
-  await expect(page.locator('.wizard-panel')).toContainText('Logo & screenshots');
   await expect(page.locator('.wizard-preview-rail')).toContainText('LaunchPad');
+
+  // Back navigation keeps Step 1 Website editing and Logo & screenshots accessible
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(page.locator('#wizard-step-1-heading')).toBeVisible();
+  await expect(page.locator('.wizard-panel')).toContainText('Logo & screenshots');
+  await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('LaunchPad');
 
   // Step 2: Technology add/duplicate, social validation
   await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();

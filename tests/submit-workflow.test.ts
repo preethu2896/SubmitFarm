@@ -197,12 +197,20 @@ describe('/submit server continuation and signed-out header navigation', () => {
         initialWebsite: 'https://example.com',
       }),
     );
-    expect(signedOutHtml).toContain('Website');
-    expect(signedOutHtml).toContain('Product');
-    expect(signedOutHtml).toContain('Details');
-    expect(signedOutHtml).toContain('Launch');
+    expect(signedOutHtml).toContain('Paste your website.');
+    expect(signedOutHtml).toContain('We’ll prepare your launch.');
+    expect(signedOutHtml).toContain('https://example.com');
+    expect(signedOutHtml).toContain('Reading your website');
+    expect(signedOutHtml).toContain('Preparing your product');
+    expect(signedOutHtml).not.toContain('Step 1 of 4');
+    expect(signedOutHtml).not.toContain('5-second');
     expect(signedOutHtml).not.toContain('Book week');
     expect(signedOutHtml).not.toContain('Checkout');
+
+    const { LaunchUrlForm } = await import('@/components/launch-url-form');
+    const homeFormHtml = renderToStaticMarkup(React.createElement(LaunchUrlForm));
+    expect(homeFormHtml).toContain('action="/submit"');
+    expect(homeFormHtml).toContain('Prepare a launch');
 
     const signedInHtml = renderToStaticMarkup(
       React.createElement(ProductDraftForm, {

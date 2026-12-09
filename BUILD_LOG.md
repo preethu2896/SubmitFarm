@@ -603,3 +603,23 @@ Updated canonical root specs, execution handoff and docs index to reference that
   - Independent multi-connection concurrency testing and controlled interrupted-transfer recovery testing remain **pending controlled hosted verification, not passed** (consolidated post-migration checks are structural metadata checks, not exhaustive runtime security tests).
   - Follow-up privacy tightening: revoking pre-existing `anon` `SELECT` exposure on `public.products.source_draft_id` remains queued as a separate owner-approved migration.
   - Do not begin Page 03 until Page 02 live acceptance completes.
+
+
+## 9 December 2026 — Page 02 Refinement: Step 1 Only
+
+- Authorized scope: Step 1 only refinement (URL entry -> dedicated Preparation Screen -> automatic transition to Step 2 Product; `/submit`-scoped `Build preview` banner removal; Permanent Real-Data Rule documentation in `AGENTS.md`, `PRD.md`, and `WORKFLOW_ALIGNMENT.md`). No database migrations (`001`–`009` untouched), no Steps 2–4 redesign, and no Page 03 work.
+- Implementation changes:
+  - [`components/launch-url-form.tsx`](components/launch-url-form.tsx) & [`components/reference/launch-row.tsx`](components/reference/launch-row.tsx): added SSR-compatible `<form action="/submit" method="get" noValidate>` URL validation using `normalizeInputUrl` + `isPublicWebUrl`, inline `.launch-url-error` feedback without navigating on invalid URLs, and duplicate-submit protection (`submittingRef`) while preserving homepage -> `/submit?url=...` handoff.
+  - [`components/product-draft-form.tsx`](components/product-draft-form.tsx): added dedicated `preparing` state for initial URL handoff and `/submit` URL submission (`Paste your website. We'll prepare your launch.`, globe + submitted URL + elapsed timer, subtle indeterminate blue progress indicator, honest `Reading your website` / `Preparing your product` status steps, and lightweight skeleton card); automatically transitions directly to Step 2 (`Product`) with `Website` marked complete when genuine `title.trim().length >= 2` is extracted; preserves `Retry`, `Prepare manually`, and `Change URL` fallbacks without fake data on failure/timeout/insufficient extraction; preserves `Back` navigation from Step 2 to Step 1 Website editing and `Logo & screenshots`; removed technical `5-second` extraction copy from Step 1.
+  - [`app/theme.css`](app/theme.css): scoped `Build preview` banner suppression to `/submit` (`body:has(.submit-page-shell) .preview-bar { display: none; }`), styled centered off-white entry canvas + `.wizard-entry-card`, `.preparation-card`, `.status-dot`, `.preparation-fallback`, `.launch-url-error`, and `@media (prefers-reduced-motion: reduce)` animation disablement.
+  - [`AGENTS.md`](AGENTS.md), [`PRD.md`](PRD.md), [`WORKFLOW_ALIGNMENT.md`](WORKFLOW_ALIGNMENT.md): documented the **Permanent real-data rule (9 December 2026)** and updated Step 1 `/submit` workflow notes without globally altering unrelated untouched preview pages.
+  - [`tests/submit-workflow.test.ts`](tests/submit-workflow.test.ts) & [`tests/e2e/public-site.spec.ts`](tests/e2e/public-site.spec.ts): updated Step 1 SSR and Chromium E2E assertions for homepage invalid URL blocking, `/submit`-only preview banner removal, dedicated Preparation Screen, automatic Step 2 transition, `Retry` / `Prepare manually` fallbacks, and `Back` to Step 1 Website editing + `Logo & screenshots`.
+- Local verification results after final edits:
+  - `pnpm typecheck`: passed.
+  - `pnpm lint`: passed (`0` errors, `1` pre-existing warning in untracked `audit-output/submitfarm-comparison/audit-css-and-design.mjs`).
+  - `pnpm test:run`: passed (`15/15` files, `99/99` tests).
+  - `pnpm mcp:build` & `pnpm mcp:smoke`: passed.
+  - `pnpm build` (`153` static pages + post-build `pnpm typecheck`): passed.
+  - `pnpm test:e2e --reporter=list`: passed (`12/12` Chromium tests in `1.1m` against `next start`).
+  - `git diff --check`: passed.
+- Pending: commit/push to `origin/main`, live Vercel deployment verification & Step 1 screenshots, owner live acceptance checklist (`B03`–`B06`), and separately controlled concurrency/interrupted-transfer recovery verification.

@@ -27,6 +27,7 @@ Planned stack: Next.js 15 App Router, strict TypeScript, Tailwind CSS, Supabase 
 5. **Server components by default.** Fetch data and generate metadata on the server. Client components are for local state, browser events, and animation.
 6. **Protect the exchange.** Each launch requires three tests of different other makers' products. Consume credits once. Payment never bypasses the gate or changes organic rank, growth, or allocation.
 7. **Honest metrics.** Show completed test-drives and recorded website clicks. Do not promise visitor totals, sales, backlinks, rankings, or AI citations.
+8. **Permanent real-data rule (9 December 2026).** Pages modified in SubmitFarm must not display fictional, sample, synthetic, or fabricated content (no sample products, fake extracted data, fabricated technology/category detection, fake loading percentages, or synthetic engagement metrics). Use genuine metadata and actual user-entered values with truthful empty states; keep legitimate loading skeletons and user-generated previews. Leave existing untouched preview pages in place until their dedicated replacement step.
 
 ## Release scope
 

@@ -6,6 +6,8 @@ Updated 8 December 2026 (Phase A closure at commit `b9777fe21048a5da46f0b2657a12
 
 Unfair.so remains the design reference. ProductsFarm supplies workflow inspiration. Retain blue Farm branding and existing design; pixel work remains deferred. Preserve PRD.md commercial rules and WEEKLY_LAUNCHES.md transactional contracts unless explicitly changed here.
 
+**Permanent real-data rule (9 December 2026):** Pages modified in SubmitFarm must not display fictional, sample, synthetic, or fabricated content (including fake extracted data, fabricated technology/category detection, fake progress percentages, or sample metrics). Use only genuine extracted metadata, real user input, legitimate loading skeletons during active fetches, and truthful empty states. Existing untouched preview routes stay isolated until replaced in their scheduled milestone.
+
 **Do not build portfolios.** Owner replaced the proposed portfolio area with a future buy/sell Marketplace. Omit Marketplace from initial navigation; do not add a working-looking placeholder, sell page, fee or checkout. A Coming soon label is an optional later UI decision, not required now. Existing portfolio routes/components are legacy preview code, not the desired product. Maker profiles and Founders remain separate, required identity/discovery concepts; they are not replaced by Marketplace.
 
 ## Evidence reviewed
