@@ -5,6 +5,7 @@ import { accountDraftData, normalizeAccountDraftData, type AccountDraft } from '
 import { readAccount, verifiedSession } from '@/lib/auth/account';
 import { pageMetadata } from '@/lib/site';
 import { createUserDatabase } from '@/lib/supabase/server';
+import { resolveTechnologyIcons, searchTechnologies, type TechBrandIcon } from '@/lib/technologies';
 
 export const metadata: Metadata = pageMetadata(
   'Prepare your product listing',
@@ -59,6 +60,18 @@ export default async function SubmitPage({
     }
   }
 
+  const popularTechCatalog = searchTechnologies('', 40);
+  const initialDraftTechs = initialDraft?.data.technologies ?? [];
+  const initialResolvedMap = initialDraftTechs.length > 0 ? resolveTechnologyIcons(initialDraftTechs) : {};
+  const initialTechCatalog: TechBrandIcon[] = [...popularTechCatalog];
+  const seenSlugs = new Set(popularTechCatalog.map(item => item.slug));
+  for (const icon of Object.values(initialResolvedMap)) {
+    if (!seenSlugs.has(icon.slug)) {
+      seenSlugs.add(icon.slug);
+      initialTechCatalog.push(icon);
+    }
+  }
+
   return (
     <div className="wrap page-section submit-page-shell">
       <ProductDraftForm
@@ -67,6 +80,7 @@ export default async function SubmitPage({
         initialDraft={initialDraft}
         existingDrafts={existingDrafts}
         draftsLoadError={draftsLoadError}
+        initialTechIcons={initialTechCatalog}
       />
     </div>
   );

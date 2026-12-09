@@ -45,19 +45,20 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await page.getByLabel('Product name', { exact: true }).fill('Pilot project');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
-  // 4. Step 2 (Product): Tagline renamed with 120-char limit & description preserved
+  // 4. Step 2 (Product): Dynamic heading, tagline 120-char limit & description preserved
+  await expect(page.locator('#wizard-step-2-heading')).toContainText('Introduce Pilot project');
   const taglineInput = page.getByLabel('Tagline', { exact: true });
   await expect(taglineInput).toHaveAttribute('maxlength', '120');
   await taglineInput.fill('A small useful tool for makers.');
-  await page.getByLabel('About your product', { exact: true }).fill('A sample description with enough detail to explain the project and its audience.');
-  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await page.getByLabel('Description', { exact: true }).fill('A sample description with enough detail to explain the project and its audience.');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
   // 5. Step 3 (Details): Category and Pricing preserved when stepping back and forward
   await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
   await page.getByRole('radio', { name: 'Open source' }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByLabel('Tagline', { exact: true })).toHaveValue('A small useful tool for makers.');
-  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByLabel('Category', { exact: true })).toHaveValue('developer-tools');
   await expect(page.getByRole('radio', { name: 'Open source' })).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
@@ -433,19 +434,23 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('LaunchPad');
 
-  // Step 2: Technology add/duplicate, social validation
+  // Step 2: Dynamic heading, searchable technology library with brand SVG logos, 3x2 social validation
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: /Add technologies/i }).click();
+  await expect(page.locator('#wizard-step-2-heading')).toHaveText('Introduce LaunchPad');
+  await page.getByRole('button', { name: /Add a technology/i }).click();
   await page.getByRole('button', { name: 'Next.js', exact: true }).click();
-  await page.getByLabel('Custom technology name').fill('next.js');
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.locator('.tech-chip').first().locator('svg.tech-brand-svg')).toBeVisible();
+  const techSearch = page.getByLabel('Search technologies');
+  await techSearch.fill('next.js');
+  await techSearch.press('Enter');
   await expect(page.locator('.wizard-panel [role="alert"]')).toContainText(/already added/i);
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
   await page.getByLabel('GitHub URL').fill('https://github.com/acme/launchpad');
   await page.getByLabel('X URL').fill('https://invalid-host.example.com/nope');
-  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.locator('.wizard-form-column > [role="alert"]')).toContainText(/X link must use/i);
   await page.getByLabel('X URL').fill('https://x.com/launchpad');
-  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.locator('.wizard-step-tab').nth(1)).toHaveClass(/is-complete/);
   await expect(page.locator('.wizard-step-tab').nth(2)).not.toHaveClass(/is-complete/);
 

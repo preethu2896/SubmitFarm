@@ -252,4 +252,19 @@ describe('/submit server continuation and signed-out header navigation', () => {
     expect(signedInHtml).not.toContain('Checkout');
     expect(signedInHtml).not.toContain('Publish now');
   });
+
+  it('searches and resolves maintained simple-icons brand logos across frameworks, languages, databases, and hosting', async () => {
+    const { searchTechnologies, resolveTechnologyIcons } = await import('@/lib/technologies');
+    const defaults = searchTechnologies('', 40);
+    expect(defaults.length).toBeGreaterThanOrEqual(20);
+    const fastapi = searchTechnologies('fastapi', 10);
+    expect(fastapi.some(item => item.slug === 'fastapi' && item.path.length > 10)).toBe(true);
+    const fly = searchTechnologies('fly.io', 10);
+    expect(fly.some(item => item.slug === 'flydotio')).toBe(true);
+    const resolved = resolveTechnologyIcons(['Next.js', 'Supabase', 'Stripe', 'PostgreSQL']);
+    expect(resolved['next.js']?.slug).toBe('nextdotjs');
+    expect(resolved.supabase?.slug).toBe('supabase');
+    expect(resolved.stripe?.slug).toBe('stripe');
+    expect(resolved.postgresql?.slug).toBe('postgresql');
+  });
 });

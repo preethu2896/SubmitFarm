@@ -23,6 +23,7 @@ import {
   Plus,
   Puzzle,
   Save,
+  Search,
   Send,
   Smartphone,
   Terminal,
@@ -40,7 +41,6 @@ import {
   PLATFORM_OPTIONS,
   PRICING_OPTIONS,
   SOCIAL_PLATFORM_CONFIG,
-  SUGGESTED_TECHNOLOGIES,
   WIZARD_IMPORT_KEY,
   WIZARD_STATE_KEY,
   isPublicWebUrl,
@@ -68,6 +68,8 @@ import {
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
+import { TechnologyBrandIcon } from '@/components/submit/tech-icon';
+import type { TechBrandIcon } from '@/lib/technologies';
 import {
   LaunchCommentDialogSheet,
   PreviewModalSheet,
@@ -80,6 +82,7 @@ export interface ProductDraftFormProps {
   initialDraft?: AccountDraft;
   existingDrafts?: AccountDraft[];
   draftsLoadError?: boolean;
+  initialTechIcons?: TechBrandIcon[];
 }
 
 const STEPS: readonly { num: WizardStep; label: string }[] = [
@@ -206,12 +209,44 @@ function formatDisplayDomain(rawWebsite: string): string {
   }
 }
 
+function buildTechIconLookup(icons: TechBrandIcon[]): Record<string, TechBrandIcon> {
+  const map: Record<string, TechBrandIcon> = {};
+  for (const item of icons) {
+    map[item.title.toLowerCase()] = item;
+    map[item.slug.toLowerCase()] = item;
+  }
+  return map;
+}
+
+const TECH_CLIENT_ALIASES: Record<string, string> = {
+  'next.js': 'nextdotjs',
+  nextjs: 'nextdotjs',
+  'tailwind css': 'tailwindcss',
+  tailwind: 'tailwindcss',
+  'node.js': 'nodedotjs',
+  nodejs: 'nodedotjs',
+  'anthropic claude': 'anthropic',
+  claude: 'anthropic',
+  postgres: 'postgresql',
+};
+
+function findTechIcon(name: string, iconMap: Record<string, TechBrandIcon>): TechBrandIcon | null {
+  const lower = name.trim().toLowerCase();
+  if (!lower) return null;
+  if (iconMap[lower]) return iconMap[lower];
+  const alias = TECH_CLIENT_ALIASES[lower];
+  if (alias && iconMap[alias]) return iconMap[alias];
+  const compact = lower.replace(/[^a-z0-9]/g, '');
+  return iconMap[compact] ?? null;
+}
+
 export function ProductDraftForm({
   initialWebsite = '',
   account = false,
   initialDraft,
   existingDrafts = [],
   draftsLoadError = false,
+  initialTechIcons = [],
 }: ProductDraftFormProps): React.JSX.Element {
   const normalizedInitial = normalizeInputUrl(initialWebsite);
 
@@ -253,7 +288,12 @@ export function ProductDraftForm({
   const [scrapeError, setScrapeError] = useState(false);
 
   const [techPickerOpen, setTechPickerOpen] = useState(false);
-  const [customTech, setCustomTech] = useState('');
+  const [techQuery, setTechQuery] = useState('');
+  const [techResults, setTechResults] = useState<TechBrandIcon[]>(() => initialTechIcons);
+  const [techSearching, setTechSearching] = useState(false);
+  const [techIconMap, setTechIconMap] = useState<Record<string, TechBrandIcon>>(() =>
+    buildTechIconLookup(initialTechIcons),
+  );
   const [techError, setTechError] = useState('');
   const [categoryError, setCategoryError] = useState('');
   const [lastPickedCategory, setLastPickedCategory] = useState<string>(
@@ -709,6 +749,74 @@ export function ProductDraftForm({
     };
   }, [draft.slug, step, entered]);
 
+  // Resolve authentic brand logos for any extracted/saved technologies missing from initial map
+  useEffect(() => {
+    if (!entered || draft.technologies.length === 0) return;
+    const missing = draft.technologies.filter(tech => !findTechIcon(tech, techIconMap));
+    if (missing.length === 0) return;
+
+    const controller = new AbortController();
+    fetch(`/api/technologies?names=${encodeURIComponent(missing.join(','))}`, {
+      signal: controller.signal,
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: { icons?: Record<string, TechBrandIcon> } | null) => {
+        if (!data?.icons || controller.signal.aborted) return;
+        const nextIcons = Object.values(data.icons);
+        if (nextIcons.length === 0) return;
+        setTechIconMap(current => ({
+          ...current,
+          ...data.icons,
+          ...buildTechIconLookup(nextIcons),
+        }));
+      })
+      .catch(() => {
+        // Ignore transient icon fetch error; neutral fallback renders cleanly.
+      });
+
+    return () => controller.abort();
+  }, [draft.technologies, entered, techIconMap]);
+
+  // Live searchable technology catalog across the maintained brand-icon library
+  useEffect(() => {
+    if (!techPickerOpen) return;
+    const trimmed = techQuery.trim();
+    if (!trimmed && initialTechIcons.length > 0) {
+      setTechResults(initialTechIcons);
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setTechSearching(true);
+      try {
+        const res = await fetch(`/api/technologies?q=${encodeURIComponent(trimmed)}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok || controller.signal.aborted) return;
+        const data = (await res.json().catch(() => null)) as { items?: TechBrandIcon[] } | null;
+        if (!data?.items || controller.signal.aborted) return;
+        setTechResults(data.items);
+        if (data.items.length > 0) {
+          setTechIconMap(current => ({
+            ...current,
+            ...buildTechIconLookup(data.items!),
+          }));
+        }
+      } catch {
+        // Keep currently loaded options when offline or aborted.
+      } finally {
+        if (!controller.signal.aborted) {
+          setTechSearching(false);
+        }
+      }
+    }, trimmed ? 140 : 0);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [techPickerOpen, techQuery, initialTechIcons]);
+
   function clearFeedback(): void {
     setStepError('');
     setStatusError(false);
@@ -782,7 +890,7 @@ export function ProductDraftForm({
     updateField('platforms', nextPlatforms);
   }
 
-  function addTechnology(rawTech: string): void {
+  function addTechnology(rawTech: string, resolvedIcon?: TechBrandIcon): void {
     setTechError('');
     const trimmed = rawTech.trim();
     if (!trimmed) return;
@@ -798,8 +906,15 @@ export function ProductDraftForm({
       setTechError(`You can list up to ${MAX_TECHNOLOGIES} technologies.`);
       return;
     }
+    if (resolvedIcon) {
+      setTechIconMap(current => ({
+        ...current,
+        [trimmed.toLowerCase()]: resolvedIcon,
+        ...buildTechIconLookup([resolvedIcon]),
+      }));
+    }
     updateField('technologies', [...draft.technologies, trimmed]);
-    setCustomTech('');
+    setTechQuery('');
   }
 
   function removeTechnology(tech: string): void {
@@ -1877,24 +1992,22 @@ export function ProductDraftForm({
           })()}
 
           {step === 2 && (
-            <section className="wizard-panel" aria-labelledby="wizard-step-2-heading">
+            <section className="wizard-panel wizard-step2-panel" aria-labelledby="wizard-step-2-heading">
               <div className="wizard-panel-head">
-                <span className="page-context">Step 2 of 4</span>
-                <h1 id="wizard-step-2-heading">Introduce your product.</h1>
+                <h1 id="wizard-step-2-heading">
+                  {draft.name.trim() ? `Introduce ${draft.name.trim()}` : 'Introduce your product'}
+                </h1>
                 <p className="field-help">
-                  What it does, what it’s built with, and where else makers can find it.
+                  What it does, what it’s built with and where else to find it.
                 </p>
               </div>
 
-              <label className="form-field">
+              <label className="form-field wizard-clean-field">
                 <span className="field-label-row">
                   <span>
                     Tagline <span className="req-badge">Required</span>
                   </span>
-                  <span className="field-help-inline">
-                    {inferred.tagline && <span className="inferred-badge">Prefilled from website</span>}
-                    <span>{draft.tagline.length}/120 characters</span>
-                  </span>
+                  <span className="char-counter">{draft.tagline.length}/120</span>
                 </span>
                 <input
                   aria-label="Tagline"
@@ -1902,57 +2015,45 @@ export function ProductDraftForm({
                   required
                   minLength={5}
                   maxLength={120}
-                  placeholder="What does it help someone do in one line?"
+                  placeholder="What it does, in one line"
                   value={draft.tagline}
                   onChange={e => updateField('tagline', e.target.value)}
                 />
-                <span className="field-help">Keep it specific (5–120 characters).</span>
               </label>
 
-              <label className="form-field">
+              <label className="form-field wizard-clean-field">
                 <span className="field-label-row">
                   <span>
-                    About your product <span className="req-badge">Required</span>
+                    Description <span className="req-badge">Required</span>
                   </span>
-                  <span className="field-help-inline">
-                    {inferred.description && <span className="inferred-badge">Prefilled from website</span>}
-                    <span>{draft.description.length}/2000 characters</span>
-                  </span>
+                  <span className="char-counter">{draft.description.length}/2000</span>
                 </span>
                 <textarea
-                  aria-label="About your product"
+                  aria-label="Description"
                   name="description"
                   required
                   minLength={20}
                   maxLength={2000}
-                  rows={5}
-                  placeholder="Who is it for? What problem does it solve? What should a maker try first?"
+                  rows={4}
+                  placeholder="What it does, its main features and who it’s for."
                   value={draft.description}
                   onChange={e => updateField('description', e.target.value)}
                 />
-                <span className="field-help">20–2000 characters.</span>
               </label>
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <span>
-                    Built with <span className="opt-badge">Optional</span>
-                  </span>
+                  <span>Built with</span>
                   <span className="field-help-inline">
-                    {inferred.technologies && <span className="inferred-badge">Suggested from site</span>}
-                    <span>
-                      ({draft.technologies.length}/{MAX_TECHNOLOGIES})
-                    </span>
+                    {inferred.technologies ? 'Detected from your site' : 'Optional'}
                   </span>
                 </div>
-                <p className="field-help">
-                  Detected from website headers and scripts when available; add or edit freely.
-                </p>
 
                 {draft.technologies.length > 0 && (
-                  <div className="chip-list" aria-label="Selected technologies">
+                  <div className="tech-chip-list" aria-label="Selected technologies">
                     {draft.technologies.map(tech => (
-                      <span className="selection-chip" key={tech}>
+                      <span className="tech-chip" key={tech}>
+                        <TechnologyBrandIcon icon={findTechIcon(tech, techIconMap)} size={14} />
                         <span>{tech}</span>
                         <button
                           type="button"
@@ -1970,59 +2071,94 @@ export function ProductDraftForm({
                 <div>
                   <button
                     type="button"
-                    className="button button-small button-secondary"
+                    className={`tech-add-trigger ${techPickerOpen ? 'is-open' : ''}`}
                     aria-expanded={techPickerOpen}
                     onClick={() => setTechPickerOpen(current => !current)}
                   >
-                    <Plus size={14} aria-hidden="true" /> {techPickerOpen ? 'Hide technology options' : 'Add technologies'}
+                    <Plus size={13} aria-hidden="true" />
+                    <span>Add a technology</span>
                   </button>
                 </div>
 
                 {techPickerOpen && (
-                  <div className="tech-picker-panel">
-                    <div className="tech-suggestions-grid">
-                      {SUGGESTED_TECHNOLOGIES.map(tech => {
-                        const already = draft.technologies.some(item => item.toLowerCase() === tech.toLowerCase());
-                        return (
-                          <button
-                            key={tech}
-                            type="button"
-                            className={`pill-toggle ${already ? 'is-selected' : ''}`}
-                            disabled={already || draft.technologies.length >= MAX_TECHNOLOGIES}
-                            onClick={() => addTechnology(tech)}
-                          >
-                            {already ? <Check size={12} aria-hidden="true" /> : <Plus size={12} aria-hidden="true" />}
-                            <span>{tech}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="tech-custom-row">
+                  <div className="tech-picker-panel" role="region" aria-label="Technology selector">
+                    <div className="tech-search-bar">
+                      <Search size={14} aria-hidden="true" />
                       <input
-                        type="text"
-                        aria-label="Custom technology name"
+                        type="search"
+                        aria-label="Search technologies"
                         maxLength={MAX_TECH_LENGTH}
-                        placeholder="Add another technology (e.g. Redis)"
-                        value={customTech}
+                        placeholder="Search frameworks, languages, databases, hosting…"
+                        value={techQuery}
                         onChange={e => {
-                          setCustomTech(e.target.value);
+                          setTechQuery(e.target.value);
                           if (techError) setTechError('');
                         }}
                         onKeyDown={e => {
                           if (e.key === 'Enter') {
                             e.preventDefault();
-                            addTechnology(customTech);
+                            const trimmed = techQuery.trim();
+                            if (!trimmed) return;
+                            const exactMatch = techResults.find(
+                              item => item.title.toLowerCase() === trimmed.toLowerCase(),
+                            );
+                            if (exactMatch) {
+                              addTechnology(exactMatch.title, exactMatch);
+                            } else {
+                              addTechnology(trimmed);
+                            }
                           }
                         }}
                       />
                       <button
                         type="button"
-                        className="button button-small button-secondary"
-                        onClick={() => addTechnology(customTech)}
+                        className="tech-search-close"
+                        onClick={() => setTechPickerOpen(false)}
                       >
-                        Add
+                        Done
                       </button>
                     </div>
+
+                    <div className="tech-suggestions-grid">
+                      {techResults.map(item => {
+                        const already = draft.technologies.some(
+                          existing => existing.toLowerCase() === item.title.toLowerCase(),
+                        );
+                        return (
+                          <button
+                            key={item.slug}
+                            type="button"
+                            className={`pill-toggle tech-option ${already ? 'is-selected' : ''}`}
+                            disabled={already || draft.technologies.length >= MAX_TECHNOLOGIES}
+                            onClick={() => addTechnology(item.title, item)}
+                          >
+                            <TechnologyBrandIcon icon={item} size={14} />
+                            <span>{item.title}</span>
+                            {already && <Check size={12} aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+
+                      {techQuery.trim().length > 0 &&
+                        techQuery.trim().length <= MAX_TECH_LENGTH &&
+                        !techResults.some(
+                          item => item.title.toLowerCase() === techQuery.trim().toLowerCase(),
+                        ) && (
+                          <button
+                            type="button"
+                            className="pill-toggle tech-custom-option"
+                            disabled={draft.technologies.length >= MAX_TECHNOLOGIES}
+                            onClick={() => addTechnology(techQuery)}
+                          >
+                            <Plus size={13} aria-hidden="true" />
+                            <span>Add “{techQuery.trim()}”</span>
+                          </button>
+                        )}
+                    </div>
+
+                    {techSearching && techResults.length === 0 && (
+                      <p className="field-help">Searching technologies…</p>
+                    )}
                   </div>
                 )}
                 {techError && (
@@ -2034,10 +2170,8 @@ export function ProductDraftForm({
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <span>
-                    Where else to find it <span className="opt-badge">Optional</span>
-                  </span>
-                  <span className="field-help-inline">Public profile URLs only</span>
+                  <span>Where else to find it</span>
+                  <span className="field-help-inline">Optional</span>
                 </div>
                 <div className="social-links-grid">
                   {SOCIAL_PLATFORM_CONFIG.map(cfg => {
@@ -2518,7 +2652,11 @@ export function ProductDraftForm({
         </aside>
       </div>
 
-      <div className={`wizard-bottom-bar ${step === 1 ? 'is-step-1' : ''}`} role="region" aria-label="Wizard navigation actions">
+      <div
+        className={`wizard-bottom-bar ${step === 1 ? 'is-step-1' : ''} ${step === 2 ? 'is-step-2' : ''}`}
+        role="region"
+        aria-label="Wizard navigation actions"
+      >
         <div className="wizard-bottom-inner">
           <div className="wizard-bottom-left">
             {step === 1 ? (
@@ -2536,6 +2674,14 @@ export function ProductDraftForm({
                   Back to dashboard
                 </Link>
               )
+            ) : step === 2 ? (
+              <button
+                type="button"
+                className="wizard-text-action"
+                onClick={() => goToStep(1)}
+              >
+                <ArrowLeft size={14} aria-hidden="true" /> Back
+              </button>
             ) : (
               <button
                 type="button"
@@ -2568,9 +2714,7 @@ export function ProductDraftForm({
 
             {step === 2 && (
               <button type="button" className="button" onClick={() => goToStep(3)}>
-                <span>
-                  Continue <span className="wizard-continue-dest">to Details</span>
-                </span>
+                <span>Continue</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             )}
