@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { z } from 'zod';
-import { accountDraftData } from '@/lib/account-drafts';
+import { accountDraftData, normalizeAccountDraftData } from '@/lib/account-drafts';
 import { readAccount, verifiedSession } from '@/lib/auth/account';
 import { isSameOriginMutation } from '@/lib/auth/navigation';
 import { BodyTooLarge, boundedBody } from '@/lib/auth/request-body';
@@ -8,6 +8,7 @@ import {
   allocateUniqueSlug,
   canonicalProductUrl,
   slugifyProductName,
+  validateProductSlug,
 } from '@/lib/products/canonical-url';
 import { isMissingModerationSetup } from '@/lib/products/moderation';
 import { createServiceDatabase, createUserDatabase } from '@/lib/supabase/server';
@@ -33,17 +34,46 @@ function mimeToExt(mime: string): 'png' | 'jpg' | 'webp' | 'avif' {
   return 'png';
 }
 
+function formatPlatformLabel(platforms: string[] | undefined): string {
+  if (!platforms || platforms.length === 0) return 'Web';
+  return platforms.join(', ').slice(0, 80) || 'Web';
+}
+
+function mapUniqueConflict(error: { message?: string; details?: string } | null | undefined): {
+  error: string;
+  message: string;
+} {
+  const combined = `${error?.message ?? ''} ${error?.details ?? ''}`.toLowerCase();
+  if (combined.includes('slug')) {
+    return {
+      error: 'DUPLICATE_SLUG',
+      message: 'That product page address is already taken. Choose another slug in Details.',
+    };
+  }
+  if (combined.includes('source_draft')) {
+    return {
+      error: 'DRAFT_ALREADY_SUBMITTED',
+      message: 'This draft already has an active submission under moderation or approved.',
+    };
+  }
+  return {
+    error: 'DUPLICATE_URL',
+    message: 'An active submission for this website already exists.',
+  };
+}
+
 export async function GET(): Promise<Response> {
   const session = await verifiedSession();
   if (!session) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
   const account = await readAccount(session);
+  if (account.state === 'blocked') return reply({ error: 'ACCOUNT_DISABLED' }, 403);
   if (account.state !== 'ready') return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
 
   const userDb = createUserDatabase(session.getToken);
   const productsRes = await userDb
     .from('products')
     .select(
-      'id,slug,name,tagline,description,website_url,canonical_url,source_draft_id,pricing,platform,status,completed_test_count,outbound_click_count,published_at,created_at,updated_at',
+      'id,slug,name,tagline,description,website_url,canonical_url,source_draft_id,pricing,platform,platforms,technologies,social_links,audience,alternatives,status,completed_test_count,outbound_click_count,published_at,created_at,updated_at',
     )
     .eq('maker_id', account.profile.id)
     .order('created_at', { ascending: false })
@@ -59,8 +89,9 @@ export async function GET(): Promise<Response> {
   if (products.length === 0) return reply({ submissions: [] });
 
   const productIds = products.map(p => p.id);
-  const [catsRes, assetsRes, eventsRes] = await Promise.all([
+  const [catsRes, commentsRes, assetsRes, eventsRes] = await Promise.all([
     userDb.from('product_categories').select('product_id,category_slug').in('product_id', productIds),
+    userDb.from('product_launch_comments').select('product_id,comment').in('product_id', productIds),
     userDb
       .from('product_assets')
       .select('id,product_id,kind,object_path,mime_type,byte_size,alt_text,sort_order,status,created_at')
@@ -73,7 +104,7 @@ export async function GET(): Promise<Response> {
       .order('created_at', { ascending: false }),
   ]);
 
-  if (eventsRes.error && isMissingModerationSetup(eventsRes.error)) {
+  if ((commentsRes.error || eventsRes.error) && isMissingModerationSetup(commentsRes.error ?? eventsRes.error)) {
     return reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503);
   }
 
@@ -104,6 +135,11 @@ export async function GET(): Promise<Response> {
     categoryByProduct.set(row.product_id, list);
   }
 
+  const launchCommentByProduct = new Map<string, string>();
+  for (const row of commentsRes.data ?? []) {
+    launchCommentByProduct.set(row.product_id, row.comment ?? '');
+  }
+
   const eventsByProduct = new Map<string, typeof eventsRes.data>();
   for (const ev of eventsRes.data ?? []) {
     const list = eventsByProduct.get(ev.product_id) ?? [];
@@ -123,6 +159,12 @@ export async function GET(): Promise<Response> {
       sourceDraftId: product.source_draft_id,
       pricing: product.pricing,
       platform: product.platform,
+      platforms: product.platforms ?? [],
+      technologies: product.technologies ?? [],
+      socialLinks: product.social_links ?? {},
+      audience: product.audience ?? '',
+      alternatives: product.alternatives ?? '',
+      launchComment: launchCommentByProduct.get(product.id) ?? '',
       status: product.status,
       completedTestCount: product.completed_test_count,
       outboundClickCount: product.outbound_click_count,
@@ -162,18 +204,20 @@ export async function POST(request: Request): Promise<Response> {
   const session = await verifiedSession();
   if (!session) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
   const account = await readAccount(session);
+  if (account.state === 'blocked') return reply({ error: 'ACCOUNT_DISABLED' }, 403);
   if (account.state !== 'ready') return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
 
   let input: z.infer<typeof submitSchema>;
   try {
-    input = submitSchema.parse(JSON.parse(await boundedBody(request, 12_000)));
+    input = submitSchema.parse(JSON.parse(await boundedBody(request, 36_000)));
   } catch (error) {
     return error instanceof BodyTooLarge
       ? reply({ error: 'REQUEST_TOO_LARGE' }, 413)
       : reply(
           {
             error: 'INVALID_SUBMISSION',
-            message: 'Check product name (2–60), tagline (5–120), description (20–2000), category, pricing, and public URL.',
+            message:
+              'Check product name (2–60), tagline (5–120), description (20–2000), 1–3 categories, pricing, social links, and public URL.',
           },
           400,
         );
@@ -191,9 +235,10 @@ export async function POST(request: Request): Promise<Response> {
       return reply({ error: 'INVALID_SUBMISSION', message: 'Updated product details are required.' }, 400);
     }
 
+    const normalized = normalizeAccountDraftData(input.data);
     const existing = await userDb
       .from('products')
-      .select('id,maker_id,status')
+      .select('id,maker_id,status,slug')
       .eq('id', input.productId)
       .eq('maker_id', account.profile.id)
       .maybeSingle();
@@ -211,7 +256,35 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const canonicalUrl = canonicalProductUrl(input.data.website);
+    let nextSlug = existing.data.slug;
+    if (normalized.slug) {
+      const check = validateProductSlug(normalized.slug);
+      if (!check.valid) {
+        return reply({ error: 'INVALID_SLUG', message: check.message ?? 'Invalid page address slug.' }, 400);
+      }
+      if (check.normalized !== existing.data.slug) {
+        const slugTaken = await serviceDb
+          .from('products')
+          .select('id')
+          .eq('slug', check.normalized)
+          .neq('id', existing.data.id)
+          .limit(1)
+          .maybeSingle();
+        if (slugTaken.error) return reply({ error: 'SUBMISSION_UNAVAILABLE' }, 503);
+        if (slugTaken.data) {
+          return reply(
+            {
+              error: 'DUPLICATE_SLUG',
+              message: 'That product page address is already taken. Choose another slug in Details.',
+            },
+            409,
+          );
+        }
+      }
+      nextSlug = check.normalized;
+    }
+
+    const canonicalUrl = canonicalProductUrl(normalized.website);
     const conflict = await serviceDb
       .from('products')
       .select('id,name,canonical_url')
@@ -242,48 +315,46 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
+    const categoriesList = normalized.categories ?? [normalized.category];
     const updated = await serviceDb
-      .from('products')
-      .update({
-        name: input.data.name,
-        tagline: input.data.tagline,
-        description: input.data.description,
-        website_url: input.data.website,
-        canonical_url: canonicalUrl,
-        pricing: input.data.pricing,
-        status: 'pending_review',
+      .rpc('resubmit_product_revision', {
+        p_product_id: existing.data.id,
+        p_maker_id: account.profile.id,
+        p_slug: nextSlug,
+        p_name: normalized.name,
+        p_tagline: normalized.tagline,
+        p_description: normalized.description,
+        p_website_url: normalized.website,
+        p_canonical_url: canonicalUrl,
+        p_pricing: normalized.pricing,
+        p_platform: formatPlatformLabel(normalized.platforms),
+        p_platforms: normalized.platforms ?? [],
+        p_technologies: normalized.technologies ?? [],
+        p_social_links: normalized.socialLinks ?? {},
+        p_audience: normalized.audience ?? '',
+        p_alternatives: normalized.alternatives ?? '',
+        p_categories: categoriesList,
+        p_launch_comment: normalized.launchComment ?? '',
       })
-      .eq('id', existing.data.id)
-      .eq('maker_id', account.profile.id)
-      .in('status', ['draft', 'rejected'])
-      .select('id,slug,name,status,canonical_url')
       .maybeSingle();
 
     if (updated.error) {
       if (updated.error.code === '23505') {
-        return reply({ error: 'DUPLICATE_URL', message: 'An active submission for this website already exists.' }, 409);
+        return reply(mapUniqueConflict(updated.error), 409);
       }
-      return reply({ error: 'RESUBMIT_FAILED' }, 503);
+      if (updated.error.code === '23514') {
+        return reply(
+          { error: 'INVALID_SUBMISSION', message: 'Product fields failed server validation.' },
+          400,
+        );
+      }
+      return isMissingModerationSetup(updated.error)
+        ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
+        : reply({ error: 'RESUBMIT_FAILED' }, 503);
     }
     if (!updated.data) {
       return reply({ error: 'PRODUCT_LOCKED', message: 'Product status changed; reload and check.' }, 409);
     }
-
-    const delCat = await serviceDb.from('product_categories').delete().eq('product_id', updated.data.id);
-    if (delCat.error) return reply({ error: 'RESUBMIT_FAILED' }, 503);
-    const insCat = await serviceDb
-      .from('product_categories')
-      .insert({ product_id: updated.data.id, category_slug: input.data.category });
-    if (insCat.error) return reply({ error: 'RESUBMIT_FAILED' }, 503);
-
-    await serviceDb.from('moderation_events').insert({
-      product_id: updated.data.id,
-      actor_id: account.profile.id,
-      action: 'submitted',
-      from_status: existing.data.status,
-      to_status: 'pending_review',
-      maker_note: '',
-    });
 
     return reply({ product: updated.data });
   }
@@ -306,7 +377,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!parsedDraft.success) {
     return reply({ error: 'INVALID_DRAFT', message: 'Complete all required product fields before submitting.' }, 400);
   }
-  const draftData = parsedDraft.data;
+  const draftData = normalizeAccountDraftData(parsedDraft.data);
 
   const existingFromDraft = await serviceDb
     .from('products')
@@ -367,52 +438,75 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const baseSlug = slugifyProductName(draftData.name, draftData.website);
-  const similarSlugsRes = await serviceDb
-    .from('products')
-    .select('slug')
-    .ilike('slug', `${baseSlug}%`)
-    .limit(100);
-  const taken = new Set((similarSlugsRes.data ?? []).map(r => r.slug));
-  const slug = allocateUniqueSlug(baseSlug, taken);
+  let slug: string;
+  if (draftData.slug) {
+    const slugCheck = validateProductSlug(draftData.slug);
+    if (!slugCheck.valid) {
+      return reply({ error: 'INVALID_SLUG', message: slugCheck.message ?? 'Invalid page address slug.' }, 400);
+    }
+    const takenSlug = await serviceDb
+      .from('products')
+      .select('id')
+      .eq('slug', slugCheck.normalized)
+      .limit(1)
+      .maybeSingle();
+    if (takenSlug.error) return reply({ error: 'SUBMISSION_UNAVAILABLE' }, 503);
+    if (takenSlug.data) {
+      return reply(
+        {
+          error: 'DUPLICATE_SLUG',
+          message: 'That product page address is already taken. Choose another slug in Details.',
+        },
+        409,
+      );
+    }
+    slug = slugCheck.normalized;
+  } else {
+    const baseSlug = slugifyProductName(draftData.name, draftData.website);
+    const similarSlugsRes = await serviceDb.from('products').select('slug').ilike('slug', `${baseSlug}%`).limit(100);
+    const taken = new Set((similarSlugsRes.data ?? []).map(r => r.slug));
+    slug = allocateUniqueSlug(baseSlug, taken);
+  }
 
+  const categoryList = draftData.categories ?? [draftData.category];
   const created = await serviceDb
-    .from('products')
-    .insert({
-      maker_id: account.profile.id,
-      slug,
-      name: draftData.name,
-      tagline: draftData.tagline,
-      description: draftData.description,
-      website_url: draftData.website,
-      canonical_url: canonicalUrl,
-      source_draft_id: draftRes.data.id,
-      pricing: draftData.pricing,
-      platform: 'Web',
-      status: 'pending_review',
-      is_sample: false,
-      is_bootstrap: false,
-      completed_test_count: 0,
-      outbound_click_count: 0,
-      published_at: null,
+    .rpc('submit_draft_product', {
+      p_maker_id: account.profile.id,
+      p_source_draft_id: draftRes.data.id,
+      p_slug: slug,
+      p_name: draftData.name,
+      p_tagline: draftData.tagline,
+      p_description: draftData.description,
+      p_website_url: draftData.website,
+      p_canonical_url: canonicalUrl,
+      p_pricing: draftData.pricing,
+      p_platform: formatPlatformLabel(draftData.platforms),
+      p_platforms: draftData.platforms ?? [],
+      p_technologies: draftData.technologies ?? [],
+      p_social_links: draftData.socialLinks ?? {},
+      p_audience: draftData.audience ?? '',
+      p_alternatives: draftData.alternatives ?? '',
+      p_categories: categoryList,
+      p_launch_comment: draftData.launchComment ?? '',
     })
-    .select('id,slug,name,status,canonical_url')
     .single();
 
   if (created.error || !created.data) {
     if (created.error?.code === '23505') {
-      return reply({ error: 'DUPLICATE_URL', message: 'An active submission for this website already exists.' }, 409);
+      return reply(mapUniqueConflict(created.error), 409);
     }
-    return reply({ error: 'SUBMIT_FAILED' }, 503);
-  }
-
-  const categoryRes = await serviceDb
-    .from('product_categories')
-    .insert({ product_id: created.data.id, category_slug: draftData.category });
-
-  if (categoryRes.error) {
-    await serviceDb.from('products').delete().eq('id', created.data.id);
-    return reply({ error: 'SUBMIT_FAILED' }, 503);
+    if (created.error?.code === 'P0002') {
+      return reply({ error: 'DRAFT_NOT_FOUND' }, 404);
+    }
+    if (created.error?.code === '23514') {
+      return reply(
+        { error: 'INVALID_SUBMISSION', message: 'Product fields failed server validation.' },
+        400,
+      );
+    }
+    return isMissingModerationSetup(created.error)
+      ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
+      : reply({ error: 'SUBMIT_FAILED' }, 503);
   }
 
   const draftAssetsRes = await userDb
@@ -421,12 +515,41 @@ export async function POST(request: Request): Promise<Response> {
     .eq('draft_id', draftRes.data.id)
     .order('created_at', { ascending: true });
 
-  const draftAssets = draftAssetsRes.data ?? [];
-  for (let index = 0; index < draftAssets.length; index += 1) {
-    const draftAsset = draftAssets[index];
+  const rollbackCreatedSubmission = async (paths: string[]): Promise<void> => {
     try {
+      if (paths.length > 0) {
+        await serviceDb.storage.from('product-assets').remove(paths);
+      }
+    } catch {
+      // Best-effort cleanup of copied product storage objects.
+    }
+    try {
+      await serviceDb.from('products').delete().eq('id', created.data!.id);
+    } catch {
+      // Best-effort cleanup of incomplete product submission.
+    }
+  };
+
+  if (draftAssetsRes.error) {
+    await rollbackCreatedSubmission([]);
+    return reply(
+      {
+        error: 'ASSET_TRANSFER_FAILED',
+        message: 'Could not load draft images for submission. Your draft and images are intact; please retry.',
+      },
+      503,
+    );
+  }
+
+  const draftAssets = draftAssetsRes.data ?? [];
+  const transferredPaths: string[] = [];
+  try {
+    for (let index = 0; index < draftAssets.length; index += 1) {
+      const draftAsset = draftAssets[index];
       const downloaded = await serviceDb.storage.from('draft-assets').download(draftAsset.object_path);
-      if (downloaded.error || !downloaded.data) continue;
+      if (downloaded.error || !downloaded.data) {
+        throw new Error('ASSET_DOWNLOAD_FAILED');
+      }
       const bytes = new Uint8Array(await downloaded.data.arrayBuffer());
       const ext = mimeToExt(draftAsset.mime_type);
       const targetPath = `${created.data.id}/${crypto.randomUUID()}.${ext}`;
@@ -434,8 +557,11 @@ export async function POST(request: Request): Promise<Response> {
         contentType: draftAsset.mime_type,
         upsert: false,
       });
-      if (uploaded.error) continue;
-      await serviceDb.from('product_assets').insert({
+      if (uploaded.error) {
+        throw new Error('ASSET_UPLOAD_FAILED');
+      }
+      transferredPaths.push(targetPath);
+      const assetInsert = await serviceDb.from('product_assets').insert({
         product_id: created.data.id,
         kind: draftAsset.kind,
         storage_bucket: 'product-assets',
@@ -446,19 +572,42 @@ export async function POST(request: Request): Promise<Response> {
         sort_order: index,
         status: 'pending',
       });
-    } catch {
-      // Non-fatal asset copy guard; moderation can review text or missing images.
+      if (assetInsert.error) {
+        throw new Error('ASSET_RECORD_FAILED');
+      }
     }
+  } catch {
+    await rollbackCreatedSubmission(transferredPaths);
+    return reply(
+      {
+        error: 'ASSET_TRANSFER_FAILED',
+        message:
+          'Could not copy uploaded logo or screenshots into moderation review. Your draft and images are intact; please retry submitting.',
+      },
+      503,
+    );
   }
 
-  await serviceDb.from('moderation_events').insert({
-    product_id: created.data.id,
-    actor_id: account.profile.id,
-    action: 'submitted',
-    from_status: null,
-    to_status: 'pending_review',
-    maker_note: '',
-  });
+  const finalized = await serviceDb
+    .rpc('finalize_draft_product_submission', {
+      p_product_id: created.data.id,
+      p_maker_id: account.profile.id,
+      p_expected_asset_count: draftAssets.length,
+    })
+    .single();
 
-  return reply({ product: created.data }, 201);
+  if (finalized.error || !finalized.data) {
+    await rollbackCreatedSubmission(transferredPaths);
+    return isMissingModerationSetup(finalized.error)
+      ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
+      : reply(
+          {
+            error: 'ASSET_TRANSFER_FAILED',
+            message: 'Could not finalize submission after image transfer. Your draft and images are intact; please retry.',
+          },
+          503,
+        );
+  }
+
+  return reply({ product: finalized.data }, 201);
 }

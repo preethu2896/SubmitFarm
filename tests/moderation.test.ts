@@ -276,7 +276,7 @@ describe('B06 submission, moderation, and report route boundaries', () => {
   });
 
   it('prevents duplicate product rows for rejected drafts and supports rejected resubmission', async () => {
-    const events: Array<Record<string, unknown>> = [];
+    const rpcCalls: Array<{ fn: string; params: Record<string, unknown> }> = [];
     vi.doMock('@/lib/auth/account', () => ({
       verifiedSession: vi.fn(async () => ({ userId: 'user_a', getToken: async () => 'jwt' })),
       readAccount: vi.fn(async () => ({
@@ -339,6 +339,21 @@ describe('B06 submission, moderation, and report route boundaries', () => {
         },
       })),
       createServiceDatabase: vi.fn(() => ({
+        rpc: (fn: string, params: Record<string, unknown>) => {
+          rpcCalls.push({ fn, params });
+          return {
+            maybeSingle: async () => ({
+              data: {
+                id: PRODUCT_ID,
+                slug: params.p_slug,
+                name: params.p_name,
+                status: 'pending_review',
+                canonical_url: params.p_canonical_url,
+              },
+              error: null,
+            }),
+          };
+        },
         from: (table: string) => {
           if (table === 'products') {
             return {
@@ -363,40 +378,6 @@ describe('B06 submission, moderation, and report route boundaries', () => {
                     }),
                   }),
                 };
-              },
-              update: () => ({
-                eq: () => ({
-                  eq: () => ({
-                    in: () => ({
-                      select: () => ({
-                        maybeSingle: async () => ({
-                          data: {
-                            id: PRODUCT_ID,
-                            slug: 'zipora',
-                            name: 'Zipora',
-                            status: 'pending_review',
-                            canonical_url: 'zipora.online',
-                          },
-                          error: null,
-                        }),
-                      }),
-                    }),
-                  }),
-                }),
-              }),
-            };
-          }
-          if (table === 'product_categories') {
-            return {
-              delete: () => ({ eq: async () => ({ error: null }) }),
-              insert: async () => ({ error: null }),
-            };
-          }
-          if (table === 'moderation_events') {
-            return {
-              insert: async (row: Record<string, unknown>) => {
-                events.push(row);
-                return { error: null };
               },
             };
           }
@@ -435,11 +416,15 @@ describe('B06 submission, moderation, and report route boundaries', () => {
     );
     expect(resubmit.status).toBe(200);
     expect((await resubmit.json()).product.status).toBe('pending_review');
-    expect(events[0]).toMatchObject({
-      product_id: PRODUCT_ID,
-      action: 'submitted',
-      from_status: 'rejected',
-      to_status: 'pending_review',
+    expect(rpcCalls).toHaveLength(1);
+    expect(rpcCalls[0]).toMatchObject({
+      fn: 'resubmit_product_revision',
+      params: {
+        p_product_id: PRODUCT_ID,
+        p_maker_id: PROFILE_ID,
+        p_name: 'Zipora Updated',
+        p_categories: ['productivity'],
+      },
     });
   });
 

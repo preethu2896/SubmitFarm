@@ -146,7 +146,13 @@ describe('/api/account/drafts route handlers', () => {
   it('rejects cross-origin, non-JSON, oversized, and unauthenticated POST mutations', async () => {
     expect((await POST(makeRequest('POST', { data: valid }, { origin: 'https://evil.invalid' }))).status).toBe(403);
     expect((await POST(makeRequest('POST', { data: valid }, { contentType: 'text/plain' }))).status).toBe(415);
-    expect((await POST(makeRequest('POST', 'x'.repeat(12001)))).status).toBe(413);
+    expect((await POST(makeRequest('POST', 'x'.repeat(36001)))).status).toBe(413);
+
+    // Payload fitting under 36,000 request bytes still enforces individual field bounds and 31,000 data byte cap
+    const overFieldRes = await POST(
+      makeRequest('POST', { data: { ...valid, launchComment: 'x'.repeat(1501) } }),
+    );
+    expect(overFieldRes.status).toBe(400);
 
     mockState.session = null;
     expect((await POST(makeRequest('POST', { data: valid }))).status).toBe(401);

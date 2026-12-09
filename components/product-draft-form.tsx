@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -8,34 +8,59 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Code2,
+  Eye,
   FileText,
   Globe,
+  Laptop,
   LoaderCircle,
+  MessageSquare,
+  Monitor,
+  Plus,
+  Puzzle,
   RotateCcw,
   Save,
   Send,
+  Smartphone,
+  Terminal,
   Trash2,
+  X,
 } from 'lucide-react';
 import { categories } from '@/lib/catalog';
 import {
   DRAFT_KEY,
+  MAX_ALTERNATIVES_LENGTH,
+  MAX_AUDIENCE_LENGTH,
+  MAX_CATEGORIES,
+  MAX_TECH_LENGTH,
+  MAX_TECHNOLOGIES,
+  PLATFORM_OPTIONS,
+  PRICING_OPTIONS,
+  SOCIAL_PLATFORM_CONFIG,
+  SUGGESTED_TECHNOLOGIES,
   WIZARD_IMPORT_KEY,
   WIZARD_STATE_KEY,
   isPublicWebUrl,
   normalizeInputUrl,
   parseDraft,
   parseWizardRecoveryState,
+  validateSocialUrl,
+  type PlatformOption,
   type ProductDraft,
+  type SocialPlatformKey,
   type WizardInferredFields,
   type WizardStep,
 } from '@/lib/drafts';
 import type { AccountDraft } from '@/lib/account-drafts';
-import { DraftAssets } from '@/components/draft-assets';
-
-interface ScrapePreview {
-  favicon: string | null;
-  ogImage: string | null;
-}
+import {
+  normalizeProductSlug,
+  slugifyProductName,
+  validateProductSlug,
+} from '@/lib/products/canonical-url';
+import { DraftAssets, type DraftAssetItem } from '@/components/draft-assets';
+import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
+import { SocialPlatformIcon } from '@/components/submit/social-icons';
+import { LaunchCommentDialogSheet, PreviewModalSheet } from '@/components/submit/wizard-modals';
 
 export interface ProductDraftFormProps {
   initialWebsite?: string;
@@ -57,22 +82,107 @@ const emptyDraft: ProductDraft = {
   name: '',
   tagline: '',
   description: '',
-  category: 'productivity',
+  category: '',
+  categories: [],
   pricing: 'Free',
+  technologies: [],
+  socialLinks: {},
+  platforms: [],
+  audience: '',
+  alternatives: '',
+  slug: '',
+  launchComment: '',
   savedAt: '',
 };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+function platformIcon(platform: PlatformOption): React.JSX.Element {
+  switch (platform) {
+    case 'Web':
+      return <Globe size={14} aria-hidden="true" />;
+    case 'iOS':
+    case 'Android':
+      return <Smartphone size={14} aria-hidden="true" />;
+    case 'Mac':
+      return <Laptop size={14} aria-hidden="true" />;
+    case 'Windows':
+    case 'Linux':
+      return <Monitor size={14} aria-hidden="true" />;
+    case 'Chrome extension':
+      return <Puzzle size={14} aria-hidden="true" />;
+    case 'API':
+      return <Code2 size={14} aria-hidden="true" />;
+    case 'CLI':
+      return <Terminal size={14} aria-hidden="true" />;
+  }
+}
+
+function accountDraftToProductDraft(accountDraft: AccountDraft): ProductDraft {
+  const cats =
+    accountDraft.data.categories && accountDraft.data.categories.length > 0
+      ? accountDraft.data.categories
+      : accountDraft.data.category
+        ? [accountDraft.data.category]
+        : [];
+  const defaultSlug =
+    accountDraft.data.slug?.trim() ||
+    slugifyProductName(accountDraft.data.name, accountDraft.data.website);
+  return {
+    website: accountDraft.data.website,
+    name: accountDraft.data.name,
+    tagline: accountDraft.data.tagline,
+    description: accountDraft.data.description,
+    category: cats[0] ?? '',
+    categories: cats,
+    pricing: accountDraft.data.pricing,
+    technologies: accountDraft.data.technologies ?? [],
+    socialLinks: accountDraft.data.socialLinks ?? {},
+    platforms: accountDraft.data.platforms ?? [],
+    audience: accountDraft.data.audience ?? '',
+    alternatives: accountDraft.data.alternatives ?? '',
+    slug: defaultSlug,
+    launchComment: accountDraft.data.launchComment ?? '',
+    savedAt: accountDraft.updated_at,
+  };
+}
+
+function serializeSocialsForCompare(socials: ProductDraft['socialLinks']): string {
+  const entries = SOCIAL_PLATFORM_CONFIG.map(cfg => {
+    const raw = socials[cfg.key]?.trim() ?? '';
+    return [cfg.key, raw ? normalizeInputUrl(raw) : ''] as const;
+  }).filter(([, val]) => Boolean(val));
+  return JSON.stringify(entries);
+}
+
 function draftMatchesCloud(draft: ProductDraft, cloud: AccountDraft): boolean {
+  const cloudCats =
+    cloud.data.categories && cloud.data.categories.length > 0
+      ? cloud.data.categories
+      : cloud.data.category
+        ? [cloud.data.category]
+        : [];
   return (
     normalizeInputUrl(draft.website) === cloud.data.website &&
     draft.name.trim() === cloud.data.name &&
     draft.tagline.trim() === cloud.data.tagline &&
     draft.description.trim() === cloud.data.description &&
-    draft.category === cloud.data.category &&
-    draft.pricing === cloud.data.pricing
+    JSON.stringify(draft.categories) === JSON.stringify(cloudCats) &&
+    draft.pricing === cloud.data.pricing &&
+    JSON.stringify(draft.technologies) === JSON.stringify(cloud.data.technologies ?? []) &&
+    serializeSocialsForCompare(draft.socialLinks) === serializeSocialsForCompare(cloud.data.socialLinks ?? {}) &&
+    JSON.stringify(draft.platforms) === JSON.stringify(cloud.data.platforms ?? []) &&
+    draft.audience.trim() === (cloud.data.audience ?? '').trim() &&
+    draft.alternatives.trim() === (cloud.data.alternatives ?? '').trim() &&
+    draft.slug.trim().toLowerCase() === (cloud.data.slug ?? '').trim().toLowerCase() &&
+    draft.launchComment.trim() === (cloud.data.launchComment ?? '').trim()
   );
+}
+
+function formatTimer(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 export function ProductDraftForm({
@@ -93,15 +203,40 @@ export function ProductDraftForm({
   const [cloud, setCloud] = useState<AccountDraft | undefined>(initialDraft);
   const [draft, setDraft] = useState<ProductDraft>(() =>
     initialDraft
-      ? { ...initialDraft.data, savedAt: initialDraft.updated_at }
-      : { ...emptyDraft, website: normalizedInitial },
+      ? accountDraftToProductDraft(initialDraft)
+      : {
+          ...emptyDraft,
+          website: normalizedInitial,
+          slug: normalizedInitial ? slugifyProductName('', normalizedInitial) : '',
+        },
   );
-  const [inferred, setInferred] = useState<WizardInferredFields>({});
-  const [preview, setPreview] = useState<ScrapePreview | null>(null);
+  const [inferred, setInferred] = useState<WizardInferredFields>(() => ({
+    slugManual: Boolean(initialDraft?.data.slug),
+  }));
+  const [preview, setPreview] = useState<PreviewMedia | null>(null);
+  const [logoAssets, setLogoAssets] = useState<DraftAssetItem[]>([]);
+  const [screenshotAssets, setScreenshotAssets] = useState<DraftAssetItem[]>([]);
 
   const [scraping, setScraping] = useState(false);
+  const [scrapeElapsed, setScrapeElapsed] = useState(0);
   const [scrapeMessage, setScrapeMessage] = useState('');
   const [scrapeError, setScrapeError] = useState(false);
+
+  const [techPickerOpen, setTechPickerOpen] = useState(false);
+  const [customTech, setCustomTech] = useState('');
+  const [techError, setTechError] = useState('');
+  const [categoryError, setCategoryError] = useState('');
+  const [lastPickedCategory, setLastPickedCategory] = useState<string>(
+    () => (initialDraft?.data.categories?.[0] ?? initialDraft?.data.category ?? ''),
+  );
+
+  const [slugStatus, setSlugStatus] = useState<{
+    state: 'idle' | 'checking' | 'available' | 'taken' | 'invalid' | 'unavailable';
+    message: string;
+  }>({ state: 'idle', message: '' });
+
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [commentModalOpen, setCommentModalOpen] = useState(false);
 
   const [stepError, setStepError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -116,6 +251,23 @@ export function ProductDraftForm({
   const scrapeSeqRef = useRef(0);
   const inFlightUrlRef = useRef<string | null>(null);
   const autoScrapedRef = useRef(false);
+  const previewBtnRef = useRef<HTMLButtonElement>(null);
+  const commentBtnRef = useRef<HTMLButtonElement>(null);
+
+  const uploadedAssets = useMemo(() => [...logoAssets, ...screenshotAssets], [logoAssets, screenshotAssets]);
+
+  // Real elapsed timer while extraction request is running
+  useEffect(() => {
+    if (!scraping) {
+      setScrapeElapsed(0);
+      return;
+    }
+    const startMs = Date.now();
+    const timerId = window.setInterval(() => {
+      setScrapeElapsed(Math.floor((Date.now() - startMs) / 1000));
+    }, 250);
+    return () => window.clearInterval(timerId);
+  }, [scraping]);
 
   const persistBrowserPreparation = useCallback(
     (nextDraft: ProductDraft, nextStep: WizardStep, nextEntered: boolean, nextInferred: WizardInferredFields): void => {
@@ -156,89 +308,101 @@ export function ProductDraftForm({
     }
   }, []);
 
-  const fetchMetadata = useCallback(async (rawUrl: string): Promise<void> => {
-    const candidate = normalizeInputUrl(rawUrl);
-    if (!isPublicWebUrl(candidate)) {
-      setScrapeError(true);
-      setScrapeMessage('Enter a valid public HTTP or HTTPS website URL, or fill in the details manually.');
-      return;
-    }
-    if (inFlightUrlRef.current === candidate) {
-      return;
-    }
-
-    const attempt = ++scrapeSeqRef.current;
-    inFlightUrlRef.current = candidate;
-    setScraping(true);
-    setScrapeError(false);
-    setScrapeMessage('Reading public website metadata (5-second safe budget)…');
-    setDraft(current => ({ ...current, website: candidate }));
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-    try {
-      const response = await fetch('/api/scrape', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: candidate }),
-        signal: controller.signal,
-      });
-      const result = await response.json().catch(() => ({}));
-      if (attempt !== scrapeSeqRef.current) return;
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || 'Could not fetch metadata from that website. Enter details manually or retry.',
-        );
+  const fetchMetadata = useCallback(
+    async (rawUrl: string): Promise<void> => {
+      const candidate = normalizeInputUrl(rawUrl);
+      if (!isPublicWebUrl(candidate)) {
+        setScrapeError(true);
+        setScrapeMessage('Enter a valid public HTTP or HTTPS website URL, or fill in the details manually.');
+        return;
+      }
+      if (inFlightUrlRef.current === candidate) {
+        return;
       }
 
-      let extractedAny = false;
-      const nextInferred: WizardInferredFields = { ...inferred };
-      setDraft(current => {
-        const nextName = current.name.trim() ? current.name : result.title || '';
-        const nextTagline = current.tagline.trim() ? current.tagline : result.tagline || '';
-        const nextDescription = current.description.trim() ? current.description : result.description || '';
-        if (!current.name.trim() && result.title) nextInferred.name = true;
-        if (!current.tagline.trim() && result.tagline) nextInferred.tagline = true;
-        if (!current.description.trim() && result.description) nextInferred.description = true;
-        extractedAny = Boolean(result.title || result.tagline || result.description);
-        return {
-          ...current,
-          website: candidate,
-          name: nextName,
-          tagline: nextTagline,
-          description: nextDescription,
-        };
-      });
-      setInferred(nextInferred);
-      setPreview(
-        result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null,
-      );
-      setScrapeMessage(
-        extractedAny
-          ? 'Website metadata loaded. Review and edit any prefilled fields below.'
-          : 'No title or description metadata tags were found. Enter your details manually below.',
-      );
-    } catch (failure) {
-      if (attempt !== scrapeSeqRef.current) return;
-      setScrapeError(true);
-      if (failure instanceof Error && failure.name === 'AbortError') {
-        setScrapeMessage('Metadata fetch timed out; enter details manually or retry.');
-      } else {
+      const attempt = ++scrapeSeqRef.current;
+      inFlightUrlRef.current = candidate;
+      setScraping(true);
+      setScrapeError(false);
+      setScrapeMessage('Reading public website metadata (5-second safe budget)…');
+      setDraft(current => ({
+        ...current,
+        website: candidate,
+        slug: current.slug || slugifyProductName(current.name, candidate),
+      }));
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch('/api/scrape', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: candidate }),
+          signal: controller.signal,
+        });
+        const result = await response.json().catch(() => ({}));
+        if (attempt !== scrapeSeqRef.current) return;
+
+        if (!response.ok) {
+          throw new Error(
+            result.message || 'Could not fetch metadata from that website. Enter details manually or retry.',
+          );
+        }
+
+        let extractedAny = false;
+        const nextInferred: WizardInferredFields = { ...inferred };
+        setDraft(current => {
+          const nextName = current.name.trim() ? current.name : result.title || '';
+          const nextTagline = current.tagline.trim() ? current.tagline : result.tagline || '';
+          const nextDescription = current.description.trim() ? current.description : result.description || '';
+          if (!current.name.trim() && result.title) nextInferred.name = true;
+          if (!current.tagline.trim() && result.tagline) nextInferred.tagline = true;
+          if (!current.description.trim() && result.description) nextInferred.description = true;
+          extractedAny = Boolean(result.title || result.tagline || result.description);
+          const nextSlug =
+            !inferred.slugManual && nextName.trim()
+              ? slugifyProductName(nextName, candidate)
+              : current.slug || slugifyProductName(nextName, candidate);
+          return {
+            ...current,
+            website: candidate,
+            name: nextName,
+            tagline: nextTagline,
+            description: nextDescription,
+            slug: nextSlug,
+          };
+        });
+        setInferred(nextInferred);
+        setPreview(
+          result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null,
+        );
         setScrapeMessage(
-          failure instanceof Error
-            ? failure.message
-            : 'Metadata could not be loaded; enter details manually or retry.',
+          extractedAny
+            ? 'Website metadata loaded. Review and edit any prefilled fields below.'
+            : 'No title or description metadata tags were found. Enter your details manually below.',
         );
+      } catch (failure) {
+        if (attempt !== scrapeSeqRef.current) return;
+        setScrapeError(true);
+        if (failure instanceof Error && failure.name === 'AbortError') {
+          setScrapeMessage('Metadata fetch timed out; enter details manually or retry.');
+        } else {
+          setScrapeMessage(
+            failure instanceof Error
+              ? failure.message
+              : 'Metadata could not be loaded; enter details manually or retry.',
+          );
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        if (attempt === scrapeSeqRef.current) {
+          inFlightUrlRef.current = null;
+          setScraping(false);
+        }
       }
-    } finally {
-      clearTimeout(timeoutId);
-      if (attempt === scrapeSeqRef.current) {
-        inFlightUrlRef.current = null;
-        setScraping(false);
-      }
-    }
-  }, [inferred]);
+    },
+    [inferred],
+  );
 
   // Recover browser preparation on mount/refresh (never mixes into editing an existing account draft).
   useEffect(() => {
@@ -260,6 +424,7 @@ export function ProductDraftForm({
 
         if (matchesSaved && parsedWizard?.entered) {
           setDraft(parsedDraft);
+          setLastPickedCategory(parsedDraft.categories[0] ?? '');
           setStep(parsedWizard.step);
           setInferred(parsedWizard.inferred);
           setEntered(true);
@@ -268,10 +433,15 @@ export function ProductDraftForm({
         } else {
           setEntered(true);
           setStep(1);
-          setDraft({ ...emptyDraft, website: normalizedInitial });
+          setDraft({
+            ...emptyDraft,
+            website: normalizedInitial,
+            slug: slugifyProductName('', normalizedInitial),
+          });
         }
       } else if (parsedWizard?.entered && parsedDraft) {
         setDraft(parsedDraft);
+        setLastPickedCategory(parsedDraft.categories[0] ?? '');
         setStep(parsedWizard.step);
         setInferred(parsedWizard.inferred);
         setEntered(true);
@@ -299,14 +469,155 @@ export function ProductDraftForm({
     persistBrowserPreparation(draft, step, entered, inferred);
   }, [recoveryReady, initialDraft, entered, draft, step, inferred, persistBrowserPreparation]);
 
-  function updateField<K extends keyof ProductDraft>(key: K, value: ProductDraft[K]): void {
-    setDraft(current => ({ ...current, [key]: value }));
-    if (key === 'name' || key === 'tagline' || key === 'description') {
-      setInferred(current => ({ ...current, [key]: false }));
+  // Advisory slug availability check on Step 3
+  useEffect(() => {
+    if (step !== 3 || !entered) return;
+    const rawSlug = draft.slug.trim();
+    if (!rawSlug) {
+      setSlugStatus({ state: 'idle', message: '' });
+      return;
     }
+    const validation = validateProductSlug(rawSlug);
+    if (!validation.valid) {
+      setSlugStatus({ state: 'invalid', message: validation.message ?? 'Invalid slug format.' });
+      return;
+    }
+
+    const controller = new AbortController();
+    setSlugStatus({ state: 'checking', message: 'Checking page address…' });
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/products/slug-check?slug=${encodeURIComponent(validation.normalized)}`, {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => null);
+        if (!data || controller.signal.aborted) return;
+        if (!data.valid) {
+          setSlugStatus({ state: 'invalid', message: data.message || 'Invalid page address.' });
+        } else if (data.available === true) {
+          setSlugStatus({ state: 'available', message: 'Available (advisory — finalized on submit).' });
+        } else if (data.available === false) {
+          setSlugStatus({ state: 'taken', message: data.message || 'Already taken.' });
+        } else {
+          setSlugStatus({
+            state: 'unavailable',
+            message: data.message || 'Advisory check unavailable; uniqueness is enforced on submit.',
+          });
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setSlugStatus({
+            state: 'unavailable',
+            message: 'Advisory check unavailable; uniqueness is enforced on submit.',
+          });
+        }
+      }
+    }, 300);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [draft.slug, step, entered]);
+
+  function clearFeedback(): void {
     setStepError('');
     setStatusError(false);
     if (statusMessage) setStatusMessage('');
+  }
+
+  function updateField<K extends keyof ProductDraft>(key: K, value: ProductDraft[K]): void {
+    setDraft(current => {
+      const next: ProductDraft = { ...current, [key]: value };
+      if (key === 'name' && typeof value === 'string' && !inferred.slugManual) {
+        next.slug = value.trim() ? slugifyProductName(value, current.website) : '';
+      }
+      return next;
+    });
+    if (key === 'name' || key === 'tagline' || key === 'description') {
+      setInferred(current => ({ ...current, [key]: false }));
+    }
+    clearFeedback();
+  }
+
+  function addCategory(slug: string): void {
+    setCategoryError('');
+    if (!slug || !categories.some(c => c.slug === slug)) return;
+    setLastPickedCategory(slug);
+    if (draft.categories.includes(slug)) {
+      return;
+    }
+    if (draft.categories.length >= MAX_CATEGORIES) {
+      setCategoryError(`You can choose up to ${MAX_CATEGORIES} categories.`);
+      return;
+    }
+    const nextCategories = [...draft.categories, slug];
+    setDraft(current => ({
+      ...current,
+      categories: nextCategories,
+      category: nextCategories[0] ?? '',
+    }));
+    clearFeedback();
+  }
+
+  function removeCategory(slug: string): void {
+    setCategoryError('');
+    const nextCategories = draft.categories.filter(c => c !== slug);
+    setDraft(current => ({
+      ...current,
+      categories: nextCategories,
+      category: nextCategories[0] ?? '',
+    }));
+    setLastPickedCategory(nextCategories[nextCategories.length - 1] ?? '');
+    clearFeedback();
+  }
+
+  function togglePlatform(platform: PlatformOption): void {
+    const exists = draft.platforms.includes(platform);
+    const nextPlatforms = exists
+      ? draft.platforms.filter(item => item !== platform)
+      : [...draft.platforms, platform];
+    updateField('platforms', nextPlatforms);
+  }
+
+  function addTechnology(rawTech: string): void {
+    setTechError('');
+    const trimmed = rawTech.trim();
+    if (!trimmed) return;
+    if (trimmed.length > MAX_TECH_LENGTH) {
+      setTechError(`Technology name must be ${MAX_TECH_LENGTH} characters or shorter.`);
+      return;
+    }
+    if (draft.technologies.some(item => item.toLowerCase() === trimmed.toLowerCase())) {
+      setTechError(`“${trimmed}” is already added.`);
+      return;
+    }
+    if (draft.technologies.length >= MAX_TECHNOLOGIES) {
+      setTechError(`You can list up to ${MAX_TECHNOLOGIES} technologies.`);
+      return;
+    }
+    updateField('technologies', [...draft.technologies, trimmed]);
+    setCustomTech('');
+  }
+
+  function removeTechnology(tech: string): void {
+    setTechError('');
+    updateField(
+      'technologies',
+      draft.technologies.filter(item => item !== tech),
+    );
+  }
+
+  function updateSocialLink(key: SocialPlatformKey, value: string): void {
+    setDraft(current => ({
+      ...current,
+      socialLinks: {
+        ...current.socialLinks,
+        [key]: value,
+      },
+    }));
+    clearFeedback();
   }
 
   function validateStep(targetStep: WizardStep): string | null {
@@ -327,14 +638,38 @@ export function ProductDraftForm({
       if (draft.description.trim().length < 20 || draft.description.trim().length > 2000) {
         return 'Enter a product description between 20 and 2000 characters.';
       }
+      for (const cfg of SOCIAL_PLATFORM_CONFIG) {
+        const val = draft.socialLinks[cfg.key] ?? '';
+        const socialErr = validateSocialUrl(cfg.key, val);
+        if (socialErr) return socialErr;
+      }
       return null;
     }
     if (targetStep === 3) {
-      if (!categories.some(c => c.slug === draft.category)) {
-        return 'Choose a valid product category.';
+      if (
+        draft.categories.length === 0 ||
+        draft.categories.length > MAX_CATEGORIES ||
+        !draft.categories.every(slug => categories.some(c => c.slug === slug))
+      ) {
+        return 'Choose between 1 and 3 product categories.';
       }
-      if (!['Free', 'Freemium', 'Paid', 'Open source'].includes(draft.pricing)) {
+      if (!(PRICING_OPTIONS as readonly string[]).includes(draft.pricing)) {
         return 'Choose a valid pricing model.';
+      }
+      if (draft.audience.trim().length > MAX_AUDIENCE_LENGTH) {
+        return `Target audience must be ${MAX_AUDIENCE_LENGTH} characters or shorter.`;
+      }
+      if (draft.alternatives.trim().length > MAX_ALTERNATIVES_LENGTH) {
+        return `Alternatives must be ${MAX_ALTERNATIVES_LENGTH} characters or shorter.`;
+      }
+      if (draft.slug.trim()) {
+        const slugCheck = validateProductSlug(draft.slug.trim());
+        if (!slugCheck.valid) {
+          return slugCheck.message ?? 'Choose a valid product page address slug.';
+        }
+        if (slugStatus.state === 'taken') {
+          return 'That product page address is already taken. Choose another slug.';
+        }
       }
       return null;
     }
@@ -349,14 +684,23 @@ export function ProductDraftForm({
       setEntryError('Enter a valid public HTTP or HTTPS website URL (for example, https://yourproduct.com).');
       return;
     }
-    setDraft({ ...emptyDraft, website: candidate });
+    setDraft({
+      ...emptyDraft,
+      website: candidate,
+      slug: slugifyProductName('', candidate),
+    });
+    setLastPickedCategory('');
     setInferred({});
     setPreview(null);
+    setLogoAssets([]);
+    setScreenshotAssets([]);
     setCloud(undefined);
     setSubmittedState(null);
     setDuplicateConflict(null);
     setStatusMessage('');
     setStepError('');
+    setCategoryError('');
+    setTechError('');
     setStep(1);
     setEntered(true);
     autoScrapedRef.current = true;
@@ -366,6 +710,7 @@ export function ProductDraftForm({
   function resumeLegacyDraft(): void {
     if (!legacyBrowserDraft) return;
     setDraft(legacyBrowserDraft);
+    setLastPickedCategory(legacyBrowserDraft.categories[0] ?? '');
     setInferred({});
     setLegacyBrowserDraft(null);
     setStep(1);
@@ -381,16 +726,21 @@ export function ProductDraftForm({
     setScrapeError(false);
     clearBrowserPreparation();
     setDraft(emptyDraft);
+    setLastPickedCategory('');
     setEntryUrl('');
     setEntryError('');
     setInferred({});
     setPreview(null);
+    setLogoAssets([]);
+    setScreenshotAssets([]);
     setCloud(undefined);
     setSubmittedState(null);
     setDuplicateConflict(null);
     setStatusMessage('');
     setStatusError(false);
     setStepError('');
+    setCategoryError('');
+    setTechError('');
     setLegacyBrowserDraft(null);
     setStep(1);
     setEntered(false);
@@ -436,13 +786,28 @@ export function ProductDraftForm({
     setStatusMessage('');
     try {
       const normalizedWebsite = normalizeInputUrl(draft.website);
+      const cleanSocialLinks: Record<string, string> = {};
+      for (const cfg of SOCIAL_PLATFORM_CONFIG) {
+        const val = draft.socialLinks[cfg.key]?.trim();
+        if (val) cleanSocialLinks[cfg.key] = normalizeInputUrl(val);
+      }
+      const normalizedSlug = draft.slug.trim() ? normalizeProductSlug(draft.slug.trim()) : '';
+
       const payloadData = {
         website: normalizedWebsite,
         name: draft.name.trim(),
         tagline: draft.tagline.trim(),
         description: draft.description.trim(),
-        category: draft.category,
-        pricing: draft.pricing as 'Free' | 'Freemium' | 'Paid' | 'Open source',
+        category: draft.categories[0],
+        categories: draft.categories,
+        pricing: draft.pricing as (typeof PRICING_OPTIONS)[number],
+        technologies: draft.technologies,
+        socialLinks: cleanSocialLinks,
+        platforms: draft.platforms,
+        audience: draft.audience.trim(),
+        alternatives: draft.alternatives.trim(),
+        slug: normalizedSlug,
+        launchComment: draft.launchComment.trim(),
       };
 
       let body: Record<string, unknown>;
@@ -486,7 +851,7 @@ export function ProductDraftForm({
 
       const savedDraft = result.draft as AccountDraft;
       setCloud(savedDraft);
-      setDraft({ ...savedDraft.data, savedAt: savedDraft.updated_at });
+      setDraft(accountDraftToProductDraft(savedDraft));
       setStatusMessage(
         result.alreadyImported
           ? 'This preparation was already saved to your account. Changes remain private.'
@@ -524,7 +889,12 @@ export function ProductDraftForm({
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'MODERATION_NOT_CONFIGURED') {
-        throw new Error('Moderation database tables are not enabled yet. Your account draft is safely stored.');
+        throw new Error('Moderation database tables or columns are not enabled yet. Your account draft is safely stored.');
+      }
+      if (response.status === 409 && result.error === 'DUPLICATE_SLUG') {
+        setStep(3);
+        setSlugStatus({ state: 'taken', message: result.message || 'That page address is already taken.' });
+        throw new Error(result.message || 'That product page address is already taken. Choose another slug in Details.');
       }
       if (response.status === 409 && result.error === 'DUPLICATE_URL') {
         if (result.existingProduct) {
@@ -557,18 +927,27 @@ export function ProductDraftForm({
   const isDirtyCloud = Boolean(cloud && !draftMatchesCloud(draft, cloud));
   const completenessErrors = [validateStep(1), validateStep(2), validateStep(3)];
   const allComplete = completenessErrors.every(item => item === null);
-  const categoryName = categories.find(c => c.slug === draft.category)?.name ?? draft.category;
+  const categoryNames =
+    draft.categories.map(slug => categories.find(c => c.slug === slug)?.name ?? slug).join(', ') || 'None selected';
 
   // Initial URL-only entry screen
   if (!entered && !initialDraft) {
     return (
       <div className="wizard-entry-wrap">
-        <section className="wizard-entry-card" aria-labelledby="wizard-entry-heading">
-          <h2 id="wizard-entry-heading">Start with your product website</h2>
+        <header className="wizard-entry-hero">
+          <span className="page-context">Prepare your launch</span>
+          <h1 id="wizard-entry-heading">
+            Paste your website.
+            <br />
+            We’ll prepare your product page.
+          </h1>
           <p className="field-help">
-            Enter your public URL to extract available title and description metadata, then step through the four-stage
-            preparation flow.
+            Enter your public URL to read available metadata within a 5-second budget, then refine all details in four
+            clear steps.
           </p>
+        </header>
+
+        <section className="wizard-entry-card" aria-labelledby="wizard-entry-heading">
           <form onSubmit={handleEntrySubmit} className="wizard-entry-form" noValidate>
             <label className="form-field">
               Product website URL
@@ -600,7 +979,8 @@ export function ProductDraftForm({
           {legacyBrowserDraft && (
             <div className="wizard-resume-bar">
               <span>
-                Unsaved browser preparation found: <strong>{legacyBrowserDraft.name || legacyBrowserDraft.website}</strong>
+                Unsaved browser preparation found:{' '}
+                <strong>{legacyBrowserDraft.name || legacyBrowserDraft.website}</strong>
               </span>
               <button type="button" className="button button-small button-secondary" onClick={resumeLegacyDraft}>
                 Resume browser preparation
@@ -659,502 +1039,939 @@ export function ProductDraftForm({
   }
 
   return (
-    <div className="form-layout">
-      <div className="product-form-column">
-        <div className="wizard-topbar">
-          <nav className="wizard-steps" aria-label="Launch preparation steps">
-            {STEPS.map(item => {
-              const active = step === item.num;
-              const complete = item.num < 4 ? validateStep(item.num) === null : allComplete;
-              return (
+    <div className="wizard-shell">
+      <div className="wizard-topbar">
+        <nav className="wizard-steps" aria-label="Launch preparation steps">
+          {STEPS.map((item, idx) => {
+            const active = step === item.num;
+            const complete = item.num < 4 ? validateStep(item.num) === null : allComplete;
+            return (
+              <div className="wizard-step-item" key={item.num}>
                 <button
-                  key={item.num}
                   type="button"
                   className={`wizard-step-tab ${active ? 'is-active' : ''} ${complete ? 'is-complete' : ''}`}
                   aria-current={active ? 'step' : undefined}
+                  aria-label={`Step ${item.num}: ${item.label}`}
                   onClick={() => goToStep(item.num)}
                 >
-                  <span className="wizard-step-num">{item.num}</span>
-                  <span>{item.label}</span>
+                  <span className="wizard-step-num" aria-hidden="true">
+                    {complete && !active ? <Check size={13} /> : item.num}
+                  </span>
+                  <span className="wizard-step-label">{item.label}</span>
                 </button>
-              );
-            })}
-          </nav>
-          {!initialDraft && (
-            <button type="button" className="quiet-link" onClick={startNewProduct}>
-              <RotateCcw size={13} /> Start new product
-            </button>
-          )}
-        </div>
-
-        {step === 1 && (
-          <section className="wizard-panel" aria-labelledby="wizard-step-1-heading">
-            <div className="wizard-panel-head">
-              <span className="page-context">Step 1 of 4</span>
-              <h2 id="wizard-step-1-heading">Website &amp; identity</h2>
-              <p className="field-help">
-                Review your product website and name. Metadata extraction uses a 5-second safe fetch budget and always
-                allows manual editing.
-              </p>
-            </div>
-
-            <div className="scrape-bar" aria-label="Fetch website details">
-              <label className="form-field">
-                Product website
-                <div className="scrape-input-row">
-                  <Globe size={16} aria-hidden="true" />
-                  <input
-                    aria-label="Product website"
-                    name="website"
-                    type="url"
-                    required
-                    maxLength={2048}
-                    autoComplete="url"
-                    placeholder="https://yourproduct.com"
-                    value={draft.website}
-                    onChange={e => updateField('website', e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="button button-small"
-                    disabled={scraping}
-                    onClick={() => void fetchMetadata(draft.website)}
-                  >
-                    {scraping ? <LoaderCircle size={14} className="spin" /> : null}
-                    {scraping ? 'Fetching…' : scrapeError ? 'Retry fetch' : 'Fetch details'}
-                  </button>
-                </div>
-              </label>
-              {scrapeMessage && (
-                <p className={`form-status ${scrapeError ? 'error' : ''}`} role="status" aria-live="polite">
-                  {scrapeMessage}
-                </p>
-              )}
-              {preview && (preview.favicon || preview.ogImage) && (
-                <div className="scrape-preview">
-                  {preview.favicon && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      className="scrape-favicon"
-                      src={preview.favicon}
-                      alt="Detected site icon"
-                      referrerPolicy="no-referrer"
-                      onError={e => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  {preview.ogImage && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      className="scrape-og"
-                      src={preview.ogImage}
-                      alt="Detected OpenGraph preview"
-                      referrerPolicy="no-referrer"
-                      onError={e => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  <span>Detected preview from your website. Upload your own logo below once saved to an account.</span>
-                </div>
-              )}
-            </div>
-
-            <label className="form-field">
-              <span className="field-label-row">
-                <span>Product name</span>
-                {inferred.name && <span className="inferred-badge">Prefilled from website</span>}
-              </span>
-              <input
-                aria-label="Product name"
-                name="name"
-                required
-                minLength={2}
-                maxLength={60}
-                placeholder="What are you building?"
-                value={draft.name}
-                onChange={e => updateField('name', e.target.value)}
-              />
-              <span className="field-help">2–60 characters.</span>
-            </label>
-
-            {account ? (
-              <DraftAssets draftId={cloud?.id} mode="logo" />
-            ) : (
-              <div className="asset-upload-panel">
-                <h3>Product logo</h3>
-                <p className="field-help">
-                  Sign in and save your preparation as an account draft in Step 4 to upload a private logo (PNG, JPEG,
-                  WebP, or AVIF up to 5 MB).
-                </p>
+                {idx < STEPS.length - 1 && <span className="wizard-step-connector" aria-hidden="true" />}
               </div>
-            )}
+            );
+          })}
+        </nav>
 
-            {stepError && (
-              <p className="form-status error" role="alert">
-                {stepError}
-              </p>
-            )}
-
-            <div className="wizard-actions">
-              {!initialDraft ? (
-                <button type="button" className="button button-secondary" onClick={startNewProduct}>
-                  <ArrowLeft size={15} /> Back to URL entry
-                </button>
-              ) : (
-                <span />
-              )}
-              <button type="button" className="button" onClick={() => goToStep(2)}>
-                Continue to Product <ArrowRight size={15} />
-              </button>
-            </div>
-          </section>
-        )}
-
-        {step === 2 && (
-          <section className="wizard-panel" aria-labelledby="wizard-step-2-heading">
-            <div className="wizard-panel-head">
-              <span className="page-context">Step 2 of 4</span>
-              <h2 id="wizard-step-2-heading">Product pitch</h2>
-              <p className="field-help">
-                Explain what your product does clearly so reviewers and early makers understand it right away.
-              </p>
-            </div>
-
-            <label className="form-field">
-              <span className="field-label-row">
-                <span>Tagline</span>
-                {inferred.tagline && <span className="inferred-badge">Prefilled from website</span>}
-              </span>
-              <input
-                aria-label="Tagline"
-                name="tagline"
-                required
-                minLength={5}
-                maxLength={120}
-                placeholder="What does it help someone do?"
-                value={draft.tagline}
-                onChange={e => updateField('tagline', e.target.value)}
-              />
-              <span className="field-help">Keep it specific. {draft.tagline.length}/120 characters.</span>
-            </label>
-
-            <label className="form-field">
-              <span className="field-label-row">
-                <span>About your product</span>
-                {inferred.description && <span className="inferred-badge">Prefilled from website</span>}
-              </span>
-              <textarea
-                aria-label="About your product"
-                name="description"
-                required
-                minLength={20}
-                maxLength={2000}
-                rows={6}
-                placeholder="Who is it for? What problem does it solve? What should a tester try first?"
-                value={draft.description}
-                onChange={e => updateField('description', e.target.value)}
-              />
-              <span className="field-help">20–2000 characters ({draft.description.length}/2000).</span>
-            </label>
-
-            {stepError && (
-              <p className="form-status error" role="alert">
-                {stepError}
-              </p>
-            )}
-
-            <div className="wizard-actions">
-              <button type="button" className="button button-secondary" onClick={() => goToStep(1)}>
-                <ArrowLeft size={15} /> Back
-              </button>
-              <button type="button" className="button" onClick={() => goToStep(3)}>
-                Continue to Details <ArrowRight size={15} />
-              </button>
-            </div>
-          </section>
-        )}
-
-        {step === 3 && (
-          <section className="wizard-panel" aria-labelledby="wizard-step-3-heading">
-            <div className="wizard-panel-head">
-              <span className="page-context">Step 3 of 4</span>
-              <h2 id="wizard-step-3-heading">Details &amp; screenshots</h2>
-              <p className="field-help">Choose the closest category and pricing model, and attach screenshots once saved.</p>
-            </div>
-
-            <div className="form-two-col">
-              <label className="form-field">
-                Category
-                <select
-                  aria-label="Category"
-                  name="category"
-                  value={draft.category}
-                  onChange={e => updateField('category', e.target.value)}
-                >
-                  {categories.map(c => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="form-field">
-                Pricing model
-                <select
-                  aria-label="Pricing model"
-                  name="pricing"
-                  value={draft.pricing}
-                  onChange={e => updateField('pricing', e.target.value)}
-                >
-                  {['Free', 'Freemium', 'Paid', 'Open source'].map(p => (
-                    <option key={p} value={p}>
-                      {p}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            {account ? (
-              <DraftAssets draftId={cloud?.id} mode="screenshots" />
-            ) : (
-              <div className="asset-upload-panel">
-                <h3>Product screenshots</h3>
-                <p className="field-help">
-                  Sign in and save your preparation as an account draft in Step 4 to attach up to 4 private screenshots
-                  (PNG, JPEG, WebP, or AVIF up to 5 MB each).
-                </p>
-              </div>
-            )}
-
-            {stepError && (
-              <p className="form-status error" role="alert">
-                {stepError}
-              </p>
-            )}
-
-            <div className="wizard-actions">
-              <button type="button" className="button button-secondary" onClick={() => goToStep(2)}>
-                <ArrowLeft size={15} /> Back
-              </button>
-              <button type="button" className="button" onClick={() => goToStep(4)}>
-                Continue to Launch <ArrowRight size={15} />
-              </button>
-            </div>
-          </section>
-        )}
-
-        {step === 4 && (
-          <section className="wizard-panel" aria-labelledby="wizard-step-4-heading">
-            <div className="wizard-panel-head">
-              <span className="page-context">Step 4 of 4</span>
-              <h2 id="wizard-step-4-heading">Review &amp; save</h2>
-              <p className="field-help">
-                Confirm your preparation details, save privately to your account, or submit for moderation review.
-              </p>
-            </div>
-
-            <article className="reference-card wizard-summary-card">
-              <div className="moderation-card-head">
-                <div>
-                  <h3>{draft.name.trim() || 'Untitled product'}</h3>
-                  <p className="field-help">
-                    {draft.website || 'No URL entered'} · {categoryName} · {draft.pricing}
-                  </p>
-                </div>
-                <span className="status-pill">
-                  {submittedState
-                    ? `Submitted (${submittedState.status.replace('_', ' ')})`
-                    : cloud
-                      ? `Account draft (rev ${cloud.revision})`
-                      : 'Browser preparation'}
-                </span>
-              </div>
-              <p>{draft.tagline.trim() || 'No tagline added yet.'}</p>
-              <p className="field-help">Preparation summary — not published. Saving or approval never publishes automatically.</p>
-            </article>
-
-            <div className="wizard-checklist">
-              <h3>Readiness checklist</h3>
-              <ul>
-                <li>
-                  {completenessErrors[0] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                  <span>
-                    <strong>Website &amp; name:</strong>{' '}
-                    {completenessErrors[0] === null ? 'Ready' : completenessErrors[0]}
-                  </span>
-                  <button type="button" className="quiet-link" onClick={() => setStep(1)}>
-                    Edit
-                  </button>
-                </li>
-                <li>
-                  {completenessErrors[1] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                  <span>
-                    <strong>Tagline &amp; description:</strong>{' '}
-                    {completenessErrors[1] === null ? 'Ready' : completenessErrors[1]}
-                  </span>
-                  <button type="button" className="quiet-link" onClick={() => setStep(2)}>
-                    Edit
-                  </button>
-                </li>
-                <li>
-                  {completenessErrors[2] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                  <span>
-                    <strong>Category &amp; pricing:</strong>{' '}
-                    {completenessErrors[2] === null ? `${categoryName} · ${draft.pricing}` : completenessErrors[2]}
-                  </span>
-                  <button type="button" className="quiet-link" onClick={() => setStep(3)}>
-                    Edit
-                  </button>
-                </li>
-              </ul>
-              <p className="field-help">
-                During the founding launch phase, mandatory feedback credits are disabled. Moderation approval is
-                required before weekly launch scheduling (scheduled launch booking and publication are upcoming phases).
-              </p>
-            </div>
-
-            {!account ? (
-              <div className="notice-box">
-                <h3>Sign in required to save to your account</h3>
-                <p>
-                  Your preparation is currently saved in this browser only. Sign in to save privately to your account,
-                  upload a logo or screenshots, and submit for moderation review.
-                </p>
-                <div className="form-actions">
-                  <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
-                    Sign in to save &amp; submit <ArrowUpRight size={15} />
-                  </Link>
-                  <button
-                    type="button"
-                    className="button button-secondary"
-                    onClick={() => {
-                      startNewProduct();
-                      setStatusMessage('Browser preparation cleared.');
-                    }}
-                  >
-                    <Trash2 size={14} /> Clear browser preparation
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="wizard-account-actions">
-                {!cloud ? (
-                  <p className="field-help">
-                    This preparation is only on this device. Click below to explicitly save it as a new private draft in
-                    your account without overwriting existing drafts.
-                  </p>
-                ) : isDirtyCloud ? (
-                  <p className="field-help">
-                    You have unsaved edits compared to revision {cloud.revision} in your account. Save changes before
-                    submitting.
-                  </p>
-                ) : (
-                  <p className="field-help">
-                    Saved privately in your account (revision {cloud.revision}).
-                    {!submittedState ? ' Submit for moderation review when ready.' : ''}
-                  </p>
-                )}
-
-                <div className="form-actions">
-                  {(!cloud || isDirtyCloud) && (
-                    <button
-                      type="button"
-                      className="button"
-                      disabled={busy || !allComplete}
-                      onClick={() => void saveAccountDraft()}
-                    >
-                      <Save size={15} />{' '}
-                      {busy ? 'Saving…' : cloud ? 'Save changes to account draft' : 'Save as account draft'}
-                    </button>
-                  )}
-
-                  {cloud && !submittedState && (
-                    <button
-                      type="button"
-                      className="button"
-                      disabled={busy || isDirtyCloud || !allComplete}
-                      onClick={() => void submitForReview()}
-                    >
-                      <Send size={15} /> Submit for moderation review
-                    </button>
-                  )}
-
-                  {!cloud && (
-                    <button
-                      type="button"
-                      className="button button-secondary"
-                      disabled={busy}
-                      onClick={startNewProduct}
-                    >
-                      <Trash2 size={14} /> Clear browser preparation
-                    </button>
-                  )}
-
-                  <Link href="/dashboard" className="button button-secondary">
-                    <FileText size={14} /> Open dashboard
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {duplicateConflict && (
-              <div className="notice-box">
-                <p>
-                  Existing active listing: <strong>{duplicateConflict.name}</strong> ({duplicateConflict.canonicalUrl}).
-                  Go to your{' '}
-                  <Link href="/dashboard" className="quiet-link">
-                    dashboard
-                  </Link>{' '}
-                  to file an ownership or duplicate report.
-                </p>
-              </div>
-            )}
-
-            <div className="wizard-actions">
-              <button type="button" className="button button-secondary" onClick={() => goToStep(3)}>
-                <ArrowLeft size={15} /> Back
-              </button>
-              <span />
-            </div>
-          </section>
-        )}
-
-        {statusMessage && (
-          <p className={`form-status ${statusError ? 'error' : ''}`} role="status" aria-live="polite">
-            {statusMessage}
-          </p>
+        {!initialDraft && (
+          <button type="button" className="quiet-link wizard-start-over" onClick={startNewProduct}>
+            <RotateCcw size={13} aria-hidden="true" /> Start new product
+          </button>
         )}
       </div>
 
-      <aside className="form-aside">
-        <h2>A good listing starts with clarity.</h2>
-        <p>Tell someone what they can do with your product, who it helps, and what kind of feedback would be useful.</p>
-        <ul className="checklist">
-          <li>
-            <Check size={14} />A clear, honest description.
-          </li>
-          <li>
-            <Check size={14} />
-            The category that fits best.
-          </li>
-          <li>
-            <Check size={14} />
-            No promises you can’t support.
-          </li>
-        </ul>
-        <p className="field-help">
-          {account
-            ? 'Unsaved preparation stays in this browser until you explicitly save an account draft. Nothing is submitted or published automatically.'
-            : 'This wizard preserves your preparation in this browser across refreshes and sign-in. Sign in to save across devices and upload images.'}
-        </p>
-        <Link href="/privacy" className="subtle-link">
-          {account ? 'How account drafts work' : 'How local storage works'}
-        </Link>
-      </aside>
+      <div className="wizard-workspace-grid">
+        <div className="wizard-form-column">
+          {step === 1 && (
+            <section className="wizard-panel" aria-labelledby="wizard-step-1-heading">
+              <div className="wizard-panel-head">
+                <span className="page-context">Step 1 of 4</span>
+                <h1 id="wizard-step-1-heading">Let’s start with your website.</h1>
+                <p className="field-help">
+                  Review your website URL, product name, logo, and screenshots. Extraction uses a 5-second safe fetch
+                  budget and always allows manual editing.
+                </p>
+              </div>
+
+              {scraping && (
+                <div className="extraction-card" aria-live="polite" aria-label="Extracting public website metadata">
+                  <div className="extraction-card-head">
+                    <span className="extraction-host">
+                      <Globe size={14} aria-hidden="true" />
+                      <span>{draft.website}</span>
+                    </span>
+                    <span className="extraction-timer">{formatTimer(scrapeElapsed)}</span>
+                  </div>
+                  <div className="extraction-progress-track" aria-hidden="true">
+                    <div className="extraction-progress-bar" />
+                  </div>
+                  <ul className="extraction-status-list">
+                    <li>
+                      <Check size={13} aria-hidden="true" /> Validating public URL safety
+                    </li>
+                    <li>
+                      <LoaderCircle size={13} className="spin" aria-hidden="true" /> Fetching HTML metadata (up to 5s)
+                    </li>
+                    <li>
+                      <span>Waiting: fill editable fields below</span>
+                    </li>
+                  </ul>
+                  <div className="extraction-skeleton-card" aria-hidden="true">
+                    <div className="skeleton-logo" />
+                    <div className="skeleton-lines">
+                      <span className="skeleton-line wide" />
+                      <span className="skeleton-line medium" />
+                      <span className="skeleton-line short" />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="scrape-bar" aria-label="Fetch website details">
+                <label className="form-field">
+                  Product website
+                  <div className="scrape-input-row">
+                    <Globe size={16} aria-hidden="true" />
+                    <input
+                      aria-label="Product website"
+                      name="website"
+                      type="url"
+                      required
+                      maxLength={2048}
+                      autoComplete="url"
+                      placeholder="https://yourproduct.com"
+                      value={draft.website}
+                      onChange={e => updateField('website', e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="button button-small"
+                      disabled={scraping}
+                      onClick={() => void fetchMetadata(draft.website)}
+                    >
+                      {scraping ? <LoaderCircle size={14} className="spin" /> : null}
+                      {scraping ? 'Fetching…' : scrapeError ? 'Retry fetch' : 'Fetch details'}
+                    </button>
+                  </div>
+                </label>
+                {scrapeMessage && (
+                  <p className={`form-status ${scrapeError ? 'error' : ''}`} role="status" aria-live="polite">
+                    {scrapeMessage}
+                  </p>
+                )}
+                {preview && (preview.favicon || preview.ogImage) && (
+                  <div className="scrape-preview">
+                    {preview.favicon && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="scrape-favicon"
+                        src={preview.favicon}
+                        alt="Detected site icon"
+                        referrerPolicy="no-referrer"
+                        onError={e => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    )}
+                    {preview.ogImage && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="scrape-og"
+                        src={preview.ogImage}
+                        alt="Detected OpenGraph preview"
+                        referrerPolicy="no-referrer"
+                        onError={e => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    )}
+                    <span>Detected site imagery shown in preview. Upload your own private files below once saved.</span>
+                  </div>
+                )}
+              </div>
+
+              <label className="form-field">
+                <span className="field-label-row">
+                  <span>
+                    Product name <span className="req-badge">Required</span>
+                  </span>
+                  {inferred.name && <span className="inferred-badge">Prefilled from website</span>}
+                </span>
+                <input
+                  aria-label="Product name"
+                  name="name"
+                  required
+                  minLength={2}
+                  maxLength={60}
+                  placeholder="What are you building?"
+                  value={draft.name}
+                  onChange={e => updateField('name', e.target.value)}
+                />
+                <span className="field-help">2–60 characters ({draft.name.length}/60).</span>
+              </label>
+
+              {account ? (
+                <>
+                  <DraftAssets draftId={cloud?.id} mode="logo" onAssetsChange={setLogoAssets} />
+                  <DraftAssets draftId={cloud?.id} mode="screenshots" onAssetsChange={setScreenshotAssets} />
+                </>
+              ) : (
+                <div className="asset-upload-panel">
+                  <h3>Logo &amp; screenshots</h3>
+                  <p className="field-help">
+                    Signed-out preparations stay in this browser cleanly. Sign in and save an account draft in Step 4 to
+                    upload a private logo and up to 4 screenshots (PNG, JPEG, WebP, or AVIF up to 5 MB each).
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {step === 2 && (
+            <section className="wizard-panel" aria-labelledby="wizard-step-2-heading">
+              <div className="wizard-panel-head">
+                <span className="page-context">Step 2 of 4</span>
+                <h1 id="wizard-step-2-heading">Introduce your product.</h1>
+                <p className="field-help">
+                  What it does, what it’s built with, and where else makers can find it.
+                </p>
+              </div>
+
+              <label className="form-field">
+                <span className="field-label-row">
+                  <span>
+                    Tagline <span className="req-badge">Required</span>
+                  </span>
+                  <span className="field-help-inline">
+                    {inferred.tagline && <span className="inferred-badge">Prefilled from website</span>}
+                    <span>{draft.tagline.length}/120 characters</span>
+                  </span>
+                </span>
+                <input
+                  aria-label="Tagline"
+                  name="tagline"
+                  required
+                  minLength={5}
+                  maxLength={120}
+                  placeholder="What does it help someone do in one line?"
+                  value={draft.tagline}
+                  onChange={e => updateField('tagline', e.target.value)}
+                />
+                <span className="field-help">Keep it specific (5–120 characters).</span>
+              </label>
+
+              <label className="form-field">
+                <span className="field-label-row">
+                  <span>
+                    About your product <span className="req-badge">Required</span>
+                  </span>
+                  <span className="field-help-inline">
+                    {inferred.description && <span className="inferred-badge">Prefilled from website</span>}
+                    <span>{draft.description.length}/2000 characters</span>
+                  </span>
+                </span>
+                <textarea
+                  aria-label="About your product"
+                  name="description"
+                  required
+                  minLength={20}
+                  maxLength={2000}
+                  rows={5}
+                  placeholder="Who is it for? What problem does it solve? What should a maker try first?"
+                  value={draft.description}
+                  onChange={e => updateField('description', e.target.value)}
+                />
+                <span className="field-help">20–2000 characters.</span>
+              </label>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <span>
+                    Built with <span className="opt-badge">Optional</span>
+                  </span>
+                  <span className="field-help-inline">
+                    Manual selection ({draft.technologies.length}/{MAX_TECHNOLOGIES})
+                  </span>
+                </div>
+                <p className="field-help">
+                  Select technologies manually. Automatic stack detection from websites is not enabled.
+                </p>
+
+                {draft.technologies.length > 0 && (
+                  <div className="chip-list" aria-label="Selected technologies">
+                    {draft.technologies.map(tech => (
+                      <span className="selection-chip" key={tech}>
+                        <span>{tech}</span>
+                        <button
+                          type="button"
+                          className="chip-remove"
+                          onClick={() => removeTechnology(tech)}
+                          aria-label={`Remove ${tech}`}
+                        >
+                          <X size={12} aria-hidden="true" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div>
+                  <button
+                    type="button"
+                    className="button button-small button-secondary"
+                    aria-expanded={techPickerOpen}
+                    onClick={() => setTechPickerOpen(current => !current)}
+                  >
+                    <Plus size={14} aria-hidden="true" /> {techPickerOpen ? 'Hide technology options' : 'Add technologies'}
+                  </button>
+                </div>
+
+                {techPickerOpen && (
+                  <div className="tech-picker-panel">
+                    <div className="tech-suggestions-grid">
+                      {SUGGESTED_TECHNOLOGIES.map(tech => {
+                        const already = draft.technologies.some(item => item.toLowerCase() === tech.toLowerCase());
+                        return (
+                          <button
+                            key={tech}
+                            type="button"
+                            className={`pill-toggle ${already ? 'is-selected' : ''}`}
+                            disabled={already || draft.technologies.length >= MAX_TECHNOLOGIES}
+                            onClick={() => addTechnology(tech)}
+                          >
+                            {already ? <Check size={12} aria-hidden="true" /> : <Plus size={12} aria-hidden="true" />}
+                            <span>{tech}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="tech-custom-row">
+                      <input
+                        type="text"
+                        aria-label="Custom technology name"
+                        maxLength={MAX_TECH_LENGTH}
+                        placeholder="Add another technology (e.g. Redis)"
+                        value={customTech}
+                        onChange={e => {
+                          setCustomTech(e.target.value);
+                          if (techError) setTechError('');
+                        }}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            addTechnology(customTech);
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="button button-small button-secondary"
+                        onClick={() => addTechnology(customTech)}
+                      >
+                        Add
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {techError && (
+                  <p className="form-status error" role="alert">
+                    {techError}
+                  </p>
+                )}
+              </div>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <span>
+                    Where else to find it <span className="opt-badge">Optional</span>
+                  </span>
+                  <span className="field-help-inline">Public profile URLs only</span>
+                </div>
+                <div className="social-links-grid">
+                  {SOCIAL_PLATFORM_CONFIG.map(cfg => {
+                    const value = draft.socialLinks[cfg.key] ?? '';
+                    const invalidMsg = value.trim() ? validateSocialUrl(cfg.key, value) : null;
+                    return (
+                      <div className="social-input-wrap" key={cfg.key}>
+                        <label className={`social-input-box ${invalidMsg ? 'has-error' : ''}`}>
+                          <span className="social-input-icon">
+                            <SocialPlatformIcon platform={cfg.key} />
+                          </span>
+                          <span className="sr-only">{cfg.label} URL</span>
+                          <input
+                            type="url"
+                            aria-label={`${cfg.label} URL`}
+                            placeholder={cfg.placeholder}
+                            maxLength={300}
+                            value={value}
+                            onChange={e => updateSocialLink(cfg.key, e.target.value)}
+                          />
+                        </label>
+                        {invalidMsg && <span className="social-field-error">{invalidMsg}</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {step === 3 && (
+            <section className="wizard-panel" aria-labelledby="wizard-step-3-heading">
+              <div className="wizard-panel-head">
+                <span className="page-context">Step 3 of 4</span>
+                <h1 id="wizard-step-3-heading">Help the right people find it.</h1>
+                <p className="field-help">
+                  Choose categories, pricing model, supported platforms, audience, alternatives, and your product’s page
+                  address.
+                </p>
+              </div>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <label htmlFor="wizard-category-select">
+                    Categories <span className="req-badge">Required</span>
+                  </label>
+                  <span className="field-help-inline">Up to 3 ({draft.categories.length}/3)</span>
+                </div>
+                <select
+                  id="wizard-category-select"
+                  aria-label="Category"
+                  name="category"
+                  value={lastPickedCategory}
+                  onChange={e => addCategory(e.target.value)}
+                >
+                  <option value="" disabled>
+                    Pick a category
+                  </option>
+                  {categories.map(c => (
+                    <option key={c.slug} value={c.slug}>
+                      {c.name}
+                      {draft.categories.includes(c.slug) ? ' (selected)' : ''}
+                    </option>
+                  ))}
+                </select>
+                {draft.categories.length > 0 && (
+                  <div className="chip-list" aria-label="Selected categories">
+                    {draft.categories.map(slug => {
+                      const label = categories.find(c => c.slug === slug)?.name ?? slug;
+                      return (
+                        <span className="selection-chip is-primary" key={slug}>
+                          <span>{label}</span>
+                          <button
+                            type="button"
+                            className="chip-remove"
+                            onClick={() => removeCategory(slug)}
+                            aria-label={`Remove category ${label}`}
+                          >
+                            <X size={12} aria-hidden="true" />
+                          </button>
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+                {categoryError && (
+                  <p className="form-status error" role="alert">
+                    {categoryError}
+                  </p>
+                )}
+              </div>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <span id="pricing-model-label">
+                    Pricing model <span className="opt-badge">Product pricing</span>
+                  </span>
+                  <span className="field-help-inline">Separate from Free/Premium launch tier</span>
+                </div>
+                <div className="pricing-segmented" role="radiogroup" aria-labelledby="pricing-model-label">
+                  {PRICING_OPTIONS.map(option => {
+                    const checked = draft.pricing === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={checked}
+                        className={`segmented-option ${checked ? 'is-selected' : ''}`}
+                        onClick={() => updateField('pricing', option)}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <span>
+                    Platforms <span className="opt-badge">Optional</span>
+                  </span>
+                  <span className="field-help-inline">Select all that apply</span>
+                </div>
+                <div className="platform-pills-grid">
+                  {PLATFORM_OPTIONS.map(platform => {
+                    const selected = draft.platforms.includes(platform);
+                    return (
+                      <button
+                        key={platform}
+                        type="button"
+                        aria-pressed={selected}
+                        className={`pill-toggle ${selected ? 'is-selected' : ''}`}
+                        onClick={() => togglePlatform(platform)}
+                      >
+                        {platformIcon(platform)}
+                        <span>{platform}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="form-field">
+                <span className="field-label-row">
+                  <span>
+                    Who is this product for? <span className="opt-badge">Optional</span>
+                  </span>
+                  <span className="field-help-inline">
+                    {draft.audience.length}/{MAX_AUDIENCE_LENGTH}
+                  </span>
+                </span>
+                <input
+                  aria-label="Who is this product for?"
+                  name="audience"
+                  maxLength={MAX_AUDIENCE_LENGTH}
+                  placeholder="Indie makers, developers, small businesses"
+                  value={draft.audience}
+                  onChange={e => updateField('audience', e.target.value)}
+                />
+              </label>
+
+              <label className="form-field">
+                <span className="field-label-row">
+                  <span>
+                    What products do people compare it with? <span className="opt-badge">Optional</span>
+                  </span>
+                  <span className="field-help-inline">
+                    {draft.alternatives.length}/{MAX_ALTERNATIVES_LENGTH}
+                  </span>
+                </span>
+                <input
+                  aria-label="What products do people compare it with?"
+                  name="alternatives"
+                  maxLength={MAX_ALTERNATIVES_LENGTH}
+                  placeholder="Notion, Linear"
+                  value={draft.alternatives}
+                  onChange={e => updateField('alternatives', e.target.value)}
+                />
+                <span className="field-help">
+                  Optional reference names only. SubmitFarm does not automatically create competitor pages.
+                </span>
+              </label>
+
+              <div className="wizard-subfield-block">
+                <div className="field-label-row">
+                  <label htmlFor="wizard-slug-input">
+                    Page address <span className="opt-badge">Permanent once published</span>
+                  </label>
+                  <button
+                    type="button"
+                    className="quiet-link"
+                    onClick={() => {
+                      setInferred(curr => ({ ...curr, slugManual: false }));
+                      setDraft(curr => ({
+                        ...curr,
+                        slug: slugifyProductName(curr.name, curr.website),
+                      }));
+                    }}
+                  >
+                    Use name
+                  </button>
+                </div>
+                <div className="slug-input-row">
+                  <span className="slug-prefix" aria-hidden="true">
+                    /products/
+                  </span>
+                  <input
+                    id="wizard-slug-input"
+                    aria-label="Page address slug"
+                    name="slug"
+                    maxLength={100}
+                    placeholder="your-product"
+                    value={draft.slug}
+                    onChange={e => {
+                      const raw = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+                      setInferred(curr => ({ ...curr, slugManual: true }));
+                      setDraft(curr => ({ ...curr, slug: raw }));
+                      clearFeedback();
+                    }}
+                    onBlur={() => {
+                      if (!draft.slug.trim()) return;
+                      const normalized = normalizeProductSlug(draft.slug);
+                      if (normalized !== draft.slug) {
+                        setDraft(curr => ({ ...curr, slug: normalized }));
+                      }
+                    }}
+                  />
+                </div>
+                {slugStatus.message && (
+                  <p
+                    className={`field-help ${slugStatus.state === 'taken' || slugStatus.state === 'invalid' ? 'slug-error-text' : slugStatus.state === 'available' ? 'slug-ok-text' : ''}`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {slugStatus.message}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
+          {step === 4 && (
+            <section className="wizard-panel" aria-labelledby="wizard-step-4-heading">
+              <div className="wizard-panel-head">
+                <span className="page-context">Step 4 of 4</span>
+                <h1 id="wizard-step-4-heading">Get ready to launch.</h1>
+                <p className="field-help">
+                  Confirm your preparation details, save privately to your account, or submit for moderation review.
+                </p>
+              </div>
+
+              <article className="reference-card wizard-summary-card">
+                <div className="moderation-card-head">
+                  <div>
+                    <h3>{draft.name.trim() || 'Untitled product'}</h3>
+                    <p className="field-help">
+                      {draft.website || 'No URL entered'} · {categoryNames} · {draft.pricing}
+                    </p>
+                  </div>
+                  <span className="status-pill">
+                    {submittedState
+                      ? `Submitted (${submittedState.status.replace('_', ' ')})`
+                      : cloud
+                        ? `Account draft (rev ${cloud.revision})`
+                        : 'Browser preparation'}
+                  </span>
+                </div>
+                <p>{draft.tagline.trim() || 'No tagline added yet.'}</p>
+                <p className="field-help">
+                  Preparation summary — not published. Saving or approval never publishes automatically.
+                </p>
+              </article>
+
+              <div className="launch-comment-card">
+                <div className="launch-comment-card-copy">
+                  <div className="field-label-row">
+                    <strong>Launch comment</strong>
+                    <span className="opt-badge">Optional</span>
+                  </div>
+                  <p className="field-help">
+                    {draft.launchComment.trim()
+                      ? draft.launchComment.trim()
+                      : 'Draft an optional first comment for your product page. Saved with your draft and review submission; public posting is not available yet.'}
+                  </p>
+                </div>
+                <div className="launch-comment-card-actions">
+                  <button
+                    ref={commentBtnRef}
+                    type="button"
+                    className="button button-small button-secondary"
+                    onClick={() => setCommentModalOpen(true)}
+                  >
+                    <MessageSquare size={14} aria-hidden="true" />{' '}
+                    {draft.launchComment.trim() ? 'Edit comment' : 'Write it'}
+                  </button>
+                  {draft.launchComment.trim() && (
+                    <button
+                      type="button"
+                      className="quiet-link"
+                      onClick={() => updateField('launchComment', '')}
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="wizard-checklist">
+                <h3>Readiness checklist</h3>
+                <ul>
+                  <li>
+                    {completenessErrors[0] === null ? <Check size={14} /> : <AlertCircle size={14} />}
+                    <span>
+                      <strong>Website &amp; name:</strong>{' '}
+                      {completenessErrors[0] === null ? 'Ready' : completenessErrors[0]}
+                    </span>
+                    <button type="button" className="quiet-link" onClick={() => setStep(1)}>
+                      Edit
+                    </button>
+                  </li>
+                  <li>
+                    {completenessErrors[1] === null ? <Check size={14} /> : <AlertCircle size={14} />}
+                    <span>
+                      <strong>Tagline &amp; description:</strong>{' '}
+                      {completenessErrors[1] === null ? 'Ready' : completenessErrors[1]}
+                    </span>
+                    <button type="button" className="quiet-link" onClick={() => setStep(2)}>
+                      Edit
+                    </button>
+                  </li>
+                  <li>
+                    {completenessErrors[2] === null ? <Check size={14} /> : <AlertCircle size={14} />}
+                    <span>
+                      <strong>Categories &amp; pricing:</strong>{' '}
+                      {completenessErrors[2] === null ? `${categoryNames} · ${draft.pricing}` : completenessErrors[2]}
+                    </span>
+                    <button type="button" className="quiet-link" onClick={() => setStep(3)}>
+                      Edit
+                    </button>
+                  </li>
+                </ul>
+                <p className="field-help">
+                  Optional details prepared: {draft.platforms.length} platform(s), {draft.technologies.length}{' '}
+                  technology item(s), {Object.values(draft.socialLinks).filter(Boolean).length} social link(s), page
+                  address <code>/products/{draft.slug.trim() || 'auto'}</code>.
+                </p>
+                <p className="field-help">
+                  During the founding launch phase, mandatory feedback credits are disabled. Moderation approval is
+                  required before weekly launch scheduling (weekly booking, scheduling, and publication are upcoming
+                  phases).
+                </p>
+              </div>
+
+              {!account ? (
+                <div className="notice-box">
+                  <h3>Sign in required to save to your account</h3>
+                  <p>
+                    Your preparation is currently saved in this browser only. Sign in to save privately to your account,
+                    upload a logo or screenshots, and submit for moderation review.
+                  </p>
+                  <div className="form-actions">
+                    <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
+                      Sign in to save &amp; submit <ArrowUpRight size={15} />
+                    </Link>
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      onClick={() => {
+                        startNewProduct();
+                        setStatusMessage('Browser preparation cleared.');
+                      }}
+                    >
+                      <Trash2 size={14} /> Clear browser preparation
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="wizard-account-actions">
+                  {!cloud ? (
+                    <p className="field-help">
+                      This preparation is only on this device. Click below to explicitly save it as a new private draft
+                      in your account without overwriting existing drafts.
+                    </p>
+                  ) : isDirtyCloud ? (
+                    <p className="field-help">
+                      You have unsaved edits compared to revision {cloud.revision} in your account. Save changes before
+                      submitting.
+                    </p>
+                  ) : (
+                    <p className="field-help">
+                      Saved privately in your account (revision {cloud.revision}).
+                      {!submittedState ? ' Submit for moderation review when ready.' : ''}
+                    </p>
+                  )}
+
+                  <div className="form-actions">
+                    {(!cloud || isDirtyCloud) && (
+                      <button
+                        type="button"
+                        className="button"
+                        disabled={busy || !allComplete}
+                        onClick={() => void saveAccountDraft()}
+                      >
+                        <Save size={15} />{' '}
+                        {busy ? 'Saving…' : cloud ? 'Save changes to account draft' : 'Save as account draft'}
+                      </button>
+                    )}
+
+                    {cloud && !submittedState && (
+                      <button
+                        type="button"
+                        className="button"
+                        disabled={busy || isDirtyCloud || !allComplete}
+                        onClick={() => void submitForReview()}
+                      >
+                        <Send size={15} /> Submit for moderation review
+                      </button>
+                    )}
+
+                    {!cloud && (
+                      <button
+                        type="button"
+                        className="button button-secondary"
+                        disabled={busy}
+                        onClick={startNewProduct}
+                      >
+                        <Trash2 size={14} /> Clear browser preparation
+                      </button>
+                    )}
+
+                    <Link href="/dashboard" className="button button-secondary">
+                      <FileText size={14} /> Open dashboard
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {duplicateConflict && (
+                <div className="notice-box">
+                  <p>
+                    Existing active listing: <strong>{duplicateConflict.name}</strong> ({duplicateConflict.canonicalUrl}).
+                    Go to your{' '}
+                    <Link href="/dashboard" className="quiet-link">
+                      dashboard
+                    </Link>{' '}
+                    to file an ownership or duplicate report.
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {stepError && (
+            <p className="form-status error" role="alert">
+              {stepError}
+            </p>
+          )}
+
+          {statusMessage && (
+            <p className={`form-status ${statusError ? 'error' : ''}`} role="status" aria-live="polite">
+              {statusMessage}
+            </p>
+          )}
+        </div>
+
+        <aside className="wizard-preview-rail" aria-label="Live listing preview">
+          <ProductListingPreview
+            draft={draft}
+            scrapePreview={preview}
+            uploadedAssets={uploadedAssets}
+            variant="sidebar"
+          />
+        </aside>
+      </div>
+
+      <div className="wizard-bottom-bar" role="region" aria-label="Wizard navigation actions">
+        <div className="wizard-bottom-inner">
+          <div className="wizard-bottom-left">
+            {step === 1 ? (
+              !initialDraft ? (
+                <button type="button" className="button button-secondary" onClick={startNewProduct}>
+                  <ArrowLeft size={15} aria-hidden="true" /> Back
+                </button>
+              ) : (
+                <Link href="/dashboard" className="button button-secondary">
+                  <ArrowLeft size={15} aria-hidden="true" /> Dashboard
+                </Link>
+              )
+            ) : (
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => goToStep((step - 1) as WizardStep)}
+              >
+                <ArrowLeft size={15} aria-hidden="true" /> Back
+              </button>
+            )}
+          </div>
+
+          <div className="wizard-bottom-right">
+            <button
+              ref={previewBtnRef}
+              type="button"
+              className="button button-secondary wizard-preview-trigger"
+              aria-label="Preview your listing"
+              onClick={() => setPreviewModalOpen(true)}
+            >
+              <Eye size={16} aria-hidden="true" />
+              <span className="wizard-preview-text">Preview</span>
+            </button>
+
+            {step === 1 && (
+              <button type="button" className="button" onClick={() => goToStep(2)}>
+                <span>
+                  Continue <span className="wizard-continue-dest">to Product</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            )}
+
+            {step === 2 && (
+              <button type="button" className="button" onClick={() => goToStep(3)}>
+                <span>
+                  Continue <span className="wizard-continue-dest">to Details</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            )}
+
+            {step === 3 && (
+              <button type="button" className="button" onClick={() => goToStep(4)}>
+                <span>
+                  Continue <span className="wizard-continue-dest">to Launch</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            )}
+
+            {step === 4 && !account && (
+              <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
+                Sign in to launch <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+
+            {step === 4 && account && (!cloud || isDirtyCloud) && (
+              <button
+                type="button"
+                className="button"
+                disabled={busy || !allComplete}
+                onClick={() => void saveAccountDraft()}
+              >
+                <Save size={15} aria-hidden="true" /> {busy ? 'Saving…' : 'Save draft'}
+              </button>
+            )}
+
+            {step === 4 && account && cloud && !isDirtyCloud && !submittedState && (
+              <button
+                type="button"
+                className="button"
+                disabled={busy || !allComplete}
+                onClick={() => void submitForReview()}
+              >
+                <Send size={15} aria-hidden="true" /> Submit for review
+              </button>
+            )}
+
+            {step === 4 && account && submittedState && (
+              <Link href="/dashboard" className="button">
+                View in dashboard <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <PreviewModalSheet
+        open={previewModalOpen}
+        onClose={() => setPreviewModalOpen(false)}
+        draft={draft}
+        scrapePreview={preview}
+        uploadedAssets={uploadedAssets}
+        returnFocusRef={previewBtnRef}
+      />
+
+      <LaunchCommentDialogSheet
+        open={commentModalOpen}
+        onClose={() => setCommentModalOpen(false)}
+        productName={draft.name}
+        initialComment={draft.launchComment}
+        onSave={comment => updateField('launchComment', comment)}
+        returnFocusRef={commentBtnRef}
+      />
     </div>
   );
 }

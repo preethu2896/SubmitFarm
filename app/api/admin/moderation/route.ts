@@ -40,7 +40,7 @@ export async function GET(request: Request): Promise<Response> {
   let productsQuery = serviceDb
     .from('products')
     .select(
-      'id,maker_id,slug,name,tagline,description,website_url,canonical_url,pricing,platform,audience,features,status,is_sample,created_at,updated_at',
+      'id,maker_id,slug,name,tagline,description,website_url,canonical_url,pricing,platform,platforms,technologies,social_links,audience,alternatives,features,status,is_sample,created_at,updated_at',
     )
     .eq('is_sample', false)
     .order('created_at', { ascending: false })
@@ -79,9 +79,12 @@ export async function GET(request: Request): Promise<Response> {
     ]),
   );
 
-  const [catsRes, assetsRes, eventsRes, notesRes, profilesRes] = await Promise.all([
+  const [catsRes, commentsRes, assetsRes, eventsRes, notesRes, profilesRes] = await Promise.all([
     productIds.length > 0
       ? serviceDb.from('product_categories').select('product_id,category_slug').in('product_id', productIds)
+      : Promise.resolve({ data: [], error: null }),
+    productIds.length > 0
+      ? serviceDb.from('product_launch_comments').select('product_id,comment').in('product_id', productIds)
       : Promise.resolve({ data: [], error: null }),
     productIds.length > 0
       ? serviceDb
@@ -109,8 +112,8 @@ export async function GET(request: Request): Promise<Response> {
       : Promise.resolve({ data: [], error: null }),
   ]);
 
-  if (eventsRes.error || notesRes.error) {
-    const err = eventsRes.error ?? notesRes.error;
+  if (commentsRes.error || eventsRes.error || notesRes.error) {
+    const err = commentsRes.error ?? eventsRes.error ?? notesRes.error;
     return isMissingModerationSetup(err)
       ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
       : reply({ error: 'ADMIN_QUEUE_UNAVAILABLE' }, 503);
@@ -141,6 +144,10 @@ export async function GET(request: Request): Promise<Response> {
     list.push(row.category_slug);
     catsByProduct.set(row.product_id, list);
   }
+  const commentsByProduct = new Map<string, string>();
+  for (const row of commentsRes.data ?? []) {
+    commentsByProduct.set(row.product_id, row.comment ?? '');
+  }
 
   return reply({
     products: products.map(p => ({
@@ -155,7 +162,12 @@ export async function GET(request: Request): Promise<Response> {
       canonicalUrl: p.canonical_url,
       pricing: p.pricing,
       platform: p.platform,
-      audience: p.audience,
+      platforms: p.platforms ?? [],
+      technologies: p.technologies ?? [],
+      socialLinks: p.social_links ?? {},
+      audience: p.audience ?? '',
+      alternatives: p.alternatives ?? '',
+      launchComment: commentsByProduct.get(p.id) ?? '',
       features: p.features,
       status: p.status,
       createdAt: p.created_at,
@@ -220,7 +232,7 @@ export async function POST(request: Request): Promise<Response> {
 
   let command: z.infer<typeof adminModerationCommandSchema>;
   try {
-    command = adminModerationCommandSchema.parse(JSON.parse(await boundedBody(request, 24_000)));
+    command = adminModerationCommandSchema.parse(JSON.parse(await boundedBody(request, 36_000)));
   } catch (error) {
     return error instanceof BodyTooLarge
       ? reply({ error: 'REQUEST_TOO_LARGE' }, 413)
@@ -324,6 +336,15 @@ export async function POST(request: Request): Promise<Response> {
   const current = currentRes.data;
 
   if (command.command === 'approve' || command.command === 'reject' || command.command === 'hide' || command.command === 'restore') {
+    if (command.command === 'approve' && current.status !== 'pending_review') {
+      return reply(
+        {
+          error: 'PRODUCT_NOT_PENDING_REVIEW',
+          message: 'Only submissions in pending_review can be approved.',
+        },
+        409,
+      );
+    }
     const nextStatus: ProductStatus =
       command.command === 'approve'
         ? 'approved'
@@ -348,7 +369,12 @@ export async function POST(request: Request): Promise<Response> {
           409,
         );
       }
-      return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
+      if (updated.error?.code === '23514') {
+        return reply({ error: 'INVALID_MODERATION_COMMAND' }, 400);
+      }
+      return isMissingModerationSetup(updated.error)
+        ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
+        : reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
     }
 
     if (command.command === 'approve' && command.approvePendingAssets) {
@@ -381,21 +407,38 @@ export async function POST(request: Request): Promise<Response> {
 
   if (command.command === 'edit') {
     const canonicalUrl = canonicalProductUrl(command.data.websiteUrl);
+    const editCategories =
+      command.data.categories && command.data.categories.length > 0
+        ? Array.from(new Set(command.data.categories)).slice(0, 3)
+        : [command.data.category!];
+    const editPlatforms = command.data.platforms;
+    const platformLabel =
+      editPlatforms && editPlatforms.length > 0
+        ? editPlatforms.join(', ').slice(0, 80)
+        : command.data.platform;
+
     const updated = await serviceDb
-      .from('products')
-      .update({
-        name: command.data.name,
-        tagline: command.data.tagline,
-        description: command.data.description,
-        website_url: command.data.websiteUrl,
-        canonical_url: canonicalUrl,
-        pricing: command.data.pricing,
-        platform: command.data.platform,
-        audience: command.data.audience,
-        features: command.data.features,
+      .rpc('admin_edit_product_revision', {
+        p_product_id: current.id,
+        p_actor_id: admin.profileId,
+        p_name: command.data.name,
+        p_tagline: command.data.tagline,
+        p_description: command.data.description,
+        p_website_url: command.data.websiteUrl,
+        p_canonical_url: canonicalUrl,
+        p_pricing: command.data.pricing,
+        p_platform: platformLabel,
+        p_platforms: editPlatforms ?? null,
+        p_technologies: command.data.technologies ?? null,
+        p_social_links: command.data.socialLinks ?? null,
+        p_audience: command.data.audience,
+        p_alternatives: command.data.alternatives,
+        p_features: command.data.features,
+        p_categories: editCategories,
+        p_launch_comment: command.data.launchComment,
+        p_maker_note: command.makerNote ?? '',
+        p_internal_note: command.internalNote ?? '',
       })
-      .eq('id', current.id)
-      .select('id,name,tagline,description,website_url,canonical_url,pricing,platform,audience,features,status')
       .single();
 
     if (updated.error || !updated.data) {
@@ -405,24 +448,13 @@ export async function POST(request: Request): Promise<Response> {
           409,
         );
       }
-      return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
+      if (updated.error?.code === '23514') {
+        return reply({ error: 'INVALID_MODERATION_COMMAND' }, 400);
+      }
+      return isMissingModerationSetup(updated.error)
+        ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
+        : reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
     }
-
-    const delCat = await serviceDb.from('product_categories').delete().eq('product_id', current.id);
-    if (delCat.error) return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
-    const insCat = await serviceDb
-      .from('product_categories')
-      .insert({ product_id: current.id, category_slug: command.data.category });
-    if (insCat.error) return reply({ error: 'ADMIN_ACTION_FAILED' }, 503);
-
-    await recordAudit({
-      productId: current.id,
-      action: 'edited',
-      fromStatus: current.status,
-      toStatus: current.status,
-      makerNote: command.makerNote,
-      internalNote: command.internalNote,
-    });
 
     return reply({ product: updated.data });
   }

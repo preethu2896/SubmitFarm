@@ -24,9 +24,11 @@ function formatBytes(bytes: number): string {
 export function DraftAssets({
   draftId,
   mode = 'all',
+  onAssetsChange,
 }: {
   draftId?: string;
   mode?: 'all' | 'logo' | 'screenshots';
+  onAssetsChange?: (assets: DraftAssetItem[]) => void;
 }): React.JSX.Element {
   const [assets, setAssets] = useState<DraftAssetItem[]>([]);
   const [busy, setBusy] = useState(false);
@@ -54,10 +56,15 @@ export function DraftAssets({
   useEffect(() => {
     if (!draftId) {
       setAssets([]);
+      onAssetsChange?.([]);
       return;
     }
     void loadAssets(draftId);
-  }, [draftId, loadAssets]);
+  }, [draftId, loadAssets, onAssetsChange]);
+
+  useEffect(() => {
+    onAssetsChange?.(assets);
+  }, [assets, onAssetsChange]);
 
   async function handleUpload(kind: 'logo' | 'screenshot', event: ChangeEvent<HTMLInputElement>): Promise<void> {
     const file = event.target.files?.[0];

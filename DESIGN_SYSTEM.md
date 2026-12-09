@@ -14,7 +14,7 @@ Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5.
 
 ## Implementation
 
-Canonical stylesheet: app/theme.css is the only application CSS import in app/layout.tsx. It is organized into 16 logical sections containing Tailwind directives, design tokens, base styles, navigation/drawer rules, shared discovery/product/wizard components, active `.scout-*` / preview dashboard & test-drive classes, and 5 responsive `@media` blocks (`79,410` bytes; unimported legacy `app/discovery.css` and `app/home-farm.css` removed in Phase A). Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
+Canonical stylesheet: app/theme.css is the only application CSS import in app/layout.tsx. It is organized into 16 logical sections containing Tailwind directives, design tokens, base styles, navigation/drawer rules, shared discovery/product/wizard components (including Page 02 two-column wizard preview, persistent bottom action bar, wizard-only footer suppression, and accessible modal/bottom-sheet patterns), active `.scout-*` / preview dashboard & test-drive classes, and 5 responsive `@media` blocks (unimported legacy `app/discovery.css` and `app/home-farm.css` removed in Phase A). Keep card/table record parity. No decorative farm scene, watering, wiggle, copied testimonials or fake activity.
 
 ## Workflow reference
 

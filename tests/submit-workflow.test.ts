@@ -14,12 +14,21 @@ describe('Phase 1 submission schema and recovery helpers', () => {
   });
 
   it('retains the 120-character tagline limit and introduces no duplicate tagline field', () => {
+    expect(Object.keys(accountDraftData.shape).filter(k => k.toLowerCase().includes('tagline'))).toEqual(['tagline']);
     expect(Object.keys(accountDraftData.shape).sort()).toEqual([
+      'alternatives',
+      'audience',
+      'categories',
       'category',
       'description',
+      'launchComment',
       'name',
+      'platforms',
       'pricing',
+      'slug',
+      'socialLinks',
       'tagline',
+      'technologies',
       'website',
     ]);
 
@@ -113,7 +122,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
 
     // Fresh visit: shows URL-first entry + both existing drafts, without auto-opening draftA
     const freshHtml = renderToStaticMarkup(await SubmitPage({ searchParams: Promise.resolve({}) }));
-    expect(freshHtml).toContain('Start with your product website');
+    expect(freshHtml).toContain('Paste your website.');
     expect(freshHtml).toContain('Continue an existing account draft');
     expect(freshHtml).toContain('Alpha App');
     expect(freshHtml).toContain('Beta Tool');
@@ -131,7 +140,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
     const unknownHtml = renderToStaticMarkup(
       await SubmitPage({ searchParams: Promise.resolve({ draft: '99999999-9999-4999-8999-999999999999' }) }),
     );
-    expect(unknownHtml).toContain('Start with your product website');
+    expect(unknownHtml).toContain('Paste your website.');
     expect(unknownHtml).not.toContain('Step 1 of 4');
   }, 15000);
 
@@ -215,9 +224,11 @@ describe('/submit server continuation and signed-out header navigation', () => {
     );
     expect(signedInHtml).toContain('first.example.com');
     expect(signedInHtml).toContain('Step 1 of 4');
-    expect(signedInHtml).toContain('Continue to Product');
+    expect(signedInHtml).toContain('to Product');
     expect(signedInHtml).toContain('Product logo');
-    expect(signedInHtml).toContain('Nothing is submitted or published automatically.');
+    expect(signedInHtml).toContain('Product screenshots');
+    expect(signedInHtml).toContain('Private preview');
+    expect(signedInHtml).toContain('Unpublished');
     expect(signedInHtml).not.toContain('Book week');
     expect(signedInHtml).not.toContain('Checkout');
     expect(signedInHtml).not.toContain('Publish now');

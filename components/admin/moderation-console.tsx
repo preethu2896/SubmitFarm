@@ -45,7 +45,12 @@ interface AdminProduct {
   canonicalUrl: string | null;
   pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';
   platform: string;
+  platforms?: string[];
+  technologies?: string[];
+  socialLinks?: Record<string, string>;
   audience: string;
+  alternatives?: string;
+  launchComment?: string;
   features: string[];
   status: ProductStatus;
   createdAt: string;
@@ -224,8 +229,42 @@ export function ModerationConsole(): React.JSX.Element {
                     <p>{product.tagline}</p>
                     <p className="field-help">{product.description}</p>
                     <p className="field-help">
-                      URL: {product.websiteUrl} · Pricing: {product.pricing} · Category: {product.categories.join(', ') || 'none'}
+                      URL: {product.websiteUrl} · Pricing: {product.pricing} · Categories:{' '}
+                      {product.categories.join(', ') || 'none'}
+                      {(product.platforms?.length ?? 0) > 0
+                        ? ` · Platforms: ${product.platforms!.join(', ')}`
+                        : product.platform
+                          ? ` · Platform: ${product.platform}`
+                          : ''}
                     </p>
+                    {(product.technologies?.length ?? 0) > 0 && (
+                      <p className="field-help">
+                        <strong>Built with:</strong> {product.technologies!.join(', ')}
+                      </p>
+                    )}
+                    {product.audience && (
+                      <p className="field-help">
+                        <strong>Target audience:</strong> {product.audience}
+                      </p>
+                    )}
+                    {product.alternatives && (
+                      <p className="field-help">
+                        <strong>Compared with:</strong> {product.alternatives}
+                      </p>
+                    )}
+                    {product.socialLinks && Object.keys(product.socialLinks).length > 0 && (
+                      <p className="field-help">
+                        <strong>Social links:</strong>{' '}
+                        {Object.entries(product.socialLinks)
+                          .map(([key, url]) => `${key}: ${url}`)
+                          .join(' · ')}
+                      </p>
+                    )}
+                    {product.launchComment && (
+                      <p className="field-help">
+                        <strong>Private launch comment:</strong> {product.launchComment}
+                      </p>
+                    )}
 
                     {product.assets.length > 0 && (
                       <div className="asset-grid">
@@ -344,6 +383,15 @@ export function ModerationConsole(): React.JSX.Element {
                                   productId: product.id,
                                   data: {
                                     ...editForm,
+                                    categories: [
+                                      editForm.category,
+                                      ...product.categories.filter(c => c !== editForm.category),
+                                    ].slice(0, 3),
+                                    platforms: product.platforms,
+                                    technologies: product.technologies,
+                                    socialLinks: product.socialLinks,
+                                    alternatives: product.alternatives ?? '',
+                                    launchComment: product.launchComment ?? '',
                                     features: product.features,
                                   },
                                   makerNote: makerNotes[product.id] ?? '',

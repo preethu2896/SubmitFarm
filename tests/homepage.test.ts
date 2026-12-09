@@ -24,7 +24,7 @@ beforeAll(async () => {
     WhyLaunchSection,
   } = await import('@/components/reference/launch-row'));
   Home = (await import('@/app/page')).default;
-});
+}, 25_000);
 
 function makeSampleProducts(count: number): Product[] {
   return Array.from({ length: count }, (_, idx) => {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { z } from 'zod';
 import { ProductDraftForm } from '@/components/product-draft-form';
-import { accountDraftData, type AccountDraft } from '@/lib/account-drafts';
+import { accountDraftData, normalizeAccountDraftData, type AccountDraft } from '@/lib/account-drafts';
 import { readAccount, verifiedSession } from '@/lib/auth/account';
 import { pageMetadata } from '@/lib/site';
 import { createUserDatabase } from '@/lib/supabase/server';
@@ -43,9 +43,12 @@ export default async function SubmitPage({
       if (result.error) {
         draftsLoadError = true;
       } else {
-        existingDrafts = (result.data ?? []).filter(
-          (row): row is AccountDraft => accountDraftData.safeParse(row.data).success,
-        );
+        existingDrafts = (result.data ?? []).flatMap(row => {
+          const parsed = accountDraftData.safeParse(row.data);
+          return parsed.success
+            ? [{ id: row.id, data: normalizeAccountDraftData(parsed.data), revision: row.revision, updated_at: row.updated_at }]
+            : [];
+        });
         const requestedDraftId = uuidSchema.safeParse(draft);
         if (requestedDraftId.success) {
           initialDraft = existingDrafts.find(item => item.id === requestedDraftId.data);
@@ -57,15 +60,7 @@ export default async function SubmitPage({
   }
 
   return (
-    <div className="wrap page-section">
-      <header className="page-heading">
-        <span className="page-context">Prepare your launch</span>
-        <h1>
-          Your product deserves
-          <br />a clear introduction.
-        </h1>
-        <p>Start with your website URL, refine the details in four short steps, and save privately when ready.</p>
-      </header>
+    <div className="wrap page-section submit-page-shell">
       <ProductDraftForm
         account={accountReady}
         initialWebsite={typeof url === 'string' && url.length <= 2048 ? url : ''}

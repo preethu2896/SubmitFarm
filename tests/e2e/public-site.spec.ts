@@ -43,11 +43,12 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
 
   // 5. Step 3 (Details): Category and Pricing preserved when stepping back and forward
   await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
-  await page.getByLabel('Pricing model', { exact: true }).selectOption('Open source');
+  await page.getByRole('radio', { name: 'Open source' }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByLabel('Tagline', { exact: true })).toHaveValue('A small useful tool for makers.');
   await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
   await expect(page.getByLabel('Category', { exact: true })).toHaveValue('developer-tools');
+  await expect(page.getByRole('radio', { name: 'Open source' })).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
 
   // 6. Step 4 (Launch): Truthful summary, no booking/payment/publish buttons, automatic recovery on refresh
@@ -313,4 +314,111 @@ test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold
   await page.locator('.reference-hero input[name="url"]').fill('hero-example.com');
   await page.locator('.reference-hero button[type="submit"]').click();
   await expect(page).toHaveURL(/\/submit\?url=hero-example\.com/);
+});
+
+test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, launch comment, slug check, and 320px layout', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.route('**/api/scrape', route =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        title: 'LaunchPad',
+        tagline: 'Plan every product release cleanly.',
+        description: 'LaunchPad keeps release notes, screenshots, and launch tasks in one place.',
+        favicon: null,
+        ogImage: null,
+      }),
+    }),
+  );
+  await page.route('**/api/products/slug-check*', route => {
+    const reqUrl = new URL(route.request().url());
+    const slug = reqUrl.searchParams.get('slug') ?? '';
+    if (slug === 'taken-app') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ slug, valid: true, available: false, reason: 'taken', message: 'That page address is already taken. Choose another slug.' }),
+      });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ slug, valid: true, available: true }),
+    });
+  });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/submit', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#wizard-entry-heading')).toContainText('Paste your website.');
+  await page.getByLabel('Product website URL').fill('launchpad.example.com');
+  await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
+
+  // Desktop 2-column layout with live preview sidebar, screenshots in Step 1, footer hidden inside active wizard
+  await expect(page.locator('.wizard-preview-rail')).toBeVisible();
+  await expect(page.locator('.wizard-bottom-bar')).toBeVisible();
+  await expect(page.locator('.site-footer')).toBeHidden();
+  await expect(page.locator('.wizard-panel')).toContainText('Logo & screenshots');
+  await expect(page.locator('.wizard-preview-rail')).toContainText('LaunchPad');
+
+  // Step 2: Technology add/duplicate, social validation
+  await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();
+  await page.getByRole('button', { name: /Add technologies/i }).click();
+  await page.getByRole('button', { name: 'Next.js', exact: true }).click();
+  await page.getByLabel('Custom technology name').fill('next.js');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.locator('.wizard-panel [role="alert"]')).toContainText(/already added/i);
+  await page.getByLabel('GitHub URL').fill('https://github.com/acme/launchpad');
+  await page.getByLabel('X URL').fill('https://invalid-host.example.com/nope');
+  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await expect(page.locator('.wizard-form-column > [role="alert"]')).toContainText(/X link must use/i);
+  await page.getByLabel('X URL').fill('https://x.com/launchpad');
+  await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+
+  // Step 3: Up to 3 categories, platforms, audience, alternatives, slug check
+  await page.getByLabel('Category', { exact: true }).selectOption('productivity');
+  await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
+  await page.getByLabel('Category', { exact: true }).selectOption('design');
+  await page.getByLabel('Category', { exact: true }).selectOption('marketing');
+  await expect(page.locator('.wizard-panel')).toContainText('up to 3 categories');
+  await page.getByRole('button', { name: 'Web', exact: true }).click();
+  await page.getByRole('button', { name: 'CLI', exact: true }).click();
+  await page.getByLabel('Who is this product for?').fill('Indie makers');
+  await page.getByLabel('What products do people compare it with?').fill('Notion, Linear');
+  await page.getByLabel('Page address slug').fill('taken-app');
+  await expect(page.locator('.slug-error-text')).toContainText('already taken', { timeout: 5000 });
+  await page.getByLabel('Page address slug').fill('launchpad-app');
+  await expect(page.locator('.slug-ok-text')).toContainText('Available', { timeout: 5000 });
+
+  // Desktop Expanded Preview dialog + Escape restore focus
+  const previewBtn = page.getByRole('button', { name: 'Preview your listing' });
+  await previewBtn.click();
+  await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toContainText('/products/launchpad-app');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toHaveCount(0);
+  await expect(previewBtn).toBeFocused();
+
+  // Step 4: Launch comment dialog + reload recovery
+  await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
+  await page.getByRole('button', { name: 'Write it' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your launch comment' })).toBeVisible();
+  await page.getByRole('button', { name: /Share a launch offer/i }).click();
+  await page.getByRole('textbox', { name: 'Your launch comment' }).fill('Launch offer: free starter workspace for testers.');
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(page.locator('.launch-comment-card')).toContainText('free starter workspace');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.launch-comment-card')).toContainText('free starter workspace');
+
+  // Mobile 390px and 320px bottom sheet & zero overflow
+  for (const w of [390, 320]) {
+    await page.setViewportSize({ width: w, height: 812 });
+    await expect(page.locator('.wizard-preview-rail')).toBeHidden();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBe(0);
+  }
+  await page.getByRole('button', { name: 'Preview your listing' }).click();
+  await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toHaveCount(0);
 });

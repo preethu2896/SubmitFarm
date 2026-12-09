@@ -22,6 +22,12 @@ interface SubmissionItem {
   canonicalUrl: string | null;
   sourceDraftId: string | null;
   pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';
+  platforms?: string[];
+  technologies?: string[];
+  socialLinks?: Record<string, string>;
+  audience?: string;
+  alternatives?: string;
+  launchComment?: string;
   status: ProductStatus;
   categories: string[];
   assets: Array<{ id: string; kind: string; status: string; signedUrl: string | null }>;
@@ -70,7 +76,15 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
     tagline: '',
     description: '',
     category: categories[0].slug,
+    categories: [categories[0].slug],
     pricing: 'Free' as 'Free' | 'Freemium' | 'Paid' | 'Open source',
+    platforms: [] as string[],
+    technologies: [] as string[],
+    socialLinks: {} as Record<string, string>,
+    audience: '',
+    alternatives: '',
+    slug: '',
+    launchComment: '',
   });
 
   function openResubmit(item: SubmissionItem): void {
@@ -82,7 +96,15 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
       tagline: item.tagline,
       description: item.description,
       category: item.categories[0] ?? categories[0].slug,
+      categories: item.categories.length > 0 ? item.categories : [categories[0].slug],
       pricing: item.pricing,
+      platforms: item.platforms ?? [],
+      technologies: item.technologies ?? [],
+      socialLinks: item.socialLinks ?? {},
+      audience: item.audience ?? '',
+      alternatives: item.alternatives ?? '',
+      slug: item.slug ?? '',
+      launchComment: item.launchComment ?? '',
     });
   }
 
@@ -289,7 +311,14 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           productId: resubmitting.id,
-          data: { ...resubmitForm, website, name, tagline, description },
+          data: {
+            ...resubmitForm,
+            category: resubmitForm.categories[0] ?? resubmitForm.category,
+            website,
+            name,
+            tagline,
+            description,
+          },
         }),
       });
       const result = await response.json().catch(() => ({}));

@@ -42,15 +42,26 @@ export type ProductRow = {
   canonical_url: string | null;
   source_draft_id: string | null;
   audience: string;
+  alternatives: string;
   features: string[];
+  technologies: string[];
+  social_links: Record<string, string>;
   pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';
   platform: string;
+  platforms: string[];
   status: ProductStatus;
   is_sample: boolean;
   is_bootstrap: boolean;
   completed_test_count: number;
   outbound_click_count: number;
   published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ProductLaunchCommentRow = {
+  product_id: string;
+  comment: string;
   created_at: string;
   updated_at: string;
 };
@@ -173,9 +184,13 @@ export interface AuthDatabase {
           canonical_url?: string | null;
           source_draft_id?: string | null;
           audience?: string;
+          alternatives?: string;
           features?: string[];
+          technologies?: string[];
+          social_links?: Record<string, string>;
           pricing?: 'Free' | 'Freemium' | 'Paid' | 'Open source';
           platform?: string;
+          platforms?: string[];
           status?: ProductStatus;
           is_sample?: boolean;
           is_bootstrap?: boolean;
@@ -193,12 +208,27 @@ export interface AuthDatabase {
           canonical_url: string | null;
           source_draft_id: string | null;
           audience: string;
+          alternatives: string;
           features: string[];
+          technologies: string[];
+          social_links: Record<string, string>;
           pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';
           platform: string;
+          platforms: string[];
           status: ProductStatus;
           published_at: string | null;
         }>;
+        Relationships: [];
+      };
+      product_launch_comments: {
+        Row: ProductLaunchCommentRow;
+        Insert: {
+          product_id: string;
+          comment?: string;
+        };
+        Update: {
+          comment?: string;
+        };
         Relationships: [];
       };
       product_categories: {
@@ -339,6 +369,124 @@ export interface AuthDatabase {
           started_at: string;
           minimum_ready_at: string;
           expires_at: string;
+        }[];
+      };
+      replace_product_categories: {
+        Args: {
+          p_product_id: string;
+          p_categories: string[];
+        };
+        Returns: string[];
+      };
+      submit_draft_product: {
+        Args: {
+          p_maker_id: string;
+          p_source_draft_id: string;
+          p_slug: string;
+          p_name: string;
+          p_tagline: string;
+          p_description: string;
+          p_website_url: string;
+          p_canonical_url: string;
+          p_pricing: string;
+          p_platform: string;
+          p_platforms: string[];
+          p_technologies: string[];
+          p_social_links: Record<string, string>;
+          p_audience: string;
+          p_alternatives: string;
+          p_categories: string[];
+          p_launch_comment: string;
+        };
+        Returns: {
+          id: string;
+          slug: string;
+          name: string;
+          status: ProductStatus;
+          canonical_url: string | null;
+        }[];
+      };
+      finalize_draft_product_submission: {
+        Args: {
+          p_product_id: string;
+          p_maker_id: string;
+          p_expected_asset_count: number;
+        };
+        Returns: {
+          id: string;
+          slug: string;
+          name: string;
+          status: ProductStatus;
+          canonical_url: string | null;
+        }[];
+      };
+      resubmit_product_revision: {
+        Args: {
+          p_product_id: string;
+          p_maker_id: string;
+          p_slug: string;
+          p_name: string;
+          p_tagline: string;
+          p_description: string;
+          p_website_url: string;
+          p_canonical_url: string;
+          p_pricing: string;
+          p_platform: string;
+          p_platforms: string[];
+          p_technologies: string[];
+          p_social_links: Record<string, string>;
+          p_audience: string;
+          p_alternatives: string;
+          p_categories: string[];
+          p_launch_comment: string;
+        };
+        Returns: {
+          id: string;
+          slug: string;
+          name: string;
+          status: ProductStatus;
+          canonical_url: string | null;
+        }[];
+      };
+      admin_edit_product_revision: {
+        Args: {
+          p_product_id: string;
+          p_actor_id: string;
+          p_name: string;
+          p_tagline: string;
+          p_description: string;
+          p_website_url: string;
+          p_canonical_url: string;
+          p_pricing: string;
+          p_platform: string;
+          p_platforms: string[] | null;
+          p_technologies: string[] | null;
+          p_social_links: Record<string, string> | null;
+          p_audience: string;
+          p_alternatives: string;
+          p_features: string[];
+          p_categories: string[];
+          p_launch_comment: string;
+          p_maker_note: string;
+          p_internal_note: string;
+        };
+        Returns: {
+          id: string;
+          name: string;
+          tagline: string;
+          description: string;
+          website_url: string;
+          canonical_url: string | null;
+          pricing: 'Free' | 'Freemium' | 'Paid' | 'Open source';
+          platform: string;
+          platforms: string[];
+          technologies: string[];
+          social_links: Record<string, string>;
+          audience: string;
+          alternatives: string;
+          launch_comment: string;
+          features: string[];
+          status: ProductStatus;
         }[];
       };
     };
