@@ -7,6 +7,7 @@ import { SocialPlatformIcon } from '@/components/submit/social-icons';
 export interface PreviewMedia {
   favicon: string | null;
   ogImage: string | null;
+  screenshots?: string[];
 }
 
 function displayHost(website: string): string {
@@ -35,7 +36,9 @@ export function ProductListingPreview({
   const uploadedLogo = uploadedAssets.find(asset => asset.kind === 'logo' && asset.signedUrl)?.signedUrl ?? null;
   const uploadedScreenshots = uploadedAssets.filter(asset => asset.kind === 'screenshot' && asset.signedUrl);
   const logoSrc = uploadedLogo || scrapePreview?.favicon || null;
-  const primaryHeroImage = uploadedScreenshots[0]?.signedUrl || scrapePreview?.ogImage || null;
+  const siteScreenshots = scrapePreview?.screenshots?.filter(Boolean) ?? [];
+  const primaryHeroImage =
+    uploadedScreenshots[0]?.signedUrl || scrapePreview?.ogImage || siteScreenshots[0] || null;
   const activeSocials = SOCIAL_PLATFORM_CONFIG.filter(cfg => Boolean(draft.socialLinks[cfg.key]?.trim()));
   const host = displayHost(draft.website);
   const slugLabel = draft.slug.trim() || 'your-product';
@@ -100,6 +103,14 @@ export function ProductListingPreview({
               {uploadedScreenshots.map((shot, idx) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={shot.id} src={shot.signedUrl!} alt={`${name} screenshot ${idx + 1}`} />
+              ))}
+            </div>
+          )}
+          {variant === 'expanded' && uploadedScreenshots.length === 0 && siteScreenshots.length > 1 && (
+            <div className="preview-thumb-strip">
+              {siteScreenshots.map((src, idx) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={src} src={src} alt={`${name} site image ${idx + 1}`} referrerPolicy="no-referrer" />
               ))}
             </div>
           )}

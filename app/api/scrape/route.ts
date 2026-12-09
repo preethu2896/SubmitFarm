@@ -7,6 +7,7 @@ import { UnsafeUrlError } from '@/lib/scraper/ssrf';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 15;
 
 const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const reply = (data: unknown, status = 200): Response => Response.json(data, { status, headers });
@@ -34,6 +35,21 @@ export async function POST(request: Request): Promise<Response> {
       description: result.description,
       favicon: result.favicon,
       ogImage: result.ogImage,
+      finalUrl: result.finalUrl,
+      logo: result.logo ?? null,
+      screenshots: Array.isArray(result.screenshots) ? result.screenshots.slice(0, 4) : [],
+      technologies: result.technologies ?? [],
+      socialLinks: result.socialLinks ?? {},
+      categories: result.categories ?? [],
+      pricing: result.pricing ?? null,
+      platforms: result.platforms ?? [],
+      audience: result.audience ?? null,
+      alternatives: result.alternatives ?? null,
+      suggestedSlug: result.suggestedSlug ?? null,
+      extractionStatus: result.extractionStatus ?? 'ok',
+      spaShellDetected: Boolean(result.spaShellDetected),
+      warnings: result.warnings ?? [],
+      provenance: result.provenance ?? {},
     });
   } catch (error) {
     if (error instanceof UnsafeUrlError) return reply({ error: 'UNSAFE_URL', message: error.message }, 400);

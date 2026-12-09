@@ -91,6 +91,14 @@ export interface WizardInferredFields {
   name?: boolean;
   tagline?: boolean;
   description?: boolean;
+  technologies?: boolean;
+  socialLinks?: boolean;
+  categories?: boolean;
+  pricing?: boolean;
+  pricingManual?: boolean;
+  platforms?: boolean;
+  audience?: boolean;
+  alternatives?: boolean;
   slugManual?: boolean;
 }
 
@@ -99,6 +107,7 @@ export type ExtractionSource = 'imported' | 'manual' | 'failed';
 export interface WizardPreviewMedia {
   favicon: string | null;
   ogImage: string | null;
+  screenshots?: string[];
 }
 
 export interface WizardRecoveryState {
@@ -279,6 +288,14 @@ export function parseWizardRecoveryState(value: unknown): WizardRecoveryState | 
     if (typeof inf.name === 'boolean') inferred.name = inf.name;
     if (typeof inf.tagline === 'boolean') inferred.tagline = inf.tagline;
     if (typeof inf.description === 'boolean') inferred.description = inf.description;
+    if (typeof inf.technologies === 'boolean') inferred.technologies = inf.technologies;
+    if (typeof inf.socialLinks === 'boolean') inferred.socialLinks = inf.socialLinks;
+    if (typeof inf.categories === 'boolean') inferred.categories = inf.categories;
+    if (typeof inf.pricing === 'boolean') inferred.pricing = inf.pricing;
+    if (typeof inf.pricingManual === 'boolean') inferred.pricingManual = inf.pricingManual;
+    if (typeof inf.platforms === 'boolean') inferred.platforms = inf.platforms;
+    if (typeof inf.audience === 'boolean') inferred.audience = inf.audience;
+    if (typeof inf.alternatives === 'boolean') inferred.alternatives = inf.alternatives;
     if (typeof inf.slugManual === 'boolean') inferred.slugManual = inf.slugManual;
   }
   let preview: WizardPreviewMedia | null | undefined;
@@ -292,8 +309,13 @@ export function parseWizardRecoveryState(value: unknown): WizardRecoveryState | 
       typeof rawPreview.ogImage === 'string' && rawPreview.ogImage.length <= 2048 && isPublicWebUrl(rawPreview.ogImage)
         ? rawPreview.ogImage
         : null;
-    if (favicon || ogImage) {
-      preview = { favicon, ogImage };
+    const screenshots = Array.isArray(rawPreview.screenshots)
+      ? rawPreview.screenshots
+          .filter((item): item is string => typeof item === 'string' && item.length <= 2048 && isPublicWebUrl(item))
+          .slice(0, 4)
+      : undefined;
+    if (favicon || ogImage || (screenshots && screenshots.length > 0)) {
+      preview = { favicon, ogImage, ...(screenshots && screenshots.length > 0 ? { screenshots } : {}) };
     }
   }
   const extractionSource: ExtractionSource | undefined =

@@ -46,6 +46,9 @@ import {
   WIZARD_STATE_KEY,
   isPublicWebUrl,
   normalizeInputUrl,
+  normalizePlatformList,
+  normalizeSocialLinks,
+  normalizeTechnologyList,
   parseDraft,
   parseWizardRecoveryState,
   validateSocialUrl,
@@ -382,7 +385,7 @@ export function ProductDraftForm({
       }));
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
       try {
         const response = await fetch('/api/scrape', {
           method: 'POST',
@@ -399,49 +402,144 @@ export function ProductDraftForm({
           );
         }
 
+        const resolvedFinalUrl =
+          typeof result.finalUrl === 'string' && isPublicWebUrl(result.finalUrl) ? result.finalUrl : candidate;
+        const extractedTech = normalizeTechnologyList(result.technologies);
+        const extractedSocials = normalizeSocialLinks(result.socialLinks);
+        const extractedCategories: string[] = Array.isArray(result.categories)
+          ? Array.from(
+              new Set(
+                (result.categories as unknown[]).filter(
+                  (c): c is string => typeof c === 'string' && categories.some(cat => cat.slug === c),
+                ),
+              ),
+            ).slice(0, MAX_CATEGORIES)
+          : [];
+        const extractedPlatforms = normalizePlatformList(result.platforms);
+        const extractedPricing =
+          typeof result.pricing === 'string' && (PRICING_OPTIONS as readonly string[]).includes(result.pricing)
+            ? result.pricing
+            : null;
+        const extractedAudience = typeof result.audience === 'string' ? result.audience.trim().slice(0, MAX_AUDIENCE_LENGTH) : '';
+        const extractedAlternatives =
+          typeof result.alternatives === 'string' ? result.alternatives.trim().slice(0, MAX_ALTERNATIVES_LENGTH) : '';
+        const extractedScreenshots = Array.isArray(result.screenshots)
+          ? result.screenshots
+              .filter((u: unknown): u is string => typeof u === 'string' && isPublicWebUrl(u))
+              .slice(0, MAX_DRAFT_SCREENSHOTS)
+          : [];
+        const extractedLogo =
+          typeof result.logo === 'string' && isPublicWebUrl(result.logo)
+            ? result.logo
+            : typeof result.favicon === 'string' && isPublicWebUrl(result.favicon)
+              ? result.favicon
+              : null;
+        const extractedOgImage =
+          typeof result.ogImage === 'string' && isPublicWebUrl(result.ogImage) ? result.ogImage : null;
+
         const base = draftRef.current;
         const nextName = base.name.trim() ? base.name : result.title || '';
         const nextInferred: WizardInferredFields = { ...inferred };
         if (!base.name.trim() && result.title) nextInferred.name = true;
         if (!base.tagline.trim() && result.tagline) nextInferred.tagline = true;
         if (!base.description.trim() && result.description) nextInferred.description = true;
+        if (base.technologies.length === 0 && extractedTech.length > 0) nextInferred.technologies = true;
+        if (
+          SOCIAL_PLATFORM_CONFIG.some(
+            cfg => !base.socialLinks[cfg.key]?.trim() && Boolean(extractedSocials[cfg.key]),
+          )
+        ) {
+          nextInferred.socialLinks = true;
+        }
+        if (base.categories.length === 0 && extractedCategories.length > 0) nextInferred.categories = true;
+        if (!inferred.pricingManual && extractedPricing) nextInferred.pricing = true;
+        if (base.platforms.length === 0 && extractedPlatforms.length > 0) nextInferred.platforms = true;
+        if (!base.audience.trim() && extractedAudience) nextInferred.audience = true;
+        if (!base.alternatives.trim() && extractedAlternatives) nextInferred.alternatives = true;
+
+        if (base.categories.length === 0 && extractedCategories.length > 0) {
+          setLastPickedCategory(extractedCategories[0]);
+        }
+
         const hasUsableName = nextName.trim().length >= 2;
-        const extractedAny = Boolean(result.title || result.tagline || result.description);
+        const extractedAny = Boolean(
+          result.title ||
+            result.tagline ||
+            result.description ||
+            extractedTech.length ||
+            extractedCategories.length ||
+            Object.keys(extractedSocials).length,
+        );
 
         setDraft(current => {
           const mergedName = current.name.trim() ? current.name : result.title || '';
+          const mergedCategories = current.categories.length > 0 ? current.categories : extractedCategories;
+          const mergedSocials = { ...current.socialLinks };
+          for (const cfg of SOCIAL_PLATFORM_CONFIG) {
+            if (!mergedSocials[cfg.key]?.trim() && extractedSocials[cfg.key]) {
+              mergedSocials[cfg.key] = extractedSocials[cfg.key];
+            }
+          }
+          const suggestedSlug =
+            typeof result.suggestedSlug === 'string' && result.suggestedSlug.trim()
+              ? result.suggestedSlug.trim()
+              : slugifyProductName(mergedName, resolvedFinalUrl);
+
           return {
             ...current,
-            website: candidate,
+            website: resolvedFinalUrl,
             name: mergedName,
             tagline: current.tagline.trim() ? current.tagline : result.tagline || '',
             description: current.description.trim() ? current.description : result.description || '',
+            technologies: current.technologies.length > 0 ? current.technologies : extractedTech,
+            socialLinks: mergedSocials,
+            categories: mergedCategories,
+            category: mergedCategories[0] ?? current.category,
+            pricing: !inferred.pricingManual && extractedPricing ? extractedPricing : current.pricing,
+            platforms: current.platforms.length > 0 ? current.platforms : extractedPlatforms,
+            audience: current.audience.trim() ? current.audience : extractedAudience,
+            alternatives: current.alternatives.trim() ? current.alternatives : extractedAlternatives,
             slug:
               !inferred.slugManual && mergedName.trim()
-                ? slugifyProductName(mergedName, candidate)
-                : current.slug || slugifyProductName(mergedName, candidate),
+                ? suggestedSlug
+                : current.slug || suggestedSlug,
           };
         });
         setInferred(nextInferred);
+
         const nextPreview =
-          result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null;
+          extractedLogo || extractedOgImage || extractedScreenshots.length > 0
+            ? {
+                favicon: extractedLogo,
+                ogImage: extractedOgImage,
+                ...(extractedScreenshots.length > 0 ? { screenshots: extractedScreenshots } : {}),
+              }
+            : null;
         setBrokenFaviconUrl(null);
         setPreview(nextPreview);
         const importedSomething = extractedAny || Boolean(nextPreview);
         setExtractionSource(importedSomething ? 'imported' : 'failed');
 
+        const firstWarning =
+          Array.isArray(result.warnings) && typeof result.warnings[0] === 'string' ? result.warnings[0] : '';
+
         if (autoAdvance) {
           if (!hasUsableName) {
             setScrapeError(true);
             setScrapeMessage(
-              extractedAny
-                ? 'We imported available details, but did not find a product name. Retry or prepare manually to add one.'
-                : 'We could not find usable product details on that website. Retry or prepare manually.',
+              firstWarning ||
+                (extractedAny
+                  ? 'We imported available details, but did not find a product name. Retry or prepare manually to add one.'
+                  : 'We could not find usable product details on that website. Retry or prepare manually.'),
             );
             return;
           }
           setScrapeError(false);
           setScrapeMessage('');
+          if (firstWarning) {
+            setStatusError(false);
+            setStatusMessage(firstWarning);
+          }
           setPreparing(false);
           setEntered(true);
           setStep(2);
@@ -452,9 +550,8 @@ export function ProductDraftForm({
         setChangeUrlError('');
         setScrapeError(!importedSomething);
         setScrapeMessage(
-          importedSomething
-            ? ''
-            : 'No details were imported from that site. You can edit the details below.',
+          firstWarning ||
+            (importedSomething ? '' : 'No details were imported from that site. You can edit the details below.'),
         );
       } catch (failure) {
         if (attempt !== scrapeSeqRef.current) return;
@@ -618,8 +715,19 @@ export function ProductDraftForm({
       }
       return next;
     });
-    if (key === 'name' || key === 'tagline' || key === 'description') {
+    if (
+      key === 'name' ||
+      key === 'tagline' ||
+      key === 'description' ||
+      key === 'technologies' ||
+      key === 'platforms' ||
+      key === 'audience' ||
+      key === 'alternatives'
+    ) {
       setInferred(current => ({ ...current, [key]: false }));
+    }
+    if (key === 'pricing') {
+      setInferred(current => ({ ...current, pricing: false, pricingManual: true }));
     }
     clearFeedback();
   }
@@ -641,6 +749,7 @@ export function ProductDraftForm({
       categories: nextCategories,
       category: nextCategories[0] ?? '',
     }));
+    setInferred(current => ({ ...current, categories: false }));
     clearFeedback();
   }
 
@@ -653,6 +762,7 @@ export function ProductDraftForm({
       category: nextCategories[0] ?? '',
     }));
     setLastPickedCategory(nextCategories[nextCategories.length - 1] ?? '');
+    setInferred(current => ({ ...current, categories: false }));
     clearFeedback();
   }
 
@@ -1360,8 +1470,28 @@ export function ProductDraftForm({
             const activeFaviconUrl =
               preview?.favicon && preview.favicon !== brokenFaviconUrl ? preview.favicon : null;
             const activeLogoUrl = uploadedLogoUrl || activeFaviconUrl;
-            const importedOgImage =
-              screenshotAssets.length === 0 && preview?.ogImage ? preview.ogImage : null;
+            const importedSiteImages =
+              screenshotAssets.length === 0
+                ? Array.from(
+                    new Set([
+                      ...(preview?.ogImage ? [preview.ogImage] : []),
+                      ...(preview?.screenshots ?? []),
+                    ]),
+                  ).slice(0, MAX_DRAFT_SCREENSHOTS)
+                : [];
+            const removeImportedSiteImage = (targetUrl: string): void => {
+              setPreview(current => {
+                if (!current) return null;
+                const nextOg = current.ogImage === targetUrl ? null : current.ogImage;
+                const nextShots = (current.screenshots ?? []).filter(item => item !== targetUrl);
+                if (!current.favicon && !nextOg && nextShots.length === 0) return null;
+                return {
+                  favicon: current.favicon,
+                  ogImage: nextOg,
+                  ...(nextShots.length > 0 ? { screenshots: nextShots } : {}),
+                };
+              });
+            };
 
             const step1Heading =
               extractionSource === 'imported'
@@ -1582,7 +1712,9 @@ export function ProductDraftForm({
                     </div>
                     <span className="screenshots-count">
                       {screenshotAssets.length} of {MAX_DRAFT_SCREENSHOTS}
-                      {importedOgImage ? ' · Site image shown' : ''}
+                      {importedSiteImages.length > 0
+                        ? ` · ${importedSiteImages.length} from site`
+                        : ''}
                     </span>
                   </div>
 
@@ -1608,31 +1740,27 @@ export function ProductDraftForm({
                       </div>
                     ))}
 
-                    {importedOgImage && (
-                      <div className="screenshot-tile">
+                    {importedSiteImages.map((imgUrl, idx) => (
+                      <div className="screenshot-tile" key={imgUrl}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={importedOgImage}
-                          alt="Imported website image"
+                          src={imgUrl}
+                          alt={`Imported website image ${idx + 1}`}
                           referrerPolicy="no-referrer"
-                          onError={() =>
-                            setPreview(current => (current ? { ...current, ogImage: null } : null))
-                          }
+                          onError={() => removeImportedSiteImage(imgUrl)}
                         />
                         <button
                           type="button"
                           className="screenshot-remove-btn"
-                          aria-label="Remove imported site image"
-                          onClick={() =>
-                            setPreview(current => (current ? { ...current, ogImage: null } : null))
-                          }
+                          aria-label={`Remove imported site image ${idx + 1}`}
+                          onClick={() => removeImportedSiteImage(imgUrl)}
                         >
                           <X size={13} aria-hidden="true" />
                         </button>
-                        <span className="screenshot-cover-pill">Cover</span>
+                        {idx === 0 && <span className="screenshot-cover-pill">Cover</span>}
                         <span className="screenshot-source-pill">From site</span>
                       </div>
-                    )}
+                    ))}
 
                     {screenshotAssets.length < MAX_DRAFT_SCREENSHOTS && (
                       <button
@@ -1790,11 +1918,14 @@ export function ProductDraftForm({
                     Built with <span className="opt-badge">Optional</span>
                   </span>
                   <span className="field-help-inline">
-                    Manual selection ({draft.technologies.length}/{MAX_TECHNOLOGIES})
+                    {inferred.technologies && <span className="inferred-badge">Suggested from site</span>}
+                    <span>
+                      ({draft.technologies.length}/{MAX_TECHNOLOGIES})
+                    </span>
                   </span>
                 </div>
                 <p className="field-help">
-                  Select technologies manually. Automatic stack detection from websites is not enabled.
+                  Detected from website headers and scripts when available; add or edit freely.
                 </p>
 
                 {draft.technologies.length > 0 && (
@@ -1932,7 +2063,10 @@ export function ProductDraftForm({
                   <label htmlFor="wizard-category-select">
                     Categories <span className="req-badge">Required</span>
                   </label>
-                  <span className="field-help-inline">Up to 3 ({draft.categories.length}/3)</span>
+                  <span className="field-help-inline">
+                    {inferred.categories && <span className="inferred-badge">Suggested from site</span>}
+                    <span>Up to 3 ({draft.categories.length}/3)</span>
+                  </span>
                 </div>
                 <select
                   id="wizard-category-select"

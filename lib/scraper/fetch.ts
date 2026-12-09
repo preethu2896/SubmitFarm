@@ -2,15 +2,34 @@ import http from 'node:http';
 import https from 'node:https';
 import type { LookupAddress } from 'node:dns';
 import type { LookupFunction } from 'node:net';
-import { extractMetadataFromHtml, type ScrapedMetadata } from './extract';
+import zlib from 'node:zlib';
+import type { Readable } from 'node:stream';
+import {
+  detectBotBlock,
+  extractMetadataFromHtml,
+  resolvePublicAssetUrl,
+  type ScrapedMetadata,
+} from './extract';
+import {
+  detectPlatforms,
+  extractAudienceAndAlternatives,
+  extractSocialLinks,
+  inferCategories,
+  inferPricing,
+} from './infer';
 import { assertSafePublicUrl, UnsafeUrlError, type LookupAllFn } from './ssrf';
 
-export const SCRAPE_BUDGET_MS = 5000;
-export const SCRAPE_MAX_REDIRECTS = 4;
-export const SCRAPE_MAX_BYTES = 512 * 1024;
+export const SCRAPE_BUDGET_MS = 9500;
+export const SCRAPE_ATTEMPT_MS = 4200;
+export const SCRAPE_MAX_REDIRECTS = 5;
+export const SCRAPE_MAX_BYTES = 1536 * 1024; // 1.5 MB HTML budget
+
+const SECONDARY_HTML_MAX_BYTES = 256 * 1024;
+const MANIFEST_MAX_BYTES = 128 * 1024;
+const USER_AGENT = 'Mozilla/5.0 (compatible; SubmitFarmPreview/1.0; +https://submitfarm.com)';
 
 export class ScrapeTimeoutError extends Error {
-  constructor(message = 'Fetching that website took longer than 5 seconds.') {
+  constructor(message = 'Fetching that website timed out. Retry or prepare manually.') {
     super(message);
     this.name = 'ScrapeTimeoutError';
   }
@@ -35,6 +54,10 @@ export type ScrapeTransport = (options: {
   family: 4 | 6;
   timeoutMs: number;
   maxBytes: number;
+  method?: 'GET' | 'HEAD';
+  accept?: string;
+  extraHeaders?: Record<string, string>;
+  readBody?: boolean;
 }) => Promise<ScrapeResponse>;
 
 /** Returns a DNS lookup callback pinned to the already-validated public IP (supporting Node 20+ `all: true` Happy Eyeballs calls). */
@@ -49,7 +72,22 @@ export function createPinnedLookup(address: string, family: 4 | 6): LookupFuncti
   };
 }
 
-const defaultTransport: ScrapeTransport = ({ url, address, family, timeoutMs, maxBytes }) =>
+function headerText(headers: Record<string, string | string[] | undefined>, name: string): string {
+  const raw = headers[name] ?? headers[name.toLowerCase()];
+  return Array.isArray(raw) ? raw.join('; ') : raw ?? '';
+}
+
+const defaultTransport: ScrapeTransport = ({
+  url,
+  address,
+  family,
+  timeoutMs,
+  maxBytes,
+  method = 'GET',
+  accept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  extraHeaders = {},
+  readBody = true,
+}) =>
   new Promise((resolve, reject) => {
     const isHttps = url.protocol === 'https:';
     const client = isHttps ? https : http;
@@ -63,49 +101,52 @@ const defaultTransport: ScrapeTransport = ({ url, address, family, timeoutMs, ma
       reject(err);
     };
 
+    const finishSuccess = (response: ScrapeResponse): void => {
+      if (settled) return;
+      settled = true;
+      resolve(response);
+    };
+
     const req = client.request(
       {
         protocol: url.protocol,
         hostname: url.hostname,
         port: url.port ? Number(url.port) : isHttps ? 443 : 80,
         path: `${url.pathname}${url.search}`,
-        method: 'GET',
+        method,
         lookup: pinnedLookup,
         servername: isHttps ? url.hostname : undefined,
         headers: {
-          'user-agent': 'SubmitFarmBot/1.0 (+https://submitfarm.com)',
-          accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
-          'accept-encoding': 'identity',
+          'user-agent': USER_AGENT,
+          accept,
+          'accept-language': 'en-US,en;q=0.9',
+          'accept-encoding': 'gzip, deflate, br',
+          ...extraHeaders,
         },
         timeout: timeoutMs,
       },
       res => {
         const statusCode = res.statusCode ?? 0;
-        if (statusCode >= 300 && statusCode < 400) {
+        if (!readBody || method === 'HEAD' || (statusCode >= 300 && statusCode < 400)) {
           res.resume();
-          if (!settled) {
-            settled = true;
-            resolve({ statusCode, headers: res.headers, body: '' });
-          }
+          finishSuccess({ statusCode, headers: res.headers, body: '' });
           return;
         }
 
-        const rawType = res.headers['content-type'];
-        const contentType = Array.isArray(rawType) ? rawType.join(';') : rawType ?? '';
-        if (
-          contentType &&
-          !contentType.toLowerCase().includes('text/html') &&
-          !contentType.toLowerCase().includes('application/xhtml+xml')
-        ) {
-          res.destroy();
-          finishError(new ScrapeContentError('URL did not return an HTML page.'));
-          return;
+        const encoding = headerText(res.headers, 'content-encoding').toLowerCase();
+        let stream: Readable = res;
+        if (encoding.includes('gzip')) {
+          stream = res.pipe(zlib.createGunzip());
+        } else if (encoding.includes('br')) {
+          stream = res.pipe(zlib.createBrotliDecompress());
+        } else if (encoding.includes('deflate')) {
+          stream = res.pipe(zlib.createInflate());
         }
 
         const chunks: Buffer[] = [];
         let total = 0;
 
-        res.on('data', (chunk: Buffer) => {
+        stream.on('data', (chunk: Buffer) => {
           if (settled) return;
           const remaining = maxBytes - total;
           if (remaining > 0) {
@@ -113,26 +154,35 @@ const defaultTransport: ScrapeTransport = ({ url, address, family, timeoutMs, ma
             chunks.push(slice);
             total += slice.length;
           }
-          const combined = Buffer.concat(chunks, total).toString('utf8');
-          if (total >= maxBytes || /<\/head>/i.test(combined)) {
-            settled = true;
+          if (total >= maxBytes) {
             res.destroy();
-            resolve({ statusCode, headers: res.headers, body: combined });
+            finishSuccess({
+              statusCode,
+              headers: res.headers,
+              body: Buffer.concat(chunks, total).toString('utf8'),
+            });
           }
         });
 
-        res.on('end', () => {
-          if (settled) return;
-          settled = true;
-          resolve({
+        stream.on('end', () => {
+          finishSuccess({
             statusCode,
             headers: res.headers,
             body: Buffer.concat(chunks, total).toString('utf8'),
           });
         });
 
-        res.on('error', err => {
-          if (!settled) finishError(new ScrapeContentError(err.message));
+        stream.on('error', () => {
+          // Return whatever clean bytes arrived before stream error if meaningful
+          if (total > 0) {
+            finishSuccess({
+              statusCode,
+              headers: res.headers,
+              body: Buffer.concat(chunks, total).toString('utf8'),
+            });
+          } else {
+            finishError(new ScrapeContentError('Could not read response from that website.'));
+          }
         });
       },
     );
@@ -168,6 +218,231 @@ export interface ScrapeOptions {
   lookup?: LookupAllFn;
   transport?: ScrapeTransport;
   now?: () => number;
+  enableSecondaryFetch?: boolean;
+}
+
+interface FetchResult {
+  finalUrl: string;
+  statusCode: number;
+  headers: Record<string, string | string[] | undefined>;
+  body: string;
+}
+
+function normalizeDisplayUrl(url: URL): string {
+  if (url.pathname === '/' && !url.search && !url.hash) {
+    return url.origin;
+  }
+  return url.toString();
+}
+
+async function fetchWithRedirects(
+  rawUrl: string,
+  options: {
+    deadline: number;
+    maxRedirects: number;
+    maxBytes: number;
+    lookup?: LookupAllFn;
+    transport: ScrapeTransport;
+    now: () => number;
+    method?: 'GET' | 'HEAD';
+    accept?: string;
+    extraHeaders?: Record<string, string>;
+    readBody?: boolean;
+    requireHtml?: boolean;
+  },
+): Promise<FetchResult> {
+  let currentUrl = rawUrl;
+
+  for (let hop = 0; hop <= options.maxRedirects; hop += 1) {
+    const remaining = options.deadline - options.now();
+    if (remaining <= 0) throw new ScrapeTimeoutError();
+
+    const target = await assertSafePublicUrl(currentUrl, options.lookup);
+    const remainingAfterDns = options.deadline - options.now();
+    if (remainingAfterDns <= 0) throw new ScrapeTimeoutError();
+
+    const res = await options.transport({
+      url: target.url,
+      address: target.address,
+      family: target.family,
+      timeoutMs: Math.min(remainingAfterDns, SCRAPE_ATTEMPT_MS),
+      maxBytes: options.maxBytes,
+      method: options.method,
+      accept: options.accept,
+      extraHeaders: options.extraHeaders,
+      readBody: options.readBody,
+    });
+
+    if ([301, 302, 303, 307, 308].includes(res.statusCode)) {
+      const rawLocation = res.headers.location;
+      const location = Array.isArray(rawLocation) ? rawLocation[0] : rawLocation;
+      if (!location) {
+        throw new ScrapeContentError('Website returned an empty redirect.');
+      }
+      if (hop === options.maxRedirects) {
+        throw new ScrapeContentError('Website redirected too many times.');
+      }
+      try {
+        currentUrl = new URL(location, target.url).toString();
+      } catch {
+        throw new UnsafeUrlError('Website returned an invalid redirect URL.');
+      }
+      continue;
+    }
+
+    if (options.requireHtml && options.readBody !== false) {
+      const contentType = headerText(res.headers, 'content-type').toLowerCase();
+      if (
+        contentType &&
+        !contentType.includes('text/html') &&
+        !contentType.includes('application/xhtml+xml')
+      ) {
+        throw new ScrapeContentError('URL did not return an HTML page.');
+      }
+    }
+
+    return {
+      finalUrl: normalizeDisplayUrl(target.url),
+      statusCode: res.statusCode,
+      headers: res.headers,
+      body: res.body,
+    };
+  }
+
+  throw new ScrapeContentError('Website redirected too many times.');
+}
+
+function buildFallbackUrlVariants(rawUrl: string): string[] {
+  const out: string[] = [];
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === 'http:') {
+      const httpsUrl = new URL(parsed.toString());
+      httpsUrl.protocol = 'https:';
+      out.push(httpsUrl.toString());
+    }
+    const base = new URL(out[0] ?? parsed.toString());
+    if (!base.hostname.startsWith('www.') && base.hostname.split('.').length === 2) {
+      const wwwUrl = new URL(base.toString());
+      wwwUrl.hostname = `www.${base.hostname}`;
+      out.push(wwwUrl.toString());
+    } else if (base.hostname.startsWith('www.')) {
+      const apexUrl = new URL(base.toString());
+      apexUrl.hostname = base.hostname.slice(4);
+      out.push(apexUrl.toString());
+    }
+  } catch {
+    return [];
+  }
+  return Array.from(new Set(out)).filter(u => u !== rawUrl);
+}
+
+async function verifyPublicImage(
+  imageUrl: string,
+  options: {
+    deadline: number;
+    lookup?: LookupAllFn;
+    transport: ScrapeTransport;
+    now: () => number;
+  },
+): Promise<string | null> {
+  try {
+    const headDeadline = Math.min(options.deadline, options.now() + 1800);
+    let res = await fetchWithRedirects(imageUrl, {
+      deadline: headDeadline,
+      maxRedirects: 3,
+      maxBytes: 1024,
+      lookup: options.lookup,
+      transport: options.transport,
+      now: options.now,
+      method: 'HEAD',
+      accept: 'image/*,*/*;q=0.5',
+      readBody: false,
+    });
+    if (res.statusCode === 405 || res.statusCode === 501) {
+      res = await fetchWithRedirects(imageUrl, {
+        deadline: Math.min(options.deadline, options.now() + 1800),
+        maxRedirects: 3,
+        maxBytes: 4096,
+        lookup: options.lookup,
+        transport: options.transport,
+        now: options.now,
+        method: 'GET',
+        accept: 'image/*,*/*;q=0.5',
+        extraHeaders: { range: 'bytes=0-1023' },
+        readBody: false,
+      });
+    }
+    if (res.statusCode < 200 || res.statusCode >= 300) return null;
+    const ct = headerText(res.headers, 'content-type').toLowerCase();
+    if (ct && !ct.includes('image/') && !ct.includes('icon') && !ct.includes('octet-stream')) {
+      return null;
+    }
+    return res.finalUrl;
+  } catch {
+    return null;
+  }
+}
+
+interface ManifestData {
+  name?: string;
+  description?: string;
+  iconUrl?: string | null;
+}
+
+async function fetchManifestData(
+  manifestCandidates: string[],
+  baseUrl: string,
+  options: { deadline: number; lookup?: LookupAllFn; transport: ScrapeTransport; now: () => number },
+): Promise<ManifestData> {
+  for (const url of manifestCandidates) {
+    if (options.deadline - options.now() < 600) break;
+    try {
+      const res = await fetchWithRedirects(url, {
+        deadline: Math.min(options.deadline, options.now() + 2000),
+        maxRedirects: 3,
+        maxBytes: MANIFEST_MAX_BYTES,
+        lookup: options.lookup,
+        transport: options.transport,
+        now: options.now,
+        accept: 'application/manifest+json,application/json;q=0.9,*/*;q=0.5',
+      });
+      if (res.statusCode < 200 || res.statusCode >= 300 || !res.body) continue;
+      const parsed = JSON.parse(res.body) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== 'object') continue;
+      const name =
+        typeof parsed.name === 'string' && parsed.name.trim().length >= 2
+          ? parsed.name.trim().slice(0, 60)
+          : typeof parsed.short_name === 'string' && parsed.short_name.trim().length >= 2
+            ? parsed.short_name.trim().slice(0, 60)
+            : undefined;
+      const description =
+        typeof parsed.description === 'string' && parsed.description.trim().length >= 10
+          ? parsed.description.trim().slice(0, 2000)
+          : undefined;
+      let iconUrl: string | null = null;
+      if (Array.isArray(parsed.icons)) {
+        const sortedIcons = [...parsed.icons]
+          .filter((i): i is { src: string; sizes?: string } => Boolean(i && typeof i === 'object' && typeof (i as Record<string, unknown>).src === 'string'))
+          .sort((a, b) => {
+            const sizeA = Number.parseInt(String(a.sizes ?? '0').split('x')[0] || '0', 10);
+            const sizeB = Number.parseInt(String(b.sizes ?? '0').split('x')[0] || '0', 10);
+            return sizeB - sizeA;
+          });
+        for (const ic of sortedIcons) {
+          const resolved = resolvePublicAssetUrl(ic.src, res.finalUrl || baseUrl);
+          if (resolved) {
+            iconUrl = resolved;
+            break;
+          }
+        }
+      }
+      return { name, description, iconUrl };
+    } catch {
+      // Ignore failed or invalid manifest cleanly.
+    }
+  }
+  return {};
 }
 
 export async function scrapePublicMetadata(
@@ -180,49 +455,214 @@ export async function scrapePublicMetadata(
   const transport = options.transport ?? defaultTransport;
   const now = options.now ?? Date.now;
   const deadline = now() + budgetMs;
+  const allowSecondary = options.enableSecondaryFetch ?? options.transport === undefined;
 
-  let currentUrl = rawUrl;
+  let primary: FetchResult | null = null;
+  let lastError: Error | null = null;
 
-  for (let hop = 0; hop <= maxRedirects; hop += 1) {
-    const remaining = deadline - now();
-    if (remaining <= 0) throw new ScrapeTimeoutError();
-
-    const target = await assertSafePublicUrl(currentUrl, options.lookup);
-    const remainingAfterDns = deadline - now();
-    if (remainingAfterDns <= 0) throw new ScrapeTimeoutError();
-
-    const res = await transport({
-      url: target.url,
-      address: target.address,
-      family: target.family,
-      timeoutMs: remainingAfterDns,
+  try {
+    primary = await fetchWithRedirects(rawUrl, {
+      deadline,
+      maxRedirects,
       maxBytes,
+      lookup: options.lookup,
+      transport,
+      now,
+      requireHtml: true,
     });
-
-    if ([301, 302, 303, 307, 308].includes(res.statusCode)) {
-      const rawLocation = res.headers.location;
-      const location = Array.isArray(rawLocation) ? rawLocation[0] : rawLocation;
-      if (!location) {
-        throw new ScrapeContentError('Website returned an empty redirect.');
-      }
-      if (hop === maxRedirects) {
-        throw new ScrapeContentError('Website redirected too many times.');
-      }
-      try {
-        currentUrl = new URL(location, target.url).toString();
-      } catch {
-        throw new UnsafeUrlError('Website returned an invalid redirect URL.');
-      }
-      continue;
-    }
-
-    if (res.statusCode < 200 || res.statusCode >= 400) {
-      throw new ScrapeContentError(`Website returned status ${res.statusCode}.`);
-    }
-
-    const metadata = extractMetadataFromHtml(res.body, target.url.toString());
-    return { ...metadata, finalUrl: target.url.toString() };
+  } catch (err) {
+    if (err instanceof UnsafeUrlError) throw err;
+    lastError = err instanceof Error ? err : new ScrapeContentError('Could not reach that website.');
   }
 
-  throw new ScrapeContentError('Website redirected too many times.');
+  // Try normalized scheme / www fallback variants on transient failures or 4xx blocks when using real transport
+  if (
+    allowSecondary &&
+    (!primary || primary.statusCode < 200 || primary.statusCode >= 400) &&
+    !(lastError instanceof ScrapeTimeoutError && deadline - now() < 1000)
+  ) {
+    const variants = buildFallbackUrlVariants(rawUrl);
+    for (const variant of variants) {
+      if (deadline - now() < 1200) break;
+      try {
+        const candidateRes = await fetchWithRedirects(variant, {
+          deadline,
+          maxRedirects,
+          maxBytes,
+          lookup: options.lookup,
+          transport,
+          now,
+          requireHtml: true,
+        });
+        if (candidateRes.statusCode >= 200 && candidateRes.statusCode < 400) {
+          primary = candidateRes;
+          lastError = null;
+          break;
+        }
+        if (!primary) primary = candidateRes;
+      } catch (err) {
+        if (err instanceof UnsafeUrlError) throw err;
+        lastError = err instanceof Error ? err : lastError;
+      }
+    }
+  }
+
+  if (!primary) {
+    throw lastError ?? new ScrapeContentError('Could not reach that website.');
+  }
+
+  if (detectBotBlock(primary.statusCode, primary.headers, primary.body)) {
+    throw new ScrapeContentError(
+      'This website uses automated-access protection. Prepare manually using your saved website URL.',
+    );
+  }
+
+  if (primary.statusCode < 200 || primary.statusCode >= 400) {
+    throw new ScrapeContentError(`Website returned status ${primary.statusCode}.`);
+  }
+
+  const metadata = extractMetadataFromHtml(primary.body, primary.finalUrl, primary.headers);
+
+  if (!allowSecondary || deadline - now() < 1200) {
+    return { ...metadata, finalUrl: primary.finalUrl };
+  }
+
+  // Enrich concurrently from manifest + up to 2 secondary pages (/pricing, /about, /features) if budget permits
+  const origin = new URL(primary.finalUrl).origin;
+  const manifestCandidates = Array.from(
+    new Set(
+      [metadata.manifestUrl, `${origin}/manifest.webmanifest`, `${origin}/manifest.json`].filter(
+        (u): u is string => Boolean(u),
+      ),
+    ),
+  );
+
+  const secondaryTargets = metadata.secondaryUrls.slice(0, 2);
+
+  const [manifestData, ...secondaryPages] = await Promise.all([
+    !metadata.title || !metadata.description || !metadata.logo
+      ? fetchManifestData(manifestCandidates, primary.finalUrl, {
+          deadline,
+          lookup: options.lookup,
+          transport,
+          now,
+        })
+      : Promise.resolve<ManifestData>({}),
+    ...secondaryTargets.map(async secUrl => {
+      if (deadline - now() < 1000) return null;
+      try {
+        const res = await fetchWithRedirects(secUrl, {
+          deadline: Math.min(deadline, options.now ? options.now() + 2500 : Date.now() + 2500),
+          maxRedirects: 2,
+          maxBytes: SECONDARY_HTML_MAX_BYTES,
+          lookup: options.lookup,
+          transport,
+          now,
+          requireHtml: true,
+        });
+        if (res.statusCode < 200 || res.statusCode >= 300 || !res.body) return null;
+        return extractMetadataFromHtml(res.body, res.finalUrl, res.headers);
+      } catch {
+        return null;
+      }
+    }),
+  ]);
+
+  if (!metadata.title && manifestData.name) {
+    metadata.title = manifestData.name;
+    metadata.provenance.name = 'imported';
+  }
+  if (!metadata.description && manifestData.description) {
+    metadata.description = manifestData.description;
+    metadata.provenance.description = 'imported';
+  }
+  if (!metadata.logo && manifestData.iconUrl) {
+    metadata.logo = manifestData.iconUrl;
+    metadata.provenance.logo = 'imported';
+  }
+
+  // Merge secondary page signals (pricing, platforms, social links, missing description/audience/alternatives)
+  const validSecondary = secondaryPages.filter((p): p is ScrapedMetadata => p !== null);
+  if (validSecondary.length > 0) {
+    const mergedCorpus = [
+      metadata.visibleCorpus,
+      ...validSecondary.map(s => `${s.description ?? ''} ${s.visibleCorpus}`),
+    ]
+      .join(' ')
+      .slice(0, 20000);
+    const mergedHrefs = [...metadata.anchorHrefs, ...validSecondary.flatMap(s => s.anchorHrefs)];
+    const mergedSocials = extractSocialLinks(mergedHrefs, []);
+    metadata.socialLinks = { ...mergedSocials, ...metadata.socialLinks };
+    if (Object.keys(metadata.socialLinks).length > 0) {
+      metadata.provenance.socialLinks = 'imported';
+    }
+
+    const secondaryPlatforms = detectPlatforms(mergedCorpus, mergedHrefs, metadata.jsonLdOsValues);
+    metadata.platforms = Array.from(new Set([...metadata.platforms, ...secondaryPlatforms]));
+    if (metadata.platforms.length > 0) metadata.provenance.platforms = 'suggested';
+
+    if (!metadata.pricing) {
+      const inferredPrice = inferPricing(
+        mergedCorpus,
+        [...metadata.jsonLdOffers, ...validSecondary.flatMap(s => s.jsonLdOffers)],
+        Boolean(metadata.socialLinks.github),
+      );
+      if (inferredPrice) {
+        metadata.pricing = inferredPrice;
+        metadata.provenance.pricing = 'suggested';
+      }
+    }
+
+    if (metadata.categories.length === 0) {
+      const cats = inferCategories(mergedCorpus, metadata.jsonLdCategories);
+      if (cats.length > 0) {
+        metadata.categories = cats;
+        metadata.provenance.categories = 'suggested';
+      }
+    }
+
+    if (!metadata.audience || !metadata.alternatives) {
+      const extra = extractAudienceAndAlternatives(mergedCorpus, metadata.jsonLdAudiences);
+      if (!metadata.audience && extra.audience) {
+        metadata.audience = extra.audience;
+        metadata.provenance.audience = 'imported';
+      }
+      if (!metadata.alternatives && extra.alternatives) {
+        metadata.alternatives = extra.alternatives;
+        metadata.provenance.alternatives = 'imported';
+      }
+    }
+  }
+
+  // Verify asset image URLs cleanly via SSRF-safe probe if enough budget remains
+  if (deadline - now() > 900) {
+    const faviconCandidate = metadata.favicon || `${origin}/favicon.ico`;
+    const logoCandidate = metadata.logo && metadata.logo !== faviconCandidate ? metadata.logo : null;
+    const screenshotCandidates = metadata.screenshots.slice(0, 5);
+
+    const [verifiedFavicon, verifiedLogo, ...verifiedScreenshots] = await Promise.all([
+      verifyPublicImage(faviconCandidate, { deadline, lookup: options.lookup, transport, now }),
+      logoCandidate
+        ? verifyPublicImage(logoCandidate, { deadline, lookup: options.lookup, transport, now })
+        : Promise.resolve(null),
+      ...screenshotCandidates.map(img =>
+        verifyPublicImage(img, { deadline, lookup: options.lookup, transport, now }),
+      ),
+    ]);
+
+    metadata.favicon = verifiedFavicon;
+    metadata.logo = verifiedLogo ?? metadata.favicon;
+    const cleanShots = Array.from(
+      new Set(verifiedScreenshots.filter((u): u is string => Boolean(u))),
+    ).slice(0, 4);
+    metadata.screenshots = cleanShots;
+    metadata.ogImage =
+      metadata.ogImage && cleanShots.includes(metadata.ogImage)
+        ? metadata.ogImage
+        : cleanShots[0] ?? null;
+    if (!metadata.logo) delete metadata.provenance.logo;
+    if (metadata.screenshots.length === 0 && !metadata.ogImage) delete metadata.provenance.screenshots;
+  }
+
+  return { ...metadata, finalUrl: primary.finalUrl };
 }

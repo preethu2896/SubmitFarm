@@ -69,15 +69,93 @@ describe('HTML metadata extraction', () => {
   });
 
   it('ignores javascript: and data: icon/image URLs', () => {
-    const html = `<head><title>SafeApp</title><link rel="icon" href="javascript:alert(1)" /><meta property="og:image" content="data:image/svg+xml,<svg/>" /></head>`;
+    const html = `<!doctype html><html><head>
+      <title>SafeApp</title>
+      <link rel="icon" href="javascript:alert(1)" />
+      <meta property="og:image" content="data:image/svg+xml,<svg/>" />
+    </head></html>`;
     const meta = extractMetadataFromHtml(html, 'https://safe.example.com');
     expect(meta.title).toBe('SafeApp');
     expect(meta.favicon).toBeNull();
     expect(meta.ogImage).toBeNull();
   });
+
+  it('extracts JSON-LD, body copy, tech signatures, validated socials, platforms, pricing, categories, and screenshots without inventing unknowns', () => {
+    const html = `<!doctype html><html><head>
+      <title>AcmeBuild — Build APIs faster</title>
+      <link rel="manifest" href="/manifest.webmanifest" />
+      <link rel="apple-touch-icon" href="/apple-icon.png" />
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "AcmeBuild",
+          "description": "AcmeBuild helps software engineering teams build, test, and deploy TypeScript APIs.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": ["Web", "Linux"],
+          "offers": [{ "@type": "Offer", "price": "0" }, { "@type": "Offer", "price": "29" }],
+          "sameAs": ["https://github.com/acme/acmebuild", "https://x.com/acmebuild"]
+        }
+      </script>
+      <script src="/_next/static/chunks/main.js"></script>
+      <script src="https://js.stripe.com/v3/"></script>
+    </head><body>
+      <h1>Ship TypeScript SDKs and CLI tools faster</h1>
+      <p>Built for backend engineers and small product teams. Alternative to ManualScripts.</p>
+      <p>Available via Free plan or $29/mo Pro plan with CI/CD workflow automation and open source SDK.</p>
+      <main>
+        <img src="/shots/dashboard.png" width="1200" height="675" alt="Dashboard screenshot" />
+        <img src="/icons/1x1.png" width="1" height="1" alt="spacer" />
+      </main>
+      <a href="/pricing">Pricing</a>
+      <a href="https://x.com/intent/tweet?text=hi">Share</a>
+      <a href="https://reddit.com/r/acmebuild">Reddit</a>
+    </body></html>`;
+
+    const meta = extractMetadataFromHtml(html, 'https://acmebuild.example.com', {
+      'x-powered-by': 'Next.js',
+      server: 'cloudflare',
+    });
+
+    expect(meta.title).toBe('AcmeBuild');
+    expect(meta.tagline).toBe('Build APIs faster');
+    expect(meta.description).toContain('TypeScript APIs');
+    expect(meta.logo).toBe('https://acmebuild.example.com/apple-icon.png');
+    expect(meta.manifestUrl).toBe('https://acmebuild.example.com/manifest.webmanifest');
+    expect(meta.secondaryUrls).toContain('https://acmebuild.example.com/pricing');
+    expect(meta.screenshots).toContain('https://acmebuild.example.com/shots/dashboard.png');
+    expect(meta.screenshots).not.toContain('https://acmebuild.example.com/icons/1x1.png');
+    expect(meta.technologies).toEqual(expect.arrayContaining(['Next.js', 'Cloudflare', 'Stripe']));
+    expect(meta.socialLinks).toEqual({
+      github: 'https://github.com/acme/acmebuild',
+      x: 'https://x.com/acmebuild',
+      reddit: 'https://reddit.com/r/acmebuild',
+    });
+    expect(meta.categories).toContain('developer-tools');
+    expect(meta.categories.length).toBeLessThanOrEqual(3);
+    expect(meta.pricing).toBe('Freemium');
+    expect(meta.platforms).toEqual(expect.arrayContaining(['Web', 'Linux']));
+    expect(meta.audience).toBe('backend engineers and small product teams');
+    expect(meta.alternatives).toBe('ManualScripts');
+    expect(meta.suggestedSlug).toBe('acmebuild');
+    expect(meta.provenance.name).toBe('imported');
+    expect(meta.provenance.technologies).toBe('suggested');
+  });
+
+  it('flags empty SPA shells honestly without inventing descriptions or categories', () => {
+    const html = `<!doctype html><html><head><title>ThinSPA</title></head><body><div id="root"></div><script src="/assets/app.js"></script></body></html>`;
+    const meta = extractMetadataFromHtml(html, 'https://thinspa.example.com');
+    expect(meta.title).toBe('ThinSPA');
+    expect(meta.spaShellDetected).toBe(true);
+    expect(meta.extractionStatus).toBe('spa_shell');
+    expect(meta.categories).toEqual([]);
+    expect(meta.pricing).toBeNull();
+    expect(meta.audience).toBeNull();
+    expect(meta.warnings[0]).toContain('client-side JavaScript');
+  });
 });
 
-describe('scrapePublicMetadata redirect & budget guards', () => {
+describe('scrapePublicMetadata redirect, enrichment, image validation & bot-block guards', () => {
   const publicDns = async (): Promise<Array<{ address: string; family: number }>> => [
     { address: '93.184.216.34', family: 4 },
   ];
@@ -132,6 +210,72 @@ describe('scrapePublicMetadata redirect & budget guards', () => {
     lookup('example.com', { all: true }, all);
     expect(all).toHaveBeenCalledWith(null, [{ address: '93.184.216.34', family: 4 }]);
   });
+
+  it('enriches partial SPA metadata via manifest & pricing pages, validates images, and refuses bot-challenge bypass', async () => {
+    await expect(
+      scrapePublicMetadata('https://blocked.example.com', {
+        lookup: publicDns,
+        transport: async () => ({
+          statusCode: 403,
+          headers: { 'cf-mitigated': 'challenge' },
+          body: '<html><title>Just a moment...</title></html>',
+        }),
+      }),
+    ).rejects.toThrow(/automated-access protection/i);
+
+    const enriched = await scrapePublicMetadata('https://app.example.com', {
+      lookup: publicDns,
+      enableSecondaryFetch: true,
+      transport: async ({ url, method }) => {
+        if (url.pathname === '/') {
+          return {
+            statusCode: 200,
+            headers: { 'content-type': 'text/html' },
+            body: `<!doctype html><html><head>
+              <link rel="manifest" href="/manifest.webmanifest" />
+              <meta property="og:image" content="/broken.png" />
+            </head><body>
+              <div id="app"></div>
+              <a href="/pricing">Pricing</a>
+              <img src="/real-shot.png" width="1280" height="720" />
+            </body></html>`,
+          };
+        }
+        if (url.pathname === '/manifest.webmanifest') {
+          return {
+            statusCode: 200,
+            headers: { 'content-type': 'application/manifest+json' },
+            body: JSON.stringify({
+              name: 'AppFromManifest',
+              description: 'Clean workspace tool loaded from the web manifest.',
+              icons: [{ src: '/manifest-icon.png', sizes: '512x512' }],
+            }),
+          };
+        }
+        if (url.pathname === '/pricing') {
+          return {
+            statusCode: 200,
+            headers: { 'content-type': 'text/html' },
+            body: '<html><body><h1>Pricing</h1><p>Start with our Free plan or upgrade for $19/mo Pro plan.</p></body></html>',
+          };
+        }
+        if (method === 'HEAD' && url.pathname === '/broken.png') {
+          return { statusCode: 404, headers: {}, body: '' };
+        }
+        if (method === 'HEAD' && /\.(png|ico)$/.test(url.pathname)) {
+          return { statusCode: 200, headers: { 'content-type': 'image/png' }, body: '' };
+        }
+        return { statusCode: 404, headers: {}, body: '' };
+      },
+    });
+
+    expect(enriched.title).toBe('AppFromManifest');
+    expect(enriched.description).toBe('Clean workspace tool loaded from the web manifest.');
+    expect(enriched.logo).toBe('https://app.example.com/manifest-icon.png');
+    expect(enriched.pricing).toBe('Freemium');
+    expect(enriched.screenshots).toEqual(['https://app.example.com/real-shot.png']);
+    expect(enriched.ogImage).toBe('https://app.example.com/real-shot.png');
+  });
 });
 
 describe('POST /api/scrape route', () => {
@@ -180,12 +324,13 @@ describe('POST /api/scrape route', () => {
 
     const ok = await POST(makeReq({ url: 'https://demo.example' }));
     expect(ok.status).toBe(200);
-    expect(await ok.json()).toEqual({
+    expect(await ok.json()).toMatchObject({
       title: 'DemoTool',
       tagline: 'Simple demo tagline',
       description: 'A clear product description for founders.',
       favicon: 'https://demo.example/icon.png',
       ogImage: null,
+      screenshots: [],
     });
 
     for (let i = 0; i < 9; i += 1) {

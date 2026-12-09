@@ -663,3 +663,24 @@ Updated canonical root specs, execution handoff and docs index to reference that
   - `pnpm build`: passed (`153` static pages + post-build `pnpm typecheck`).
   - `pnpm test:e2e --reporter=list`: passed (`12/12` Chromium tests in `1.9m` against local `next start`).
 - Pending: manual owner visual/functional review on deployed `https://submit-farm.vercel.app`, Step 1 Website editing acceptance, `B03`–`B06` authenticated acceptance, independent multi-connection concurrency testing, and interrupted-transfer recovery.
+
+
+## 9 December 2026 — Universal Website Extraction Engine
+
+- Authorized scope: upgrade universal SSRF-safe extraction and Steps 1–3 wizard prefilling on existing Node/Vercel infrastructure without hardcoded domain rules, CAPTCHA/anti-bot bypass, unapproved paid/AI/browser dependencies, or database migrations (`001`–`009` preserved).
+- Implementation changes:
+  - [`lib/scraper/infer.ts`](lib/scraper/infer.ts): added conservative, non-fabricating extraction and inference helpers (`detectTechnologies`, `extractSocialLinks`, `detectPlatforms`, `inferCategories`, `inferPricing`, `extractAudienceAndAlternatives`), validating social URLs strictly against `SOCIAL_PLATFORM_CONFIG` and leaving unknown fields empty/null.
+  - [`lib/scraper/extract.ts`](lib/scraper/extract.ts): upgraded HTML parsing from `<head>`-only to full visible document (`<h1>`, `<h2>`, `<p>` with `<script>`/`<style>`/`<noscript>`/`<svg>` stripped), recursive JSON-LD (`SoftwareApplication`, `WebApplication`, `MobileApplication`, `Product`, `Organization`, `WebSite`, `@graph`), manifest & secondary `/pricing`/`/about`/`/features` link discovery, candidate screenshot extraction, SPA empty-shell detection (`spaShellDetected`), bot-challenge detection (`detectBotBlock`), and `imported` vs `suggested` field provenance.
+  - [`lib/scraper/fetch.ts`](lib/scraper/fetch.ts): removed premature `</head>` stream termination (`1.5 MB` bounded HTML read with `gzip`, `deflate`, `br` decompression), expanded bounded request budget (`9.5s` total / `4.2s` per attempt / `5` SSRF-validated redirects), added `https://`/`www.` fallback variants, concurrent manifest + up to `2` same-origin secondary page enrichments, SSRF-safe `HEAD`/`Range` public image verification (`favicon`, `logo`, `ogImage`, up to `4` `screenshots`), normalized root `finalUrl` cleanly, and rejected bot-protected targets cleanly without bypassing challenges.
+  - [`app/api/scrape/route.ts`](app/api/scrape/route.ts): retained all 5 canonical keys (`title`, `tagline`, `description`, `favicon`, `ogImage`) while adding `finalUrl`, `logo`, `screenshots`, `technologies`, `socialLinks`, `categories`, `pricing`, `platforms`, `audience`, `alternatives`, `suggestedSlug`, `extractionStatus`, `spaShellDetected`, `warnings`, and `provenance` (`maxDuration = 15`).
+  - [`lib/drafts.ts`](lib/drafts.ts), [`components/submit/listing-preview.tsx`](components/submit/listing-preview.tsx), [`components/product-draft-form.tsx`](components/product-draft-form.tsx): wired Steps 1–3 non-overwriting extraction population (`12s` client fetch budget, `From site` multi-image screenshot tiles with per-image removal, and subtle `Prefilled from website` / `Suggested from site` provenance indicators cleared upon manual edits) and preserved state across refreshes without touching wizard styling.
+  - [`tests/scraper.test.ts`](tests/scraper.test.ts): added tests for JSON-LD, body copy, tech/social/platform/pricing/category inference, empty SPA shell diagnostics, manifest + `/pricing` secondary enrichment, broken image rejection, and Cloudflare challenge rejection.
+- Verification results after final edits:
+  - `pnpm typecheck`: passed (`0` errors).
+  - `pnpm lint`: passed (`0` errors, `1` pre-existing warning in untracked `audit-output/submitfarm-comparison/audit-css-and-design.mjs`).
+  - `pnpm test:run`: passed (`15/15` files, `102/102` tests).
+  - `pnpm build`: passed (`153` static pages + post-build `pnpm typecheck`).
+  - `pnpm test:e2e --reporter=list`: passed (`12/12` Chromium tests in `2.9m` against local `next start`).
+  - Real-site universal benchmark across 7 unrelated domains (`example.com`, `nextjs.org`, `supabase.com`, `linear.app`, `http://tailwindcss.com`, `stripe.com`, `unfair.so`): extracted metadata across all 7 within `265ms–2185ms`.
+  - `git diff --check`: passed.
+- Remaining limitations / approval needed: pure client-side JS SPAs with zero HTML/manifest metadata and viewport screenshot capture require serverless Chromium (`playwright-core` + `@sparticuz/chromium`) or an external browser rendering service (not installed; requires owner approval); semantic LLM summarization on unstructured prose would require an AI API key (requires owner approval). Manual live verification on `https://submit-farm.vercel.app` awaits owner review.
