@@ -94,11 +94,20 @@ export interface WizardInferredFields {
   slugManual?: boolean;
 }
 
+export type ExtractionSource = 'imported' | 'manual' | 'failed';
+
+export interface WizardPreviewMedia {
+  favicon: string | null;
+  ogImage: string | null;
+}
+
 export interface WizardRecoveryState {
   entered: boolean;
   step: WizardStep;
   website: string;
   inferred: WizardInferredFields;
+  extractionSource?: ExtractionSource;
+  preview?: WizardPreviewMedia | null;
   updatedAt: string;
 }
 
@@ -272,11 +281,35 @@ export function parseWizardRecoveryState(value: unknown): WizardRecoveryState | 
     if (typeof inf.description === 'boolean') inferred.description = inf.description;
     if (typeof inf.slugManual === 'boolean') inferred.slugManual = inf.slugManual;
   }
+  let preview: WizardPreviewMedia | null | undefined;
+  if (record.preview && typeof record.preview === 'object') {
+    const rawPreview = record.preview as Record<string, unknown>;
+    const favicon =
+      typeof rawPreview.favicon === 'string' && rawPreview.favicon.length <= 2048 && isPublicWebUrl(rawPreview.favicon)
+        ? rawPreview.favicon
+        : null;
+    const ogImage =
+      typeof rawPreview.ogImage === 'string' && rawPreview.ogImage.length <= 2048 && isPublicWebUrl(rawPreview.ogImage)
+        ? rawPreview.ogImage
+        : null;
+    if (favicon || ogImage) {
+      preview = { favicon, ogImage };
+    }
+  }
+  const extractionSource: ExtractionSource | undefined =
+    record.extractionSource === 'imported' ||
+    record.extractionSource === 'manual' ||
+    record.extractionSource === 'failed'
+      ? record.extractionSource
+      : undefined;
+
   return {
     entered: record.entered,
     step: record.step,
     website: record.website,
     inferred,
+    ...(extractionSource ? { extractionSource } : {}),
+    ...(preview ? { preview } : {}),
     updatedAt: record.updatedAt,
   };
 }

@@ -40,9 +40,10 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   if (await page.locator('#wizard-step-2-heading').isVisible()) {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
   }
-  await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
+  await expect(page.locator('.site-info-card')).toContainText('example.org');
+  await expect(page.getByRole('link', { name: 'Visit', exact: true })).toHaveAttribute('href', 'https://example.org');
   await page.getByLabel('Product name', { exact: true }).fill('Pilot project');
-  await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
   // 4. Step 2 (Product): Tagline renamed with 120-char limit & description preserved
   const taglineInput = page.getByLabel('Tagline', { exact: true });
@@ -178,6 +179,8 @@ test('reference page families and browser tools are usable', async ({ page, requ
   } else {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
   }
+  await expect(page.locator('.site-info-card')).toContainText('example.org');
+  await page.getByRole('button', { name: 'Change', exact: true }).click();
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('https://example.org');
 });
 
@@ -236,6 +239,9 @@ test('URL-first submit blocks unsafe scrape targets without blocking manual entr
   await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
   await expect(page.locator('.preparation-fallback [role="alert"]')).toContainText(/not allowed|retry|manually/i, { timeout: 15_000 });
   await page.getByRole('button', { name: 'Prepare manually', exact: true }).click();
+  await expect(page.locator('#wizard-step-1-heading')).toContainText(/Prepare .* manually/);
+  await expect(page.locator('.site-info-card')).toContainText('127.0.0.1');
+  await page.getByRole('button', { name: 'Change', exact: true }).click();
   await expect(page.getByLabel('Product website', { exact: true })).toHaveValue('http://127.0.0.1:3000');
   await expect(page.getByLabel('Product name', { exact: true })).toBeEnabled();
   const unsafe = await request.post('/api/scrape', {
@@ -396,14 +402,29 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await expect(page.locator('.site-footer')).toBeHidden();
   await expect(page.locator('.wizard-preview-rail')).toContainText('LaunchPad');
 
-  // Back navigation keeps Step 1 Website editing and Logo & screenshots accessible
+  // Back navigation keeps redesigned Step 1 Website editing accessible without re-scraping
   await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(page.locator('#wizard-step-1-heading')).toBeVisible();
-  await expect(page.locator('.wizard-panel')).toContainText('Logo & screenshots');
+  await expect(page.locator('#wizard-step-1-heading')).toContainText('What we found on launchpad.example.com');
+  await expect(page.locator('.site-info-card')).toContainText('launchpad.example.com');
+  await expect(page.getByRole('link', { name: 'Visit', exact: true })).toHaveAttribute(
+    'href',
+    'https://launchpad.example.com',
+  );
+  await expect(page.locator('.screenshots-section')).toContainText('0 of 4');
+  await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('LaunchPad');
+
+  // Signed-out logo/screenshot buttons show non-dead sign-in guidance
+  await page.getByRole('button', { name: 'Edit logo', exact: true }).click();
+  await expect(page.locator('.asset-guidance-card')).toContainText('Sign in to upload');
+
+  // Bottom-left Start over confirms before clearing edits
+  await page.getByRole('button', { name: 'Start over', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Start over with a new product?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('LaunchPad');
 
   // Step 2: Technology add/duplicate, social validation
-  await page.getByRole('button', { name: 'Continue to Product', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: /Add technologies/i }).click();
   await page.getByRole('button', { name: 'Next.js', exact: true }).click();
   await page.getByLabel('Custom technology name').fill('next.js');

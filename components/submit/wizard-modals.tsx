@@ -226,3 +226,46 @@ export function LaunchCommentDialogSheet({
     </WizardDialogShell>
   );
 }
+
+export function StartOverConfirmDialog({
+  open,
+  onClose,
+  onConfirm,
+  returnFocusRef,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
+}): React.JSX.Element | null {
+  return (
+    <WizardDialogShell
+      open={open}
+      onClose={onClose}
+      title="Start over with a new product?"
+      labelledBy="start-over-confirm-heading"
+      returnFocusRef={returnFocusRef}
+      footer={
+        <div className="launch-comment-foot-actions">
+          <button type="button" className="button button-secondary" onClick={onClose}>
+            Keep editing
+          </button>
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              onClose();
+              onConfirm();
+            }}
+          >
+            Yes, start over
+          </button>
+        </div>
+      }
+    >
+      <p className="field-help">
+        Starting over will clear your current website, edits, and unsaved browser preparation on this device.
+      </p>
+    </WizardDialogShell>
+  );
+}

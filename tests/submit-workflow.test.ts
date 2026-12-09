@@ -127,13 +127,13 @@ describe('/submit server continuation and signed-out header navigation', () => {
     expect(freshHtml).toContain('Alpha App');
     expect(freshHtml).toContain('Beta Tool');
     expect(freshHtml).toContain('Manage all drafts in dashboard');
-    expect(freshHtml).not.toContain('Step 1 of 4');
+    expect(freshHtml).not.toContain('wizard-step1-panel');
 
     // Explicit draft selection: opens that specific draft in Step 1 of the wizard
     const resumeHtml = renderToStaticMarkup(
       await SubmitPage({ searchParams: Promise.resolve({ draft: draftB.id }) }),
     );
-    expect(resumeHtml).toContain('Step 1 of 4');
+    expect(resumeHtml).toContain('Website details for beta.example.com');
     expect(resumeHtml).toContain('Beta Tool');
 
     // Unowned / unknown draft UUID: never opens or leaks; falls back cleanly to URL-first entry
@@ -141,7 +141,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
       await SubmitPage({ searchParams: Promise.resolve({ draft: '99999999-9999-4999-8999-999999999999' }) }),
     );
     expect(unknownHtml).toContain('Paste your website.');
-    expect(unknownHtml).not.toContain('Step 1 of 4');
+    expect(unknownHtml).not.toContain('wizard-step1-panel');
   }, 15000);
 
   it('exposes pathname-aware active nav, visible Sign in beside Launch, and zero retired portfolio links', async () => {
@@ -231,10 +231,12 @@ describe('/submit server continuation and signed-out header navigation', () => {
       }),
     );
     expect(signedInHtml).toContain('first.example.com');
-    expect(signedInHtml).toContain('Step 1 of 4');
-    expect(signedInHtml).toContain('to Product');
-    expect(signedInHtml).toContain('Product logo');
-    expect(signedInHtml).toContain('Product screenshots');
+    expect(signedInHtml).toContain('Website details for first.example.com');
+    expect(signedInHtml).toContain('Change');
+    expect(signedInHtml).toContain('Screenshots');
+    expect(signedInHtml).toContain('0 of 4');
+    expect(signedInHtml).toContain('Add images');
+    expect(signedInHtml).toContain('Continue');
     expect(signedInHtml).toContain('Private preview');
     expect(signedInHtml).toContain('Unpublished');
     expect(signedInHtml).not.toContain('Book week');

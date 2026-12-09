@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 
 export interface DraftAssetItem {
@@ -15,21 +15,29 @@ export interface DraftAssetItem {
   signedUrl: string | null;
 }
 
+export const MAX_DRAFT_ASSET_BYTES = 5 * 1024 * 1024;
+export const MAX_DRAFT_SCREENSHOTS = 4;
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function DraftAssets({
-  draftId,
-  mode = 'all',
-  onAssetsChange,
-}: {
-  draftId?: string;
-  mode?: 'all' | 'logo' | 'screenshots';
-  onAssetsChange?: (assets: DraftAssetItem[]) => void;
-}): React.JSX.Element {
+export interface UseDraftAssetsResult {
+  assets: DraftAssetItem[];
+  logoAssets: DraftAssetItem[];
+  screenshotAssets: DraftAssetItem[];
+  busy: boolean;
+  status: string;
+  setStatus: (msg: string) => void;
+  unavailable: boolean;
+  uploadLogo: (file: File) => Promise<boolean>;
+  uploadScreenshots: (files: FileList | File[]) => Promise<number>;
+  removeAsset: (assetId: string) => Promise<boolean>;
+}
+
+export function useDraftAssets(draftId?: string): UseDraftAssetsResult {
   const [assets, setAssets] = useState<DraftAssetItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -56,29 +64,19 @@ export function DraftAssets({
   useEffect(() => {
     if (!draftId) {
       setAssets([]);
-      onAssetsChange?.([]);
+      setUnavailable(false);
+      setStatus('');
       return;
     }
     void loadAssets(draftId);
-  }, [draftId, loadAssets, onAssetsChange]);
+  }, [draftId, loadAssets]);
 
-  useEffect(() => {
-    onAssetsChange?.(assets);
-  }, [assets, onAssetsChange]);
-
-  async function handleUpload(kind: 'logo' | 'screenshot', event: ChangeEvent<HTMLInputElement>): Promise<void> {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file || !draftId || busy) return;
-
-    if (file.size > 5 * 1024 * 1024) {
-      setStatus('Images must be 5 MB or smaller.');
-      return;
-    }
-
-    setBusy(true);
-    setStatus(`Uploading ${kind}…`);
-    try {
+  const postAsset = useCallback(
+    async (kind: 'logo' | 'screenshot', file: File): Promise<DraftAssetItem | null> => {
+      if (!draftId) return null;
+      if (file.size > MAX_DRAFT_ASSET_BYTES) {
+        throw new Error('Images must be 5 MB or smaller.');
+      }
       const form = new FormData();
       form.append('draftId', draftId);
       form.append('kind', kind);
@@ -88,49 +86,188 @@ export function DraftAssets({
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'ASSETS_NOT_CONFIGURED') {
         setUnavailable(true);
-        setStatus('Draft image storage is not enabled on this database yet (migration 005 pending).');
-        return;
+        throw new Error('Draft image storage is not enabled on this database yet (migration 005 pending).');
       }
       if (!response.ok) {
         throw new Error(result.message || 'Image upload failed. Check file format and size.');
       }
-      if (result.asset) {
-        setAssets(current => [...current, result.asset as DraftAssetItem]);
-      } else {
-        await loadAssets(draftId);
+      return (result.asset as DraftAssetItem | undefined) ?? null;
+    },
+    [draftId],
+  );
+
+  const deleteAssetRequest = useCallback(async (assetId: string): Promise<void> => {
+    const response = await fetch('/api/account/drafts/assets', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: assetId }),
+    });
+    if (!response.ok) {
+      throw new Error('Could not remove that image. Reload to check.');
+    }
+  }, []);
+
+  const uploadLogo = useCallback(
+    async (file: File): Promise<boolean> => {
+      if (!draftId || busy) return false;
+      if (file.size > MAX_DRAFT_ASSET_BYTES) {
+        setStatus('Images must be 5 MB or smaller.');
+        return false;
       }
-      setStatus(`${kind === 'logo' ? 'Logo' : 'Screenshot'} uploaded privately to your draft.`);
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Image upload failed.');
-    } finally {
-      setBusy(false);
+      const existingLogos = assets.filter(item => item.kind === 'logo');
+      setBusy(true);
+      setStatus(existingLogos.length > 0 ? 'Replacing logo…' : 'Uploading logo…');
+      try {
+        // Upload replacement first so an interrupted upload does not lose the existing logo.
+        const uploaded = await postAsset('logo', file);
+        for (const oldLogo of existingLogos) {
+          await deleteAssetRequest(oldLogo.id);
+        }
+        if (uploaded && existingLogos.length === 0) {
+          setAssets(current => [...current, uploaded]);
+        } else {
+          await loadAssets(draftId);
+        }
+        setStatus('Logo saved privately to your draft.');
+        return true;
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Image upload failed.');
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+    [assets, busy, deleteAssetRequest, draftId, loadAssets, postAsset],
+  );
+
+  const uploadScreenshots = useCallback(
+    async (rawFiles: FileList | File[]): Promise<number> => {
+      if (!draftId || busy) return 0;
+      const files = Array.from(rawFiles);
+      if (files.length === 0) return 0;
+
+      const currentCount = assets.filter(item => item.kind === 'screenshot').length;
+      const remainingSlots = Math.max(0, MAX_DRAFT_SCREENSHOTS - currentCount);
+      if (remainingSlots <= 0) {
+        setStatus(`You can upload up to ${MAX_DRAFT_SCREENSHOTS} screenshots.`);
+        return 0;
+      }
+
+      const candidates = files.slice(0, remainingSlots);
+      const skippedOverflow = files.length > remainingSlots;
+      setBusy(true);
+      setStatus('Uploading screenshot…');
+
+      let uploadedCount = 0;
+      let lastError = '';
+      try {
+        for (const file of candidates) {
+          try {
+            const uploaded = await postAsset('screenshot', file);
+            if (uploaded) {
+              setAssets(current => [...current, uploaded]);
+            }
+            uploadedCount += 1;
+          } catch (error) {
+            lastError = error instanceof Error ? error.message : 'Image upload failed.';
+            if (unavailable) break;
+          }
+        }
+        if (uploadedCount > 0) {
+          await loadAssets(draftId);
+          setStatus(
+            lastError
+              ? `Uploaded ${uploadedCount} image${uploadedCount === 1 ? '' : 's'}. ${lastError}`
+              : skippedOverflow
+                ? `Uploaded ${uploadedCount} image${uploadedCount === 1 ? '' : 's'} (maximum ${MAX_DRAFT_SCREENSHOTS} screenshots reached).`
+                : `Screenshot${uploadedCount === 1 ? '' : 's'} saved privately to your draft.`,
+          );
+        } else if (lastError) {
+          setStatus(lastError);
+        }
+      } finally {
+        setBusy(false);
+      }
+      return uploadedCount;
+    },
+    [assets, busy, draftId, loadAssets, postAsset, unavailable],
+  );
+
+  const removeAsset = useCallback(
+    async (assetId: string): Promise<boolean> => {
+      if (!draftId || busy) return false;
+      setBusy(true);
+      try {
+        await deleteAssetRequest(assetId);
+        setAssets(current => current.filter(item => item.id !== assetId));
+        setStatus('Image removed from your draft.');
+        return true;
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Could not remove that image. Reload to check.');
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+    [busy, deleteAssetRequest, draftId],
+  );
+
+  const logoAssets = useMemo(() => assets.filter(item => item.kind === 'logo'), [assets]);
+  const screenshotAssets = useMemo(() => assets.filter(item => item.kind === 'screenshot'), [assets]);
+
+  return {
+    assets,
+    logoAssets,
+    screenshotAssets,
+    busy,
+    status,
+    setStatus,
+    unavailable,
+    uploadLogo,
+    uploadScreenshots,
+    removeAsset,
+  };
+}
+
+export function DraftAssets({
+  draftId,
+  mode = 'all',
+  onAssetsChange,
+}: {
+  draftId?: string;
+  mode?: 'all' | 'logo' | 'screenshots';
+  onAssetsChange?: (assets: DraftAssetItem[]) => void;
+}): React.JSX.Element {
+  const {
+    assets,
+    logoAssets,
+    screenshotAssets,
+    busy,
+    status,
+    unavailable,
+    uploadLogo,
+    uploadScreenshots,
+    removeAsset,
+  } = useDraftAssets(draftId);
+
+  useEffect(() => {
+    onAssetsChange?.(assets);
+  }, [assets, onAssetsChange]);
+
+  async function handleFileInput(kind: 'logo' | 'screenshot', event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const files = event.target.files ? Array.from(event.target.files) : [];
+    event.target.value = '';
+    if (files.length === 0) return;
+    if (kind === 'logo') {
+      await uploadLogo(files[0]);
+    } else {
+      await uploadScreenshots(files);
     }
   }
 
-  async function removeAsset(assetId: string): Promise<void> {
-    if (!draftId || busy) return;
-    setBusy(true);
-    try {
-      const response = await fetch('/api/account/drafts/assets', {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: assetId }),
-      });
-      if (!response.ok) throw new Error();
-      setAssets(current => current.filter(item => item.id !== assetId));
-      setStatus('Image removed from your draft.');
-    } catch {
-      setStatus('Could not remove that image. Reload to check.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const logos = assets.filter(a => a.kind === 'logo');
-  const screenshots = assets.filter(a => a.kind === 'screenshot');
   const showLogo = mode === 'all' || mode === 'logo';
   const showScreenshots = mode === 'all' || mode === 'screenshots';
-  const visibleAssets = mode === 'logo' ? logos : mode === 'screenshots' ? screenshots : assets;
+  const visibleAssets = mode === 'logo' ? logoAssets : mode === 'screenshots' ? screenshotAssets : assets;
   const heading =
     mode === 'logo' ? 'Product logo' : mode === 'screenshots' ? 'Product screenshots' : 'Logo & screenshots';
   const emptyGuidance =
@@ -159,33 +296,34 @@ export function DraftAssets({
         <>
           <div className="asset-upload-controls">
             {showLogo && (
-              <label className={`button button-secondary asset-picker ${logos.length >= 1 || busy ? 'is-disabled' : ''}`}>
+              <label className={`button button-secondary asset-picker ${busy ? 'is-disabled' : ''}`}>
                 <ImagePlus size={15} />
-                <span>{logos.length >= 1 ? 'Logo attached (1/1)' : 'Upload logo'}</span>
+                <span>{logoAssets.length >= 1 ? 'Replace logo' : 'Upload logo'}</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/avif"
-                  disabled={logos.length >= 1 || busy}
-                  onChange={e => void handleUpload('logo', e)}
+                  disabled={busy}
+                  onChange={e => void handleFileInput('logo', e)}
                   className="sr-only"
                 />
               </label>
             )}
             {showScreenshots && (
               <label
-                className={`button button-secondary asset-picker ${screenshots.length >= 4 || busy ? 'is-disabled' : ''}`}
+                className={`button button-secondary asset-picker ${screenshotAssets.length >= MAX_DRAFT_SCREENSHOTS || busy ? 'is-disabled' : ''}`}
               >
                 <ImagePlus size={15} />
                 <span>
-                  {screenshots.length >= 4
+                  {screenshotAssets.length >= MAX_DRAFT_SCREENSHOTS
                     ? 'Screenshots full (4/4)'
-                    : `Upload screenshot (${screenshots.length}/4)`}
+                    : `Upload screenshot (${screenshotAssets.length}/4)`}
                 </span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/avif"
-                  disabled={screenshots.length >= 4 || busy}
-                  onChange={e => void handleUpload('screenshot', e)}
+                  multiple
+                  disabled={screenshotAssets.length >= MAX_DRAFT_SCREENSHOTS || busy}
+                  onChange={e => void handleFileInput('screenshot', e)}
                   className="sr-only"
                 />
               </label>

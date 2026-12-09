@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -9,13 +9,17 @@ import {
   ArrowUpRight,
   Check,
   Code2,
+  ExternalLink,
   Eye,
   FileText,
   Globe,
+  Image as ImageIcon,
+  ImagePlus,
   Laptop,
   LoaderCircle,
   MessageSquare,
   Monitor,
+  Pencil,
   Plus,
   Puzzle,
   RotateCcw,
@@ -45,6 +49,7 @@ import {
   parseDraft,
   parseWizardRecoveryState,
   validateSocialUrl,
+  type ExtractionSource,
   type PlatformOption,
   type ProductDraft,
   type SocialPlatformKey,
@@ -57,10 +62,14 @@ import {
   slugifyProductName,
   validateProductSlug,
 } from '@/lib/products/canonical-url';
-import { DraftAssets, type DraftAssetItem } from '@/components/draft-assets';
+import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
-import { LaunchCommentDialogSheet, PreviewModalSheet } from '@/components/submit/wizard-modals';
+import {
+  LaunchCommentDialogSheet,
+  PreviewModalSheet,
+  StartOverConfirmDialog,
+} from '@/components/submit/wizard-modals';
 
 export interface ProductDraftFormProps {
   initialWebsite?: string;
@@ -185,6 +194,15 @@ function formatTimer(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
+function formatDisplayDomain(rawWebsite: string): string {
+  const normalized = normalizeInputUrl(rawWebsite);
+  try {
+    return new URL(normalized).hostname.replace(/^www\./i, '');
+  } catch {
+    return rawWebsite.trim();
+  }
+}
+
 export function ProductDraftForm({
   initialWebsite = '',
   account = false,
@@ -215,8 +233,13 @@ export function ProductDraftForm({
     slugManual: Boolean(initialDraft?.data.slug),
   }));
   const [preview, setPreview] = useState<PreviewMedia | null>(null);
-  const [logoAssets, setLogoAssets] = useState<DraftAssetItem[]>([]);
-  const [screenshotAssets, setScreenshotAssets] = useState<DraftAssetItem[]>([]);
+  const [extractionSource, setExtractionSource] = useState<ExtractionSource>('manual');
+  const [brokenFaviconUrl, setBrokenFaviconUrl] = useState<string | null>(null);
+  const [changeUrlOpen, setChangeUrlOpen] = useState(false);
+  const [changeUrlValue, setChangeUrlValue] = useState('');
+  const [changeUrlError, setChangeUrlError] = useState('');
+  const [assetGuidance, setAssetGuidance] = useState<'logo' | 'screenshots' | null>(null);
+  const [confirmStartOverOpen, setConfirmStartOverOpen] = useState(false);
 
   const [scraping, setScraping] = useState(false);
   const [scrapeElapsed, setScrapeElapsed] = useState(0);
@@ -256,8 +279,22 @@ export function ProductDraftForm({
   draftRef.current = draft;
   const previewBtnRef = useRef<HTMLButtonElement>(null);
   const commentBtnRef = useRef<HTMLButtonElement>(null);
+  const startOverBtnRef = useRef<HTMLButtonElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const screenshotInputRef = useRef<HTMLInputElement>(null);
 
-  const uploadedAssets = useMemo(() => [...logoAssets, ...screenshotAssets], [logoAssets, screenshotAssets]);
+  const {
+    assets: uploadedAssets,
+    logoAssets,
+    screenshotAssets,
+    busy: assetBusy,
+    status: assetStatus,
+    setStatus: setAssetStatus,
+    unavailable: assetsUnavailable,
+    uploadLogo,
+    uploadScreenshots,
+    removeAsset,
+  } = useDraftAssets(cloud?.id);
 
   // Real elapsed timer while extraction request is running
   useEffect(() => {
@@ -273,7 +310,14 @@ export function ProductDraftForm({
   }, [scraping]);
 
   const persistBrowserPreparation = useCallback(
-    (nextDraft: ProductDraft, nextStep: WizardStep, nextEntered: boolean, nextInferred: WizardInferredFields): void => {
+    (
+      nextDraft: ProductDraft,
+      nextStep: WizardStep,
+      nextEntered: boolean,
+      nextInferred: WizardInferredFields,
+      nextSource: ExtractionSource,
+      nextPreview: PreviewMedia | null,
+    ): void => {
       if (initialDraft || !nextEntered) return;
       try {
         const nowIso = new Date().toISOString();
@@ -286,6 +330,8 @@ export function ProductDraftForm({
             step: nextStep,
             website: nextDraft.website,
             inferred: nextInferred,
+            extractionSource: nextSource,
+            preview: nextPreview,
             updatedAt: nowIso,
           }),
         );
@@ -377,9 +423,12 @@ export function ProductDraftForm({
           };
         });
         setInferred(nextInferred);
-        setPreview(
-          result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null,
-        );
+        const nextPreview =
+          result.favicon || result.ogImage ? { favicon: result.favicon ?? null, ogImage: result.ogImage ?? null } : null;
+        setBrokenFaviconUrl(null);
+        setPreview(nextPreview);
+        const importedSomething = extractedAny || Boolean(nextPreview);
+        setExtractionSource(importedSomething ? 'imported' : 'failed');
 
         if (autoAdvance) {
           if (!hasUsableName) {
@@ -399,14 +448,18 @@ export function ProductDraftForm({
           return;
         }
 
+        setChangeUrlOpen(false);
+        setChangeUrlError('');
+        setScrapeError(!importedSomething);
         setScrapeMessage(
-          extractedAny
-            ? 'Website details updated. Review and edit any prefilled fields below.'
-            : 'No title or description tags were found. Enter your details manually below.',
+          importedSomething
+            ? ''
+            : 'No details were imported from that site. You can edit the details below.',
         );
       } catch (failure) {
         if (attempt !== scrapeSeqRef.current) return;
         setScrapeError(true);
+        setExtractionSource('failed');
         if (failure instanceof Error && failure.name === 'AbortError') {
           setScrapeMessage('Website preparation timed out. Retry or prepare manually.');
         } else {
@@ -450,6 +503,8 @@ export function ProductDraftForm({
           setLastPickedCategory(parsedDraft.categories[0] ?? '');
           setStep(parsedWizard.step);
           setInferred(parsedWizard.inferred);
+          setExtractionSource(parsedWizard.extractionSource ?? 'manual');
+          setPreview(parsedWizard.preview ?? null);
           setPreparing(false);
           setEntered(true);
           setStatusMessage('Restored your browser preparation from this device.');
@@ -469,6 +524,8 @@ export function ProductDraftForm({
         setLastPickedCategory(parsedDraft.categories[0] ?? '');
         setStep(parsedWizard.step);
         setInferred(parsedWizard.inferred);
+        setExtractionSource(parsedWizard.extractionSource ?? 'manual');
+        setPreview(parsedWizard.preview ?? null);
         setPreparing(false);
         setEntered(true);
         setStatusMessage('Restored your browser preparation from this device.');
@@ -492,8 +549,8 @@ export function ProductDraftForm({
   // Automatically save browser preparation when inside the new-product wizard.
   useEffect(() => {
     if (!recoveryReady || initialDraft || !entered) return;
-    persistBrowserPreparation(draft, step, entered, inferred);
-  }, [recoveryReady, initialDraft, entered, draft, step, inferred, persistBrowserPreparation]);
+    persistBrowserPreparation(draft, step, entered, inferred, extractionSource, preview);
+  }, [recoveryReady, initialDraft, entered, draft, step, inferred, extractionSource, preview, persistBrowserPreparation]);
 
   // Advisory slug availability check on Step 3
   useEffect(() => {
@@ -718,8 +775,12 @@ export function ProductDraftForm({
     setLastPickedCategory('');
     setInferred({});
     setPreview(null);
-    setLogoAssets([]);
-    setScreenshotAssets([]);
+    setBrokenFaviconUrl(null);
+    setExtractionSource('manual');
+    setChangeUrlOpen(false);
+    setChangeUrlValue('');
+    setChangeUrlError('');
+    setAssetGuidance(null);
     setCloud(undefined);
     setSubmittedState(null);
     setDuplicateConflict(null);
@@ -735,7 +796,10 @@ export function ProductDraftForm({
   }
 
   function openManualPreparation(): void {
+    setExtractionSource(scrapeError ? 'failed' : 'manual');
     setScrapeError(false);
+    setChangeUrlOpen(false);
+    setChangeUrlError('');
     setPreparing(false);
     setEntered(true);
     setStep(1);
@@ -746,6 +810,7 @@ export function ProductDraftForm({
     setDraft(legacyBrowserDraft);
     setLastPickedCategory(legacyBrowserDraft.categories[0] ?? '');
     setInferred({});
+    setExtractionSource('manual');
     setLegacyBrowserDraft(null);
     setPreparing(false);
     setStep(1);
@@ -767,8 +832,13 @@ export function ProductDraftForm({
     setEntryError('');
     setInferred({});
     setPreview(null);
-    setLogoAssets([]);
-    setScreenshotAssets([]);
+    setBrokenFaviconUrl(null);
+    setExtractionSource('manual');
+    setChangeUrlOpen(false);
+    setChangeUrlValue('');
+    setChangeUrlError('');
+    setAssetGuidance(null);
+    setConfirmStartOverOpen(false);
     setCloud(undefined);
     setSubmittedState(null);
     setDuplicateConflict(null);
@@ -784,6 +854,86 @@ export function ProductDraftForm({
     if (typeof window !== 'undefined' && window.location.search) {
       window.history.replaceState(null, '', '/submit');
     }
+  }
+
+  function toggleChangeUrl(): void {
+    if (changeUrlOpen) {
+      setChangeUrlOpen(false);
+      setChangeUrlError('');
+      return;
+    }
+    setChangeUrlValue(draft.website);
+    setChangeUrlError('');
+    setChangeUrlOpen(true);
+  }
+
+  function applyChangedUrlOnly(): void {
+    setChangeUrlError('');
+    const candidate = normalizeInputUrl(changeUrlValue);
+    if (!isPublicWebUrl(candidate)) {
+      setChangeUrlError('Enter a valid public HTTP or HTTPS website URL without embedded credentials.');
+      return;
+    }
+    setDraft(current => ({
+      ...current,
+      website: candidate,
+      slug: !inferred.slugManual && !current.name.trim() ? slugifyProductName('', candidate) : current.slug,
+    }));
+    setChangeUrlOpen(false);
+    setScrapeError(false);
+    setScrapeMessage('');
+    clearFeedback();
+  }
+
+  async function submitChangedUrlExtract(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    setChangeUrlError('');
+    const candidate = normalizeInputUrl(changeUrlValue);
+    if (!isPublicWebUrl(candidate)) {
+      setChangeUrlError('Enter a valid public HTTP or HTTPS website URL without embedded credentials.');
+      return;
+    }
+    await fetchMetadata(candidate, { autoAdvance: false });
+  }
+
+  function handleLogoEditClick(): void {
+    if (!account || !cloud?.id) {
+      setAssetGuidance(current => (current === 'logo' ? null : 'logo'));
+      return;
+    }
+    if (assetsUnavailable) {
+      setAssetStatus('Draft image storage is not enabled on this database yet (migration 005 pending).');
+      return;
+    }
+    setAssetGuidance(null);
+    logoInputRef.current?.click();
+  }
+
+  function handleAddImagesClick(): void {
+    if (!account || !cloud?.id) {
+      setAssetGuidance(current => (current === 'screenshots' ? null : 'screenshots'));
+      return;
+    }
+    if (assetsUnavailable) {
+      setAssetStatus('Draft image storage is not enabled on this database yet (migration 005 pending).');
+      return;
+    }
+    setAssetGuidance(null);
+    screenshotInputRef.current?.click();
+  }
+
+  async function handleLogoFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    await uploadLogo(file);
+  }
+
+  async function handleScreenshotsFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const files = event.target.files ? Array.from(event.target.files) : [];
+    event.target.value = '';
+    if (files.length === 0) return;
+    await uploadScreenshots(files);
   }
 
   function goToStep(target: WizardStep): void {
@@ -1202,140 +1352,380 @@ export function ProductDraftForm({
 
       <div className="wizard-workspace-grid">
         <div className="wizard-form-column">
-          {step === 1 && (
-            <section className="wizard-panel" aria-labelledby="wizard-step-1-heading">
-              <div className="wizard-panel-head">
-                <span className="page-context">Step 1 of 4</span>
-                <h1 id="wizard-step-1-heading">Let’s start with your website.</h1>
-                <p className="field-help">
-                  Review your website URL, product name, logo, and screenshots.
-                </p>
-              </div>
+          {step === 1 && (() => {
+            const normalizedSiteUrl = normalizeInputUrl(draft.website);
+            const hasValidSiteUrl = isPublicWebUrl(normalizedSiteUrl);
+            const displayDomain = formatDisplayDomain(draft.website) || 'your website';
+            const uploadedLogoUrl = logoAssets[0]?.signedUrl ?? null;
+            const activeFaviconUrl =
+              preview?.favicon && preview.favicon !== brokenFaviconUrl ? preview.favicon : null;
+            const activeLogoUrl = uploadedLogoUrl || activeFaviconUrl;
+            const importedOgImage =
+              screenshotAssets.length === 0 && preview?.ogImage ? preview.ogImage : null;
 
-              {scraping && (
-                <div className="extraction-card" aria-live="polite" aria-label="Reading website details">
-                  <div className="extraction-card-head">
-                    <span className="extraction-host">
-                      <Globe size={14} aria-hidden="true" />
-                      <span>{draft.website}</span>
-                    </span>
-                    <span className="extraction-timer">{formatTimer(scrapeElapsed)}</span>
-                  </div>
-                  <div className="extraction-progress-track" aria-hidden="true">
-                    <div className="extraction-progress-bar" />
-                  </div>
-                  <ul className="extraction-status-list">
-                    <li className="is-active">
-                      <LoaderCircle size={13} className="spin" aria-hidden="true" />
-                      <span>Reading your website</span>
-                    </li>
-                    <li>
-                      <span className="status-dot" aria-hidden="true" />
-                      <span>Preparing your product</span>
-                    </li>
-                  </ul>
+            const step1Heading =
+              extractionSource === 'imported'
+                ? `What we found on ${displayDomain}`
+                : extractionSource === 'failed'
+                  ? `Prepare ${displayDomain} manually`
+                  : `Website details for ${displayDomain}`;
+            const step1Subtext =
+              extractionSource === 'imported'
+                ? 'Check the name, logo and images imported from your site.'
+                : extractionSource === 'failed'
+                  ? 'Automatic import did not finish cleanly. Add or review your name, logo and images below.'
+                  : 'Check your website, product name, logo and images.';
+            const siteStatusCopy =
+              extractionSource === 'imported'
+                ? 'We read this site and imported available details.'
+                : extractionSource === 'failed'
+                  ? 'Could not import automatically. Use Change to retry or edit.'
+                  : cloud
+                    ? 'Saved website URL for this draft.'
+                    : 'Prepared manually without automatic import.';
+
+            return (
+              <section className="wizard-panel wizard-step1-panel" aria-labelledby="wizard-step-1-heading">
+                <div className="wizard-panel-head">
+                  <h1 id="wizard-step-1-heading">{step1Heading}</h1>
+                  <p className="field-help">{step1Subtext}</p>
                 </div>
-              )}
 
-              <div className="scrape-bar" aria-label="Fetch website details">
-                <label className="form-field">
-                  Product website
-                  <div className="scrape-input-row">
-                    <Globe size={16} aria-hidden="true" />
+                <div className="site-info-card">
+                  <div className="site-info-row">
+                    <div className="site-info-main">
+                      <div className="site-info-icon" aria-hidden="true">
+                        {activeLogoUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={activeLogoUrl}
+                            alt=""
+                            referrerPolicy="no-referrer"
+                            onError={() => {
+                              if (activeFaviconUrl && activeLogoUrl === activeFaviconUrl) {
+                                setBrokenFaviconUrl(activeFaviconUrl);
+                              }
+                            }}
+                          />
+                        ) : (
+                          <Globe size={17} />
+                        )}
+                      </div>
+                      <div className="site-info-copy">
+                        <strong>{displayDomain}</strong>
+                        <span>{siteStatusCopy}</span>
+                      </div>
+                    </div>
+
+                    <div className="site-info-actions">
+                      {hasValidSiteUrl && (
+                        <a
+                          href={normalizedSiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="site-visit-link"
+                        >
+                          <span>Visit</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        className="button button-small button-secondary"
+                        aria-expanded={changeUrlOpen}
+                        onClick={toggleChangeUrl}
+                      >
+                        {changeUrlOpen ? 'Cancel' : 'Change'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {changeUrlOpen && (
+                    <form className="site-change-panel" onSubmit={e => void submitChangedUrlExtract(e)} noValidate>
+                      <label className="form-field">
+                        Product website
+                        <div className="scrape-input-row">
+                          <Globe size={16} aria-hidden="true" />
+                          <input
+                            aria-label="Product website"
+                            name="website"
+                            type="url"
+                            required
+                            maxLength={2048}
+                            autoComplete="url"
+                            placeholder="https://yourproduct.com"
+                            value={changeUrlValue}
+                            onChange={e => {
+                              setChangeUrlValue(e.target.value);
+                              if (changeUrlError) setChangeUrlError('');
+                            }}
+                          />
+                        </div>
+                      </label>
+                      {changeUrlError && (
+                        <p className="form-status error" role="alert">
+                          {changeUrlError}
+                        </p>
+                      )}
+                      <div className="site-change-actions">
+                        <button type="submit" className="button button-small" disabled={scraping}>
+                          {scraping ? <LoaderCircle size={14} className="spin" aria-hidden="true" /> : null}
+                          {scraping ? 'Importing…' : 'Fetch details'}
+                        </button>
+                        <button
+                          type="button"
+                          className="button button-small button-secondary"
+                          disabled={scraping}
+                          onClick={applyChangedUrlOnly}
+                        >
+                          Use URL without fetch
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  {scrapeMessage && (
+                    <p className={`form-status ${scrapeError ? 'error' : ''}`} role="status" aria-live="polite">
+                      {scrapeMessage}
+                    </p>
+                  )}
+                </div>
+
+                <div className="logo-name-row">
+                  <div className="logo-field">
+                    <span className="field-label-text">Logo</span>
+                    <div className="logo-picker-box">
+                      <div className="logo-thumb">
+                        {activeLogoUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={activeLogoUrl}
+                            alt={draft.name.trim() ? `${draft.name} logo` : 'Product logo'}
+                            referrerPolicy="no-referrer"
+                            onError={() => {
+                              if (activeFaviconUrl && activeLogoUrl === activeFaviconUrl) {
+                                setBrokenFaviconUrl(activeFaviconUrl);
+                              }
+                            }}
+                          />
+                        ) : (
+                          <ImageIcon size={22} aria-hidden="true" />
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        className="logo-edit-badge"
+                        aria-label={logoAssets.length > 0 ? 'Replace logo' : 'Edit logo'}
+                        disabled={assetBusy}
+                        onClick={handleLogoEditClick}
+                      >
+                        <Pencil size={12} aria-hidden="true" />
+                      </button>
+                    </div>
+                    {logoAssets.length > 0 && (
+                      <button
+                        type="button"
+                        className="quiet-link logo-remove-link"
+                        disabled={assetBusy}
+                        onClick={() => void removeAsset(logoAssets[0].id)}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="name-field">
+                    <label className="form-field" htmlFor="wizard-product-name">
+                      Name
+                      <input
+                        id="wizard-product-name"
+                        aria-label="Product name"
+                        name="name"
+                        required
+                        minLength={2}
+                        maxLength={60}
+                        placeholder="What are you building?"
+                        value={draft.name}
+                        onChange={e => updateField('name', e.target.value)}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                {account && cloud?.id && (
+                  <>
                     <input
-                      aria-label="Product website"
-                      name="website"
-                      type="url"
-                      required
-                      maxLength={2048}
-                      autoComplete="url"
-                      placeholder="https://yourproduct.com"
-                      value={draft.website}
-                      onChange={e => updateField('website', e.target.value)}
+                      ref={logoInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/avif"
+                      className="sr-only"
+                      aria-label="Upload logo file"
+                      onChange={e => void handleLogoFileChange(e)}
                     />
-                    <button
-                      type="button"
-                      className="button button-small"
-                      disabled={scraping}
-                      onClick={() => void fetchMetadata(draft.website)}
-                    >
-                      {scraping ? <LoaderCircle size={14} className="spin" /> : null}
-                      {scraping ? 'Fetching…' : scrapeError ? 'Retry fetch' : 'Fetch details'}
-                    </button>
-                  </div>
-                </label>
-                {scrapeMessage && (
-                  <p className={`form-status ${scrapeError ? 'error' : ''}`} role="status" aria-live="polite">
-                    {scrapeMessage}
-                  </p>
+                    <input
+                      ref={screenshotInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/avif"
+                      multiple
+                      className="sr-only"
+                      aria-label="Upload screenshot files"
+                      onChange={e => void handleScreenshotsFileChange(e)}
+                    />
+                  </>
                 )}
-                {preview && (preview.favicon || preview.ogImage) && (
-                  <div className="scrape-preview">
-                    {preview.favicon && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        className="scrape-favicon"
-                        src={preview.favicon}
-                        alt="Detected site icon"
-                        referrerPolicy="no-referrer"
-                        onError={e => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+
+                <section className="screenshots-section" aria-labelledby="wizard-screenshots-heading">
+                  <div className="screenshots-head">
+                    <div className="screenshots-title-group">
+                      <h2 id="wizard-screenshots-heading">Screenshots</h2>
+                      <span className="screenshots-recommended">Recommended</span>
+                    </div>
+                    <span className="screenshots-count">
+                      {screenshotAssets.length} of {MAX_DRAFT_SCREENSHOTS}
+                      {importedOgImage ? ' · Site image shown' : ''}
+                    </span>
+                  </div>
+
+                  <div className="screenshots-grid">
+                    {screenshotAssets.map((shot, idx) => (
+                      <div className="screenshot-tile" key={shot.id}>
+                        {shot.signedUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={shot.signedUrl} alt={shot.altText || `Product screenshot ${idx + 1}`} />
+                        ) : (
+                          <div className="screenshot-tile-placeholder">Screenshot</div>
+                        )}
+                        <button
+                          type="button"
+                          className="screenshot-remove-btn"
+                          aria-label={`Remove screenshot ${idx + 1}`}
+                          disabled={assetBusy}
+                          onClick={() => void removeAsset(shot.id)}
+                        >
+                          <X size={13} aria-hidden="true" />
+                        </button>
+                        {idx === 0 && <span className="screenshot-cover-pill">Cover</span>}
+                      </div>
+                    ))}
+
+                    {importedOgImage && (
+                      <div className="screenshot-tile">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={importedOgImage}
+                          alt="Imported website image"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setPreview(current => (current ? { ...current, ogImage: null } : null))
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="screenshot-remove-btn"
+                          aria-label="Remove imported site image"
+                          onClick={() =>
+                            setPreview(current => (current ? { ...current, ogImage: null } : null))
+                          }
+                        >
+                          <X size={13} aria-hidden="true" />
+                        </button>
+                        <span className="screenshot-cover-pill">Cover</span>
+                        <span className="screenshot-source-pill">From site</span>
+                      </div>
                     )}
-                    {preview.ogImage && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        className="scrape-og"
-                        src={preview.ogImage}
-                        alt="Detected OpenGraph preview"
-                        referrerPolicy="no-referrer"
-                        onError={e => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+
+                    {screenshotAssets.length < MAX_DRAFT_SCREENSHOTS && (
+                      <button
+                        type="button"
+                        className="screenshot-add-tile"
+                        disabled={assetBusy}
+                        onClick={handleAddImagesClick}
+                      >
+                        <ImagePlus size={20} aria-hidden="true" />
+                        <span>Add images</span>
+                      </button>
                     )}
-                    <span>Detected site imagery shown in preview. Upload your own private files below once saved.</span>
+                  </div>
+
+                  {assetStatus && (
+                    <p className="field-help" role="status" aria-live="polite">
+                      {assetStatus}
+                    </p>
+                  )}
+                </section>
+
+                {assetGuidance && (!account || !cloud?.id) && (
+                  <div className="asset-guidance-card" role="status" aria-live="polite">
+                    {!account ? (
+                      <>
+                        <p>
+                          Sign in and save your draft before uploading{' '}
+                          {assetGuidance === 'logo' ? 'a private logo' : 'up to 4 private screenshots'}. Your prepared
+                          details stay saved in this browser.
+                        </p>
+                        <div className="asset-guidance-actions">
+                          <Link
+                            href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`}
+                            className="button button-small"
+                          >
+                            Sign in to upload <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                          <button
+                            type="button"
+                            className="button button-small button-secondary"
+                            onClick={() => setAssetGuidance(null)}
+                          >
+                            Dismiss
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p>
+                          {allComplete
+                            ? `Save this preparation as a private account draft before uploading ${assetGuidance === 'logo' ? 'a logo' : 'screenshots'}.`
+                            : `Complete your product and details in Steps 2–3, then save an account draft before uploading ${assetGuidance === 'logo' ? 'a logo' : 'screenshots'}.`}
+                        </p>
+                        <div className="asset-guidance-actions">
+                          {allComplete ? (
+                            <button
+                              type="button"
+                              className="button button-small"
+                              disabled={busy}
+                              onClick={() => {
+                                setAssetGuidance(null);
+                                void saveAccountDraft();
+                              }}
+                            >
+                              <Save size={14} aria-hidden="true" /> Save account draft
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="button button-small"
+                              onClick={() => {
+                                setAssetGuidance(null);
+                                goToStep(2);
+                              }}
+                            >
+                              Continue to Product <ArrowRight size={14} aria-hidden="true" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="button button-small button-secondary"
+                            onClick={() => setAssetGuidance(null)}
+                          >
+                            Dismiss
+                          </button>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
-              </div>
-
-              <label className="form-field">
-                <span className="field-label-row">
-                  <span>
-                    Product name <span className="req-badge">Required</span>
-                  </span>
-                  {inferred.name && <span className="inferred-badge">Prefilled from website</span>}
-                </span>
-                <input
-                  aria-label="Product name"
-                  name="name"
-                  required
-                  minLength={2}
-                  maxLength={60}
-                  placeholder="What are you building?"
-                  value={draft.name}
-                  onChange={e => updateField('name', e.target.value)}
-                />
-                <span className="field-help">2–60 characters ({draft.name.length}/60).</span>
-              </label>
-
-              {account ? (
-                <>
-                  <DraftAssets draftId={cloud?.id} mode="logo" onAssetsChange={setLogoAssets} />
-                  <DraftAssets draftId={cloud?.id} mode="screenshots" onAssetsChange={setScreenshotAssets} />
-                </>
-              ) : (
-                <div className="asset-upload-panel">
-                  <h3>Logo &amp; screenshots</h3>
-                  <p className="field-help">
-                    Signed-out preparations stay in this browser cleanly. Sign in and save an account draft in Step 4 to
-                    upload a private logo and up to 4 screenshots (PNG, JPEG, WebP, or AVIF up to 5 MB each).
-                  </p>
-                </div>
-              )}
-            </section>
-          )}
+              </section>
+            );
+          })()}
 
           {step === 2 && (
             <section className="wizard-panel" aria-labelledby="wizard-step-2-heading">
@@ -1978,8 +2368,13 @@ export function ProductDraftForm({
           <div className="wizard-bottom-left">
             {step === 1 ? (
               !initialDraft ? (
-                <button type="button" className="button button-secondary" onClick={startNewProduct}>
-                  <ArrowLeft size={15} aria-hidden="true" /> Back
+                <button
+                  ref={startOverBtnRef}
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => setConfirmStartOverOpen(true)}
+                >
+                  <RotateCcw size={15} aria-hidden="true" /> Start over
                 </button>
               ) : (
                 <Link href="/dashboard" className="button button-secondary">
@@ -2011,9 +2406,7 @@ export function ProductDraftForm({
 
             {step === 1 && (
               <button type="button" className="button" onClick={() => goToStep(2)}>
-                <span>
-                  Continue <span className="wizard-continue-dest">to Product</span>
-                </span>
+                <span>Continue</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             )}
@@ -2089,6 +2482,13 @@ export function ProductDraftForm({
         initialComment={draft.launchComment}
         onSave={comment => updateField('launchComment', comment)}
         returnFocusRef={commentBtnRef}
+      />
+
+      <StartOverConfirmDialog
+        open={confirmStartOverOpen}
+        onClose={() => setConfirmStartOverOpen(false)}
+        onConfirm={startNewProduct}
+        returnFocusRef={startOverBtnRef}
       />
     </div>
   );
