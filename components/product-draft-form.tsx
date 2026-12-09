@@ -22,7 +22,6 @@ import {
   Pencil,
   Plus,
   Puzzle,
-  RotateCcw,
   Save,
   Send,
   Smartphone,
@@ -56,6 +55,7 @@ import {
   type PlatformOption,
   type ProductDraft,
   type SocialPlatformKey,
+  type ValidatedWizardSteps,
   type WizardInferredFields,
   type WizardStep,
 } from '@/lib/drafts';
@@ -235,6 +235,9 @@ export function ProductDraftForm({
   const [inferred, setInferred] = useState<WizardInferredFields>(() => ({
     slugManual: Boolean(initialDraft?.data.slug),
   }));
+  const [validatedSteps, setValidatedSteps] = useState<ValidatedWizardSteps>(() =>
+    initialDraft ? { product: true, details: true } : {},
+  );
   const [preview, setPreview] = useState<PreviewMedia | null>(null);
   const [extractionSource, setExtractionSource] = useState<ExtractionSource>('manual');
   const [brokenFaviconUrl, setBrokenFaviconUrl] = useState<string | null>(null);
@@ -318,6 +321,7 @@ export function ProductDraftForm({
       nextStep: WizardStep,
       nextEntered: boolean,
       nextInferred: WizardInferredFields,
+      nextValidated: ValidatedWizardSteps,
       nextSource: ExtractionSource,
       nextPreview: PreviewMedia | null,
     ): void => {
@@ -333,6 +337,7 @@ export function ProductDraftForm({
             step: nextStep,
             website: nextDraft.website,
             inferred: nextInferred,
+            validatedSteps: nextValidated,
             extractionSource: nextSource,
             preview: nextPreview,
             updatedAt: nowIso,
@@ -600,6 +605,7 @@ export function ProductDraftForm({
           setLastPickedCategory(parsedDraft.categories[0] ?? '');
           setStep(parsedWizard.step);
           setInferred(parsedWizard.inferred);
+          setValidatedSteps(parsedWizard.validatedSteps ?? {});
           setExtractionSource(parsedWizard.extractionSource ?? 'manual');
           setPreview(parsedWizard.preview ?? null);
           setPreparing(false);
@@ -610,6 +616,7 @@ export function ProductDraftForm({
           setEntered(false);
           setPreparing(true);
           setStep(1);
+          setValidatedSteps({});
           setDraft({
             ...emptyDraft,
             website: normalizedInitial,
@@ -621,6 +628,7 @@ export function ProductDraftForm({
         setLastPickedCategory(parsedDraft.categories[0] ?? '');
         setStep(parsedWizard.step);
         setInferred(parsedWizard.inferred);
+        setValidatedSteps(parsedWizard.validatedSteps ?? {});
         setExtractionSource(parsedWizard.extractionSource ?? 'manual');
         setPreview(parsedWizard.preview ?? null);
         setPreparing(false);
@@ -646,8 +654,8 @@ export function ProductDraftForm({
   // Automatically save browser preparation when inside the new-product wizard.
   useEffect(() => {
     if (!recoveryReady || initialDraft || !entered) return;
-    persistBrowserPreparation(draft, step, entered, inferred, extractionSource, preview);
-  }, [recoveryReady, initialDraft, entered, draft, step, inferred, extractionSource, preview, persistBrowserPreparation]);
+    persistBrowserPreparation(draft, step, entered, inferred, validatedSteps, extractionSource, preview);
+  }, [recoveryReady, initialDraft, entered, draft, step, inferred, validatedSteps, extractionSource, preview, persistBrowserPreparation]);
 
   // Advisory slug availability check on Step 3
   useEffect(() => {
@@ -884,6 +892,7 @@ export function ProductDraftForm({
     });
     setLastPickedCategory('');
     setInferred({});
+    setValidatedSteps({});
     setPreview(null);
     setBrokenFaviconUrl(null);
     setExtractionSource('manual');
@@ -920,6 +929,7 @@ export function ProductDraftForm({
     setDraft(legacyBrowserDraft);
     setLastPickedCategory(legacyBrowserDraft.categories[0] ?? '');
     setInferred({});
+    setValidatedSteps({});
     setExtractionSource('manual');
     setLegacyBrowserDraft(null);
     setPreparing(false);
@@ -941,6 +951,7 @@ export function ProductDraftForm({
     setEntryUrl('');
     setEntryError('');
     setInferred({});
+    setValidatedSteps({});
     setPreview(null);
     setBrokenFaviconUrl(null);
     setExtractionSource('manual');
@@ -1052,13 +1063,22 @@ export function ProductDraftForm({
       setStep(target);
       return;
     }
+    const newlyValidated: ValidatedWizardSteps = {};
     for (let check = 1 as WizardStep; check < target; check = (check + 1) as WizardStep) {
       const err = validateStep(check);
       if (err) {
+        if (newlyValidated.product || newlyValidated.details) {
+          setValidatedSteps(current => ({ ...current, ...newlyValidated }));
+        }
         setStep(check);
         setStepError(err);
         return;
       }
+      if (check === 2) newlyValidated.product = true;
+      if (check === 3) newlyValidated.details = true;
+    }
+    if (newlyValidated.product || newlyValidated.details) {
+      setValidatedSteps(current => ({ ...current, ...newlyValidated }));
     }
     if (step === 1) {
       const normalized = normalizeInputUrl(draft.website);
@@ -1080,6 +1100,7 @@ export function ProductDraftForm({
         return null;
       }
     }
+    setValidatedSteps({ product: true, details: true });
 
     setBusy(true);
     setStatusError(false);
@@ -1426,42 +1447,46 @@ export function ProductDraftForm({
     );
   }
 
+  const step1Complete = validateStep(1) === null;
+  const step2Complete = Boolean(validatedSteps.product) && validateStep(2) === null;
+  const step3Complete = Boolean(validatedSteps.details) && validateStep(3) === null;
+  const step4Complete = Boolean(submittedState);
+
   return (
     <div className="wizard-shell">
-      <div className="wizard-topbar">
-        <nav className="wizard-steps" aria-label="Launch preparation steps">
-          {STEPS.map((item, idx) => {
-            const active = step === item.num;
-            const complete = item.num < 4 ? validateStep(item.num) === null : allComplete;
-            return (
-              <div className="wizard-step-item" key={item.num}>
-                <button
-                  type="button"
-                  className={`wizard-step-tab ${active ? 'is-active' : ''} ${complete ? 'is-complete' : ''}`}
-                  aria-current={active ? 'step' : undefined}
-                  aria-label={`Step ${item.num}: ${item.label}`}
-                  onClick={() => goToStep(item.num)}
-                >
-                  <span className="wizard-step-num" aria-hidden="true">
-                    {complete && !active ? <Check size={13} /> : item.num}
-                  </span>
-                  <span className="wizard-step-label">{item.label}</span>
-                </button>
-                {idx < STEPS.length - 1 && <span className="wizard-step-connector" aria-hidden="true" />}
-              </div>
-            );
-          })}
-        </nav>
-
-        {!initialDraft && (
-          <button type="button" className="quiet-link wizard-start-over" onClick={startNewProduct}>
-            <RotateCcw size={13} aria-hidden="true" /> Start new product
-          </button>
-        )}
-      </div>
-
       <div className="wizard-workspace-grid">
         <div className="wizard-form-column">
+          <nav className="wizard-steps" aria-label="Launch preparation steps">
+            {STEPS.map((item, idx) => {
+              const active = step === item.num;
+              const complete =
+                item.num === 1
+                  ? step1Complete
+                  : item.num === 2
+                    ? step2Complete
+                    : item.num === 3
+                      ? step3Complete
+                      : step4Complete;
+              return (
+                <div className="wizard-step-item" key={item.num}>
+                  <button
+                    type="button"
+                    className={`wizard-step-tab ${active ? 'is-active' : ''} ${complete ? 'is-complete' : ''}`}
+                    aria-current={active ? 'step' : undefined}
+                    aria-label={`Step ${item.num}: ${item.label}`}
+                    onClick={() => goToStep(item.num)}
+                  >
+                    <span className="wizard-step-num" aria-hidden="true">
+                      {complete && !active ? <Check size={12} strokeWidth={2.5} /> : item.num}
+                    </span>
+                    <span className="wizard-step-label">{item.label}</span>
+                  </button>
+                  {idx < STEPS.length - 1 && <span className="wizard-step-connector" aria-hidden="true" />}
+                </div>
+              );
+            })}
+          </nav>
+
           {step === 1 && (() => {
             const normalizedSiteUrl = normalizeInputUrl(draft.website);
             const hasValidSiteUrl = isPublicWebUrl(normalizedSiteUrl);
@@ -1712,9 +1737,6 @@ export function ProductDraftForm({
                     </div>
                     <span className="screenshots-count">
                       {screenshotAssets.length} of {MAX_DRAFT_SCREENSHOTS}
-                      {importedSiteImages.length > 0
-                        ? ` · ${importedSiteImages.length} from site`
-                        : ''}
                     </span>
                   </div>
 
@@ -1758,7 +1780,6 @@ export function ProductDraftForm({
                           <X size={13} aria-hidden="true" />
                         </button>
                         {idx === 0 && <span className="screenshot-cover-pill">Cover</span>}
-                        <span className="screenshot-source-pill">From site</span>
                       </div>
                     ))}
 
@@ -2497,7 +2518,7 @@ export function ProductDraftForm({
         </aside>
       </div>
 
-      <div className="wizard-bottom-bar" role="region" aria-label="Wizard navigation actions">
+      <div className={`wizard-bottom-bar ${step === 1 ? 'is-step-1' : ''}`} role="region" aria-label="Wizard navigation actions">
         <div className="wizard-bottom-inner">
           <div className="wizard-bottom-left">
             {step === 1 ? (
@@ -2505,14 +2526,14 @@ export function ProductDraftForm({
                 <button
                   ref={startOverBtnRef}
                   type="button"
-                  className="button button-secondary"
+                  className="wizard-text-action"
                   onClick={() => setConfirmStartOverOpen(true)}
                 >
-                  <RotateCcw size={15} aria-hidden="true" /> Start over
+                  Start over
                 </button>
               ) : (
-                <Link href="/dashboard" className="button button-secondary">
-                  <ArrowLeft size={15} aria-hidden="true" /> Dashboard
+                <Link href="/dashboard" className="wizard-text-action">
+                  Back to dashboard
                 </Link>
               )
             ) : (

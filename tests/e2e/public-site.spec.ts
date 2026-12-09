@@ -369,6 +369,8 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
         title: 'LaunchPad',
         tagline: 'Plan every product release cleanly.',
         description: 'LaunchPad keeps release notes, screenshots, and launch tasks in one place.',
+        categories: ['productivity'],
+        pricing: 'Freemium',
         favicon: null,
         ogImage: null,
       }),
@@ -401,7 +403,10 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   // Dedicated preparation screen appears first, then auto-advances directly to Step 2 Product
   await expect(page.locator('.preparation-card')).toBeVisible();
   await expect(page.locator('#wizard-step-2-heading')).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator('.wizard-step-tab').first()).toHaveClass(/is-complete/);
+  // Only Website shows complete after auto-extraction; Product & Details stay un-checked until user validates them
+  await expect(page.locator('.wizard-step-tab').nth(0)).toHaveClass(/is-complete/);
+  await expect(page.locator('.wizard-step-tab').nth(1)).not.toHaveClass(/is-complete/);
+  await expect(page.locator('.wizard-step-tab').nth(2)).not.toHaveClass(/is-complete/);
   await expect(page.locator('.wizard-preview-rail')).toBeVisible();
   await expect(page.locator('.wizard-bottom-bar')).toBeVisible();
   await expect(page.locator('.site-footer')).toBeHidden();
@@ -441,9 +446,10 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await expect(page.locator('.wizard-form-column > [role="alert"]')).toContainText(/X link must use/i);
   await page.getByLabel('X URL').fill('https://x.com/launchpad');
   await page.getByRole('button', { name: 'Continue to Details', exact: true }).click();
+  await expect(page.locator('.wizard-step-tab').nth(1)).toHaveClass(/is-complete/);
+  await expect(page.locator('.wizard-step-tab').nth(2)).not.toHaveClass(/is-complete/);
 
-  // Step 3: Up to 3 categories, platforms, audience, alternatives, slug check
-  await page.getByLabel('Category', { exact: true }).selectOption('productivity');
+  // Step 3: Up to 3 categories (1 inferred from extraction), platforms, audience, alternatives, slug check
   await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
   await page.getByLabel('Category', { exact: true }).selectOption('design');
   await page.getByLabel('Category', { exact: true }).selectOption('marketing');

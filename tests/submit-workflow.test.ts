@@ -59,6 +59,15 @@ describe('Phase 1 submission schema and recovery helpers', () => {
       inferred: { name: true, tagline: false },
       updatedAt: '2026-12-07T12:00:00Z',
     });
+    const validWithSteps = parseWizardRecoveryState({
+      entered: true,
+      step: 1,
+      website: 'https://example.com',
+      inferred: { name: true },
+      validatedSteps: { product: true, details: false },
+      updatedAt: '2026-12-07T12:00:00Z',
+    });
+    expect(validWithSteps?.validatedSteps).toEqual({ product: true, details: false });
     expect(parseWizardRecoveryState({ entered: true, step: 5, website: 'https://example.com', updatedAt: '' })).toBeNull();
     expect(parseWizardRecoveryState({ entered: 'yes', step: 1, website: '', updatedAt: '' })).toBeNull();
   });

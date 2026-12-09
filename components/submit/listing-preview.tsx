@@ -43,44 +43,46 @@ export function ProductListingPreview({
   const host = displayHost(draft.website);
   const slugLabel = draft.slug.trim() || 'your-product';
 
+  const isExpanded = variant === 'expanded';
+
   return (
-    <div className={`listing-preview-stack ${variant === 'expanded' ? 'is-expanded' : ''}`}>
-      <div className="preview-privacy-bar">
-        <span className="status-pill">Private preview</span>
-        <span className="field-help">Unpublished · Live edits only</span>
-      </div>
+    <div className={`listing-preview-stack ${isExpanded ? 'is-expanded' : ''}`}>
+      {isExpanded ? (
+        <div className="preview-privacy-bar">
+          <span className="status-pill">Private preview</span>
+          <span className="field-help">Unpublished · Live edits only</span>
+        </div>
+      ) : (
+        <span className="sr-only">Private preview · Unpublished · Live edits only</span>
+      )}
 
       <section className="preview-group" aria-label="On the board preview">
         <span className="preview-group-label">On the board</span>
-        <article className="board-preview-card">
-          <div className="board-preview-logo" aria-hidden="true">
-            {logoSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoSrc} alt="" referrerPolicy="no-referrer" />
-            ) : (
-              <span>{name.charAt(0).toUpperCase()}</span>
-            )}
-          </div>
-          <div className="board-preview-copy">
-            <strong>{name}</strong>
-            <p>{tagline}</p>
-            <div className="board-preview-meta">
-              {categories.length > 0 ? (
-                categories.map(slug => (
-                  <span key={slug} className="preview-tag">
-                    {getCategory(slug)?.name ?? slug}
-                  </span>
-                ))
+        <div className="board-preview-frame">
+          <article className="board-preview-card">
+            <div className="board-preview-logo" aria-hidden="true">
+              {logoSrc ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={logoSrc} alt="" referrerPolicy="no-referrer" />
               ) : (
-                <span className="preview-tag is-muted">Category pending</span>
-              )}
-              <span className="preview-meta-text">{draft.pricing}</span>
-              {draft.platforms.length > 0 && (
-                <span className="preview-meta-text">{draft.platforms.slice(0, 2).join(' · ')}</span>
+                <span>{name.charAt(0).toUpperCase()}</span>
               )}
             </div>
-          </div>
-        </article>
+            <div className="board-preview-copy">
+              <strong>{name}</strong>
+              <p>{tagline}</p>
+              <div className="board-preview-meta">
+                {categories.length > 0 ? (
+                  <span className="preview-board-meta-line">
+                    {getCategory(categories[0])?.name ?? categories[0]} · {draft.pricing}
+                  </span>
+                ) : (
+                  <span className="preview-board-meta-line">{draft.pricing}</span>
+                )}
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section className="preview-group" aria-label="Your product page preview">
@@ -92,13 +94,13 @@ export function ProductListingPreview({
               <img src={primaryHeroImage} alt={`${name} visual preview`} referrerPolicy="no-referrer" />
             ) : (
               <div className="preview-hero-fallback">
-                <Globe size={22} aria-hidden="true" />
+                <Globe size={20} aria-hidden="true" />
                 <span>{host}</span>
               </div>
             )}
           </div>
 
-          {variant === 'expanded' && uploadedScreenshots.length > 1 && (
+          {isExpanded && uploadedScreenshots.length > 1 && (
             <div className="preview-thumb-strip">
               {uploadedScreenshots.map((shot, idx) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -106,7 +108,7 @@ export function ProductListingPreview({
               ))}
             </div>
           )}
-          {variant === 'expanded' && uploadedScreenshots.length === 0 && siteScreenshots.length > 1 && (
+          {isExpanded && uploadedScreenshots.length === 0 && siteScreenshots.length > 1 && (
             <div className="preview-thumb-strip">
               {siteScreenshots.map((src, idx) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -125,31 +127,37 @@ export function ProductListingPreview({
                   <span>{name.charAt(0).toUpperCase()}</span>
                 )}
               </div>
-              <div>
+              <div className="preview-page-identity-copy">
                 <strong>{name}</strong>
                 <p>{tagline}</p>
               </div>
             </div>
 
-            <div className="preview-pills-row">
-              {categories.map(slug => (
-                <span key={slug} className="preview-tag">
-                  {getCategory(slug)?.name ?? slug}
-                </span>
-              ))}
-              <span className="preview-meta-text">{draft.pricing}</span>
-              {draft.platforms.map(platform => (
-                <span key={platform} className="preview-tag is-neutral">
-                  {platform}
-                </span>
-              ))}
-            </div>
-
             {description && (
-              <p className={`preview-description ${variant === 'expanded' ? 'is-full' : ''}`}>{description}</p>
+              <p className={`preview-description ${isExpanded ? 'is-full' : ''}`}>{description}</p>
             )}
 
-            {draft.technologies.length > 0 && (
+            {categories.length > 0 && (
+              <div className="preview-pills-row">
+                {categories.map((slug, idx) => (
+                  <span key={slug} className={`preview-tag ${idx > 0 ? 'is-secondary' : ''}`}>
+                    {getCategory(slug)?.name ?? slug}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="preview-page-meta-line">
+              <span>{draft.pricing}</span>
+              {draft.platforms.length > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{(isExpanded ? draft.platforms : draft.platforms.slice(0, 3)).join(' · ')}</span>
+                </>
+              )}
+            </div>
+
+            {isExpanded && draft.technologies.length > 0 && (
               <div className="preview-detail-block">
                 <span>Built with</span>
                 <div className="preview-pills-row">
@@ -162,21 +170,21 @@ export function ProductListingPreview({
               </div>
             )}
 
-            {draft.audience.trim() && (
+            {isExpanded && draft.audience.trim() && (
               <div className="preview-detail-block">
                 <span>Who it is for</span>
                 <p>{draft.audience}</p>
               </div>
             )}
 
-            {draft.alternatives.trim() && (
+            {isExpanded && draft.alternatives.trim() && (
               <div className="preview-detail-block">
                 <span>Compared with</span>
                 <p>{draft.alternatives}</p>
               </div>
             )}
 
-            {activeSocials.length > 0 && (
+            {isExpanded && activeSocials.length > 0 && (
               <div className="preview-detail-block">
                 <span>Links</span>
                 <div className="preview-social-row">
@@ -190,12 +198,14 @@ export function ProductListingPreview({
               </div>
             )}
 
-            <div className="preview-slug-line">
-              <Globe size={13} aria-hidden="true" />
-              <span>/products/{slugLabel}</span>
-            </div>
+            {isExpanded && (
+              <div className="preview-slug-line">
+                <Globe size={13} aria-hidden="true" />
+                <span>/products/{slugLabel}</span>
+              </div>
+            )}
 
-            {draft.launchComment.trim() && (
+            {isExpanded && draft.launchComment.trim() && (
               <div className="preview-comment-box">
                 <div className="preview-comment-head">
                   <MessageSquare size={13} aria-hidden="true" />

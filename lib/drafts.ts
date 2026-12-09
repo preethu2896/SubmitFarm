@@ -102,6 +102,11 @@ export interface WizardInferredFields {
   slugManual?: boolean;
 }
 
+export interface ValidatedWizardSteps {
+  product?: boolean;
+  details?: boolean;
+}
+
 export type ExtractionSource = 'imported' | 'manual' | 'failed';
 
 export interface WizardPreviewMedia {
@@ -115,6 +120,7 @@ export interface WizardRecoveryState {
   step: WizardStep;
   website: string;
   inferred: WizardInferredFields;
+  validatedSteps?: ValidatedWizardSteps;
   extractionSource?: ExtractionSource;
   preview?: WizardPreviewMedia | null;
   updatedAt: string;
@@ -325,11 +331,21 @@ export function parseWizardRecoveryState(value: unknown): WizardRecoveryState | 
       ? record.extractionSource
       : undefined;
 
+  const rawValidated = record.validatedSteps;
+  const validatedSteps: ValidatedWizardSteps = {};
+  if (rawValidated && typeof rawValidated === 'object') {
+    const val = rawValidated as Record<string, unknown>;
+    if (typeof val.product === 'boolean') validatedSteps.product = val.product;
+    if (typeof val.details === 'boolean') validatedSteps.details = val.details;
+  }
+  const hasValidated = typeof validatedSteps.product === 'boolean' || typeof validatedSteps.details === 'boolean';
+
   return {
     entered: record.entered,
     step: record.step,
     website: record.website,
     inferred,
+    ...(hasValidated ? { validatedSteps } : {}),
     ...(extractionSource ? { extractionSource } : {}),
     ...(preview ? { preview } : {}),
     updatedAt: record.updatedAt,
