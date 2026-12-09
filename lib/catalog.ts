@@ -45,6 +45,22 @@ export const stageNames: Record<CropStage, string> = { seed: 'Seed', sprout: 'Sp
 export function stageAsset(stage: CropStage): string { return `/illustrations/${stage === 'golden_harvest' ? 'golden-harvest' : stage}.png`; }
 export function getProduct(slug: string): Product | undefined { return products.find(product => product.slug === slug); }
 export function getCategory(slug: string): Category | undefined { return categories.find(category => category.slug === slug); }
+export interface PopulatedCategory {
+  category: Category;
+  count: number;
+}
+/** Returns populated categories in deterministic taxonomy order, excluding zero-count entries. */
+export function getPopulatedCategories(list: readonly Product[] = products, limit = 6): PopulatedCategory[] {
+  const populated: PopulatedCategory[] = [];
+  for (const category of categories) {
+    const count = list.filter(product => product.categories.includes(category.slug)).length;
+    if (count > 0) {
+      populated.push({ category, count });
+      if (populated.length >= limit) break;
+    }
+  }
+  return populated;
+}
 export function parseFilters(params: Record<string, string | string[] | undefined>): CatalogFilters {
   const read = (key: string): string => typeof params[key] === 'string' ? params[key] : '';
   const sort = read('sort');

@@ -2,7 +2,7 @@ import { directoryOffers } from '@/lib/offers';
 import { authConfiguration } from '@/lib/auth/config';
 import { referenceMarkdown } from '@/lib/reference-markdown';
 import { contentPages } from '@/lib/content';
-import { categories, filterProducts, getCategory, getProduct, growthStage, stageNames, parseFilters } from '@/lib/catalog';
+import { categories, filterProducts, getCategory, getPopulatedCategories, getProduct, growthStage, parseFilters, products, stageNames } from '@/lib/catalog';
 import { makerQuestions, verdicts } from '@/lib/scout';
 import type { Product } from '@/types/product';
 
@@ -15,7 +15,37 @@ export function markdownFor(path: string, params: Record<string, string | undefi
   const aliases: Record<string, string> = { '/directory-service': '/submit-to-directories', '/resources/submission-guide': '/directory-submission', '/refunds': '/refund-policy' };
   if (aliases[path]) return markdownFor(aliases[path], params);
   const preview = '> Build preview. Products, makers, and activity counts are fictional examples. No live test completion or purchases.\n\n';
-  if (path === '/' || path === '/today') return '# SubmitFarm — Launch your product. Get useful feedback.\n\n' + preview + 'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n## Sample products\n\n' + filterProducts(parseFilters(params)).map(productLine).join('\n') + '\n\n[All products](/products) · [Directories](/directories) · [Directory MCP](/mcp) · [Prepare a draft](/submit)\n';
+  if (path === '/' || path === '/today') {
+    const sampleProducts = filterProducts(parseFilters(params)).map(productLine).join('\n');
+    const populatedCategories = getPopulatedCategories(products, 6)
+      .map(({ category, count }) => `- [${category.name}](/categories/${category.slug}) (${count})`)
+      .join('\n');
+    return (
+      '# SubmitFarm — Launch your product. Get discovered.\n\n' +
+      preview +
+      'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
+      '## Sample products\n\n' +
+      sampleProducts +
+      '\n\n## Get discovered beyond SubmitFarm\n\n' +
+      'Explore relevant directories and prepare your product submissions.\n\n' +
+      '[Explore directories](/directories) · [Directory MCP](/mcp)\n\n' +
+      '## Categories\n\n' +
+      populatedCategories +
+      '\n\n[View all categories](/categories)\n\n' +
+      '## How it works\n\n' +
+      '01. Prepare your product — Paste your website, review the extracted information and prepare your product page.\n' +
+      '02. Submit for review — Complete your product details and submit them for moderation. During the founding phase, no feedback credits are required.\n' +
+      '03. Get ready to launch — Once approved, your product will be ready for the upcoming weekly launch system.\n\n' +
+      '## Why launch on SubmitFarm?\n\n' +
+      '- A permanent product page: Give your product a dedicated home with clear information and a concise Markdown representation.\n' +
+      '- Useful feedback: Prepare to learn from other makers through SubmitFarm’s planned feedback system.\n' +
+      '- Search-friendly discovery: Structured product information designed to support discovery by people and AI assistants.\n' +
+      '- Directory automation: Explore directories and prepare submissions using the directory catalog and MCP integration.\n\n' +
+      '## Your launch starts with a product URL\n\n' +
+      'Prepare a draft now. Nothing is published until the live requirements are met.\n\n' +
+      '[Prepare a launch](/submit) · [All products](/products) · [Explore directories](/directories) · [Directory MCP](/mcp)\n'
+    );
+  }
   if (path === '/test-drive') return '# Live test-drives\n\n' + preview + 'Start a signed, session-bound 15-second test-drive against eligible published products by other makers. Personal session records are private and never exposed in Markdown.\n';
   if (path.startsWith('/test-drive/')) {
     const product = getProduct(path.slice('/test-drive/'.length)); if (!product) return null;

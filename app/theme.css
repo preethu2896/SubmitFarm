@@ -1116,9 +1116,22 @@ main#main {
   box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
 }
 
+.launch-feed-group {
+  display: grid;
+  gap: 8px;
+}
+
 .launch-feed {
   display: grid;
   gap: 8px;
+}
+
+.home-inline-promo {
+  display: none;
+}
+
+.home-empty-board {
+  margin: 4px 0 8px;
 }
 
 .board-all-link {
@@ -1143,14 +1156,17 @@ main#main {
   align-content: start;
 }
 
-.reference-rail > div {
+.reference-rail > div,
+.home-inline-promo .directory-promo-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 18px;
 }
 
-.reference-rail h2 {
+.directory-promo-card h2,
+.directory-promo-card h3,
+.rail-categories-card h2 {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
@@ -1158,54 +1174,79 @@ main#main {
   letter-spacing: -0.01em;
 }
 
-.reference-rail p {
+.directory-promo-card p,
+.rail-categories-empty {
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--muted);
   margin-top: 8px;
 }
 
-.reference-rail a {
+.directory-promo-actions {
   display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink);
-  min-height: 40px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.directory-promo-actions .button {
+  flex: 1 1 auto;
+}
+
+.rail-categories-list {
   margin-top: 6px;
 }
 
-.reference-rail a:hover {
-  color: var(--brand);
-}
-
-.reference-rail .rail-category {
+.rail-categories-card .rail-category {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin: 0;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+.rail-categories-card .rail-category:hover {
+  color: var(--brand);
 }
 
 .rail-category small {
   color: var(--muted);
+  font-size: 12px;
+}
+
+.rail-all-categories {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.rail-all-categories:hover {
+  color: var(--brand-hover);
 }
 
 .reference-how {
   background: var(--brand);
   color: #ffffff;
-  padding: 56px 36px;
+  padding: 48px 36px;
   border-radius: var(--radius-card);
-  margin: 12px 0 48px;
+  margin: 12px 0 40px;
 }
 
 .reference-how > h2 {
   text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(32px, 4.4vw, 56px);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.06;
 }
 
 .reference-how > p {
@@ -1220,23 +1261,28 @@ main#main {
 .reference-benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 28px;
   margin-top: 28px;
 }
 
-.reference-benefits > div {
+.how-step-card {
   padding: 8px 0;
 }
 
-.reference-benefits svg {
-  margin-bottom: 12px;
-  color: #ffffff;
+.how-step-num {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 8px;
 }
 
 .reference-benefits h3 {
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .reference-benefits p {
@@ -1246,27 +1292,89 @@ main#main {
   color: rgba(255, 255, 255, 0.92);
 }
 
+.why-launch-section {
+  padding: 8px 0 40px;
+}
+
+.why-launch-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.why-launch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.why-launch-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.why-launch-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--brand-tint);
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.why-launch-card h3 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.why-launch-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 .reference-closing {
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 500px);
+  align-items: center;
+  gap: 32px;
+  text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 48px 24px;
-  margin: 24px 0 48px;
+  padding: 36px 32px;
+  margin: 8px 0 48px;
 }
 
-.reference-closing h2 {
+.reference-closing-copy h2 {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.5vw, 54px);
-  line-height: 1.1;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.08;
 }
 
-.reference-closing p {
+.reference-closing-copy p {
   font-size: 15px;
   color: var(--muted);
-  margin: 12px auto 22px;
-  max-width: 58ch;
-  line-height: 1.65;
+  margin-top: 10px;
+  max-width: 48ch;
+  line-height: 1.6;
+}
+
+.reference-closing-form .launch-url-form {
+  max-width: none;
+  width: 100%;
+  margin: 0;
 }
 
 /* Catalog filters, view switch, category grid, reference indices, compare, tools & directories */
@@ -4300,7 +4408,8 @@ main#main {
 
   .reference-grid,
   .category-grid,
-  .product-grid {
+  .product-grid,
+  .why-launch-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -4350,13 +4459,34 @@ main#main {
     padding-top: 12px;
   }
 
+  .home-inline-promo {
+    display: block;
+    margin: 4px 0;
+  }
+
+  .rail-directory-promo {
+    display: none;
+  }
+
   .reference-rail {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
+  .rail-categories-card .rail-category,
+  .rail-all-categories {
+    min-height: 44px;
+  }
+
   .reference-benefits {
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .reference-closing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 28px 20px;
   }
 
   .directory-search {
@@ -4485,6 +4615,7 @@ main#main {
 
   .reference-rail,
   .reference-benefits,
+  .why-launch-grid,
   .reference-grid,
   .reference-grid.two,
   .category-grid,
@@ -4501,7 +4632,7 @@ main#main {
   }
 
   .reference-closing {
-    padding: 32px 18px;
+    padding: 26px 16px;
     margin-bottom: 32px;
   }
 

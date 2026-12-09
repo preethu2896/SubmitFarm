@@ -1,8 +1,94 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { products, categories, filterProducts, parseFilters } from '@/lib/catalog';
-import { LaunchRow, LaunchUrlForm, ReferenceBenefits } from '@/components/reference/launch-row';
+import { products, filterProducts, getPopulatedCategories, parseFilters } from '@/lib/catalog';
+import {
+  CompactCategoriesCard,
+  DirectoryPromoCard,
+  DiscoveryFeed,
+  LaunchUrlForm,
+  ReferenceBenefits,
+  WhyLaunchSection,
+} from '@/components/reference/launch-row';
 import { PreviewNote } from '@/components/site-shell';
 import { pageMetadata } from '@/lib/site';
-export const metadata = pageMetadata('Launch your product. Get useful feedback.', 'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.', '/', true);
-export default async function Home({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }): Promise<React.JSX.Element> { const filters=parseFilters(await searchParams); const found=filterProducts(filters); return <div className="wrap reference-home"><section className="reference-hero"><h1>Launch your product.<br/><span>Get useful feedback.</span></h1><p>Give your product a clear home. Try other makers’ tools,<br className="desktop-break"/> share a perspective, and prepare your next launch.</p><LaunchUrlForm/><small>Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.</small></section><div className="reference-board-layout"><section><div className="board-title"><h2>Discover independent products</h2><div><Link className={!filters.sort?'active':''} href="/">Needs feedback</Link><Link className={filters.sort==='most-tested'?'active':''} href="/?sort=most-tested">Most tested</Link></div></div><PreviewNote/><div className="launch-feed">{found.map(p=><LaunchRow key={p.id} product={p}/>)}</div><Link className="board-all-link" href="/products">Browse all products <ArrowUpRight size={16}/></Link></section><aside className="reference-rail"><div><h2>Where else could you launch?</h2><p>Find relevant directories, prepare accurate details, and track each submission.</p><Link href="/directories">Browse directories <ArrowUpRight size={15}/></Link></div><div><h2>Use your AI assistant</h2><p>Connect the directory MCP to prepare submissions. A documented free API adapter is available for CurlShip.</p><Link href="/mcp">Set up the MCP <ArrowUpRight size={15}/></Link></div><div><h2>Browse categories</h2>{categories.map(c=><Link className="rail-category" key={c.slug} href={`/categories/${c.slug}`}><span>{c.name}</span><small>{products.filter(p=>p.categories.includes(c.slug)).length}</small></Link>)}</div></aside></div><section className="reference-how"><h2>How the exchange works</h2><ReferenceBenefits/></section><section className="reference-closing"><h2>Your launch starts with a product URL.</h2><p>Prepare a draft now. Nothing is published until the live requirements are met.</p><LaunchUrlForm/></section></div>; }
+
+export const metadata = pageMetadata(
+  'Launch your product. Get discovered.',
+  'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
+  '/',
+  true,
+);
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<React.JSX.Element> {
+  const filters = parseFilters(await searchParams);
+  const found = filterProducts(filters);
+  const populatedCategories = getPopulatedCategories(products, 6);
+
+  return (
+    <div className="wrap reference-home">
+      <section className="reference-hero">
+        <h1>
+          Launch your product.
+          <br />
+          <span>Get discovered.</span>
+        </h1>
+        <p>Prepare your product page for launch and future discovery.</p>
+        <LaunchUrlForm />
+        <small>
+          Launch your first product for free during our founding phase. Product approval is required, but feedback
+          credits are not.
+        </small>
+      </section>
+
+      <div className="reference-board-layout">
+        <section className="home-board-column" aria-labelledby="discover-products-heading">
+          <div className="board-title">
+            <h2 id="discover-products-heading">Discover independent products</h2>
+            <div>
+              <Link className={filters.sort === 'needs-feedback' ? 'active' : ''} href="/">
+                Needs feedback
+              </Link>
+              <Link className={filters.sort === 'most-tested' ? 'active' : ''} href="/?sort=most-tested">
+                Most tested
+              </Link>
+            </div>
+          </div>
+          <PreviewNote />
+          <DiscoveryFeed found={found} />
+          <Link className="board-all-link" href="/products">
+            <span>Browse all products</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </section>
+
+        <aside className="reference-rail" aria-label="Directory promotion and categories">
+          <div className="rail-directory-promo">
+            <DirectoryPromoCard />
+          </div>
+          <CompactCategoriesCard populated={populatedCategories} />
+        </aside>
+      </div>
+
+      <section className="reference-how" aria-labelledby="how-it-works-heading">
+        <h2 id="how-it-works-heading">How it works</h2>
+        <ReferenceBenefits />
+      </section>
+
+      <WhyLaunchSection />
+
+      <section className="reference-closing" aria-labelledby="closing-cta-heading">
+        <div className="reference-closing-copy">
+          <h2 id="closing-cta-heading">Your launch starts with a product URL.</h2>
+          <p>Prepare a draft now. Nothing is published until the live requirements are met.</p>
+        </div>
+        <div className="reference-closing-form">
+          <LaunchUrlForm />
+        </div>
+      </section>
+    </div>
+  );
+}

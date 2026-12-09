@@ -1,10 +1,228 @@
+import { useId } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Globe, FileText, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Compass, FileText, Globe, MessageSquare, Search } from 'lucide-react';
 import { ProductLogo } from '@/components/product-card';
 import type { Product } from '@/types/product';
-import { getCategory } from '@/lib/catalog';
+import { getCategory, type PopulatedCategory } from '@/lib/catalog';
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    num: '01',
+    title: 'Prepare your product',
+    text: 'Paste your website, review the extracted information and prepare your product page.',
+  },
+  {
+    num: '02',
+    title: 'Submit for review',
+    text: 'Complete your product details and submit them for moderation. During the founding phase, no feedback credits are required.',
+  },
+  {
+    num: '03',
+    title: 'Get ready to launch',
+    text: 'Once approved, your product will be ready for the upcoming weekly launch system.',
+  },
+] as const;
+
+const WHY_LAUNCH_BENEFITS = [
+  {
+    icon: FileText,
+    title: 'A permanent product page',
+    text: 'Give your product a dedicated home with clear information and a concise Markdown representation.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Useful feedback',
+    text: 'Prepare to learn from other makers through SubmitFarm’s planned feedback system.',
+  },
+  {
+    icon: Search,
+    title: 'Search-friendly discovery',
+    text: 'Structured product information designed to support discovery by people and AI assistants.',
+  },
+  {
+    icon: Compass,
+    title: 'Directory automation',
+    text: 'Explore directories and prepare submissions using the directory catalog and MCP integration.',
+  },
+] as const;
+
 export function LaunchRow({ product }: { product: Product }): React.JSX.Element {
- return <article className="launch-row product-card"><ProductLogo product={product} /><div className="launch-row-copy"><h3><Link href={`/products/${product.slug}`}>{product.name}</Link></h3><p>{product.tagline}</p><div>{product.categories.map(c=><Link href={`/categories/${c}`} key={c}>{getCategory(c)?.name}</Link>)}<span>{product.pricing}</span><span><MessageSquare size={11} />Sample</span></div></div><Link href={`/products/${product.slug}`} className="row-open" aria-label={`Open ${product.name}`}><ArrowUpRight size={17} /></Link><Link href={`/products/${product.slug}#test-drive`} className="test-count"><strong>{product.completed_test_count}</strong><span>tests</span></Link></article>;
+  return (
+    <article className="launch-row product-card">
+      <ProductLogo product={product} />
+      <div className="launch-row-copy">
+        <h3>
+          <Link href={`/products/${product.slug}`}>{product.name}</Link>
+        </h3>
+        <p>{product.tagline}</p>
+        <div>
+          {product.categories.map(c => (
+            <Link href={`/categories/${c}`} key={c}>
+              {getCategory(c)?.name}
+            </Link>
+          ))}
+          <span>{product.pricing}</span>
+          <span>
+            <MessageSquare size={11} aria-hidden="true" />
+            Sample
+          </span>
+        </div>
+      </div>
+      <Link href={`/products/${product.slug}`} className="row-open" aria-label={`Open ${product.name}`}>
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </Link>
+      <Link href={`/products/${product.slug}#test-drive`} className="test-count">
+        <strong>{product.completed_test_count}</strong>
+        <span>tests</span>
+      </Link>
+    </article>
+  );
 }
-export function LaunchUrlForm(): React.JSX.Element { return <form action="/submit" method="get" className="launch-url-form"><label><Globe size={19} /><span className="sr-only">Your product website</span><input type="text" inputMode="url" name="url" required placeholder="yourproduct.com" aria-label="Your product website" /></label><button type="submit">Prepare a launch</button></form>; }
-export function ReferenceBenefits(): React.JSX.Element { return <div className="reference-benefits">{[[FileText,'A permanent product page','Present your product clearly, with a concise Markdown version.'],[MessageSquare,'Submit for review','Prepare your product and submit it for review. During the founding phase, no feedback credits are required.'],[ShieldCheck,'Participation comes first','First-product free eligibility, moderation approval, and organic discovery stay independent of payment.']].map(([Icon,title,text])=>{ const I=Icon as typeof FileText; return <div key={String(title)}><I size={21}/><h3>{String(title)}</h3><p>{String(text)}</p></div>;})}</div>; }
+
+export function LaunchUrlForm(): React.JSX.Element {
+  const inputId = useId();
+  return (
+    <form action="/submit" method="get" className="launch-url-form">
+      <label htmlFor={inputId}>
+        <Globe size={19} aria-hidden="true" />
+        <span className="sr-only">Your product website</span>
+        <input
+          id={inputId}
+          type="text"
+          inputMode="url"
+          name="url"
+          required
+          placeholder="yourproduct.com"
+          aria-label="Your product website"
+        />
+      </label>
+      <button type="submit">Prepare a launch</button>
+    </form>
+  );
+}
+
+export function DirectoryPromoCard({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' }): React.JSX.Element {
+  const Heading = headingLevel;
+  return (
+    <div className="directory-promo-card">
+      <Heading>Get discovered beyond SubmitFarm</Heading>
+      <p>Explore relevant directories and prepare your product submissions.</p>
+      <div className="directory-promo-actions">
+        <Link href="/directories" className="button button-small">
+          Explore directories
+        </Link>
+        <Link href="/mcp" className="button button-small button-secondary">
+          Directory MCP
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function CompactCategoriesCard({
+  populated,
+}: {
+  populated: readonly PopulatedCategory[];
+}): React.JSX.Element {
+  return (
+    <div className="rail-categories-card">
+      <h2>Categories</h2>
+      {populated.length > 0 ? (
+        <div className="rail-categories-list">
+          {populated.map(({ category, count }) => (
+            <Link className="rail-category" key={category.slug} href={`/categories/${category.slug}`}>
+              <span>{category.name}</span>
+              <small>{count}</small>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className="rail-categories-empty">No populated categories are available right now.</p>
+      )}
+      <Link href="/categories" className="rail-all-categories">
+        <span>View all categories</span>
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
+/** Places inline mobile directory promo once: after first 5 products, after fewer products, or after empty state. */
+export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.JSX.Element {
+  const initialProducts = found.slice(0, 5);
+  const remainingProducts = found.slice(5);
+
+  if (found.length === 0) {
+    return (
+      <div className="launch-feed-group">
+        <div className="reference-empty home-empty-board">
+          <h3>No sample products in this view yet.</h3>
+          <p>Prepare your product URL above or explore all categories and directories.</p>
+        </div>
+        <div className="home-inline-promo">
+          <DirectoryPromoCard headingLevel="h3" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="launch-feed-group">
+      <div className="launch-feed">
+        {initialProducts.map(product => (
+          <LaunchRow key={product.id} product={product} />
+        ))}
+      </div>
+      <div className="home-inline-promo">
+        <DirectoryPromoCard headingLevel="h3" />
+      </div>
+      {remainingProducts.length > 0 && (
+        <div className="launch-feed launch-feed-tail">
+          {remainingProducts.map(product => (
+            <LaunchRow key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ReferenceBenefits(): React.JSX.Element {
+  return (
+    <div className="reference-benefits">
+      {HOW_IT_WORKS_STEPS.map(step => (
+        <div className="how-step-card" key={step.num}>
+          <span className="how-step-num" aria-hidden="true">
+            {step.num}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function WhyLaunchSection(): React.JSX.Element {
+  return (
+    <section className="why-launch-section" aria-labelledby="why-launch-heading">
+      <div className="why-launch-head">
+        <h2 id="why-launch-heading">Why launch on SubmitFarm?</h2>
+      </div>
+      <div className="why-launch-grid">
+        {WHY_LAUNCH_BENEFITS.map(item => {
+          const Icon = item.icon;
+          return (
+            <article className="why-launch-card" key={item.title}>
+              <span className="why-launch-icon" aria-hidden="true">
+                <Icon size={18} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

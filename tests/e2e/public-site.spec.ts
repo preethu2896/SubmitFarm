@@ -247,3 +247,70 @@ test('live test-drive route requires auth on API and serves static Markdown safe
   await page.goto('/test-drive', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/\/signin\?returnTo=%2Ftest-drive/);
 });
+
+test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold density, and dual URL forms', async ({ page }) => {
+  test.setTimeout(120_000);
+
+  // Desktop 1440x900 checks
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toContainText('Launch your product.');
+  await expect(page.locator('h1')).toContainText('Get discovered.');
+
+  // Only sidebar promo is visible on desktop; inline mobile promo is hidden (not focusable)
+  await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeVisible();
+  await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeHidden();
+  await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
+  expect(await page.locator('.rail-categories-card .rail-category').count()).toBeLessThanOrEqual(6);
+
+  // At least 2 complete product cards in desktop fold
+  const desktopRowsInFold = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('.launch-row')).filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
+    }).length,
+  );
+  expect(desktopRowsInFold).toBeGreaterThanOrEqual(2);
+
+  // 4 Why launch benefits & 3 numbered How it works steps
+  await expect(page.locator('.how-step-card')).toHaveCount(3);
+  await expect(page.locator('.why-launch-card')).toHaveCount(4);
+
+  // Bottom CTA URL form works independently
+  await page.locator('.reference-closing input[name="url"]').fill('closing-example.com');
+  await page.locator('.reference-closing button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/submit\?url=closing-example\.com/);
+
+  // Mobile 390x844 checks: inline promo appears after 5th product; sidebar promo hidden
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeVisible();
+  await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeHidden();
+  await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
+
+  const mobilePlacement = await page.evaluate(() => {
+    const cards = Array.from(document.querySelectorAll('.launch-row')).map(el => el.getBoundingClientRect().top);
+    const promo = document.querySelector('.home-inline-promo')?.getBoundingClientRect();
+    const inFold = Array.from(document.querySelectorAll('.launch-row')).filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
+    }).length;
+    return {
+      cardsLength: cards.length,
+      inFold,
+      afterFifth: promo ? promo.top > cards[4] : false,
+      beforeSixth: promo && cards[5] !== undefined ? promo.bottom < cards[5] : false,
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+    };
+  });
+  expect(mobilePlacement.cardsLength).toBe(6);
+  expect(mobilePlacement.inFold).toBeGreaterThanOrEqual(1);
+  expect(mobilePlacement.afterFifth).toBe(true);
+  expect(mobilePlacement.beforeSixth).toBe(true);
+  expect(mobilePlacement.overflowPx).toBe(0);
+
+  // Hero URL form submits independently to /submit
+  await page.locator('.reference-hero input[name="url"]').fill('hero-example.com');
+  await page.locator('.reference-hero button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/submit\?url=hero-example\.com/);
+});
