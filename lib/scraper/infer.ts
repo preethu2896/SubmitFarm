@@ -16,27 +16,94 @@ import type { PricingModel } from '@/types/product';
 
 const VALID_CATEGORY_SLUGS = new Set(categories.map(c => c.slug));
 
-const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string[] }> = [
-  { slug: 'artificial-intelligence', keywords: ['ai ', 'ai-', 'llm', 'gpt', 'claude', 'openai', 'machine learning', 'copilot', 'ai agent', 'generative ai'] },
-  { slug: 'developer-tools', keywords: ['sdk', 'cli', 'api', 'github', 'open source', 'developer', 'devops', 'deployment', 'typescript', 'codebase', 'repository', 'ci/cd', 'debugging'] },
-  { slug: 'productivity', keywords: ['workflow', 'tasks', 'notes', 'workspace', 'calendar', 'project management', 'productivity', 'todo', 'time tracking', 'automate'] },
-  { slug: 'design', keywords: ['figma', 'ui design', 'wireframe', 'prototype', 'typography', 'color palette', 'vector', 'design system', 'canvas', 'illustration'] },
-  { slug: 'marketing', keywords: ['seo', 'backlink', 'newsletter', 'campaign', 'landing page', 'conversion', 'growth', 'waitlist', 'directory submission', 'social media'] },
-  { slug: 'analytics', keywords: ['analytics', 'telemetry', 'metrics', 'funnel', 'heatmap', 'tracking', 'attribution', 'dashboard', 'pageviews', 'session replay'] },
-  { slug: 'sales', keywords: ['crm', 'pipeline', 'sales', 'outreach', 'lead generation', 'prospecting', 'deals', 'cold email'] },
-  { slug: 'finance', keywords: ['invoice', 'invoicing', 'accounting', 'bookkeeping', 'billing', 'expense', 'tax', 'payroll', 'fintech', 'payments', 'payment processing', 'payouts', 'treasury', 'financial infrastructure'] },
-  { slug: 'ecommerce', keywords: ['shopify', 'storefront', 'checkout', 'ecommerce', 'e-commerce', 'merchants', 'inventory', 'orders', 'woocommerce'] },
-  { slug: 'education', keywords: ['course', 'learning', 'flashcards', 'quiz', 'curriculum', 'students', 'tutorial', 'study', 'lms'] },
-  { slug: 'health', keywords: ['fitness', 'workout', 'wellness', 'meditation', 'nutrition', 'habit tracker', 'sleep', 'health'] },
-  { slug: 'communication', keywords: ['messaging', 'team chat', 'video call', 'async video', 'inbox', 'email client', 'conferencing'] },
-  { slug: 'writing', keywords: ['writing', 'markdown', 'blogging', 'copywriting', 'grammar', 'publishing', 'changelog', 'documentation', 'docs'] },
-  { slug: 'video-audio', keywords: ['video editor', 'podcast', 'audio', 'screen recording', 'transcription', 'captions', 'voiceover'] },
-  { slug: 'security', keywords: ['encryption', 'password manager', 'authentication', 'sso', '2fa', 'compliance', 'soc 2', 'privacy', 'vulnerability', 'firewall'] },
-  { slug: 'no-code', keywords: ['no-code', 'nocode', 'drag and drop', 'form builder', 'website builder', 'webflow', 'framer', 'airtable', 'zapier'] },
-  { slug: 'community', keywords: ['online community', 'creator community', 'community forum', 'community platform', 'discussion forum', 'founders community', 'upvotes', 'makers showcase'] },
-  { slug: 'hiring', keywords: ['recruiting', 'job board', 'candidates', 'applicant tracking', 'ats', 'hiring', 'resume', 'onboarding'] },
-  { slug: 'customer-support', keywords: ['help desk', 'ticketing', 'support inbox', 'knowledge base', 'live chat', 'helpdesk', 'customer support'] },
-  { slug: 'consumer', keywords: ['daily planner', 'bookmarks', 'personal', 'ios app', 'android app', 'mac app'] },
+const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string[]; regex?: RegExp }> = [
+  {
+    slug: 'artificial-intelligence',
+    keywords: ['artificial intelligence', 'llm', 'gpt', 'claude', 'openai', 'machine learning', 'copilot', 'ai agent', 'generative ai', 'ai-powered', 'ai assistant', 'chatbot', 'neural'],
+    regex: /\b(?:ai|llms?|chatgpt)\b/i,
+  },
+  {
+    slug: 'developer-tools',
+    keywords: ['sdk', 'cli', 'github', 'open source', 'developer', 'devops', 'deployment', 'typescript', 'codebase', 'repository', 'ci/cd', 'debugging', 'webhooks', 'rest api', 'graphql'],
+    regex: /\b(?:api|apis|sdk|cli|devops)\b/i,
+  },
+  {
+    slug: 'productivity',
+    keywords: ['workflow', 'task management', 'notes', 'workspace', 'calendar', 'project management', 'productivity', 'todo', 'to-do', 'time tracking', 'automate', 'scheduling'],
+  },
+  {
+    slug: 'design',
+    keywords: ['figma', 'ui design', 'ux design', 'wireframe', 'prototype', 'typography', 'color palette', 'vector', 'design system', 'canvas', 'illustration', 'mockup'],
+  },
+  {
+    slug: 'marketing',
+    keywords: ['influencer marketing', 'creator marketing', 'content marketing', 'email marketing', 'affiliate marketing', 'product launch', 'brand partnerships', 'backlink', 'newsletter', 'campaign', 'landing page', 'conversion', 'waitlist', 'directory submission', 'social media'],
+    regex: /\b(?:seo|marketing|growth)\b/i,
+  },
+  {
+    slug: 'analytics',
+    keywords: ['analytics', 'telemetry', 'metrics', 'funnel', 'heatmap', 'tracking', 'attribution', 'dashboard', 'pageviews', 'session replay', 'insights'],
+  },
+  {
+    slug: 'sales',
+    keywords: ['pipeline', 'outreach', 'lead generation', 'prospecting', 'deals', 'cold email', 'sales automation'],
+    regex: /\b(?:crm|sales|b2b)\b/i,
+  },
+  {
+    slug: 'finance',
+    keywords: ['invoice', 'invoicing', 'accounting', 'bookkeeping', 'billing', 'expense', 'tax', 'payroll', 'fintech', 'payments', 'payment processing', 'payouts', 'treasury', 'financial infrastructure'],
+  },
+  {
+    slug: 'ecommerce',
+    keywords: ['shopify', 'storefront', 'checkout', 'ecommerce', 'e-commerce', 'merchants', 'inventory', 'orders', 'woocommerce', 'online store'],
+  },
+  {
+    slug: 'education',
+    keywords: ['course', 'learning', 'flashcards', 'quiz', 'curriculum', 'students', 'tutorial', 'study', 'coaching', 'edtech'],
+    regex: /\b(?:lms|education)\b/i,
+  },
+  {
+    slug: 'health',
+    keywords: ['fitness', 'workout', 'wellness', 'meditation', 'nutrition', 'habit tracker', 'sleep', 'mental health', 'telehealth'],
+  },
+  {
+    slug: 'communication',
+    keywords: ['messaging', 'team chat', 'video call', 'async video', 'inbox', 'email client', 'conferencing', 'team communication'],
+  },
+  {
+    slug: 'writing',
+    keywords: ['writing', 'markdown', 'blogging', 'copywriting', 'grammar', 'publishing', 'changelog', 'documentation', 'knowledge base'],
+  },
+  {
+    slug: 'video-audio',
+    keywords: ['video editor', 'podcast', 'audio', 'screen recording', 'transcription', 'captions', 'voiceover', 'text to speech'],
+  },
+  {
+    slug: 'security',
+    keywords: ['encryption', 'password manager', 'authentication', 'compliance', 'soc 2', 'privacy', 'vulnerability', 'firewall', 'zero trust'],
+    regex: /\b(?:sso|2fa|mfa|security)\b/i,
+  },
+  {
+    slug: 'no-code',
+    keywords: ['no-code', 'nocode', 'drag and drop', 'form builder', 'website builder', 'webflow', 'framer', 'airtable', 'zapier', 'visual builder'],
+  },
+  {
+    slug: 'community',
+    keywords: ['online community', 'creator community', 'community forum', 'community platform', 'discussion forum', 'founders community', 'upvotes', 'makers showcase', 'creators'],
+  },
+  {
+    slug: 'hiring',
+    keywords: ['recruiting', 'job board', 'candidates', 'applicant tracking', 'hiring', 'resume', 'onboarding', 'talent'],
+    regex: /\b(?:ats|hr)\b/i,
+  },
+  {
+    slug: 'customer-support',
+    keywords: ['help desk', 'ticketing', 'support inbox', 'live chat', 'helpdesk', 'customer support', 'customer service'],
+  },
+  {
+    slug: 'consumer',
+    keywords: ['daily planner', 'bookmarks', 'ios app', 'android app', 'mac app', 'habits', 'lifestyle'],
+  },
 ];
 
 const JSON_LD_CATEGORY_MAP: ReadonlyArray<{ pattern: RegExp; slug: string }> = [
@@ -174,42 +241,51 @@ export function detectPlatforms(
   if (
     /apps\.apple\.com|itunes\.apple\.com/.test(hrefCorpus) ||
     /\bios\b|iphone|ipad/.test(osCorpus) ||
-    /\bdownload for ios\b|\bios app\b/i.test(visibleText)
+    /\bdownload on the app store\b|\bdownload for ios\b|\bios app\b|\biphone app\b|\bipad app\b/i.test(visibleText)
   ) {
     found.add('iOS');
   }
   if (
     /play\.google\.com\/store\/apps/.test(hrefCorpus) ||
     /\bandroid\b/.test(osCorpus) ||
-    /\bdownload for android\b|\bgoogle play\b/i.test(visibleText)
+    /\bget it on google play\b|\bdownload for android\b|\bgoogle play\b|\bandroid app\b/i.test(visibleText)
   ) {
     found.add('Android');
   }
   if (
     /chromewebstore\.google\.com|chrome\.google\.com\/webstore/.test(hrefCorpus) ||
-    /\bchrome extension\b|\badd to chrome\b/i.test(visibleText)
+    /\bchrome extension\b|\badd to chrome\b|\bchrome web store\b/i.test(visibleText)
   ) {
     found.add('Chrome extension');
   }
-  if (/\.dmg(?:$|\?)|brew\s+install|--cask|\bmacos\b|\bmac app\b/i.test(`${hrefCorpus} ${visibleText}`) || /\bmac(?:os)?\b/.test(osCorpus)) {
+  if (
+    /\.dmg(?:$|\?)|brew\s+install|--cask|\bdownload for mac\b|\bmacos app\b|\bmac app\b/i.test(`${hrefCorpus} ${visibleText}`) ||
+    /\bmac(?:os)?\b/.test(osCorpus)
+  ) {
     found.add('Mac');
   }
-  if (/\.exe(?:$|\?)|\.msi(?:$|\?)|\bwindows\b/i.test(`${hrefCorpus} ${osCorpus}`) || /\bdownload for windows\b/i.test(visibleText)) {
+  if (
+    /\.exe(?:$|\?)|\.msi(?:$|\?)|\.msix(?:$|\?)|\bwindows\b/i.test(`${hrefCorpus} ${osCorpus}`) ||
+    /\bdownload for windows\b|\bwindows app\b/i.test(visibleText)
+  ) {
     found.add('Windows');
   }
-  if (/\.appimage(?:$|\?)|\.deb(?:$|\?)|\.rpm(?:$|\?)|\blinux\b/i.test(`${hrefCorpus} ${osCorpus}`) || /\bdownload for linux\b/i.test(visibleText)) {
+  if (
+    /\.appimage(?:$|\?)|\.deb(?:$|\?)|\.rpm(?:$|\?)|\blinux\b/i.test(`${hrefCorpus} ${osCorpus}`) ||
+    /\bdownload for linux\b|\bflatpak\b|\bsnapcraft\b/i.test(visibleText)
+  ) {
     found.add('Linux');
   }
-  if (/\bnpm install\b|\bnpx\b|\bpip install\b|\bbrew install\b|\bcargo install\b|\bcli tool\b|\bcommand[- ]line\b/i.test(visibleText)) {
+  if (/\bnpm install\b|\bnpx\s+[a-z0-9@/_-]+|\bpip install\b|\bbrew install\b|\bcargo install\b|\bcli tool\b|\bcommand[- ]line\b/i.test(visibleText)) {
     found.add('CLI');
   }
-  if (/\/api-docs|\/swagger|\/openapi|\brest api\b|\bgraphql api\b|\bsdk\b/i.test(`${hrefCorpus} ${textLower}`)) {
+  if (/\/api-docs|\/swagger|\/openapi|\/docs\/api|\brest api\b|\bgraphql api\b|\bapi reference\b|\bwebhooks\b|\bsdk\b/i.test(`${hrefCorpus} ${textLower}`)) {
     found.add('API');
   }
   if (
     found.size === 0 ||
     /\bweb\b/.test(osCorpus) ||
-    /\bweb app\b|\bbrowser\b|\bsaas\b|\bdashboard\b|\bonline\b|\blog in\b|\bsign up\b/i.test(textLower)
+    /\bweb app\b|\bbrowser\b|\bsaas\b|\bdashboard\b|\bonline\b|\blog in\b|\bsign up\b|\bget started\b/i.test(textLower)
   ) {
     found.add('Web');
   }
@@ -220,6 +296,7 @@ export function detectPlatforms(
 export function inferCategories(
   corpusText: string,
   jsonLdCategories: readonly string[],
+  headlineCorpus = '',
 ): string[] {
   const scores = new Map<string, number>();
   const bump = (slug: string, pts: number): void => {
@@ -234,14 +311,18 @@ export function inferCategories(
   }
 
   const lower = ` ${corpusText.toLowerCase()} `;
+  const lowerHeadline = ` ${headlineCorpus.toLowerCase()} `;
   for (const entry of CATEGORY_KEYWORDS) {
-    let hits = 0;
+    let score = 0;
     for (const kw of entry.keywords) {
-      if (lower.includes(kw)) {
-        hits += 1;
-      }
+      if (lowerHeadline.includes(kw)) score += 2;
+      else if (lower.includes(kw)) score += 1;
     }
-    if (hits > 0) bump(entry.slug, hits);
+    if (entry.regex) {
+      if (entry.regex.test(headlineCorpus)) score += 2;
+      else if (entry.regex.test(corpusText)) score += 1;
+    }
+    if (score > 0) bump(entry.slug, score);
   }
 
   return Array.from(scores.entries())
@@ -258,7 +339,6 @@ export function inferPricing(
 ): PricingModel | null {
   const lower = corpusText.toLowerCase();
 
-  // Commercial paid/freemium pricing takes precedence if explicit paid plans exist alongside an open-source repo/SDK
   let sawZeroOffer = false;
   let sawPaidOffer = false;
   for (const offer of jsonLdOffers) {
@@ -268,20 +348,36 @@ export function inferPricing(
       if (Number.isFinite(numeric) && numeric > 0) sawPaidOffer = true;
     }
   }
-  const hasFreePlan = /\bfree plan\b|\bfree tier\b|\bstart for free\b|\bfree forever\b|\$0\b/.test(lower);
-  const hasPaidTier = /\$\d+(?:\.\d{2})?\s*\/\s*(?:mo|month|yr|year|seat|user)|\bpro plan\b|\benterprise plan\b|\bpaid plan\b/.test(lower);
+  const hasFreePlan = /\bfree plan\b|\bfree tier\b|\bstart(?:ing)? for free\b|\btry(?:ing)? for free\b|\bfree forever\b|\bget started free\b|\bno credit card required\b|\$0\b/i.test(
+    lower,
+  );
+  const hasPaidTier =
+    /(?:[$€£₹]|usd|eur|gbp)\s?\d+(?:[.,]\d{1,2})?\s*(?:\/\s*|\bper\s+)(?:mo|month|yr|year|seat|user|member)|\bbilled (?:monthly|annually|yearly)\b|\bpro plan\b|\benterprise plan\b|\bpaid plan\b|\bstarter plan\b|\bstarting at\s+(?:[$€£₹])\d+/i.test(
+      lower,
+    );
 
   if ((sawZeroOffer && sawPaidOffer) || (hasFreePlan && hasPaidTier)) return 'Freemium';
   if (
     hasPublicSourceRepo &&
-    /\bopen[- ]source\b|\bmit license\b|\bapache[- ]2\.0\b|\bgpl[- ]3\.0\b/.test(lower)
+    /\bopen[- ]source\b|\bmit license\b|\bapache[- ]2\.0\b|\bgpl[- ]3\.0\b/i.test(lower)
   ) {
     return 'Open source';
   }
   if (sawPaidOffer || hasPaidTier) return 'Paid';
-  if (/\b100% free\b|\bcompletely free\b|\bfree and open source\b/.test(lower) || sawZeroOffer) return 'Free';
+  if (/\b100% free\b|\bcompletely free\b|\bfree and open source\b|\bfree tool\b/i.test(lower) || sawZeroOffer) {
+    return 'Free';
+  }
 
   return null;
+}
+
+const GENERIC_AUDIENCE_NOISE = /^(?:everyone|anyone|you|all|users|people|free|more|now|businesses only)$/i;
+
+function cleanPhrase(raw: string): string {
+  return raw
+    .replace(/\s+/g, ' ')
+    .replace(/^[,:;\-\s]+|[,:;\-\s.]+$/g, '')
+    .trim();
 }
 
 export function extractAudienceAndAlternatives(
@@ -290,27 +386,52 @@ export function extractAudienceAndAlternatives(
 ): { audience: string | null; alternatives: string | null } {
   let audience: string | null = null;
   for (const candidate of jsonLdAudiences) {
-    const clean = candidate.replace(/\s+/g, ' ').trim();
-    if (clean.length >= 3 && clean.length <= MAX_AUDIENCE_LENGTH) {
+    const clean = cleanPhrase(candidate);
+    if (clean.length >= 3 && clean.length <= MAX_AUDIENCE_LENGTH && !GENERIC_AUDIENCE_NOISE.test(clean)) {
       audience = clean;
       break;
     }
   }
   if (!audience) {
-    const audMatch = /\b(?:built|made|designed)\s+for\s+([^.!?;\n]{4,120})/i.exec(visibleText);
+    const audRegex =
+      /\b(?:built|made|designed|crafted|created|tailored|ideal|perfect)\s+for\s+([^.!?\n]{4,110})/i;
+    const audMatch = audRegex.exec(visibleText);
     if (audMatch?.[1]) {
-      const candidate = audMatch[1].replace(/\s+/g, ' ').trim();
-      if (candidate.length >= 4 && candidate.length <= MAX_AUDIENCE_LENGTH) {
+      const clipped = audMatch[1].split(/\s+(?:who|that|with|without|to\s+[a-z]+)\b/i)[0] ?? audMatch[1];
+      const candidate = cleanPhrase(clipped);
+      if (
+        candidate.length >= 4 &&
+        candidate.length <= MAX_AUDIENCE_LENGTH &&
+        !GENERIC_AUDIENCE_NOISE.test(candidate)
+      ) {
+        audience = candidate;
+      }
+    }
+  }
+  if (!audience) {
+    const trustedRegex = /\btrusted by\s+([a-z0-9\s,&+\-]{4,90}?)(?:\.|!|\?|\n|\bworldwide\b|\bglobally\b)/i;
+    const trustedMatch = trustedRegex.exec(visibleText);
+    if (trustedMatch?.[1]) {
+      const candidate = cleanPhrase(trustedMatch[1]);
+      if (
+        candidate.length >= 4 &&
+        candidate.length <= MAX_AUDIENCE_LENGTH &&
+        !/^\d+[k+]*\s*$/.test(candidate) &&
+        !GENERIC_AUDIENCE_NOISE.test(candidate)
+      ) {
         audience = candidate;
       }
     }
   }
 
   let alternatives: string | null = null;
-  const altMatch = /\b(?:alternative\s+to|replaces)\s+([^.!?;\n]{3,120})/i.exec(visibleText);
+  const altRegex =
+    /\b(?:alternatives?\s+to|replaces|switching\s+from|migrate\s+from|instead\s+of|compared\s+(?:with|to))\s+([^.!?\n]{3,110})/i;
+  const altMatch = altRegex.exec(visibleText);
   if (altMatch?.[1]) {
-    const candidate = altMatch[1].replace(/\s+/g, ' ').trim();
-    if (candidate.length >= 3 && candidate.length <= MAX_ALTERNATIVES_LENGTH) {
+    const clipped = altMatch[1].split(/\s+(?:without|with|for|in|at|on|that|because|while)\b/i)[0] ?? altMatch[1];
+    const candidate = cleanPhrase(clipped);
+    if (candidate.length >= 3 && candidate.length <= MAX_ALTERNATIVES_LENGTH && !/^it\b/i.test(candidate)) {
       alternatives = candidate;
     }
   }

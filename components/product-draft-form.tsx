@@ -8,25 +8,19 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Code2,
   ExternalLink,
   Eye,
   FileText,
   Globe,
   Image as ImageIcon,
   ImagePlus,
-  Laptop,
   LoaderCircle,
   MessageSquare,
-  Monitor,
   Pencil,
   Plus,
-  Puzzle,
   Save,
   Search,
   Send,
-  Smartphone,
-  Terminal,
   Trash2,
   X,
 } from 'lucide-react';
@@ -67,6 +61,7 @@ import {
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
+import { PlatformIcon } from '@/components/submit/platform-icons';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
 import { TechnologyBrandIcon } from '@/components/submit/tech-icon';
 import type { TechBrandIcon } from '@/lib/technologies';
@@ -111,27 +106,6 @@ const emptyDraft: ProductDraft = {
 };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-function platformIcon(platform: PlatformOption): React.JSX.Element {
-  switch (platform) {
-    case 'Web':
-      return <Globe size={14} aria-hidden="true" />;
-    case 'iOS':
-    case 'Android':
-      return <Smartphone size={14} aria-hidden="true" />;
-    case 'Mac':
-      return <Laptop size={14} aria-hidden="true" />;
-    case 'Windows':
-    case 'Linux':
-      return <Monitor size={14} aria-hidden="true" />;
-    case 'Chrome extension':
-      return <Puzzle size={14} aria-hidden="true" />;
-    case 'API':
-      return <Code2 size={14} aria-hidden="true" />;
-    case 'CLI':
-      return <Terminal size={14} aria-hidden="true" />;
-  }
-}
 
 function accountDraftToProductDraft(accountDraft: AccountDraft): ProductDraft {
   const cats =
@@ -296,9 +270,6 @@ export function ProductDraftForm({
   );
   const [techError, setTechError] = useState('');
   const [categoryError, setCategoryError] = useState('');
-  const [lastPickedCategory, setLastPickedCategory] = useState<string>(
-    () => (initialDraft?.data.categories?.[0] ?? initialDraft?.data.category ?? ''),
-  );
 
   const [slugStatus, setSlugStatus] = useState<{
     state: 'idle' | 'checking' | 'available' | 'taken' | 'invalid' | 'unavailable';
@@ -502,10 +473,6 @@ export function ProductDraftForm({
         if (!base.audience.trim() && extractedAudience) nextInferred.audience = true;
         if (!base.alternatives.trim() && extractedAlternatives) nextInferred.alternatives = true;
 
-        if (base.categories.length === 0 && extractedCategories.length > 0) {
-          setLastPickedCategory(extractedCategories[0]);
-        }
-
         const hasUsableName = nextName.trim().length >= 2;
         const extractedAny = Boolean(
           result.title ||
@@ -642,7 +609,6 @@ export function ProductDraftForm({
 
         if (matchesSaved && parsedWizard?.entered) {
           setDraft(parsedDraft);
-          setLastPickedCategory(parsedDraft.categories[0] ?? '');
           setStep(parsedWizard.step);
           setInferred(parsedWizard.inferred);
           setValidatedSteps(parsedWizard.validatedSteps ?? {});
@@ -664,7 +630,6 @@ export function ProductDraftForm({
         }
       } else if (parsedWizard?.entered && parsedDraft) {
         setDraft(parsedDraft);
-        setLastPickedCategory(parsedDraft.categories[0] ?? '');
         setStep(parsedWizard.step);
         setInferred(parsedWizard.inferred);
         setValidatedSteps(parsedWizard.validatedSteps ?? {});
@@ -849,7 +814,6 @@ export function ProductDraftForm({
   function addCategory(slug: string): void {
     setCategoryError('');
     if (!slug || !categories.some(c => c.slug === slug)) return;
-    setLastPickedCategory(slug);
     if (draft.categories.includes(slug)) {
       return;
     }
@@ -875,7 +839,6 @@ export function ProductDraftForm({
       categories: nextCategories,
       category: nextCategories[0] ?? '',
     }));
-    setLastPickedCategory(nextCategories[nextCategories.length - 1] ?? '');
     setInferred(current => ({ ...current, categories: false }));
     clearFeedback();
   }
@@ -1003,7 +966,6 @@ export function ProductDraftForm({
       website: candidate,
       slug: slugifyProductName('', candidate),
     });
-    setLastPickedCategory('');
     setInferred({});
     setValidatedSteps({});
     setPreview(null);
@@ -1040,7 +1002,6 @@ export function ProductDraftForm({
   function resumeLegacyDraft(): void {
     if (!legacyBrowserDraft) return;
     setDraft(legacyBrowserDraft);
-    setLastPickedCategory(legacyBrowserDraft.categories[0] ?? '');
     setInferred({});
     setValidatedSteps({});
     setExtractionSource('manual');
@@ -1059,7 +1020,6 @@ export function ProductDraftForm({
     setScrapeError(false);
     clearBrowserPreparation();
     setDraft(emptyDraft);
-    setLastPickedCategory('');
     setEntryUrl('');
     setEntryError('');
     setInferred({});
@@ -2196,63 +2156,56 @@ export function ProductDraftForm({
           )}
 
           {step === 3 && (
-            <section className="wizard-panel" aria-labelledby="wizard-step-3-heading">
+            <section className="wizard-panel wizard-step3-panel" aria-labelledby="wizard-step-3-heading">
               <div className="wizard-panel-head">
-                <span className="page-context">Step 3 of 4</span>
-                <h1 id="wizard-step-3-heading">Help the right people find it.</h1>
+                <h1 id="wizard-step-3-heading">Help the right people find it</h1>
                 <p className="field-help">
-                  Choose categories, pricing model, supported platforms, audience, alternatives, and your product’s page
-                  address.
+                  Its category, price, platforms and who it’s for.
                 </p>
               </div>
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <label htmlFor="wizard-category-select">
-                    Categories <span className="req-badge">Required</span>
-                  </label>
-                  <span className="field-help-inline">
-                    {inferred.categories && <span className="inferred-badge">Suggested from site</span>}
-                    <span>Up to 3 ({draft.categories.length}/3)</span>
-                  </span>
+                  <label htmlFor="wizard-category-select">Categories</label>
+                  <span className="field-help-inline">Up to 3</span>
                 </div>
-                <select
-                  id="wizard-category-select"
-                  aria-label="Category"
-                  name="category"
-                  value={lastPickedCategory}
-                  onChange={e => addCategory(e.target.value)}
-                >
-                  <option value="" disabled>
-                    Pick a category
-                  </option>
-                  {categories.map(c => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                      {draft.categories.includes(c.slug) ? ' (selected)' : ''}
+                <div className="categories-inline-row">
+                  {draft.categories.map((slug, idx) => {
+                    const label = categories.find(c => c.slug === slug)?.name ?? slug;
+                    return (
+                      <span className="category-chip" key={slug}>
+                        <span>{label}</span>
+                        {idx === 0 && <span className="category-primary-tag">Primary</span>}
+                        <button
+                          type="button"
+                          className="chip-remove"
+                          onClick={() => removeCategory(slug)}
+                          aria-label={`Remove category ${label}`}
+                        >
+                          <X size={12} aria-hidden="true" />
+                        </button>
+                      </span>
+                    );
+                  })}
+                  <select
+                    id="wizard-category-select"
+                    aria-label="Category"
+                    name="category"
+                    className="category-inline-select"
+                    value=""
+                    onChange={e => addCategory(e.target.value)}
+                  >
+                    <option value="" disabled>
+                      {draft.categories.length > 0 ? 'Add another' : 'Pick a category'}
                     </option>
-                  ))}
-                </select>
-                {draft.categories.length > 0 && (
-                  <div className="chip-list" aria-label="Selected categories">
-                    {draft.categories.map(slug => {
-                      const label = categories.find(c => c.slug === slug)?.name ?? slug;
-                      return (
-                        <span className="selection-chip is-primary" key={slug}>
-                          <span>{label}</span>
-                          <button
-                            type="button"
-                            className="chip-remove"
-                            onClick={() => removeCategory(slug)}
-                            aria-label={`Remove category ${label}`}
-                          >
-                            <X size={12} aria-hidden="true" />
-                          </button>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
+                    {categories.map(c => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.name}
+                        {draft.categories.includes(c.slug) ? ' (selected)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 {categoryError && (
                   <p className="form-status error" role="alert">
                     {categoryError}
@@ -2262,10 +2215,7 @@ export function ProductDraftForm({
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <span id="pricing-model-label">
-                    Pricing model <span className="opt-badge">Product pricing</span>
-                  </span>
-                  <span className="field-help-inline">Separate from Free/Premium launch tier</span>
+                  <span id="pricing-model-label">Pricing</span>
                 </div>
                 <div className="pricing-segmented" role="radiogroup" aria-labelledby="pricing-model-label">
                   {PRICING_OPTIONS.map(option => {
@@ -2288,10 +2238,7 @@ export function ProductDraftForm({
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <span>
-                    Platforms <span className="opt-badge">Optional</span>
-                  </span>
-                  <span className="field-help-inline">Select all that apply</span>
+                  <span>Platforms</span>
                 </div>
                 <div className="platform-pills-grid">
                   {PLATFORM_OPTIONS.map(platform => {
@@ -2304,7 +2251,7 @@ export function ProductDraftForm({
                         className={`pill-toggle ${selected ? 'is-selected' : ''}`}
                         onClick={() => togglePlatform(platform)}
                       >
-                        {platformIcon(platform)}
+                        <PlatformIcon platform={platform} />
                         <span>{platform}</span>
                       </button>
                     );
@@ -2312,69 +2259,40 @@ export function ProductDraftForm({
                 </div>
               </div>
 
-              <label className="form-field">
-                <span className="field-label-row">
-                  <span>
-                    Who is this product for? <span className="opt-badge">Optional</span>
-                  </span>
-                  <span className="field-help-inline">
-                    {draft.audience.length}/{MAX_AUDIENCE_LENGTH}
-                  </span>
-                </span>
-                <input
-                  aria-label="Who is this product for?"
-                  name="audience"
-                  maxLength={MAX_AUDIENCE_LENGTH}
-                  placeholder="Indie makers, developers, small businesses"
-                  value={draft.audience}
-                  onChange={e => updateField('audience', e.target.value)}
-                />
-              </label>
+              <div className="details-two-col">
+                <label className="form-field wizard-clean-field">
+                  <span>Who it’s for</span>
+                  <input
+                    aria-label="Who is this product for?"
+                    name="audience"
+                    maxLength={MAX_AUDIENCE_LENGTH}
+                    placeholder="Indie hackers, startup founders, product makers"
+                    value={draft.audience}
+                    onChange={e => updateField('audience', e.target.value)}
+                  />
+                </label>
 
-              <label className="form-field">
-                <span className="field-label-row">
-                  <span>
-                    What products do people compare it with? <span className="opt-badge">Optional</span>
-                  </span>
-                  <span className="field-help-inline">
-                    {draft.alternatives.length}/{MAX_ALTERNATIVES_LENGTH}
-                  </span>
-                </span>
-                <input
-                  aria-label="What products do people compare it with?"
-                  name="alternatives"
-                  maxLength={MAX_ALTERNATIVES_LENGTH}
-                  placeholder="Notion, Linear"
-                  value={draft.alternatives}
-                  onChange={e => updateField('alternatives', e.target.value)}
-                />
-                <span className="field-help">
-                  Optional reference names only. SubmitFarm does not automatically create competitor pages.
-                </span>
-              </label>
+                <label className="form-field wizard-clean-field">
+                  <span>Alternatives</span>
+                  <input
+                    aria-label="What products do people compare it with?"
+                    name="alternatives"
+                    maxLength={MAX_ALTERNATIVES_LENGTH}
+                    placeholder="Product Hunt, BetaList, Peerlist"
+                    value={draft.alternatives}
+                    onChange={e => updateField('alternatives', e.target.value)}
+                  />
+                </label>
+              </div>
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <label htmlFor="wizard-slug-input">
-                    Page address <span className="opt-badge">Permanent once published</span>
-                  </label>
-                  <button
-                    type="button"
-                    className="quiet-link"
-                    onClick={() => {
-                      setInferred(curr => ({ ...curr, slugManual: false }));
-                      setDraft(curr => ({
-                        ...curr,
-                        slug: slugifyProductName(curr.name, curr.website),
-                      }));
-                    }}
-                  >
-                    Use name
-                  </button>
+                  <label htmlFor="wizard-slug-input">Page address</label>
+                  <span className="field-help-inline">It stays for good</span>
                 </div>
                 <div className="slug-input-row">
                   <span className="slug-prefix" aria-hidden="true">
-                    /products/
+                    submitfarm.com/products/
                   </span>
                   <input
                     id="wizard-slug-input"
@@ -2646,7 +2564,7 @@ export function ProductDraftForm({
       </div>
 
       <div
-        className={`wizard-bottom-bar ${step === 1 ? 'is-step-1' : ''} ${step === 2 ? 'is-step-2' : ''}`}
+        className={`wizard-bottom-bar ${step === 1 ? 'is-step-1' : ''} ${step === 2 ? 'is-step-2' : ''} ${step === 3 ? 'is-step-3' : ''}`}
         role="region"
         aria-label="Wizard navigation actions"
       >
@@ -2667,11 +2585,11 @@ export function ProductDraftForm({
                   Back to dashboard
                 </Link>
               )
-            ) : step === 2 ? (
+            ) : step === 2 || step === 3 ? (
               <button
                 type="button"
                 className="wizard-text-action"
-                onClick={() => goToStep(1)}
+                onClick={() => goToStep((step - 1) as WizardStep)}
               >
                 <ArrowLeft size={14} aria-hidden="true" /> Back
               </button>
@@ -2714,9 +2632,7 @@ export function ProductDraftForm({
 
             {step === 3 && (
               <button type="button" className="button" onClick={() => goToStep(4)}>
-                <span>
-                  Continue <span className="wizard-continue-dest">to Launch</span>
-                </span>
+                <span>Continue</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             )}

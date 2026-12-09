@@ -438,7 +438,10 @@ export function extractMetadataFromHtml(
     if (finalOrigin && resolved.startsWith(finalOrigin) && secondarySet.size < 4) {
       try {
         const pathname = new URL(resolved).pathname.toLowerCase().replace(/\/+$/, '');
-        if (['/pricing', '/about', '/features', '/product', '/docs'].includes(pathname) && resolved !== finalUrl) {
+        if (
+          ['/pricing', '/about', '/features', '/product', '/docs', '/download', '/apps'].includes(pathname) &&
+          resolved !== finalUrl
+        ) {
           secondarySet.add(resolved);
         }
       } catch {
@@ -469,14 +472,13 @@ export function extractMetadataFromHtml(
   const screenshots = Array.from(screenshotSet).slice(0, 6);
 
   const visibleCorpus = normalizeText(cleanHtml.replace(/<[^>]*>/g, ' '))?.slice(0, 12000) ?? '';
-  const combinedText = [title, tagline, description, headings.join(' '), paragraphs.join(' '), visibleCorpus]
-    .filter(Boolean)
-    .join(' ');
+  const headlineCorpus = [title, tagline, description, primaryH1, headings.join(' ')].filter(Boolean).join(' ');
+  const combinedText = [headlineCorpus, paragraphs.join(' '), visibleCorpus].filter(Boolean).join(' ');
 
   const technologies = detectTechnologies(html, responseHeaders);
   const socialLinks = extractSocialLinks(anchorHrefs, jsonLd.sameAs, metas['twitter:site'] || metas['twitter:creator']);
   const platforms = detectPlatforms(combinedText, anchorHrefs, jsonLd.osValues);
-  const detectedCategories = inferCategories(combinedText, jsonLd.categories);
+  const detectedCategories = inferCategories(combinedText, jsonLd.categories, headlineCorpus);
   const hasPublicSourceRepo = Boolean(socialLinks.github);
   const pricing = inferPricing(combinedText, jsonLd.offers, hasPublicSourceRepo);
   const { audience, alternatives } = extractAudienceAndAlternatives(combinedText, jsonLd.audiences);

@@ -153,6 +153,24 @@ describe('HTML metadata extraction', () => {
     expect(meta.audience).toBeNull();
     expect(meta.warnings[0]).toContain('client-side JavaScript');
   });
+
+  it('infers categories from headline cues, multi-currency pricing, audience, and comparison phrases without guessing unknowns', () => {
+    const html = `<!doctype html><html><head>
+      <title>BrandPulse — Influencer Marketing Platform</title>
+      <meta name="description" content="Connect creators and D2C teams in one workspace." />
+    </head><body>
+      <h1>AI-powered creator campaigns that convert</h1>
+      <p>Trusted by independent agencies and SaaS founders. Switching from Spreadsheets.</p>
+      <p>Start for free with our free plan, or upgrade for €49/mo billed monthly.</p>
+      <a href="https://apps.apple.com/app/brandpulse">Download on the App Store</a>
+    </body></html>`;
+    const meta = extractMetadataFromHtml(html, 'https://brandpulse.example.com');
+    expect(meta.categories).toContain('marketing');
+    expect(meta.pricing).toBe('Freemium');
+    expect(meta.platforms).toEqual(expect.arrayContaining(['iOS', 'Web']));
+    expect(meta.audience).toBe('independent agencies and SaaS founders');
+    expect(meta.alternatives).toBe('Spreadsheets');
+  });
 });
 
 describe('scrapePublicMetadata redirect, enrichment, image validation & bot-block guards', () => {

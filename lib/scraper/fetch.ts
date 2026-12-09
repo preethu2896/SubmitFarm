@@ -613,10 +613,14 @@ export async function scrapePublicMetadata(
       }
     }
 
-    if (metadata.categories.length === 0) {
-      const cats = inferCategories(mergedCorpus, metadata.jsonLdCategories);
-      if (cats.length > 0) {
-        metadata.categories = cats;
+    if (metadata.categories.length < 3) {
+      const secondaryHeadline = [metadata.title, metadata.tagline, metadata.description, ...validSecondary.map(s => `${s.title ?? ''} ${s.tagline ?? ''} ${s.description ?? ''}`)]
+        .filter(Boolean)
+        .join(' ');
+      const cats = inferCategories(mergedCorpus, metadata.jsonLdCategories, secondaryHeadline);
+      const combinedCats = Array.from(new Set([...metadata.categories, ...cats])).slice(0, 3);
+      if (combinedCats.length > 0) {
+        metadata.categories = combinedCats;
         metadata.provenance.categories = 'suggested';
       }
     }

@@ -59,9 +59,10 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByLabel('Tagline', { exact: true })).toHaveValue('A small useful tool for makers.');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await expect(page.getByLabel('Category', { exact: true })).toHaveValue('developer-tools');
+  await expect(page.locator('.categories-inline-row')).toContainText('Developer tools');
+  await expect(page.locator('.categories-inline-row')).toContainText('Primary');
   await expect(page.getByRole('radio', { name: 'Open source' })).toHaveAttribute('aria-checked', 'true');
-  await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
   // 6. Step 4 (Launch): Truthful summary, no booking/payment/publish buttons, automatic recovery on refresh
   await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
@@ -454,13 +455,18 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await expect(page.locator('.wizard-step-tab').nth(1)).toHaveClass(/is-complete/);
   await expect(page.locator('.wizard-step-tab').nth(2)).not.toHaveClass(/is-complete/);
 
-  // Step 3: Up to 3 categories (1 inferred from extraction), platforms, audience, alternatives, slug check
+  // Step 3: Up to 3 categories (1 inferred from extraction), Primary pill, pricing, platforms, live preview sync, side-by-side audience/alternatives, slug check
+  await expect(page.locator('.categories-inline-row')).toContainText('Productivity');
+  await expect(page.locator('.categories-inline-row')).toContainText('Primary');
   await page.getByLabel('Category', { exact: true }).selectOption('developer-tools');
   await page.getByLabel('Category', { exact: true }).selectOption('design');
   await page.getByLabel('Category', { exact: true }).selectOption('marketing');
   await expect(page.locator('.wizard-panel')).toContainText('up to 3 categories');
+  await page.getByRole('radio', { name: 'Paid' }).click();
   await page.getByRole('button', { name: 'Web', exact: true }).click();
   await page.getByRole('button', { name: 'CLI', exact: true }).click();
+  await expect(page.locator('.wizard-preview-rail')).toContainText('Paid');
+  await expect(page.locator('.wizard-preview-rail')).toContainText('CLI');
   await page.getByLabel('Who is this product for?').fill('Indie makers');
   await page.getByLabel('What products do people compare it with?').fill('Notion, Linear');
   await page.getByLabel('Page address slug').fill('taken-app');
@@ -468,7 +474,8 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await page.getByLabel('Page address slug').fill('launchpad-app');
   await expect(page.locator('.slug-ok-text')).toContainText('Available', { timeout: 5000 });
 
-  // Desktop Expanded Preview dialog + Escape restore focus
+  // Step 4: Desktop Expanded Preview dialog + Escape restore focus, Launch comment dialog + reload recovery
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   const previewBtn = page.getByRole('button', { name: 'Preview your listing' });
   await previewBtn.click();
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toBeVisible();
@@ -476,9 +483,6 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toHaveCount(0);
   await expect(previewBtn).toBeFocused();
-
-  // Step 4: Launch comment dialog + reload recovery
-  await page.getByRole('button', { name: 'Continue to Launch', exact: true }).click();
   await page.getByRole('button', { name: 'Write it' }).click();
   await expect(page.getByRole('dialog', { name: 'Your launch comment' })).toBeVisible();
   await page.getByRole('button', { name: /Share a launch offer/i }).click();

@@ -140,7 +140,10 @@ export function ProductListingPreview({
             {categories.length > 0 && (
               <div className="preview-pills-row">
                 {categories.map((slug, idx) => (
-                  <span key={slug} className={`preview-tag ${idx > 0 ? 'is-secondary' : ''}`}>
+                  <span
+                    key={slug}
+                    className={`preview-tag ${idx === 1 ? 'is-secondary' : idx >= 2 ? 'is-tertiary' : ''}`}
+                  >
                     {getCategory(slug)?.name ?? slug}
                   </span>
                 ))}
