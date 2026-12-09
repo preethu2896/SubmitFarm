@@ -4008,6 +4008,7 @@ body:has(.submit-page-shell) {
 .tech-chip-list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
@@ -4053,8 +4054,8 @@ body:has(.submit-page-shell) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 13px;
+  height: 30px;
+  padding: 0 12px;
   border: 1px dashed #d4d4d8;
   border-radius: var(--radius-pill);
   background: var(--bg);

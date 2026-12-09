@@ -650,7 +650,6 @@ export function ProductDraftForm({
           setPreview(parsedWizard.preview ?? null);
           setPreparing(false);
           setEntered(true);
-          setStatusMessage('Restored your browser preparation from this device.');
           autoScrapedRef.current = true;
         } else {
           setEntered(false);
@@ -673,7 +672,6 @@ export function ProductDraftForm({
         setPreview(parsedWizard.preview ?? null);
         setPreparing(false);
         setEntered(true);
-        setStatusMessage('Restored your browser preparation from this device.');
       } else if (parsedDraft) {
         setLegacyBrowserDraft(parsedDraft);
       }
@@ -1050,7 +1048,6 @@ export function ProductDraftForm({
     setPreparing(false);
     setStep(1);
     setEntered(true);
-    setStatusMessage('Restored your browser preparation from this device.');
   }
 
   function startNewProduct(): void {
@@ -2049,26 +2046,22 @@ export function ProductDraftForm({
                   </span>
                 </div>
 
-                {draft.technologies.length > 0 && (
-                  <div className="tech-chip-list" aria-label="Selected technologies">
-                    {draft.technologies.map(tech => (
-                      <span className="tech-chip" key={tech}>
-                        <TechnologyBrandIcon icon={findTechIcon(tech, techIconMap)} size={14} />
-                        <span>{tech}</span>
-                        <button
-                          type="button"
-                          className="chip-remove"
-                          onClick={() => removeTechnology(tech)}
-                          aria-label={`Remove ${tech}`}
-                        >
-                          <X size={12} aria-hidden="true" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <div className="tech-chip-list" aria-label="Selected technologies">
+                  {draft.technologies.map(tech => (
+                    <span className="tech-chip" key={tech}>
+                      <TechnologyBrandIcon icon={findTechIcon(tech, techIconMap)} size={14} />
+                      <span>{tech}</span>
+                      <button
+                        type="button"
+                        className="chip-remove"
+                        onClick={() => removeTechnology(tech)}
+                        aria-label={`Remove ${tech}`}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    </span>
+                  ))}
 
-                <div>
                   <button
                     type="button"
                     className={`tech-add-trigger ${techPickerOpen ? 'is-open' : ''}`}
