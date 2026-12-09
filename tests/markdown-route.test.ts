@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { GET } from '@/app/api/markdown/route';
 
 test('forwarded Markdown target survives rewritten request URLs', async () => {
-  const response = GET(new NextRequest('http://localhost:3000/products/margin.md', {
+  const response = await GET(new NextRequest('http://localhost:3000/products/margin.md', {
     headers: { 'x-submitfarm-markdown-path': '/products/margin' },
   }));
   expect(response.status).toBe(200);
@@ -12,7 +12,7 @@ test('forwarded Markdown target survives rewritten request URLs', async () => {
 
 test('rewritten private paths stay excluded without returning homepage fallback', async () => {
   for (const privatePath of ['/dashboard/profile', '/admin']) {
-    const response = GET(new NextRequest(`http://localhost:3000${privatePath}.md`, {
+    const response = await GET(new NextRequest(`http://localhost:3000${privatePath}.md`, {
       headers: { 'x-submitfarm-markdown-path': privatePath },
     }));
     expect(response.status).toBe(404);
@@ -23,7 +23,7 @@ test('rewritten private paths stay excluded without returning homepage fallback'
 
 test('pricing and directory Markdown agree on current automated offers', async () => {
   for (const path of ['/pricing', '/submit-to-directories', '/directory-service']) {
-    const response = GET(new NextRequest(`http://localhost:3000${path}.md`, {
+    const response = await GET(new NextRequest(`http://localhost:3000${path}.md`, {
       headers: { 'x-submitfarm-markdown-path': path },
     }));
     const body = await response.text();

@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NextRequest } from 'next/server';
-import { categories, filterProducts, getPopulatedCategories, parseFilters, products } from '@/lib/catalog';
+import { categories, parseFilters, products } from '@/lib/catalog';
+import { buildHomepageCatalog, filterGenuineProducts } from '@/lib/products/public-catalog';
 import { markdownFor } from '@/lib/markdown';
 import { GET as getMarkdown } from '@/app/api/markdown/route';
 import type { Product } from '@/types/product';
@@ -26,15 +27,15 @@ beforeAll(async () => {
   Home = (await import('@/app/page')).default;
 }, 25_000);
 
-function makeSampleProducts(count: number): Product[] {
+function makeProducts(count: number, isSample: boolean): Product[] {
   return Array.from({ length: count }, (_, idx) => {
     const cat = categories[idx % categories.length].slug;
     return {
-      id: `extra-${idx + 1}`,
-      slug: `sample-${idx + 1}`,
-      name: `Sample ${idx + 1}`,
-      tagline: `Sample product tagline ${idx + 1}.`,
-      description: 'Sample description used exclusively in local unit tests.',
+      id: `${isSample ? 'sample' : 'real'}-${idx + 1}`,
+      slug: `${isSample ? 'sample' : 'real'}-${idx + 1}`,
+      name: `${isSample ? 'Sample' : 'Genuine'} ${idx + 1}`,
+      tagline: `Product tagline ${idx + 1}.`,
+      description: 'Description used exclusively in local unit tests.',
       audience: 'Makers',
       features: ['Feature one'],
       categories: [cat],
@@ -45,54 +46,50 @@ function makeSampleProducts(count: number): Product[] {
       completed_test_count: idx + 1,
       outbound_click_count: 0,
       published_at: '2026-12-01T00:00:00Z',
-      is_sample: true,
+      is_sample: isSample,
     };
   });
 }
 
-describe('Page 01 homepage category compaction and feed ordering', () => {
-  it('excludes zero-count categories, stays deterministic, and caps at six', () => {
-    const sixPopulated = getPopulatedCategories(products, 6);
-    expect(sixPopulated.length).toBeLessThanOrEqual(6);
-    expect(sixPopulated.every(entry => entry.count > 0)).toBe(true);
-    expect(sixPopulated.map(entry => entry.category.slug)).toEqual([
-      'productivity',
-      'developer-tools',
-      'design',
-      'marketing',
-      'artificial-intelligence',
-      'analytics',
-    ]);
-    expect(sixPopulated.some(entry => entry.category.slug === 'finance')).toBe(false);
+describe('Page 01 & Homepage real-data filtering, categories, and promo placement', () => {
+  it('excludes sample products from genuine catalog/categories and caps categories at six', () => {
+    const mixed = [...products, ...makeProducts(10, false)];
+    const catalog = buildHomepageCatalog(mixed, parseFilters({}));
+    expect(catalog.products.every(p => !p.is_sample)).toBe(true);
+    expect(catalog.products).toHaveLength(10);
+    expect(catalog.populatedCategories).toHaveLength(6);
+    expect(catalog.populatedCategories.every(entry => entry.count > 0)).toBe(true);
 
-    // Larger dataset covering 10 distinct categories remains capped cleanly at 6
-    const tenCategoryProducts = makeSampleProducts(10);
-    expect(getPopulatedCategories(tenCategoryProducts, 6)).toHaveLength(6);
-
-    // Empty dataset returns zero entries cleanly
-    expect(getPopulatedCategories([], 6)).toEqual([]);
+    // Sample-only input produces zero genuine items and zero populated categories
+    expect(buildHomepageCatalog(products, parseFilters({}))).toEqual({
+      products: [],
+      populatedCategories: [],
+    });
   });
 
-  it('places inline directory promotion after 5 products (or after fewer / empty state) without inflating product count', () => {
-    // 7 products -> promo strictly after 5th and before 6th
-    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeSampleProducts(7) }));
+  it('places inline directory promotion after 5 genuine products (or after fewer / empty state) without Sample labels', () => {
+    // 7 genuine products -> promo strictly after 5th and before 6th, no Sample pill
+    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(7, false) }));
     const promoIdx = sevenHtml.indexOf('class="home-inline-promo"');
-    const fifthIdx = sevenHtml.indexOf('Sample 5');
-    const sixthIdx = sevenHtml.indexOf('Sample 6');
+    const fifthIdx = sevenHtml.indexOf('Genuine 5');
+    const sixthIdx = sevenHtml.indexOf('Genuine 6');
     expect(promoIdx).toBeGreaterThan(fifthIdx);
     expect(sixthIdx).toBeGreaterThan(promoIdx);
     expect(sevenHtml.match(/class="launch-row product-card"/g)).toHaveLength(7);
     expect(sevenHtml.match(/Get discovered beyond SubmitFarm/g)).toHaveLength(1);
+    expect(sevenHtml).not.toContain('<span><svg');
+    expect(sevenHtml).not.toContain('>Sample<');
 
     // Short list (<5 products) -> promo strictly after all 3 products
-    const threeHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeSampleProducts(3) }));
-    expect(threeHtml.indexOf('class="home-inline-promo"')).toBeGreaterThan(threeHtml.indexOf('Sample 3'));
+    const threeHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(3, false) }));
+    expect(threeHtml.indexOf('class="home-inline-promo"')).toBeGreaterThan(threeHtml.indexOf('Genuine 3'));
     expect(threeHtml.match(/class="launch-row product-card"/g)).toHaveLength(3);
     expect(threeHtml.match(/Get discovered beyond SubmitFarm/g)).toHaveLength(1);
 
     // Empty list -> honest empty state + promo
     const emptyHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: [] }));
-    expect(emptyHtml).toContain('No sample products in this view yet.');
+    expect(emptyHtml).toContain('No published products yet.');
+    expect(emptyHtml).not.toContain('No sample products');
     expect(emptyHtml).toContain('Get discovered beyond SubmitFarm');
     expect(emptyHtml.match(/class="launch-row product-card"/g)).toBeNull();
   });
@@ -104,8 +101,8 @@ describe('Page 01 homepage category compaction and feed ordering', () => {
   });
 });
 
-describe('Page 01 homepage SSR structure, copy, sorting, and Markdown parity', () => {
-  it('renders approved headline, founding-phase copy, consolidated promo, <=6 categories, numbered How it works, 4 benefits, and unique URL inputs', async () => {
+describe('Homepage SSR structure, real-data isolation, sorting, and Markdown parity', () => {
+  it('renders approved headline, founding-phase copy, honest empty board without fictional samples, and unique URL inputs', async () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
 
     // Approved hero & supporting copy
@@ -116,7 +113,11 @@ describe('Page 01 homepage SSR structure, copy, sorting, and Markdown parity', (
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
     );
 
-    // No fake weekly winners
+    // Permanent real-data rule: zero sample products, sample notices, or fake weekly winners
+    expect(html).not.toContain('Sample catalog');
+    expect(html).not.toContain('Margin');
+    expect(html).not.toContain('Patchwork');
+    expect(html).toContain('No published products yet.');
     expect(html).not.toMatch(/Previous week.?s winners|Last week.?s winners/i);
 
     // Consolidated directory promotion destinations
@@ -126,10 +127,9 @@ describe('Page 01 homepage SSR structure, copy, sorting, and Markdown parity', (
     expect(html).toContain('Explore directories');
     expect(html).toContain('Directory MCP');
 
-    // Compact categories exclude zero-count categories & link to /categories
+    // Empty categories notice & /categories link when zero genuine products exist
     expect(html).toContain('View all categories');
-    expect(html).not.toContain('Sales and CRM');
-    expect(html).not.toContain('Finance');
+    expect(html).toContain('No populated categories are available right now.');
 
     // Numbered How it works (01-03) + Why launch on SubmitFarm? (4 benefits)
     expect(html).toContain('How it works');
@@ -156,18 +156,22 @@ describe('Page 01 homepage SSR structure, copy, sorting, and Markdown parity', (
     expect(new Set(inputIds).size).toBe(2);
   });
 
-  it('preserves sorting behavior on homepage and keeps promo placed after 5th item', async () => {
-    const mostTestedHtml = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ sort: 'most-tested' }) }));
-    const sorted = filterProducts(parseFilters({ sort: 'most-tested' }));
-    expect(sorted[0].slug).toBe('postleaf');
-    expect(sorted[5].slug).toBe('margin');
-    expect(mostTestedHtml.indexOf('Postleaf')).toBeLessThan(mostTestedHtml.indexOf('class="home-inline-promo"'));
-    expect(mostTestedHtml.indexOf('class="home-inline-promo"')).toBeLessThan(mostTestedHtml.indexOf('Margin'));
+  it('sorts genuine products properly while excluding sample items', () => {
+    const genuine = makeProducts(6, false);
+    const mixed = [...products, ...genuine];
+    const mostTested = filterGenuineProducts(mixed, parseFilters({ sort: 'most-tested' }));
+    expect(mostTested[0].slug).toBe('real-6');
+    expect(mostTested[5].slug).toBe('real-1');
+    expect(mostTested.some(p => p.is_sample)).toBe(false);
   });
 
-  it('maintains HTML and Markdown parity on / and /index.md without leaking private data', async () => {
+  it('maintains HTML and Markdown parity on / and /index.md without Build preview or sample products', async () => {
     const homeMd = markdownFor('/');
     expect(homeMd).toContain('# SubmitFarm — Launch your product. Get discovered.');
+    expect(homeMd).not.toContain('Build preview');
+    expect(homeMd).not.toContain('## Sample products');
+    expect(homeMd).not.toContain('Margin');
+    expect(homeMd).toContain('No published products yet.');
     expect(homeMd).toContain('Prepare your product page for launch and future discovery.');
     expect(homeMd).toContain(
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
@@ -179,9 +183,8 @@ describe('Page 01 homepage SSR structure, copy, sorting, and Markdown parity', (
     expect(homeMd).toContain('03. Get ready to launch');
     expect(homeMd).toContain('## Why launch on SubmitFarm?');
     expect(homeMd).toContain('## Your launch starts with a product URL');
-    expect(homeMd).not.toContain('Sales and CRM');
 
-    const res = getMarkdown(
+    const res = await getMarkdown(
       new NextRequest('http://localhost:3000/', {
         headers: { 'x-submitfarm-markdown-path': '/' },
       }),

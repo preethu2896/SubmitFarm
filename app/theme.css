@@ -429,8 +429,11 @@ main#main {
 .site-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
+  width: 100%;
   min-height: 60px;
+  padding: 0 36px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   position: relative;
 }
@@ -438,12 +441,12 @@ main#main {
 .logo {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   line-height: 1;
   flex-shrink: 0;
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
@@ -460,7 +463,8 @@ main#main {
 .site-nav-desktop {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
   flex: 1;
   min-width: 0;
 }
@@ -469,9 +473,8 @@ main#main {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  flex: 1;
   min-width: 0;
 }
 
@@ -479,14 +482,14 @@ main#main {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 44px;
-  padding: 0 11px;
-  border-radius: var(--radius-pill);
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 7px;
   color: var(--muted);
   white-space: nowrap;
   background: transparent;
   border: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -508,21 +511,22 @@ main#main {
 }
 
 .main-nav .directory-header-link {
-  margin-left: auto;
+  margin-left: 6px;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: var(--radius-control);
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
   background: var(--ink);
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .main-nav .directory-header-link:hover {
-  background: #303030;
+  background: #2c2c2c;
   color: #ffffff;
 }
 
@@ -547,7 +551,7 @@ main#main {
 .more-dropdown-panel {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  left: 0;
   width: 248px;
   max-height: min(420px, 70vh);
   overflow: auto;
@@ -590,37 +594,46 @@ main#main {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .header-actions .button {
-  min-height: 44px;
-  padding: 0 16px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
   font-size: 13px;
+  font-weight: 600;
 }
 
 .sign-in-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: var(--radius-control);
+  min-height: 36px;
+  padding: 0 4px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .sign-in-link:hover {
-  color: var(--brand);
-  background: var(--brand-tint);
+  color: var(--ink);
 }
 
 .sign-in-link.is-active {
   color: var(--brand);
-  background: var(--brand-tint);
   font-weight: 600;
+}
+
+.account-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-controls .quiet-link {
+  min-height: 36px;
 }
 
 /* Mobile top-bar controls (hidden on desktop >850px) */
@@ -3482,6 +3495,7 @@ body:has(.wizard-bottom-bar) main#main {
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
 }
 
+body:has(.reference-home) .preview-bar,
 body:has(.submit-page-shell) .preview-bar {
   display: none;
 }
@@ -5699,18 +5713,24 @@ body:has(.wizard-entry-wrap) {
     width: calc(100% - 40px);
   }
 
+  .site-header {
+    padding: 0 24px;
+    gap: 14px;
+  }
+
   .main-nav {
     gap: 2px;
   }
 
   .nav-link {
-    padding: 0 9px;
-    font-size: 12px;
+    padding: 0 8px;
+    font-size: 13px;
   }
 
   .main-nav .directory-header-link {
-    padding: 0 11px;
-    font-size: 11px;
+    margin-left: 4px;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
   .reference-board-layout {
@@ -5748,6 +5768,7 @@ body:has(.wizard-entry-wrap) {
 @media (max-width: 850px) {
   .site-header {
     min-height: 58px;
+    padding: 0 16px;
     justify-content: space-between;
     gap: 8px;
   }
@@ -6142,8 +6163,12 @@ body:has(.wizard-entry-wrap) {
     width: calc(100% - 20px);
   }
 
+  .site-header {
+    padding: 0 10px;
+  }
+
   .logo {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .mobile-header-bar {

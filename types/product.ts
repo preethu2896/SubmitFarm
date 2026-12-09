@@ -22,7 +22,7 @@ export interface Product {
   completed_test_count: number;
   outbound_click_count: number;
   published_at: string;
-  is_sample: true;
+  is_sample: boolean;
 }
 export type SortOrder = 'needs-feedback' | 'newest' | 'most-tested';
 export interface CatalogFilters {

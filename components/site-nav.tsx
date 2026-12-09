@@ -259,7 +259,8 @@ export function SiteNav({ authEnabled = false }: { authEnabled?: boolean }): Rea
             href="/submit-to-directories"
             aria-current={directoriesExact ? 'page' : undefined}
           >
-            Submit to directories
+            <Compass size={14} aria-hidden="true" />
+            <span>Submit to directories</span>
           </Link>
         </nav>
 

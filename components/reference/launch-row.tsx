@@ -64,10 +64,14 @@ export function LaunchRow({ product }: { product: Product }): React.JSX.Element 
             </Link>
           ))}
           <span>{product.pricing}</span>
-          <span>
-            <MessageSquare size={11} aria-hidden="true" />
-            Sample
-          </span>
+          {product.is_sample ? (
+            <span>
+              <MessageSquare size={11} aria-hidden="true" />
+              Sample
+            </span>
+          ) : (
+            <span>{product.platform}</span>
+          )}
         </div>
       </div>
       <Link href={`/products/${product.slug}`} className="row-open" aria-label={`Open ${product.name}`}>
@@ -136,7 +140,7 @@ export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.J
     return (
       <div className="launch-feed-group">
         <div className="reference-empty home-empty-board">
-          <h3>No sample products in this view yet.</h3>
+          <h3>No published products yet.</h3>
           <p>Prepare your product URL above or explore all categories and directories.</p>
         </div>
         <div className="home-inline-promo">

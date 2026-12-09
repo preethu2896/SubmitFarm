@@ -646,3 +646,20 @@ Updated canonical root specs, execution handoff and docs index to reference that
   - `pnpm build`: passed (`153` static pages + post-build `pnpm typecheck`).
   - `pnpm test:e2e --reporter=list`: passed (`12/12` Chromium tests in `1.1m` against local `next start`).
 - Pending: manual owner visual/functional verification on deployed `https://submit-farm.vercel.app`, `B03`–`B06` authenticated hosted acceptance, independent multi-connection concurrency testing, and interrupted-transfer recovery.
+
+
+## 9 December 2026 — Homepage Refinement 01: Navbar and Branding
+
+- Authorized scope: full-width shared navbar, sans-serif `SubmitFarm` wordmark across shared `<Logo />` usages, `Submit to directories` moved to left navigation group right after `More`, removal of `Build preview` banner on `/` (preserving `/submit` banner suppression and untouched route notices), and exclusion of sample/fictional products & labels from homepage HTML + `/` Markdown (no database migrations, no homepage hero/body/footer redesign).
+- Implementation changes:
+  - [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md): recorded the owner-approved sans-serif wordmark (`Inter Variable`, weight `700`, `20px` desktop, tightened tracking `-0.03em`, `Submit` `#1A1A1A`, `Farm` `#0033FF`) while preserving Instrument Serif display headings elsewhere, and updated the full-width `60px` desktop navbar contract.
+  - [`components/preview-bar.tsx`](components/preview-bar.tsx), [`components/site-shell.tsx`](components/site-shell.tsx), [`components/site-nav.tsx`](components/site-nav.tsx), [`app/theme.css`](app/theme.css): replaced `.site-header.wrap` with full-viewport-width `.site-header` (`padding: 0 36px`, `min-height: 60px`, `1px solid #E5E5E5` bottom border), moved `.directory-header-link` (`Submit to directories` with `<Compass />` icon) immediately after `More`, kept `Launch` (`#0033FF`) + simple `Sign in` / `<AccountControls />` on the far right, hid `.preview-bar` on `/` and `/submit` via both `PreviewBar` `usePathname()` and CSS `:has(.reference-home)` / `:has(.submit-page-shell)`, aligned `.more-dropdown-panel` cleanly under `More` (`left: 0`), and kept `320px` / `390px` mobile header/drawer accessible with `0px` overflow.
+  - [`types/product.ts`](types/product.ts), [`lib/products/public-catalog.ts`](lib/products/public-catalog.ts), [`app/page.tsx`](app/page.tsx), [`components/reference/launch-row.tsx`](components/reference/launch-row.tsx), [`lib/markdown.ts`](lib/markdown.ts), [`app/api/markdown/route.ts`](app/api/markdown/route.ts): added anon-RLS `getGenuineHomepageCatalog(filters)` (`status = 'published'`, `is_sample = false`, `published_at <= now()`) with `filterGenuineProducts` / `buildHomepageCatalog`, removed `<PreviewNote />` and `Sample` tags from genuine homepage listings, added clean empty states (`No published products yet.`), and separated `/` from `/today` in Markdown (`markdownFor('/')` + async `/api/markdown` using the same genuine catalog).
+  - [`tests/homepage.test.ts`](tests/homepage.test.ts), [`tests/markdown-route.test.ts`](tests/markdown-route.test.ts), [`tests/e2e/public-site.spec.ts`](tests/e2e/public-site.spec.ts): updated unit and Chromium E2E tests for full-width navbar geometry, Inter wordmark, `Build preview` banner suppression on `/` & `/submit` vs visibility on `/products`, genuine-data filtering, and `/` Markdown parity.
+- Verification results after final edits:
+  - `pnpm typecheck`: passed (`0` errors).
+  - `pnpm lint`: passed (`0` errors, `1` pre-existing warning in untracked `audit-output/submitfarm-comparison/audit-css-and-design.mjs`).
+  - `pnpm test:run`: passed (`15/15` files, `99/99` tests).
+  - `pnpm build`: passed (`153` static pages + post-build `pnpm typecheck`).
+  - `pnpm test:e2e --reporter=list`: passed (`12/12` Chromium tests in `1.9m` against local `next start`).
+- Pending: manual owner visual/functional review on deployed `https://submit-farm.vercel.app`, Step 1 Website editing acceptance, `B03`–`B06` authenticated acceptance, independent multi-connection concurrency testing, and interrupted-transfer recovery.

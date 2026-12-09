@@ -279,7 +279,7 @@ test('live test-drive route requires auth on API and serves static Markdown safe
   await expect(page).toHaveURL(/\/signin\?returnTo=%2Ftest-drive/);
 });
 
-test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold density, and dual URL forms', async ({ page }) => {
+test('Page 01 homepage structure, full-width navbar, real-data empty board, desktop/mobile promo placement, and dual URL forms', async ({ page }) => {
   test.setTimeout(120_000);
 
   // Desktop 1440x900 checks
@@ -288,20 +288,38 @@ test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold
   await expect(page.locator('h1')).toContainText('Launch your product.');
   await expect(page.locator('h1')).toContainText('Get discovered.');
 
+  // Full-width navbar, sans wordmark, left/right alignment, and Build preview banner removed on /
+  await expect(page.locator('.preview-bar')).toBeHidden();
+  const headerGeometry = await page.evaluate(() => {
+    const header = document.querySelector('.site-header')?.getBoundingClientRect();
+    const logo = document.querySelector('.site-header .logo');
+    const logoStyle = logo ? getComputedStyle(logo) : null;
+    const more = document.querySelector('.more-trigger')?.getBoundingClientRect();
+    const dirs = document.querySelector('.directory-header-link')?.getBoundingClientRect();
+    const launch = document.querySelector('.header-actions .button')?.getBoundingClientRect();
+    return {
+      headerWidth: header?.width ?? 0,
+      viewportWidth: window.innerWidth,
+      logoFont: logoStyle?.fontFamily ?? '',
+      logoSize: logoStyle?.fontSize ?? '',
+      dirsAfterMore: Boolean(more && dirs && dirs.left >= more.right - 2),
+      dirsBeforeLaunch: Boolean(dirs && launch && launch.left > dirs.right + 40),
+    };
+  });
+  expect(headerGeometry.headerWidth).toBe(headerGeometry.viewportWidth);
+  expect(headerGeometry.logoFont).toContain('Inter');
+  expect(headerGeometry.logoSize).toBe('20px');
+  expect(headerGeometry.dirsAfterMore).toBe(true);
+  expect(headerGeometry.dirsBeforeLaunch).toBe(true);
+
+  // Permanent real-data rule: zero fictional Sample catalog label on homepage
+  await expect(page.locator('.preview-note')).toHaveCount(0);
+
   // Only sidebar promo is visible on desktop; inline mobile promo is hidden (not focusable)
   await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeVisible();
   await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeHidden();
   await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
   expect(await page.locator('.rail-categories-card .rail-category').count()).toBeLessThanOrEqual(6);
-
-  // At least 2 complete product cards in desktop fold
-  const desktopRowsInFold = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('.launch-row')).filter(el => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
-    }).length,
-  );
-  expect(desktopRowsInFold).toBeGreaterThanOrEqual(2);
 
   // 4 Why launch benefits & 3 numbered How it works steps
   await expect(page.locator('.how-step-card')).toHaveCount(3);
@@ -312,40 +330,27 @@ test('Page 01 homepage structure, desktop/mobile promo placement, above-the-fold
   await page.locator('.reference-closing button[type="submit"]').click();
   await expect(page.locator('.reference-closing .launch-url-error')).toContainText(/HTTP or HTTPS/i);
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('.preview-bar')).toBeVisible();
+  await expect(page.locator('.preview-bar')).toBeHidden();
 
   // Bottom CTA URL form works independently
   await page.locator('.reference-closing input[name="url"]').fill('closing-example.com');
   await page.locator('.reference-closing button[type="submit"]').click();
   await expect(page).toHaveURL(/\/submit\?url=closing-example\.com/);
 
-  // Mobile 390x844 checks: inline promo appears after 5th product; sidebar promo hidden
+  // Untouched preview catalog route still displays Build preview banner cleanly
+  await page.goto('/products', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.preview-bar')).toBeVisible();
+
+  // Mobile 390x844 checks: inline promo visible; sidebar promo hidden; no overflow
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeVisible();
   await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeHidden();
   await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
-
-  const mobilePlacement = await page.evaluate(() => {
-    const cards = Array.from(document.querySelectorAll('.launch-row')).map(el => el.getBoundingClientRect().top);
-    const promo = document.querySelector('.home-inline-promo')?.getBoundingClientRect();
-    const inFold = Array.from(document.querySelectorAll('.launch-row')).filter(el => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
-    }).length;
-    return {
-      cardsLength: cards.length,
-      inFold,
-      afterFifth: promo ? promo.top > cards[4] : false,
-      beforeSixth: promo && cards[5] !== undefined ? promo.bottom < cards[5] : false,
-      overflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
-    };
-  });
-  expect(mobilePlacement.cardsLength).toBe(6);
-  expect(mobilePlacement.inFold).toBeGreaterThanOrEqual(1);
-  expect(mobilePlacement.afterFifth).toBe(true);
-  expect(mobilePlacement.beforeSixth).toBe(true);
-  expect(mobilePlacement.overflowPx).toBe(0);
+  const mobileOverflow = await page.evaluate(
+    () => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+  );
+  expect(mobileOverflow).toBe(0);
 
   // Hero URL form submits independently to /submit
   await page.locator('.reference-hero input[name="url"]').fill('hero-example.com');

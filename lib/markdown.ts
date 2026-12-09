@@ -2,20 +2,65 @@ import { directoryOffers } from '@/lib/offers';
 import { authConfiguration } from '@/lib/auth/config';
 import { referenceMarkdown } from '@/lib/reference-markdown';
 import { contentPages } from '@/lib/content';
-import { categories, filterProducts, getCategory, getPopulatedCategories, getProduct, growthStage, parseFilters, products, stageNames } from '@/lib/catalog';
+import { categories, filterProducts, getCategory, getPopulatedCategories, getProduct, growthStage, parseFilters, products, stageNames, type PopulatedCategory } from '@/lib/catalog';
 import { makerQuestions, verdicts } from '@/lib/scout';
 import type { Product } from '@/types/product';
 
+export interface HomepageMarkdownData {
+  products: readonly Product[];
+  populatedCategories: readonly PopulatedCategory[];
+}
+
 function escape(value: string): string { return value.replace(/[\\`*_{}\[\]<>|]/g, '\\$&'); }
-function productLine(p: Product): string { return `- [${escape(p.name)}](/products/${p.slug}): ${escape(p.tagline)} | ${p.pricing} | ${p.completed_test_count} sample completed tests`; }
-export function markdownFor(path: string, params: Record<string, string | undefined> = {}): string | null {
+function productLine(p: Product): string {
+  const countLabel = p.is_sample ? `${p.completed_test_count} sample completed tests` : `${p.completed_test_count} completed tests`;
+  return `- [${escape(p.name)}](/products/${p.slug}): ${escape(p.tagline)} | ${p.pricing} | ${countLabel}`;
+}
+export function markdownFor(
+  path: string,
+  params: Record<string, string | undefined> = {},
+  homepageData: HomepageMarkdownData = { products: [], populatedCategories: [] },
+): string | null {
   if(path.startsWith('/c/')) path='/categories/'+(path.slice(3)==='ai'?'artificial-intelligence':path.slice(3));
   const reference = referenceMarkdown(path); if (reference) return reference;
   if(path === '/login') path='/signin';
   const aliases: Record<string, string> = { '/directory-service': '/submit-to-directories', '/resources/submission-guide': '/directory-submission', '/refunds': '/refund-policy' };
   if (aliases[path]) return markdownFor(aliases[path], params);
   const preview = '> Build preview. Products, makers, and activity counts are fictional examples. No live test completion or purchases.\n\n';
-  if (path === '/' || path === '/today') {
+  if (path === '/') {
+    const genuineProducts = homepageData.products
+      .filter(product => !product.is_sample)
+      .map(productLine)
+      .join('\n');
+    const populatedCategories = homepageData.populatedCategories
+      .map(({ category, count }) => `- [${category.name}](/categories/${category.slug}) (${count})`)
+      .join('\n');
+    return (
+      '# SubmitFarm — Launch your product. Get discovered.\n\n' +
+      'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
+      '## Discover independent products\n\n' +
+      (genuineProducts || 'No published products yet.') +
+      '\n\n## Get discovered beyond SubmitFarm\n\n' +
+      'Explore relevant directories and prepare your product submissions.\n\n' +
+      '[Explore directories](/directories) · [Directory MCP](/mcp)\n\n' +
+      '## Categories\n\n' +
+      (populatedCategories || 'No populated categories are available right now.') +
+      '\n\n[View all categories](/categories)\n\n' +
+      '## How it works\n\n' +
+      '01. Prepare your product — Paste your website, review the extracted information and prepare your product page.\n' +
+      '02. Submit for review — Complete your product details and submit them for moderation. During the founding phase, no feedback credits are required.\n' +
+      '03. Get ready to launch — Once approved, your product will be ready for the upcoming weekly launch system.\n\n' +
+      '## Why launch on SubmitFarm?\n\n' +
+      '- A permanent product page: Give your product a dedicated home with clear information and a concise Markdown representation.\n' +
+      '- Useful feedback: Prepare to learn from other makers through SubmitFarm’s planned feedback system.\n' +
+      '- Search-friendly discovery: Structured product information designed to support discovery by people and AI assistants.\n' +
+      '- Directory automation: Explore directories and prepare submissions using the directory catalog and MCP integration.\n\n' +
+      '## Your launch starts with a product URL\n\n' +
+      'Prepare a draft now. Nothing is published until the live requirements are met.\n\n' +
+      '[Prepare a launch](/submit) · [All products](/products) · [Explore directories](/directories) · [Directory MCP](/mcp)\n'
+    );
+  }
+  if (path === '/today') {
     const sampleProducts = filterProducts(parseFilters(params)).map(productLine).join('\n');
     const populatedCategories = getPopulatedCategories(products, 6)
       .map(({ category, count }) => `- [${category.name}](/categories/${category.slug}) (${count})`)

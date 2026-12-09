@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { products, filterProducts, getPopulatedCategories, parseFilters } from '@/lib/catalog';
+import { parseFilters } from '@/lib/catalog';
+import { getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
 import {
   CompactCategoriesCard,
   DirectoryPromoCard,
@@ -9,7 +10,6 @@ import {
   ReferenceBenefits,
   WhyLaunchSection,
 } from '@/components/reference/launch-row';
-import { PreviewNote } from '@/components/site-shell';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata(
@@ -25,8 +25,7 @@ export default async function Home({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<React.JSX.Element> {
   const filters = parseFilters(await searchParams);
-  const found = filterProducts(filters);
-  const populatedCategories = getPopulatedCategories(products, 6);
+  const { products: found, populatedCategories } = await getGenuineHomepageCatalog(filters);
 
   return (
     <div className="wrap reference-home">
@@ -57,7 +56,6 @@ export default async function Home({
               </Link>
             </div>
           </div>
-          <PreviewNote />
           <DiscoveryFeed found={found} />
           <Link className="board-all-link" href="/products">
             <span>Browse all products</span>
