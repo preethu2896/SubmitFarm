@@ -777,3 +777,8 @@ Confirmed the existing ZIPora badge URL returns JSON while the listing is unpubl
 ## 10 December 2026 — Make the Step 4 badge available immediately
 
 Replaced the temporary Preview image with the SubmitFarm logo and wordmark in both themes. The existing Step 4 embed URL renders directly, independent of review or publication. Featured and winner badges still use their own eligibility checks. Typecheck, targeted ESLint and seven badge tests passed. Direct handler checks rendered both 220×48 PNGs for ZIPora.
+
+
+## 10 December 2026 — Use the original Featured artwork in Step 4
+
+The Step 4 preview and existing draft embed URLs now use the original Featured light and dark PNGs in public/badges. Verification still checks the saved draft before submission. Both handler responses matched their respective original PNG byte for byte, and targeted ESLint and seven badge tests passed.
