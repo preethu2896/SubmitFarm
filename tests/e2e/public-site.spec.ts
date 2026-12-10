@@ -71,6 +71,16 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   const launch = page.getByRole('region', { name: 'Wizard navigation actions' });
   await expect(launch.getByRole('link', { name: 'Sign in to save' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Optional website badge' })).toBeVisible();
+  const badge = page.getByRole('region', { name: 'Optional website badge' });
+  await page.route('**/api/launch-badge-check', async route => {
+    const { website, slug } = route.request().postDataJSON();
+    expect(new URL(website).hostname).toBe('example.org');
+    expect(slug).toMatch(/^[a-z0-9-]+$/);
+    await route.fulfill({ json: { found: true } });
+  });
+  await badge.getByRole('button', { name: 'Verify badge' }).click();
+  await expect(badge.getByRole('status')).toContainText('Badge embed verified.');
+
   await page.getByRole('radio', { name: /Premium/ }).check();
   await expect(page.locator('.board-preview-card.is-sponsored')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Optional website badge' })).toHaveCount(0);

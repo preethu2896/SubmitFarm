@@ -2354,6 +2354,7 @@ export function ProductDraftForm({
                 <LaunchBadge
                   key={`${cloud?.id ?? ''}:${cloud?.revision ?? ''}:${draft.website}:${draft.slug}:${isDirtyCloud}`}
                   domain={formatDisplayDomain(draft.website) || 'your website'}
+                  website={draft.website}
                   slug={draft.slug.trim()}
                   saved={cloud && !isDirtyCloud ? cloud : undefined}
                 />

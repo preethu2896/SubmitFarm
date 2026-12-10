@@ -782,3 +782,8 @@ Replaced the temporary Preview image with the SubmitFarm logo and wordmark in bo
 ## 10 December 2026 — Use the original Featured artwork in Step 4
 
 The Step 4 preview and existing draft embed URLs now use the original Featured light and dark PNGs in public/badges. Verification still checks the saved draft before submission. Both handler responses matched their respective original PNG byte for byte, and targeted ESLint and seven badge tests passed.
+
+
+## 10 December 2026 — Verify badges before sign-in
+
+Enabled Verify badge on browser drafts in Step 4. A same-origin, rate-limited endpoint checks public HTML with the shared safe fetcher and records nothing. The signed-in saved-draft path still persists checks against the current revision. The Chromium wizard test passed with a signed-out check. Targeted ESLint, two badge matcher tests and direct handler checks against ZIPora passed, including matching and mismatched slugs and private/cross-origin rejection.

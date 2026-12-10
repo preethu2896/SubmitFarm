@@ -5,8 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { launchBadgeUrls } from '@/lib/launch-badge';
 import { BADGE_ASSET_FILES, isValidBadgeSlug, type BadgeTheme } from '@/lib/badges';
 
-export function LaunchBadge({ domain, slug, saved }: {
+export function LaunchBadge({ domain, website, slug, saved }: {
   domain: string;
+  website: string;
   slug: string;
   saved?: { id: string; revision: number };
 }) {
@@ -40,19 +41,22 @@ export function LaunchBadge({ domain, slug, saved }: {
     setVerified(false);
     setFeedback('Checking your website…');
     try {
-      const response = await fetch('/api/account/drafts/badge', {
+      const response = await fetch(saved ? '/api/account/drafts/badge' : '/api/launch-badge-check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, revision }),
+        body: JSON.stringify(saved ? { id, revision } : { website, slug }),
       });
       const result = await response.json();
       if (response.ok) {
         setVerified(result.found === true);
         setFeedback(result.found ? '' : 'Badge not found. Add the embed code to this website and try again.');
       } else {
-        setFeedback(result.error === 'SAVE_DRAFT_FIRST'
-          ? 'Save the latest version of your draft, then try again.'
-          : 'Could not check your badge. Try again later.');
+        const messages: Record<string, string> = {
+          SAVE_DRAFT_FIRST: 'Save the latest version of your draft, then try again.',
+          RATE_LIMITED: 'Too many checks. Wait a minute and try again.',
+          WEBSITE_UNAVAILABLE: 'Could not read your public website. Check the URL and try again.',
+        };
+        setFeedback(messages[result.error] ?? 'Could not check your badge. Try again later.');
       }
     } catch {
       setFeedback('Could not check your badge. Try again later.');
@@ -84,7 +88,7 @@ export function LaunchBadge({ domain, slug, saved }: {
         {validSlug ? <pre tabIndex={0} aria-label="Badge HTML"><code>{snippet}</code></pre> : <p>Choose a valid page address in Details to get the embed code.</p>}
       </div>
       <div className="form-actions">
-        <button type="button" className="button button-small button-secondary" disabled={!saved || !validSlug || busy}
+        <button type="button" className="button button-small button-secondary" disabled={!website.trim() || !validSlug || busy}
           onClick={() => void verify()}>Verify badge</button>
         <button type="button" className="button button-small button-secondary" disabled={!validSlug}
           onClick={async () => {
@@ -92,7 +96,6 @@ export function LaunchBadge({ domain, slug, saved }: {
             catch { setCopyFeedback('Select the embed code to copy it manually.'); }
           }}>Copy code</button>
       </div>
-      {!saved && <p className="field-help">Save your account draft to enable verification.</p>}
       <p className={verified ? 'launch-badge-verified' : 'field-help'} role="status">
         {verified ? 'Badge embed verified.' : feedback} {copyFeedback}
       </p>

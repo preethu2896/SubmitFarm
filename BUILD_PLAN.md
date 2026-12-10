@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Guest badge verification — 10 December 2026
+
+Step 4 can check a browser draft’s public badge before sign-in. The guest endpoint returns a result without writing records. A saved account draft still uses the authenticated endpoint to store verification for the current revision. Both paths use the same bounded public-page fetch and exact embed matcher.
+
 ## Original Step 4 badge artwork — 10 December 2026
 
 Step 4 displays the original Featured light and dark PNGs and uses the same assets in the embed. Existing draft embed URLs continue to work before submission. Verification checks the saved draft’s embed on the maker’s site. The product link becomes available after publication, and award badge eligibility remains separate.
