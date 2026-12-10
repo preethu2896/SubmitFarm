@@ -37,3 +37,8 @@ Inspect desktop and 320/375px mobile pages, keyboard focus, overflow, long conte
 - Accessibility: visible focus, semantic forms and existing keyboard/drawer behaviour retained; reduced-motion rules preserved; badge-copy buttons now have 44px targets.
 
 Verification and remaining authenticated acceptance are recorded in REDESIGN_COVERAGE.md and BUILD_LOG.md. Shared styling is not proof that unreleased workflows or signed-in states are live.
+
+
+## Submit-step rollback — 10 December 2026
+
+Owner reverted both dedicated submit redesigns and then requested the remaining step changes reverted. Keep the submit wizard, previews and modal styling at baseline `76f9dd5`, including its original sizes, spacing and responsive rules. Original shared-control values are scoped to the submit page so the rest of the site retains its current visual system. This overrides earlier claims that the redesigned public-site metrics should also alter the submit steps.

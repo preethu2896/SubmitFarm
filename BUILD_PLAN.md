@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Latest owner rollback — 10 December 2026
+
+Owner requested another rollback specifically for submit steps after the two submit-layout commits had already been reverted. Submit form/preview/modal code already matches `76f9dd5`; the remaining wizard styles and responsive rules are now restored from that baseline. Shared control/body styling is scoped back to the original values on the submit route only. The rest of the website’s public design and genuine-data changes remain. Do not reapply the rejected submit redesigns without a new request.
+
 ## Current redesign handoff — 10 December 2026
 
 Owner authorized the complete visual alignment from the attached redesign brief, including relevant checks and automatic commit/push. **Implemented and locally verified:** shared Unfair-inspired styling, real-data public discovery/Markdown alignment and production browser verification (112 unit/integration tests, 12 E2E tests, 68 routes at five widths). Source committed and pushed as `032a4c1`. Vercel readiness is checked through the commit status; authenticated/populated owner review remains the next acceptance step. Preserve Antigravity's working wizard, auth, drafts, uploads, moderation, badges and branding. No database migrations, hosted records, pricing changes or pending Step 4 features are authorized by this pass.

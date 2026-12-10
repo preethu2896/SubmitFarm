@@ -715,3 +715,11 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - Remaining: Vercel deployment readiness check after push; owner visual review with genuine populated listings and signed-in/admin states. Live Google/email sign-in, real upload/moderation writes, published badge use and B03 deletion webhook were not reverified. Catalog remains bounded to 100 records; absent public data is never replaced with fiction. No migration, checkout, directory submission or account deletion was performed.
 
 - Publishing: source commit `032a4c1afff2a08d2a6fd691a669d04a7f7aa9d9` pushed successfully to `origin/main`; Vercel automatic deployment was observed pending through the GitHub commit status. Final readiness verification is reported separately after this documentation update. Production URL: https://submit-farm.vercel.app/. The only unrelated workspace content remains the untracked audit-output folder.
+
+
+## 10 December 2026 — Restore remaining original submit-step styling
+
+- Authorization: owner requested another revert of changes in the steps after `2cd943f` and `bbf7256` had undone both dedicated submit redesigns.
+- Form, preview and modal source already matched `76f9dd5`. Restored 279 original wizard/responsive CSS rules from that baseline; restored four affected shared-control rules and body typography only on the submit route. Removed the added wizard-summary heading selector from a shared group while preserving the other page selectors. Public discovery, genuine-data work and unrelated site styling remain.
+- Validation: original-rule declaration comparison passed; PostCSS parsing/autoprefixer processing passed; `git diff --check` passed. No application logic changed, and full build/browser suites were not rerun for this style-only rollback. Unrelated untracked audit-output content remains untouched.
+- Next: owner reviews the restored original submit steps. No further step redesign is authorized by this rollback.
