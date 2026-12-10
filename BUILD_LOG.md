@@ -762,3 +762,8 @@ Removed the preparation summary, checklist and detail recap, founding-phase noti
 ## 10 December 2026 — Restyle the badge theme toggle
 
 Replaced separate Light and Dark buttons with a compact segmented control and sun/moon icons. The buttons retain their pressed state and original theme handlers. Targeted ESLint and CSS parsing passed.
+
+
+## 10 December 2026 — Restyle the launch comment row
+
+Matched the supplied row proportions with compact spacing, an inline Recommended label and a plain Write it action. Preserved the existing editor, removal action and private storage. Targeted ESLint and PostCSS parsing passed.

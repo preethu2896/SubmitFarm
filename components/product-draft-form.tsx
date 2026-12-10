@@ -15,7 +15,6 @@ import {
   Image as ImageIcon,
   ImagePlus,
   LoaderCircle,
-  MessageSquare,
   Pencil,
   Plus,
   Save,
@@ -2364,22 +2363,21 @@ export function ProductDraftForm({
                 <div className="launch-comment-card-copy">
                   <div className="field-label-row">
                     <strong>Launch comment</strong>
-                    <span className="opt-badge">Recommended</span>
+                    <span className="launch-comment-recommendation">Recommended</span>
                   </div>
                   <p className="field-help">
                     {draft.launchComment.trim()
                       ? draft.launchComment.trim()
-                      : 'Draft a first comment. Saved privately; public posting is not available yet.'}
+                      : 'Draft a launch offer or a note for your product page.'}
                   </p>
                 </div>
                 <div className="launch-comment-card-actions">
                   <button
                     ref={commentBtnRef}
                     type="button"
-                    className="button button-small button-secondary"
+                    className="launch-comment-edit"
                     onClick={() => setCommentModalOpen(true)}
                   >
-                    <MessageSquare size={14} aria-hidden="true" />{' '}
                     {draft.launchComment.trim() ? 'Edit comment' : 'Write it'}
                   </button>
                   {draft.launchComment.trim() && (
