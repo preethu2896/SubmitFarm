@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { completionPath, safeReturnPath } from '@/lib/auth/navigation';
 import { authFailureMessage } from '@/lib/auth/email-flow';
 import { EmailAccess } from './email-access';
+import { BrandMark } from '@/components/ui/logo';
 
 export function GoogleAccess({ returnTo, createAccount = false }: { returnTo: string; createAccount?: boolean }): React.JSX.Element {
   const { signIn } = useSignIn();
@@ -29,7 +30,7 @@ export function GoogleAccess({ returnTo, createAccount = false }: { returnTo: st
   }
 
   return <div className="access-group"><section className="access-card access-entry" aria-labelledby="access-heading">
-    <Link className="access-brand" href="/" aria-label="SubmitFarm home">Submit<span>Farm</span></Link>
+    <Link className="access-brand" href="/" aria-label="SubmitFarm home"><BrandMark size={26} /><span>Submit<span className="brand-accent">Farm</span></span></Link>
     <h1 id="access-heading">{createAccount ? 'Create your account' : 'Sign in'}</h1>
     <p className="access-description">Sign in to prepare your launch and connect with other makers.</p>
     {isLoaded && isSignedIn ? <Link className="access-google" href={destination}>Continue to your workspace <span aria-hidden="true">→</span></Link> :

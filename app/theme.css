@@ -441,14 +441,21 @@ main#main {
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 40px;
   line-height: 1;
   flex-shrink: 0;
-  font-family: var(--font-body);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   color: var(--ink);
+}
+
+.logo-mark-image {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .logo-mark {
@@ -2259,6 +2266,54 @@ main#main {
 
 .launch-row.product-card:hover {
   border-color: var(--border-strong);
+}
+
+.launch-row.product-card.is-sponsored,
+.product-card.discovery-card.is-sponsored,
+.board-preview-card.is-sponsored {
+  background: var(--brand-tint);
+  border-color: rgba(0, 51, 255, 0.24);
+}
+
+.launch-row.product-card.is-sponsored:hover,
+.product-card.discovery-card.is-sponsored:hover {
+  border-color: rgba(0, 51, 255, 0.42);
+}
+
+.launch-row-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.launch-row-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.premium-crown-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.medal-badge {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.sponsored-tag {
+  background: rgba(0, 51, 255, 0.1);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .product-logo {
@@ -5498,16 +5553,19 @@ body:has(.submit-page-shell) {
 }
 
 .access-brand {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 20px;
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
-.access-brand span {
+.access-brand .brand-accent,
+.access-brand > span > span {
   color: var(--brand);
 }
 
@@ -6239,7 +6297,13 @@ body:has(.submit-page-shell) {
   }
 
   .logo {
-    font-size: 25px;
+    font-size: 22px;
+    gap: 7px;
+  }
+
+  .logo-mark-image {
+    width: 22px;
+    height: 22px;
   }
 
   .desktop-break {
@@ -6506,7 +6570,13 @@ body:has(.submit-page-shell) {
   }
 
   .logo {
-    font-size: 18px;
+    font-size: 19px;
+    gap: 6px;
+  }
+
+  .logo-mark-image {
+    width: 19px;
+    height: 19px;
   }
 
   .mobile-header-bar {
@@ -6539,6 +6609,160 @@ body:has(.submit-page-shell) {
     padding: 9px 12px;
     font-size: 13px;
   }
+}
+
+/* ==========================================================================
+   Badge Embed Panel
+   ========================================================================== */
+.badge-embed-disclosure {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.badge-embed-disclosure summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.badge-embed-panel {
+  margin-top: 10px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.badge-embed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-embed-head h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.badge-theme-toggle,
+.badge-type-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-toggle-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.badge-toggle-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.badge-toggle-btn.is-active {
+  background: var(--brand-tint);
+  border-color: rgba(0, 51, 255, 0.35);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.badge-toggle-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.badge-preview-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.badge-preview-stage.theme-light {
+  background: #ffffff;
+}
+
+.badge-preview-stage.theme-dark {
+  background: #0b0f17;
+}
+
+.badge-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .badge-code-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.badge-code-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.badge-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.badge-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.badge-copy-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--brand);
+}
+
+.badge-code-block pre {
+  margin: 0;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
 /* ==========================================================================

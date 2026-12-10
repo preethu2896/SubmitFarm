@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { ArrowUpRight, Compass, FileText, MessageSquare, Search } from 'lucide-react';
 import { ProductLogo } from '@/components/product-card';
 import { LaunchUrlForm } from '@/components/launch-url-form';
+import { MedalBadge } from '@/components/ui/medal';
+import { PremiumCrownIcon } from '@/components/ui/premium-crown';
 import type { Product } from '@/types/product';
 import { getCategory, type PopulatedCategory } from '@/lib/catalog';
 
@@ -49,12 +51,17 @@ const WHY_LAUNCH_BENEFITS = [
 ] as const;
 
 export function LaunchRow({ product }: { product: Product }): React.JSX.Element {
+  const isSponsored = Boolean(product.is_sponsored);
+  const showCrown = Boolean(product.is_premium || isSponsored);
+  const weeklyRank = product.weekly_rank === 1 || product.weekly_rank === 2 || product.weekly_rank === 3 ? product.weekly_rank : null;
   return (
-    <article className="launch-row product-card">
+    <article className={`launch-row product-card${isSponsored ? ' is-sponsored' : ''}`}>
+      {weeklyRank && <MedalBadge rank={weeklyRank} size={24} />}
       <ProductLogo product={product} />
       <div className="launch-row-copy">
-        <h3>
+        <h3 className={showCrown ? 'launch-row-heading' : undefined}>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
+          {showCrown && <PremiumCrownIcon size={16} />}
         </h3>
         <p>{product.tagline}</p>
         <div>
@@ -72,6 +79,7 @@ export function LaunchRow({ product }: { product: Product }): React.JSX.Element 
           ) : (
             <span>{product.platform}</span>
           )}
+          {isSponsored && <span className="sponsored-tag">Sponsored</span>}
         </div>
       </div>
       <Link href={`/products/${product.slug}`} className="row-open" aria-label={`Open ${product.name}`}>

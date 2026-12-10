@@ -23,6 +23,10 @@ export interface Product {
   outbound_click_count: number;
   published_at: string;
   is_sample: boolean;
+  /** Optional flags populated only when verified backend state grants entitlement/placement. */
+  is_premium?: boolean;
+  is_sponsored?: boolean;
+  weekly_rank?: 1 | 2 | 3 | null;
 }
 export type SortOrder = 'needs-feedback' | 'newest' | 'most-tested';
 export interface CatalogFilters {

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { workspaceJson } from '@/lib/workspace-request';
 import { useCallback, useEffect, useState } from 'react';
 import { Flag, Send, Shield } from 'lucide-react';
+import { BadgeEmbedPanel } from '@/components/badges/badge-embed-panel';
 import { ProductDraftForm } from '@/components/product-draft-form';
 import { categories } from '@/lib/catalog';
 import type { AccountDraft } from '@/lib/account-drafts';
@@ -557,6 +558,12 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
                         Edit &amp; resubmit
                       </button>
                     </div>
+                  )}
+                  {item.status === 'published' && (
+                    <details className="badge-embed-disclosure">
+                      <summary>Get embed badge</summary>
+                      <BadgeEmbedPanel slug={item.slug} productName={item.name} eligible />
+                    </details>
                   )}
                 </article>
               );

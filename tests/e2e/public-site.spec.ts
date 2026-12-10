@@ -304,13 +304,17 @@ test('Page 01 homepage structure, full-width navbar, real-data empty board, desk
       viewportWidth: window.innerWidth,
       logoFont: logoStyle?.fontFamily ?? '',
       logoSize: logoStyle?.fontSize ?? '',
+      logoWeight: logoStyle?.fontWeight ?? '',
+      logoImageSrc: document.querySelector('.site-header .logo .logo-mark-image')?.getAttribute('src') ?? '',
       dirsAfterMore: Boolean(more && dirs && dirs.left >= more.right - 2),
       dirsBeforeLaunch: Boolean(dirs && launch && launch.left > dirs.right + 40),
     };
   });
   expect(headerGeometry.headerWidth).toBe(headerGeometry.viewportWidth);
-  expect(headerGeometry.logoFont).toContain('Inter');
-  expect(headerGeometry.logoSize).toBe('20px');
+  expect(headerGeometry.logoFont).toContain('Instrument Serif');
+  expect(headerGeometry.logoSize).toBe('24px');
+  expect(headerGeometry.logoWeight).toBe('400');
+  expect(headerGeometry.logoImageSrc).toBe('/brand/logo.png');
   expect(headerGeometry.dirsAfterMore).toBe(true);
   expect(headerGeometry.dirsBeforeLaunch).toBe(true);
 
