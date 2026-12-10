@@ -737,3 +737,10 @@ Updated canonical root specs, execution handoff and docs index to reference that
 
 - Owner requested vertical centering of the logo beside the board-preview text. Changed only `.board-preview-card` cross-axis alignment to `center` in `app/theme.css`; card dimensions, contents and behaviour remain unchanged.
 - Verification: PostCSS parse and scoped declaration check passed; `git diff --check` passed. Browser appearance not reverified.
+
+
+## 10 December 2026 — Resize all four submit steps
+
+- Owner supplied a ProductsFarm screenshot as the sizing reference. Changed six CSS declarations in `app/theme.css`: workspace/action bar max-width 1152px, responsive preview width 296–348px, gap 32–56px, headings up to 28px and supporting text up to 18px. At 1920px viewport the form/preview/gap measure 748/348/56px. Existing typography family, blue identity, controls and application logic preserved.
+- Verification: existing four-step Chromium E2E passed (1/1), covering forward/back navigation, refresh recovery and auth-return preparation preservation. Standalone actual-CSS Chromium layout checks at 1920/1440/1024/850/768/390/320px showed no horizontal overflow and maintained the mobile preview collapse; `git diff --check` passed. Full build, authenticated write flows, 200% zoom and RTL were not reverified.
+- Next: owner visual review after automatic Vercel deployment. No database or unrelated source changes; untracked audit-output remains untouched.

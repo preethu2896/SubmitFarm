@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Submit-step sizing — 10 December 2026
+
+Completed owner-requested sizing from the supplied screenshot across all four steps: 1152px workspace/action bar, responsive 348px preview, larger headings/help text. Existing design, content and logic preserved. Four-step Playwright workflow passed; CSS layout measurements passed at 1920/1440/1024/850/768/390/320px without document overflow. Authenticated acceptance was not rerun.
+
 ## Preview logo alignment — 10 December 2026
 
 Completed the owner-requested vertical centering in the board preview with one CSS alignment change. PostCSS/scoped declaration checks passed; browser appearance remains for owner review.

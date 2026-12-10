@@ -3536,7 +3536,7 @@ body:has(.submit-page-shell) {
 .wizard-shell {
   display: grid;
   gap: 20px;
-  max-width: 920px;
+  max-width: 1152px;
   margin: 0 auto;
 }
 
@@ -3629,8 +3629,8 @@ body:has(.submit-page-shell) {
 
 .wizard-workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 296px;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr) clamp(296px, 25vw, 348px);
+  gap: clamp(32px, 3vw, 56px);
   align-items: start;
 }
 
@@ -3654,7 +3654,7 @@ body:has(.submit-page-shell) {
 .wizard-panel-head h1,
 .wizard-panel-head h2 {
   font-family: var(--font-body);
-  font-size: clamp(20px, 2vw, 23px);
+  font-size: clamp(20px, 2vw, 28px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -3662,7 +3662,7 @@ body:has(.submit-page-shell) {
 }
 
 .wizard-panel-head .field-help {
-  font-size: 13.5px;
+  font-size: clamp(14px, 1.2vw, 18px);
   color: var(--muted);
   line-height: 1.45;
 }
@@ -4666,7 +4666,7 @@ body:has(.submit-page-shell) {
 
 .wizard-bottom-inner {
   pointer-events: auto;
-  max-width: 920px;
+  max-width: 1152px;
   margin: 0 auto;
   display: flex;
   align-items: center;
