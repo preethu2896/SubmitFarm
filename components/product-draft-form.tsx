@@ -25,7 +25,6 @@ import {
 } from 'lucide-react';
 import { categories } from '@/lib/catalog';
 import {
-  DRAFT_KEY,
   MAX_ALTERNATIVES_LENGTH,
   MAX_AUDIENCE_LENGTH,
   MAX_CATEGORIES,
@@ -34,8 +33,6 @@ import {
   PLATFORM_OPTIONS,
   PRICING_OPTIONS,
   SOCIAL_PLATFORM_CONFIG,
-  WIZARD_IMPORT_KEY,
-  WIZARD_STATE_KEY,
   isPublicWebUrl,
   normalizeInputUrl,
   normalizePlatformList,
@@ -60,6 +57,7 @@ import {
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { IMPORT_STAGES, readWebsiteImport, WEBSITE_IMPORT_STREAM, WEBSITE_IMPORT_TIMEOUT_MS, type ImportStage } from '@/lib/scraper/progress';
+import { acceptWizardHandoff, BEFORE_SIGN_OUT, clearWizardStorage, wizardSignInPath, wizardStorageKeys } from '@/lib/auth/wizard-session';
 import { LaunchPlanPicker } from '@/components/submit/launch-plan';
 import { LaunchBadge } from '@/components/submit/launch-badge';
 import type { LaunchPlan } from '@/lib/launch-week-preview';
@@ -77,6 +75,7 @@ import {
 export interface ProductDraftFormProps {
   initialWebsite?: string;
   account?: boolean;
+  accountScope?: string;
   initialDraft?: AccountDraft;
   existingDrafts?: AccountDraft[];
   draftsLoadError?: boolean;
@@ -220,6 +219,7 @@ function findTechIcon(name: string, iconMap: Record<string, TechBrandIcon>): Tec
 export function ProductDraftForm({
   initialWebsite = '',
   account = false,
+  accountScope,
   initialDraft,
   existingDrafts = [],
   draftsLoadError = false,
@@ -232,6 +232,7 @@ export function ProductDraftForm({
   const [step, setStep] = useState<WizardStep>(1);
   const [launchPlan, setLaunchPlan] = useState<LaunchPlan>('free');
   const [preferredWeek, setPreferredWeek] = useState('');
+  const [storageWebsite, setStorageWebsite] = useState<string | undefined>();
   const premiumPreview = step === 4 && launchPlan === 'premium';
 
   const [entryUrl, setEntryUrl] = useState<string>(normalizedInitial);
@@ -349,9 +350,10 @@ export function ProductDraftForm({
       try {
         const nowIso = new Date().toISOString();
         const storedDraft: ProductDraft = { ...nextDraft, savedAt: nextDraft.savedAt || nowIso };
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(storedDraft));
+        const keys = wizardStorageKeys(accountScope, storageWebsite);
+        localStorage.setItem(keys.draft, JSON.stringify(storedDraft));
         localStorage.setItem(
-          WIZARD_STATE_KEY,
+          keys.state,
           JSON.stringify({
             entered: true,
             step: nextStep,
@@ -360,6 +362,8 @@ export function ProductDraftForm({
             validatedSteps: nextValidated,
             extractionSource: nextSource,
             preview: nextPreview,
+            launchPlan,
+            preferredWeek,
             updatedAt: nowIso,
           }),
         );
@@ -367,23 +371,12 @@ export function ProductDraftForm({
         // Browser storage unavailable; in-memory state remains usable.
       }
     },
-    [initialDraft],
+    [accountScope, initialDraft, launchPlan, preferredWeek, storageWebsite],
   );
 
   const clearBrowserPreparation = useCallback((): void => {
-    try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      const parsed = raw ? parseDraft(JSON.parse(raw)) : null;
-      if (parsed?.savedAt) {
-        localStorage.removeItem(`submitfarm:draft-import-key:${parsed.savedAt}`);
-      }
-      localStorage.removeItem(DRAFT_KEY);
-      localStorage.removeItem(WIZARD_STATE_KEY);
-      localStorage.removeItem(WIZARD_IMPORT_KEY);
-    } catch {
-      // Ignore storage errors.
-    }
-  }, []);
+    try { clearWizardStorage(localStorage, accountScope, storageWebsite); } catch { /* Browser storage is optional. */ }
+  }, [accountScope, storageWebsite]);
 
   const fetchMetadata = useCallback(
     async (rawUrl: string, options?: { autoAdvance?: boolean }): Promise<void> => {
@@ -614,9 +607,18 @@ export function ProductDraftForm({
       return;
     }
     try {
-      const rawDraft = localStorage.getItem(DRAFT_KEY);
+      const handoffWebsite = accountScope
+        ? acceptWizardHandoff(localStorage, sessionStorage, accountScope, normalizedInitial)
+        : undefined;
+      const alternate = accountScope && normalizedInitial && localStorage.getItem(wizardStorageKeys(accountScope, normalizedInitial).state)
+        ? normalizedInitial
+        : undefined;
+      const recoveredScope = handoffWebsite ?? alternate;
+      setStorageWebsite(recoveredScope);
+      const keys = wizardStorageKeys(accountScope, recoveredScope);
+      const rawDraft = localStorage.getItem(keys.draft);
       const parsedDraft = rawDraft ? parseDraft(JSON.parse(rawDraft)) : null;
-      const rawWizard = localStorage.getItem(WIZARD_STATE_KEY);
+      const rawWizard = localStorage.getItem(keys.state);
       const parsedWizard = rawWizard ? parseWizardRecoveryState(JSON.parse(rawWizard)) : null;
 
       if (normalizedInitial) {
@@ -628,6 +630,8 @@ export function ProductDraftForm({
         if (matchesSaved && parsedWizard?.entered) {
           setDraft(parsedDraft);
           setStep(parsedWizard.step);
+          setLaunchPlan(parsedWizard.launchPlan ?? 'free');
+          setPreferredWeek(parsedWizard.preferredWeek ?? '');
           setInferred(parsedWizard.inferred);
           setValidatedSteps(parsedWizard.validatedSteps ?? {});
           setExtractionSource(parsedWizard.extractionSource ?? 'manual');
@@ -649,6 +653,8 @@ export function ProductDraftForm({
       } else if (parsedWizard?.entered && parsedDraft) {
         setDraft(parsedDraft);
         setStep(parsedWizard.step);
+        setLaunchPlan(parsedWizard.launchPlan ?? 'free');
+        setPreferredWeek(parsedWizard.preferredWeek ?? '');
         setInferred(parsedWizard.inferred);
         setValidatedSteps(parsedWizard.validatedSteps ?? {});
         setExtractionSource(parsedWizard.extractionSource ?? 'manual');
@@ -663,7 +669,7 @@ export function ProductDraftForm({
     } finally {
       setRecoveryReady(true);
     }
-  }, [initialDraft, normalizedInitial]);
+  }, [accountScope, initialDraft, normalizedInitial]);
 
   // Trigger initial metadata fetch when arriving from ?url=... for a fresh preparation.
   useEffect(() => {
@@ -1048,6 +1054,7 @@ export function ProductDraftForm({
     setScrapeMessage('');
     setScrapeError(false);
     clearBrowserPreparation();
+    setStorageWebsite(undefined);
     setDraft(emptyDraft);
     setEntryUrl('');
     setEntryError('');
@@ -1238,10 +1245,11 @@ export function ProductDraftForm({
       } else {
         let importKey: string | null = null;
         try {
-          importKey = localStorage.getItem(WIZARD_IMPORT_KEY);
+          const importStorageKey = wizardStorageKeys(accountScope, storageWebsite).import;
+          importKey = localStorage.getItem(importStorageKey);
           if (!importKey || !UUID_PATTERN.test(importKey)) {
             importKey = crypto.randomUUID();
-            localStorage.setItem(WIZARD_IMPORT_KEY, importKey);
+            localStorage.setItem(importStorageKey, importKey);
           }
         } catch {
           importKey = crypto.randomUUID();
@@ -1347,6 +1355,28 @@ export function ProductDraftForm({
     ? `/submit?url=${encodeURIComponent(normalizedWebsiteForReturn)}`
     : '/submit';
   const isDirtyCloud = Boolean(cloud && !draftMatchesCloud(draft, cloud));
+  useEffect(() => {
+    if (!isDirtyCloud && !busy && !assetBusy) return;
+    const beforeSignOut = (event: Event) => {
+      if (busy || assetBusy || !window.confirm('You have unsaved account draft changes. Sign out and discard those edits? Cancel to keep editing or save first.')) {
+        event.preventDefault();
+        return;
+      }
+      if (!initialDraft) clearBrowserPreparation();
+    };
+    window.addEventListener(BEFORE_SIGN_OUT, beforeSignOut);
+    return () => window.removeEventListener(BEFORE_SIGN_OUT, beforeSignOut);
+  }, [assetBusy, busy, clearBrowserPreparation, initialDraft, isDirtyCloud]);
+
+  function handleWizardSignIn(event: React.MouseEvent<HTMLAnchorElement>): void {
+    persistBrowserPreparation(draft, step, entered, inferred, validatedSteps, extractionSource, preview);
+    const href = wizardSignInPath(localStorage, sessionStorage, signInReturnUrl);
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      window.location.assign(href);
+    }
+  }
+
   const completenessErrors = [validateStep(1), validateStep(2), validateStep(3)];
   const allComplete = completenessErrors.every(item => item === null);
 
@@ -1914,7 +1944,7 @@ export function ProductDraftForm({
                         </p>
                         <div className="asset-guidance-actions">
                           <Link
-                            href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`}
+                            href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} onClick={handleWizardSignIn}
                             className="button button-small"
                           >
                             Sign in to upload <ArrowUpRight size={14} aria-hidden="true" />
@@ -2604,7 +2634,7 @@ export function ProductDraftForm({
             )}
 
             {step === 4 && !account && (
-              <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
+              <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} onClick={handleWizardSignIn} className="button">
                 Sign in to save <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}

@@ -123,6 +123,8 @@ export interface WizardRecoveryState {
   validatedSteps?: ValidatedWizardSteps;
   extractionSource?: ExtractionSource;
   preview?: WizardPreviewMedia | null;
+  launchPlan?: 'free' | 'premium';
+  preferredWeek?: string;
   updatedAt: string;
 }
 
@@ -348,6 +350,8 @@ export function parseWizardRecoveryState(value: unknown): WizardRecoveryState | 
     ...(hasValidated ? { validatedSteps } : {}),
     ...(extractionSource ? { extractionSource } : {}),
     ...(preview ? { preview } : {}),
+    ...(record.launchPlan === 'free' || record.launchPlan === 'premium' ? { launchPlan: record.launchPlan } : {}),
+    ...(typeof record.preferredWeek === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(record.preferredWeek) ? { preferredWeek: record.preferredWeek } : {}),
     updatedAt: record.updatedAt,
   };
 }

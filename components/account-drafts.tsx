@@ -8,7 +8,8 @@ import { BadgeEmbedPanel } from '@/components/badges/badge-embed-panel';
 import { ProductDraftForm } from '@/components/product-draft-form';
 import { categories } from '@/lib/catalog';
 import type { AccountDraft } from '@/lib/account-drafts';
-import { DRAFT_KEY, isPublicWebUrl, parseDraft, type ProductDraft } from '@/lib/drafts';
+import { clearWizardStorage, wizardStorageKeys } from '@/lib/auth/wizard-session';
+import { isPublicWebUrl, parseDraft, type ProductDraft } from '@/lib/drafts';
 import { REPORT_REASONS, type ProductStatus, type ReportReason } from '@/lib/products/moderation';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -51,7 +52,7 @@ interface DuplicateConflict {
   canonicalUrl: string | null;
 }
 
-export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React.JSX.Element {
+export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope: string; isAdmin?: boolean }): React.JSX.Element {
   const [drafts, setDrafts] = useState<AccountDraft[]>([]);
   const [submissions, setSubmissions] = useState<SubmissionItem[]>([]);
   const [reports, setReports] = useState<ReportItem[]>([]);
@@ -136,18 +137,18 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
   useEffect(() => {
     void load();
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
+      const raw = localStorage.getItem(wizardStorageKeys(accountScope).draft);
       setLocal(raw ? parseDraft(JSON.parse(raw)) : null);
     } catch {
       /* Browser import is optional. */
     }
-  }, [load]);
+  }, [accountScope, load]);
 
   async function importLocal(): Promise<void> {
     if (!local || busy) return;
     setBusy(true);
     try {
-      const keyName = 'submitfarm:draft-import-key:' + local.savedAt;
+      const keyName = wizardStorageKeys(accountScope).import;
       let key = localStorage.getItem(keyName);
       if (!key || !UUID_PATTERN.test(key)) {
         key = crypto.randomUUID();
@@ -188,8 +189,8 @@ export function AccountDrafts({ isAdmin = false }: { isAdmin?: boolean }): React
 
   function discardLocal(): void {
     try {
-      if (local) localStorage.removeItem('submitfarm:draft-import-key:' + local.savedAt);
-      localStorage.removeItem(DRAFT_KEY);
+      if (local) localStorage.removeItem(wizardStorageKeys(accountScope).import);
+      clearWizardStorage(localStorage, accountScope);
       setLocal(null);
       setMessage('Browser draft copy deleted. Your account drafts were not changed.');
     } catch {

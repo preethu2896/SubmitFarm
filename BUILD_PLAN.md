@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Sign-in, sign-out and draft handoff — 10 December 2026
+
+Google and email code share the existing account completion route. Starting sign-in from the wizard hands the current browser draft to the selected account in the same tab, including the step, draft content and plan preview. Signed-in browser drafts are scoped to the account, and sign-out asks before discarding unsaved edits to a saved draft. The Clerk development instance requires a password only for new email sign-ups, so those users can continue through the hosted setup step after verification.
+
 ## Richer website preparation — 10 December 2026
 
 The browser allows up to 20 seconds for preparation, with a bounded server scraper. It reads the submitted page and up to four linked pages on the same origin, one per purpose: pricing, product features, downloads and about. The preparation screen shows real stages and lets makers enter details manually while the import is running. It imports at most one usable cover and asks the maker to confirm pricing when it is unknown. Existing draft edits and the four-step flow remain available.

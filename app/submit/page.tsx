@@ -75,7 +75,9 @@ export default async function SubmitPage({
   return (
     <div className="wrap page-section submit-page-shell">
       <ProductDraftForm
+        key={accountReady ? account.profile.id : 'guest'}
         account={accountReady}
+        accountScope={accountReady ? account.profile.id : undefined}
         initialWebsite={typeof url === 'string' && url.length <= 2048 ? url : ''}
         initialDraft={initialDraft}
         existingDrafts={existingDrafts}

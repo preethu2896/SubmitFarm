@@ -804,3 +804,10 @@ Excluded non-product text from audience and alternatives, required stronger plat
 Extended the server budget to 18.5 seconds and the browser limit to 20 seconds. The importer checks at most one linked pricing, product, download and about page on the same origin. Real stages stream to the wizard while the JSON response remains available to existing callers. The maker can enter details manually during import. Cover selection prefers declared imagery and screens out decorative image fallbacks. One cover remains the maximum.
 
 Typecheck, targeted ESLint, 24 focused tests, and all three targeted Chromium scenarios passed. The first desktop run exposed early submission before hydration, fixed by giving the input the existing URL query name. Checked six public sites, including ZIPora’s social cover and OBS’s product hero after adjusting the fallback. No hosted schema or authentication changes.
+
+
+## 10 December 2026 — Preserve drafts across sign-in and sign-out
+
+Added an explicit same-tab handoff and account-scoped browser storage. The wizard restores its step, details, preview plan and preferred week after account setup. Sign-out warns about unsaved account edits. Email-code flow now handles Clerk’s nested account-not-found error, resends on the same attempt, and surfaces any required setup. Account setup waits for hydration before submission.
+
+Typecheck, targeted ESLint, 21 focused tests and the Chromium four-step regression passed. A disposable Clerk development account completed email-code verification, maker profile setup, Step 4 restoration with draft edits and plan choice, refresh, sign-out and dashboard access denial. Google reached the real account chooser. Google account selection and callback were not performed. Clerk still requires a password in new email sign-ups under the current development settings.

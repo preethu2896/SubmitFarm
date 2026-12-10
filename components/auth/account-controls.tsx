@@ -3,6 +3,7 @@
 import { useClerk, useUser } from '@clerk/nextjs';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { BEFORE_SIGN_OUT, wizardSignInPath } from '@/lib/auth/wizard-session';
 import { useState } from 'react';
 import { LayoutDashboard, LogIn, LogOut, Mail, User, UserPlus } from 'lucide-react';
 
@@ -26,6 +27,7 @@ export function AccountControls({
   const mode: AccountControlsVariant = variant ?? (mobile ? 'mobile-drawer' : 'desktop');
 
   async function handleSignOut(): Promise<void> {
+    if (!window.dispatchEvent(new Event(BEFORE_SIGN_OUT, { cancelable: true }))) return;
     setPending(true);
     setError('');
     try {
@@ -36,12 +38,20 @@ export function AccountControls({
     }
   }
 
+  function handleSignIn(event: React.MouseEvent<HTMLAnchorElement>): void {
+    onNavigate?.();
+    if (pathname !== '/submit' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.location.assign(wizardSignInPath(localStorage, sessionStorage, '/submit'));
+  }
+
   if (!isLoaded || !isSignedIn) {
     if (mode === 'mobile-bar') {
       return (
         <Link
           className={`mobile-bar-signin ${pathname === '/signin' ? 'is-active' : ''}`}
-          href="/signin"
+          href={pathname === '/submit' ? '/signin?returnTo=%2Fsubmit' : '/signin'}
+          onClick={handleSignIn}
           aria-current={pathname === '/signin' ? 'page' : undefined}
         >
           Sign in
@@ -53,9 +63,9 @@ export function AccountControls({
         <>
           <Link
             className={`mobile-drawer-link ${pathname === '/signin' ? 'is-active' : ''}`}
-            href="/signin"
+            href={pathname === '/submit' ? '/signin?returnTo=%2Fsubmit' : '/signin'}
             aria-current={pathname === '/signin' ? 'page' : undefined}
-            onClick={onNavigate}
+            onClick={handleSignIn}
           >
             <LogIn size={16} aria-hidden="true" /> Sign in
           </Link>
@@ -73,7 +83,8 @@ export function AccountControls({
     return (
       <Link
         className={`sign-in-link ${pathname === '/signin' ? 'is-active' : ''}`}
-        href="/signin"
+        href={pathname === '/submit' ? '/signin?returnTo=%2Fsubmit' : '/signin'}
+        onClick={handleSignIn}
         aria-current={pathname === '/signin' ? 'page' : undefined}
       >
         Sign in

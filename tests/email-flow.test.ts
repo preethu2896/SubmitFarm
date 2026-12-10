@@ -16,7 +16,7 @@ test('existing account sends one sign-in email without creating a sign-up attemp
 });
 test('a missing identifier must create a sign-up attempt before sending verification', async () => {
   const order: string[] = [];
-  expect(await beginEmailFlow({ signIn: async () => ({ error: { errors: [{ code: 'form_identifier_not_found' }] } }), createSignUp: async () => { order.push('create'); return { error: null }; }, sendSignUp: async () => { order.push('send'); return { error: null }; } })).toEqual({ flow: 'sign-up', error: null });
+  expect(await beginEmailFlow({ signIn: async () => ({ error: { code: 'api_response_error', errors: [{ code: 'form_identifier_not_found' }] } }), createSignUp: async () => { order.push('create'); return { error: null }; }, sendSignUp: async () => { order.push('send'); return { error: null }; } })).toEqual({ flow: 'sign-up', error: null });
   expect(order).toEqual(['create', 'send']);
 });
 test('configuration or rate-limit failures cannot create accounts or pretend an email was sent', async () => {

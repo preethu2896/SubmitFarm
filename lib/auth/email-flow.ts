@@ -1,8 +1,9 @@
 export function clerkErrorCode(error: unknown): string | null {
   if (!error || typeof error !== 'object') return null;
-  if ('code' in error && typeof error.code === 'string') return error.code;
-  if ('errors' in error && Array.isArray(error.errors)) return clerkErrorCode(error.errors[0]);
-  return null;
+  const code = 'code' in error && typeof error.code === 'string' ? error.code : null;
+  if (code && code !== 'api_response_error') return code;
+  if ('errors' in error && Array.isArray(error.errors)) return clerkErrorCode(error.errors[0]) ?? code;
+  return code;
 }
 
 type Attempt = { error: unknown };
