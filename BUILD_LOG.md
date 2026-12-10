@@ -811,3 +811,7 @@ Typecheck, targeted ESLint, 24 focused tests, and all three targeted Chromium sc
 Added an explicit same-tab handoff and account-scoped browser storage. The wizard restores its step, details, preview plan and preferred week after account setup. Sign-out warns about unsaved account edits. Email-code flow now handles Clerk’s nested account-not-found error, resends on the same attempt, and surfaces any required setup. Account setup waits for hydration before submission.
 
 Typecheck, targeted ESLint, 21 focused tests and the Chromium four-step regression passed. A disposable Clerk development account completed email-code verification, maker profile setup, Step 4 restoration with draft edits and plan choice, refresh, sign-out and dashboard access denial. Google reached the real account chooser. Google account selection and callback were not performed. Clerk still requires a password in new email sign-ups under the current development settings.
+
+## 10 December 2026 — Enable passwordless sign-up for new users
+
+Turned off Sign-up with password in the SubmitFarm Clerk development instance. Read-only checks returned HTTP 200 from Clerk's environment endpoint and confirmed that password is optional, email code is enabled and Google is enabled. The Vercel sign-in page returned HTTP 200 and uses the same instance. No application code or migrations changed. Fresh end-to-end Google and email-code sign-ups after the change remain pending.

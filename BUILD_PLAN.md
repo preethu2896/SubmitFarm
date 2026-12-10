@@ -8,7 +8,7 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Sign-in, sign-out and draft handoff — 10 December 2026
 
-Google and email code share the existing account completion route. Starting sign-in from the wizard hands the current browser draft to the selected account in the same tab, including the step, draft content and plan preview. Signed-in browser drafts are scoped to the account, and sign-out asks before discarding unsaved edits to a saved draft. The Clerk development instance requires a password only for new email sign-ups, so those users can continue through the hosted setup step after verification.
+Google and email code share the existing account completion route. Starting sign-in from the wizard hands the current browser draft to the selected account in the same tab, including the step, draft content and plan preview. Signed-in browser drafts are scoped to the account, and sign-out asks before discarding unsaved edits to a saved draft. The Clerk development instance used by the Vercel preview has passwordless sign-up enabled. Clerk reports that passwords are optional and that email code and Google are enabled. A fresh end-to-end sign-up after the settings change remains to be verified.
 
 ## Richer website preparation — 10 December 2026
 
