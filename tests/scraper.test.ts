@@ -154,6 +154,39 @@ describe('HTML metadata extraction', () => {
     expect(meta.warnings[0]).toContain('client-side JavaScript');
   });
 
+  it('uses explicit product evidence and leaves unrelated fields empty', () => {
+    const meta = extractMetadataFromHtml(`<html><head>
+      <title>Home</title>
+      <meta property="og:site_name" content="Capture Studio">
+      <meta name="description" content="Free and open source software for video recording and live streaming.">
+      <!-- <meta property="og:image" content="/wrong.png"> -->
+      <meta property="og:image" content="/cover.png">
+    </head><body>
+      <nav>Product alternatives to Directory picks</nav>
+      <main><h1>Record and stream your screen</h1><p>Use hardware encoding instead of software encoding.</p>
+        <a href="/downloads/capture.exe?build=latest">Download</a>
+        <a href="/downloads/capture.dmg">Download</a>
+        <a href="https://other.example/?ref=https://apps.apple.com/app/other">Partner</a>
+      </main>
+      <footer><p>Switching from Our Sponsor.</p><p>Sign up for our newsletter.</p></footer>
+    </body></html>`, 'https://capture.example.com');
+    expect(meta.title).toBe('Capture Studio');
+    expect(meta.categories).toEqual(['video-audio']);
+    expect(meta.platforms).toEqual(['Mac', 'Windows']);
+    expect(meta.ogImage).toBe('https://capture.example.com/cover.png');
+    expect(meta.audience).toBeNull();
+    expect(meta.alternatives).toBeNull();
+  });
+
+  it('distinguishes free to start with a paid tier from explicitly free software', () => {
+    const extract = (description: string) => extractMetadataFromHtml(
+      `<meta name="description" content="${description}"><h1>Workspace</h1>`,
+      'https://workspace.example.com',
+    );
+    expect(extract('Free to start. Upgrade to our Pro plan for more storage.').pricing).toBe('Freemium');
+    expect(extract('Free to start. Create a private workspace and take notes.').pricing).toBeNull();
+  });
+
   it('infers categories from headline cues, multi-currency pricing, audience, and comparison phrases without guessing unknowns', () => {
     const html = `<!doctype html><html><head>
       <title>BrandPulse — Influencer Marketing Platform</title>
@@ -167,7 +200,7 @@ describe('HTML metadata extraction', () => {
     const meta = extractMetadataFromHtml(html, 'https://brandpulse.example.com');
     expect(meta.categories).toContain('marketing');
     expect(meta.pricing).toBe('Freemium');
-    expect(meta.platforms).toEqual(expect.arrayContaining(['iOS', 'Web']));
+    expect(meta.platforms).toEqual(['iOS']);
     expect(meta.audience).toBe('independent agencies and SaaS founders');
     expect(meta.alternatives).toBe('Spreadsheets');
   });

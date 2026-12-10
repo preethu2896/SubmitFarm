@@ -126,6 +126,9 @@ function cleanProductTitle(rawTitle: string | null, siteName: string | null): st
   if (!candidate) return null;
 
   const strippedPrefix = candidate.replace(/^welcome to\s+/i, '').trim();
+  if (/^(home|homepage|official website|official site|welcome)$/i.test(strippedPrefix)) {
+    return clamp(siteName && siteName !== candidate ? siteName : null, 60);
+  }
   const separators = [' — ', ' – ', ' | ', ' - ', ' · ', ': '];
   for (const sep of separators) {
     const idx = strippedPrefix.indexOf(sep);
@@ -324,13 +327,15 @@ export function extractMetadataFromHtml(
   finalUrl: string,
   responseHeaders: Record<string, string | string[] | undefined> = {},
 ): ScrapedMetadata {
+  const cleanHtml = stripNonVisibleBlocks(html);
+  const mainCopy = cleanHtml.replace(/<(head|nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
   const metas: Record<string, string> = {};
   const icons: Array<{ rel: string; href: string; sizes?: string }> = [];
   let manifestUrl: string | null = null;
 
   const metaRegex = /<meta\b[^>]*>/gi;
   let match: RegExpExecArray | null;
-  while ((match = metaRegex.exec(html)) !== null) {
+  while ((match = metaRegex.exec(cleanHtml)) !== null) {
     const attrs = parseAttributes(match[0]);
     const key = (attrs.property || attrs.name || '').toLowerCase().trim();
     const content = attrs.content;
@@ -340,7 +345,7 @@ export function extractMetadataFromHtml(
   }
 
   const linkRegex = /<link\b[^>]*>/gi;
-  while ((match = linkRegex.exec(html)) !== null) {
+  while ((match = linkRegex.exec(cleanHtml)) !== null) {
     const attrs = parseAttributes(match[0]);
     const rel = (attrs.rel || '').toLowerCase();
     if (!attrs.href) continue;
@@ -352,7 +357,6 @@ export function extractMetadataFromHtml(
   }
 
   const jsonLd = parseAllJsonLd(html);
-  const cleanHtml = stripNonVisibleBlocks(html);
 
   const titleMatch = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   const rawTitleTag = normalizeText(titleMatch?.[1]);
@@ -361,16 +365,16 @@ export function extractMetadataFromHtml(
 
   const headings: string[] = [];
   const headingRegex = /<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi;
-  while ((match = headingRegex.exec(cleanHtml)) !== null && headings.length < 8) {
+  while ((match = headingRegex.exec(mainCopy)) !== null && headings.length < 8) {
     const txt = normalizeText(match[1]);
     if (txt && txt.length >= 2 && txt.length <= 160) headings.push(txt);
   }
-  const primaryH1Match = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(cleanHtml);
+  const primaryH1Match = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(mainCopy);
   const primaryH1 = normalizeText(primaryH1Match?.[1]);
 
   const paragraphs: string[] = [];
   const pRegex = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
-  while ((match = pRegex.exec(cleanHtml)) !== null && paragraphs.length < 12) {
+  while ((match = pRegex.exec(mainCopy)) !== null && paragraphs.length < 12) {
     const txt = normalizeText(match[1]);
     if (txt && txt.length >= 20) paragraphs.push(txt);
   }
@@ -429,23 +433,20 @@ export function extractMetadataFromHtml(
     finalOrigin = '';
   }
   const anchorRegex = /<a\b[^>]*>/gi;
-  while ((match = anchorRegex.exec(html)) !== null && anchorHrefs.length < 150) {
+  while ((match = anchorRegex.exec(cleanHtml)) !== null && anchorHrefs.length < 150) {
     const attrs = parseAttributes(match[0]);
     if (!attrs.href) continue;
     const resolved = resolvePublicAssetUrl(attrs.href, finalUrl);
     if (!resolved) continue;
     anchorHrefs.push(resolved);
-    if (finalOrigin && resolved.startsWith(finalOrigin) && secondarySet.size < 4) {
-      try {
-        const pathname = new URL(resolved).pathname.toLowerCase().replace(/\/+$/, '');
-        if (
-          ['/pricing', '/about', '/features', '/product', '/docs', '/download', '/apps'].includes(pathname) &&
-          resolved !== finalUrl
-        ) {
-          secondarySet.add(resolved);
-        }
-      } catch {
-        // Ignore malformed URLs.
+    if (finalOrigin && secondarySet.size < 4) {
+      const linkedPage = new URL(resolved);
+      const pathname = linkedPage.pathname.toLowerCase().replace(/\/+$/, '');
+      if (linkedPage.origin === finalOrigin &&
+          ['/pricing', '/about', '/features', '/product', '/docs', '/download', '/apps'].includes(pathname)) {
+        linkedPage.hash = '';
+        linkedPage.search = '';
+        if (linkedPage.href !== finalUrl) secondarySet.add(linkedPage.href);
       }
     }
   }
@@ -480,13 +481,14 @@ export function extractMetadataFromHtml(
   const technologies = detectTechnologies(html, responseHeaders);
   const socialLinks = extractSocialLinks(anchorHrefs, jsonLd.sameAs, metas['twitter:site'] || metas['twitter:creator']);
   const platforms = detectPlatforms(combinedText, anchorHrefs, jsonLd.osValues);
-  const categoryBody = normalizeText(cleanHtml
-    .replace(/<(nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]*>/g, ' '))?.slice(0, 8000) ?? '';
-  const detectedCategories = inferCategories(categoryBody, jsonLd.categories, headlineCorpus);
+  const productBody = normalizeText(mainCopy.replace(/<[^>]*>/g, ' '))?.slice(0, 8000) ?? '';
+  const detectedCategories = inferCategories(productBody, jsonLd.categories, headlineCorpus);
   const hasPublicSourceRepo = Boolean(socialLinks.github);
-  const pricing = inferPricing(combinedText, jsonLd.offers, hasPublicSourceRepo);
-  const { audience, alternatives } = extractAudienceAndAlternatives(combinedText, jsonLd.audiences);
+  const pricing = inferPricing([headlineCorpus, productBody].join(' '), jsonLd.offers, hasPublicSourceRepo);
+  const { audience, alternatives } = extractAudienceAndAlternatives(
+    [metaDescription, primaryH1, ...paragraphs].filter(Boolean).join('\n'),
+    jsonLd.audiences,
+  );
   const suggestedSlug = title ? slugifyProductName(title, finalUrl) : slugifyProductName('', finalUrl);
 
   const hasSpaMount = /id=["'](?:root|app|__next|__nuxt)["']/i.test(html);

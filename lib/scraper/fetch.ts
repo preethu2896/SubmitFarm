@@ -12,7 +12,6 @@ import {
 } from './extract';
 import {
   detectPlatforms,
-  extractAudienceAndAlternatives,
   extractSocialLinks,
   inferPricing,
 } from './infer';
@@ -572,7 +571,7 @@ export async function scrapePublicMetadata(
             now,
             requireHtml: true,
           });
-          if (res.statusCode < 200 || res.statusCode >= 300 || !res.body) return null;
+          if (res.statusCode < 200 || res.statusCode >= 300 || !res.body || new URL(res.finalUrl).origin !== origin) return null;
           return extractMetadataFromHtml(res.body, res.finalUrl, res.headers);
         } catch {
           return null;
@@ -593,7 +592,7 @@ export async function scrapePublicMetadata(
       metadata.provenance.logo = 'imported';
     }
 
-    // Merge secondary page signals (pricing, platforms, social links, missing description/audience/alternatives)
+    // Merge pricing, platform and social-link evidence from related pages.
     const validSecondary = secondaryPages.filter((p): p is ScrapedMetadata => p !== null);
     if (validSecondary.length > 0) {
       const mergedCorpus = [
@@ -622,18 +621,6 @@ export async function scrapePublicMetadata(
         if (inferredPrice) {
           metadata.pricing = inferredPrice;
           metadata.provenance.pricing = 'suggested';
-        }
-      }
-
-      if (!metadata.audience || !metadata.alternatives) {
-        const extra = extractAudienceAndAlternatives(mergedCorpus, metadata.jsonLdAudiences);
-        if (!metadata.audience && extra.audience) {
-          metadata.audience = extra.audience;
-          metadata.provenance.audience = 'imported';
-        }
-        if (!metadata.alternatives && extra.alternatives) {
-          metadata.alternatives = extra.alternatives;
-          metadata.provenance.alternatives = 'imported';
         }
       }
     }

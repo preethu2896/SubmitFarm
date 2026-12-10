@@ -24,7 +24,7 @@ const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string
   },
   {
     slug: 'developer-tools',
-    keywords: ['sdk', 'cli', 'github', 'open source', 'developer', 'devops', 'deployment', 'typescript', 'codebase', 'repository', 'ci/cd', 'debugging', 'webhooks', 'rest api', 'graphql'],
+    keywords: ['sdk', 'cli', 'developer', 'devops', 'deployment', 'typescript', 'codebase', 'repository', 'ci/cd', 'debugging', 'webhooks', 'rest api', 'graphql'],
     regex: /\b(?:api|apis|sdk|cli|devops)\b/i,
   },
   {
@@ -77,7 +77,7 @@ const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string
   },
   {
     slug: 'video-audio',
-    keywords: ['video editor', 'video tools', 'video converter', 'video compressor', 'podcast', 'audio editor', 'screen recording', 'transcription', 'captions', 'voiceover', 'text to speech'],
+    keywords: ['video editor', 'video tools', 'video converter', 'video compressor', 'video recording', 'live streaming', 'podcast', 'audio editor', 'screen recording', 'transcription', 'captions', 'voiceover', 'text to speech'],
   },
   {
     slug: 'security',
@@ -235,44 +235,53 @@ export function detectPlatforms(
   jsonLdOsValues: readonly string[],
 ): PlatformOption[] {
   const found = new Set<PlatformOption>();
-  const hrefCorpus = anchorHrefs.join('\n').toLowerCase();
+  const links = anchorHrefs.flatMap(href => {
+    try { return [new URL(href)]; } catch { return []; }
+  });
+  const hasDownload = (extension: RegExp) => links.some(url => extension.test(url.pathname));
+  const hrefCorpus = links.map(url => url.pathname).join('\n');
+  const bothMobile = /\bon both (?:ios and android|android and ios)\b/i.test(visibleText);
   const osCorpus = jsonLdOsValues.join(' ').toLowerCase();
   const textLower = visibleText.toLowerCase();
 
   if (
-    /apps\.apple\.com|itunes\.apple\.com/.test(hrefCorpus) ||
+    links.some(url => /^(?:apps|itunes)\.apple\.com$/.test(url.hostname) && /\/app\//.test(url.pathname)) ||
+    bothMobile ||
     /\bios\b|iphone|ipad/.test(osCorpus) ||
     /\bdownload on the app store\b|\bdownload for ios\b|\bios app\b|\biphone app\b|\bipad app\b/i.test(visibleText)
   ) {
     found.add('iOS');
   }
   if (
-    /play\.google\.com\/store\/apps/.test(hrefCorpus) ||
+    links.some(url => url.hostname === 'play.google.com' && url.pathname === '/store/apps/details') ||
+    bothMobile ||
     /\bandroid\b/.test(osCorpus) ||
-    /\bget it on google play\b|\bdownload for android\b|\bgoogle play\b|\bandroid app\b/i.test(visibleText)
+    /\bget it on google play\b|\bdownload for android\b|\bandroid app\b/i.test(visibleText)
   ) {
     found.add('Android');
   }
   if (
-    /chromewebstore\.google\.com|chrome\.google\.com\/webstore/.test(hrefCorpus) ||
+    links.some(url => (url.hostname === 'chromewebstore.google.com' || url.hostname === 'chrome.google.com') &&
+      /\/detail\//.test(url.pathname)) ||
     /\bchrome extension\b|\badd to chrome\b|\bchrome web store\b/i.test(visibleText)
   ) {
     found.add('Chrome extension');
   }
   if (
-    /\.dmg(?:$|\?)|brew\s+install|--cask|\bdownload for mac\b|\bmacos app\b|\bmac app\b/i.test(`${hrefCorpus} ${visibleText}`) ||
+    hasDownload(/\.(?:dmg|pkg)$/i) ||
+    /brew\s+install|--cask|\bdownload for mac\b|\bsupports macos\b|\bmacos app\b|\bmac app\b/i.test(visibleText) ||
     /\bmac(?:os)?\b/.test(osCorpus)
   ) {
     found.add('Mac');
   }
   if (
-    /\.exe(?:$|\?)|\.msi(?:$|\?)|\.msix(?:$|\?)|\bwindows\b/i.test(`${hrefCorpus} ${osCorpus}`) ||
+    hasDownload(/\.(?:exe|msi|msix)$/i) || /\bwindows\b/i.test(osCorpus) ||
     /\bdownload for windows\b|\bwindows app\b/i.test(visibleText)
   ) {
     found.add('Windows');
   }
   if (
-    /\.appimage(?:$|\?)|\.deb(?:$|\?)|\.rpm(?:$|\?)|\blinux\b/i.test(`${hrefCorpus} ${osCorpus}`) ||
+    hasDownload(/\.(?:appimage|deb|rpm)$/i) || /\blinux\b/i.test(osCorpus) ||
     /\bdownload for linux\b|\bflatpak\b|\bsnapcraft\b/i.test(visibleText)
   ) {
     found.add('Linux');
@@ -280,13 +289,12 @@ export function detectPlatforms(
   if (/\bnpm install\b|\bnpx\s+[a-z0-9@/_-]+|\bpip install\b|\bbrew install\b|\bcargo install\b|\bcli tool\b|\bcommand[- ]line\b/i.test(visibleText)) {
     found.add('CLI');
   }
-  if (/\/api-docs|\/swagger|\/openapi|\/docs\/api|\brest api\b|\bgraphql api\b|\bapi reference\b|\bwebhooks\b|\bsdk\b/i.test(`${hrefCorpus} ${textLower}`)) {
+  if (/\/api-docs|\/swagger|\/openapi|\/docs\/api|\brest api\b|\bgraphql api\b|\bapi reference\b|\bwebhooks\b/i.test(`${hrefCorpus} ${textLower}`)) {
     found.add('API');
   }
   if (
-    found.size === 0 ||
     /\bweb\b/.test(osCorpus) ||
-    /\bweb app\b|\bbrowser\b|\bsaas\b|\bdashboard\b|\bonline\b|\blog in\b|\bsign up\b|\bget started\b/i.test(textLower)
+    /\bweb app(?:lication)?\b|\bweb version\b|\bbrowser[- ]based\b|\b(?:in|from) (?:your|the) browser\b|\bworks? (?:in|on) (?:any|a|the) browser\b|\bonline (?:scheduling|bookings?|toolkit|tools?)\b/i.test(textLower)
   ) {
     found.add('Web');
   }
@@ -350,7 +358,7 @@ export function inferPricing(
       if (Number.isFinite(numeric) && numeric > 0) sawPaidOffer = true;
     }
   }
-  const hasFreePlan = /\bfree plan\b|\bfree tier\b|\bstart(?:ing)? for free\b|\btry(?:ing)? for free\b|\bfree forever\b|\bget started free\b|\bno credit card required\b|\$0\b/i.test(
+  const hasFreePlan = /\bfree plan\b|\bfree tier\b|\bfree to start\b|\bstart(?:ing)? for free\b|\btry(?:ing)? for free\b|\bfree forever\b|\bget started free\b|\bno credit card required\b|\$0\b/i.test(
     lower,
   );
   const hasPaidTier =
@@ -366,7 +374,7 @@ export function inferPricing(
     return 'Open source';
   }
   if (sawPaidOffer || hasPaidTier) return 'Paid';
-  if (/\b100% free\b|\bcompletely free\b|\bfree and open source\b|\bfree tool\b/i.test(lower) || sawZeroOffer) {
+  if (/\b100% free\b|\bcompletely free\b|\bfree and open source\b|\bfree tools?\b|\bfree (?:online )?(?:pdf|image|video|file)\b.{0,48}\btools?\b/i.test(lower) || sawZeroOffer) {
     return 'Free';
   }
 
@@ -428,7 +436,7 @@ export function extractAudienceAndAlternatives(
 
   let alternatives: string | null = null;
   const altRegex =
-    /\b(?:alternatives?\s+to|replaces|switching\s+from|migrate\s+from|instead\s+of|compared\s+(?:with|to))\s+([^.!?\n]{3,110})/i;
+    /\b(?:alternatives?\s+to|replaces|switching\s+from|migrate\s+from)\s+([^.!?\n]{3,110})/i;
   const altMatch = altRegex.exec(visibleText);
   if (altMatch?.[1]) {
     const clipped = altMatch[1].split(/\s+(?:without|with|for|in|at|on|that|because|while)\b/i)[0] ?? altMatch[1];

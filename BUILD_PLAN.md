@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Cross-site import accuracy — 10 December 2026
+
+The importer uses product copy rather than footer or navigation for optional fields, verifies platform evidence from individual download and store links, and distinguishes free-to-start pricing from explicitly free products. It continues to return one usable cover. Verified against ZIPora, OBS, Cal.com, Anytype, ProductsFarm, and Unfair. Missing public evidence can leave fields unfilled for review.
+
 ## Better category and cover import — 10 December 2026
 
 The importer prioritizes the product’s title, tagline, description and main heading when suggesting categories. It checks for one usable cover, preferring the declared social image. ZIPora’s public page now imports as Productivity and Video and audio with its main social cover. Re-import refreshes inferred categories and preserves manual selections or saved-draft categories.

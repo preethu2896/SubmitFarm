@@ -792,3 +792,8 @@ Enabled Verify badge on browser drafts in Step 4. A same-origin, rate-limited en
 ## 10 December 2026 — Improve imported categories and cover selection
 
 Category suggestions now prioritize product metadata and the main heading, without adding unrelated secondary-page categories. The importer verifies one cover, preferring the declared social image and trying fallbacks only when needed. ZIPora returned Productivity and Video and audio with its official cover. Manual selections and uploaded screenshots remain available. Targeted ESLint and 21 scraper and workflow tests passed.
+
+
+## 10 December 2026 — Tighten metadata extraction across sites
+
+Excluded non-product text from audience and alternatives, required stronger platform evidence, fixed installer matching before subsequent links, and distinguished free-to-start from free pricing. Metadata ignores commented tags and secondary imports require the same origin. Tested ZIPora, OBS, Cal.com, Anytype, ProductsFarm, and Unfair with live public HTML. All 23 focused tests and targeted ESLint passed.
