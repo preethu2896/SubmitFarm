@@ -65,9 +65,9 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await expect(page.getByRole('radio', { name: 'Open source' })).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
-  // 6. Step 4 (Launch): Truthful summary, no booking/payment/publish buttons, automatic recovery on refresh
+  // 6. Step 4 (Launch): Compact launch controls, no booking/payment/publish buttons, automatic recovery on refresh
   await expect(page.getByRole('region', { name: 'On the board preview' })).toContainText('Pilot project');
-  await expect(page.getByText(/Preparation summary — not published/)).toBeVisible();
+  await expect(page.getByText(/Preparation summary|Review checklist|Save to your account/)).toHaveCount(0);
   const launch = page.getByRole('region', { name: 'Wizard navigation actions' });
   await expect(launch.getByRole('link', { name: 'Sign in to save' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Optional website badge' })).toBeVisible();
@@ -83,7 +83,7 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await expect(page.locator('.wizard-step-tab.is-active')).toContainText('Launch');
 
   // 7. Sign-in link preserves returnTo URL and browser preparation survives returning from /signin
-  const signInCta = page.getByRole('link', { name: /Sign in to save & submit/i });
+  const signInCta = launch.getByRole('link', { name: 'Sign in to save' });
   await expect(signInCta).toHaveAttribute('href', /returnTo=%2Fsubmit%3Furl%3Dhttps/);
   await signInCta.click();
   await expect(page).toHaveURL(/\/signin\?returnTo=%2Fsubmit%3Furl%3Dhttps/, { timeout: 30_000 });

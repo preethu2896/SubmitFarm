@@ -752,3 +752,8 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - Added migration 010 for aggregate availability and revision-bound owner-private badge results. The badge endpoint checks saved website HTML using the pinned public fetcher. Published badge eligibility is enforced by the existing public badge API. Hosted migration and inventory setup remain pending owner approval.
 - Verified typecheck, targeted ESLint, 16 focused unit and database tests, and both existing Chromium wizard tests including the 320px preview flow and the new plan toggle. No hosted migration, live badge check, seat reservation or payment took place.
 - Next step is owner review of migration 010 and real launch inventory. Transactional booking, first-launch eligibility enforcement, activation and payment are separate work.
+
+
+## 10 December 2026 — Remove extra Step 4 copy
+
+Removed the preparation summary, checklist and detail recap, founding-phase notice, and duplicate guest sign-in panel. Kept sign-in in the action bar and the browser draft reset as a quiet action. Targeted ESLint, git diff check and the Chromium four-step test passed, including the sign-in return URL, draft recovery and reset.

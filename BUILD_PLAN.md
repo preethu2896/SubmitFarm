@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Step 4 copy cleanup — 10 December 2026
+
+Removed the preparation summary, readiness checklist, founding-phase notice and duplicate sign-in panel from Step 4. The bottom action bar handles sign-in for guests, and clearing browser preparation remains available. Existing server-side requirements and review actions still apply.
+
 ## Step 4 launch plan preview — 10 December 2026
 
 Step 4 now shows plan and week previews, an optional Free badge embed, the existing private launch comment, and the existing draft and moderation actions. Plan and week selection is transient and does not reserve or purchase a seat. Free displays the earliest eligible week and Premium can browse open Premium dates. Migration [010](supabase/migrations/202612100010_launch_week_preview.sql) is ready for owner review. It adds aggregate UTC availability and revision-bound private badge checks, with no seed inventory or hosted apply. Until approved and installed, availability and badge verification show a recoverable unavailable state. Real week inventory, transactional claims, eligibility checks, activation, voting, and Dodo are still pending.

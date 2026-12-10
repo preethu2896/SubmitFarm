@@ -1329,8 +1329,6 @@ export function ProductDraftForm({
   const isDirtyCloud = Boolean(cloud && !draftMatchesCloud(draft, cloud));
   const completenessErrors = [validateStep(1), validateStep(2), validateStep(3)];
   const allComplete = completenessErrors.every(item => item === null);
-  const categoryNames =
-    draft.categories.map(slug => categories.find(c => c.slug === slug)?.name ?? slug).join(', ') || 'None selected';
 
   // Dedicated preparation screen while extracting website details or recovering from initial failure
   if (!entered && preparing && !initialDraft) {
@@ -2344,7 +2342,6 @@ export function ProductDraftForm({
                 <h1 id="wizard-step-4-heading">Pick your week and plan</h1>
                 <p className="field-help">Your launch goes on the board for that whole week.</p>
               </div>
-              <p className="field-help">Preparation summary — not published. Plan and week choices are previews until booking opens.</p>
               <LaunchPlanPicker
                 plan={launchPlan}
                 onPlanChange={plan => {
@@ -2397,72 +2394,18 @@ export function ProductDraftForm({
                 </div>
               </div>
 
-              <div className="wizard-checklist">
-                <h3>Review checklist</h3>
-                <ul>
-                  <li>
-                    {completenessErrors[0] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                    <span>
-                      <strong>Website &amp; name:</strong>{' '}
-                      {completenessErrors[0] === null ? 'Ready' : completenessErrors[0]}
-                    </span>
-                    <button type="button" className="quiet-link" onClick={() => setStep(1)}>
-                      Edit
-                    </button>
-                  </li>
-                  <li>
-                    {completenessErrors[1] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                    <span>
-                      <strong>Tagline &amp; description:</strong>{' '}
-                      {completenessErrors[1] === null ? 'Ready' : completenessErrors[1]}
-                    </span>
-                    <button type="button" className="quiet-link" onClick={() => setStep(2)}>
-                      Edit
-                    </button>
-                  </li>
-                  <li>
-                    {completenessErrors[2] === null ? <Check size={14} /> : <AlertCircle size={14} />}
-                    <span>
-                      <strong>Categories &amp; pricing:</strong>{' '}
-                      {completenessErrors[2] === null ? `${categoryNames} · ${draft.pricing}` : completenessErrors[2]}
-                    </span>
-                    <button type="button" className="quiet-link" onClick={() => setStep(3)}>
-                      Edit
-                    </button>
-                  </li>
-                </ul>
-                <p className="field-help">
-                  Optional details prepared: {draft.platforms.length} platform(s), {draft.technologies.length}{' '}
-                  technology item(s), {Object.values(draft.socialLinks).filter(Boolean).length} social link(s), page
-                  address <code>/products/{draft.slug.trim() || 'auto'}</code>.
-                </p>
-                <p className="field-help">
-                  Founding phase: no feedback credits required. Moderation approval is required.
-                  Weekly booking and publication are not live yet.
-                </p>
-              </div>
-
               {!account ? (
-                <div className="notice-box">
-                  <h3>Save to your account</h3>
-                  <p>
-                    This draft is saved in your browser. Sign in to save to your account and submit for review.
-                  </p>
-                  <div className="form-actions">
-                    <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
-                      Sign in to save &amp; submit <ArrowUpRight size={15} />
-                    </Link>
-                    <button
-                      type="button"
-                      className="button button-secondary"
-                      onClick={() => {
-                        startNewProduct();
-                        setStatusMessage('Browser preparation cleared.');
-                      }}
-                    >
-                      <Trash2 size={14} /> Clear browser preparation
-                    </button>
-                  </div>
+                <div className="form-actions">
+                  <button
+                    type="button"
+                    className="quiet-link"
+                    onClick={() => {
+                      startNewProduct();
+                      setStatusMessage('Browser preparation cleared.');
+                    }}
+                  >
+                    Clear browser preparation
+                  </button>
                 </div>
               ) : (
                 <div className="wizard-account-actions">
