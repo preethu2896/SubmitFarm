@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Visible prelaunch badge — 10 December 2026
+
+Step 4 embed URLs opt in to a neutral Preview image until the genuine published product can receive the Featured image. Replace existing draft embed URLs with freshly copied URLs. The listing link becomes usable after publication, and the standard badge and winner eligibility gates still apply.
+
 ## Launch comment row — 10 December 2026
 
 Step 4 presents the launch comment as a compact dashed row with a plain Write it action. The private comment editor and saved-draft behavior remain available.

@@ -5,10 +5,12 @@ import { formatLaunchWeek } from '@/lib/launch-week-preview';
 
 test('badge verification requires an official image nested in the matching product link', () => {
   const { target, image } = launchBadgeUrls('correct-product');
-  const badge = `<a href="${target}"><span><img src="${image}?theme=dark"></span></a>`;
+  expect(image.searchParams.get('preview')).toBe('1');
+  image.searchParams.set('theme', 'dark');
+  const badge = `<a href="${target}"><span><img src="${image.href.replaceAll('&', '&amp;')}"></span></a>`;
   expect(hasLaunchBadge(badge, 'correct-product')).toBe(true);
-  expect(hasLaunchBadge(badge.replace('?theme=dark', ''), 'correct-product')).toBe(true);
-  expect(hasLaunchBadge(badge.replace('?theme=dark', '?type=first'), 'correct-product')).toBe(false);
+  expect(hasLaunchBadge(badge.replace('&amp;theme=dark', ''), 'correct-product')).toBe(true);
+  expect(hasLaunchBadge(badge.replace('&amp;theme=dark', '&amp;type=first'), 'correct-product')).toBe(false);
   expect(hasLaunchBadge(`<!-- ${badge} -->`, 'correct-product')).toBe(false);
   expect(hasLaunchBadge(`<template>${badge}</template>`, 'correct-product')).toBe(false);
   expect(hasLaunchBadge(`<img src="${image}"><a href="${target}">Product</a>`, 'correct-product')).toBe(false);

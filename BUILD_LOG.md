@@ -767,3 +767,8 @@ Replaced separate Light and Dark buttons with a compact segmented control and su
 ## 10 December 2026 — Restyle the launch comment row
 
 Matched the supplied row proportions with compact spacing, an inline Recommended label and a plain Write it action. Preserved the existing editor, removal action and private storage. Targeted ESLint and PostCSS parsing passed.
+
+
+## 10 December 2026 — Render a badge before publication
+
+Confirmed the existing ZIPora badge URL returns JSON while the listing is unpublished. Draft embeds now request a neutral Preview PNG through an explicit query flag. Published products still use their official badge image. Ordinary badge URLs and winner badges retain their eligibility rules. Typecheck, targeted ESLint and all seven badge tests passed. No migration or product state change is required.

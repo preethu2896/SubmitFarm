@@ -21,7 +21,8 @@ export function LaunchBadge({ domain, slug, saved }: {
   const validSlug = isValidBadgeSlug(slug);
   const urls = launchBadgeUrls(slug);
   if (theme === 'dark') urls.image.searchParams.set('theme', 'dark');
-  const snippet = `<a href="${urls.target.href}" target="_blank" rel="noopener"><img src="${urls.image.href}" alt="Featured on SubmitFarm" width="220" height="48" /></a>`;
+  const imageSrc = urls.image.href.replaceAll('&', '&amp;');
+  const snippet = `<a href="${urls.target.href}" target="_blank" rel="noopener"><img src="${imageSrc}" alt="SubmitFarm launch badge" width="220" height="48" /></a>`;
 
   useEffect(() => {
     if (!id || !revision) return;
@@ -74,11 +75,11 @@ export function LaunchBadge({ domain, slug, saved }: {
           ))}
         </div>
       </div>
-      <p className="field-help">Optional. You can verify the embed before launch. The official badge becomes active after publication.</p>
+      <p className="field-help">Optional. The embed shows a preview badge until your product is published.</p>
       <div className="launch-badge-embed">
         <div className={`launch-badge-image ${theme}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/badges/featured-${theme}.png`} alt="Featured on SubmitFarm" width="220" height="48" />
+          {validSlug && <img src={urls.image.pathname + urls.image.search} alt="SubmitFarm launch badge" width="220" height="48" />}
         </div>
         {validSlug ? <pre tabIndex={0} aria-label="Badge HTML"><code>{snippet}</code></pre> : <p>Choose a valid page address in Details to get the embed code.</p>}
       </div>
