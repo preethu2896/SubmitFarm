@@ -772,3 +772,8 @@ Matched the supplied row proportions with compact spacing, an inline Recommended
 ## 10 December 2026 — Render a badge before publication
 
 Confirmed the existing ZIPora badge URL returns JSON while the listing is unpublished. Draft embeds now request a neutral Preview PNG through an explicit query flag. Published products still use their official badge image. Ordinary badge URLs and winner badges retain their eligibility rules. Typecheck, targeted ESLint and all seven badge tests passed. No migration or product state change is required.
+
+
+## 10 December 2026 — Make the Step 4 badge available immediately
+
+Replaced the temporary Preview image with the SubmitFarm logo and wordmark in both themes. The existing Step 4 embed URL renders directly, independent of review or publication. Featured and winner badges still use their own eligibility checks. Typecheck, targeted ESLint and seven badge tests passed. Direct handler checks rendered both 220×48 PNGs for ZIPora.

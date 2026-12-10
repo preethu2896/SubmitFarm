@@ -6,9 +6,9 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
-## Visible prelaunch badge — 10 December 2026
+## Branded Step 4 badge — 10 December 2026
 
-Step 4 embed URLs opt in to a neutral Preview image until the genuine published product can receive the Featured image. Replace existing draft embed URLs with freshly copied URLs. The listing link becomes usable after publication, and the standard badge and winner eligibility gates still apply.
+Step 4 serves the regular SubmitFarm logo and wordmark in light or dark before submission. Existing Step 4 embed URLs continue to work and show the same branded image across publication. Featured and winner badge routes remain separate. The product link becomes available once the listing is published.
 
 ## Launch comment row — 10 December 2026
 

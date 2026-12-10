@@ -15,26 +15,24 @@ import {
 
 export const runtime = 'nodejs';
 
-function launchPreviewImage(theme: BadgeTheme): ImageResponse {
+async function launchEmbedImage(theme: BadgeTheme): Promise<ImageResponse> {
   const dark = theme === 'dark';
+  const logo = await readFile(path.join(process.cwd(), 'public', 'brand', 'logo.png'));
   return new ImageResponse(
     createElement('div', {
       style: {
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        width: '100%', height: '100%', padding: '0 13px', borderRadius: 9,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+        width: '100%', height: '100%', borderRadius: 9,
         background: dark ? '#161616' : '#ffffff', color: dark ? '#ffffff' : '#171717',
         border: `1px solid ${dark ? '#454545' : '#dedfe5'}`,
-        fontSize: 20, fontWeight: 700,
+        fontSize: 22, fontWeight: 700,
       },
     },
-      createElement('span', null, 'SubmitFarm'),
-      createElement('span', {
-        style: {
-          background: dark ? '#292f53' : '#ebefff',
-          color: dark ? '#e4e9ff' : '#0033ff',
-          padding: '5px 8px', borderRadius: 5, fontSize: 11,
-        },
-      }, 'Preview'),
+      createElement('img', { src: `data:image/png;base64,${logo.toString('base64')}`, width: 30, height: 30 }),
+      createElement('div', { style: { display: 'flex' } },
+        createElement('span', null, 'Submit'),
+        createElement('span', { style: { color: dark ? '#8b9aff' : '#0033ff' } }, 'Farm'),
+      ),
     ),
     {
       width: BADGE_WIDTH,
@@ -74,13 +72,13 @@ export async function GET(
     );
   }
 
+  // Existing draft embeds use this flag. The brand image is independent of listing eligibility.
+  if (type === 'featured' && request.nextUrl.searchParams.get('preview') === '1') {
+    return launchEmbedImage(theme);
+  }
+
   const decision = await authorizeBadgeRequest({ slug, theme, type });
   if (!decision.allowed) {
-    const previewRequested = request.nextUrl.searchParams.get('preview') === '1';
-    if (previewRequested && type === 'featured' && (decision.httpStatus === 404 || decision.httpStatus === 503)) {
-      return launchPreviewImage(theme);
-    }
-
     return NextResponse.json(
       { message: decision.message },
       { status: decision.httpStatus, headers: { 'Cache-Control': 'no-store' } },

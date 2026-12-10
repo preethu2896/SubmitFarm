@@ -75,7 +75,7 @@ export function LaunchBadge({ domain, slug, saved }: {
           ))}
         </div>
       </div>
-      <p className="field-help">Optional. The embed shows a preview badge until your product is published.</p>
+      <p className="field-help">Optional. Add the badge to your site and verify it here before submitting.</p>
       <div className="launch-badge-embed">
         <div className={`launch-badge-image ${theme}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
