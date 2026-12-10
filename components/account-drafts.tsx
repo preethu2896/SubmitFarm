@@ -31,6 +31,9 @@ interface SubmissionItem {
   alternatives?: string;
   launchComment?: string;
   status: ProductStatus;
+  foundingFreeRequested?: boolean;
+  launchWeekStart?: string | null;
+  freeBookingIssue?: 'premium_required' | 'no_seats' | null;
   categories: string[];
   assets: Array<{ id: string; kind: string; status: string; signedUrl: string | null }>;
   events: Array<{ id: string; action: string; toStatus: string | null; makerNote: string; createdAt: string }>;
@@ -226,7 +229,7 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
     }
   }
 
-  async function submitDraft(draft: AccountDraft): Promise<void> {
+  async function retryFreeBooking(draft: AccountDraft): Promise<void> {
     if (busy) return;
     setBusy(true);
     setConflict(null);
@@ -234,7 +237,7 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
       const response = await fetch('/api/account/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draftId: draft.id }),
+        body: JSON.stringify({ draftId: draft.id, launchFree: true, revision: draft.revision }),
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'MODERATION_NOT_CONFIGURED') {
@@ -253,7 +256,7 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
         throw new Error(result.message || 'Could not submit draft for moderation.');
       }
       await load({ preserveMessage: true });
-      setMessage(`“${draft.data.name}” was submitted for moderation review.`);
+      setMessage(result.product?.launch_week_start ? 'Your Free launch is scheduled.' : 'No Free week could be booked.');
     } catch (failure) {
       setMessage(failure instanceof Error ? failure.message : 'Could not submit draft for moderation.');
     } finally {
@@ -487,17 +490,7 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
                   >
                     <Send size={14} /> Edit &amp; resubmit ({linkedSubmission.status})
                   </button>
-                ) : (
-                  <button
-                    className="button"
-                    type="button"
-                    disabled={busy || Boolean(linkedSubmission)}
-                    onClick={() => void submitDraft(draft)}
-                  >
-                    <Send size={14} />{' '}
-                    {linkedSubmission ? `Submitted (${linkedSubmission.status.replace('_', ' ')})` : 'Submit for review'}
-                  </button>
-                )}
+                ) : null}
                 <button className="button button-secondary" disabled={busy} onClick={() => void remove(draft)}>
                   Delete draft
                 </button>
@@ -513,6 +506,10 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
           <div className="account-drafts-list">
             {submissions.map(item => {
               const latestNote = item.events.find(e => e.makerNote)?.makerNote;
+              const sourceDraft = drafts.find(draft => draft.id === item.sourceDraftId);
+              const statusLabel = item.foundingFreeRequested && item.status === 'pending_review'
+                ? 'Needs review'
+                : item.status.replace('_', ' ');
               return (
                 <article className="reference-card moderation-card" key={item.id}>
                   <div className="moderation-card-head">
@@ -522,9 +519,27 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
                         {item.websiteUrl} · {item.pricing} · Slug: <code>{item.slug}</code>
                       </p>
                     </div>
-                    <span className={`status-pill status-${item.status}`}>{item.status.replace('_', ' ')}</span>
+                    <span className={`status-pill status-${item.status}`}>{statusLabel}</span>
                   </div>
                   <p>{item.tagline}</p>
+                  {item.status === 'approved' && item.launchWeekStart && (
+                    <p>Scheduled for the week of <time dateTime={item.launchWeekStart}>{
+                      new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' })
+                        .format(new Date(item.launchWeekStart))
+                    }</time> · Free</p>
+                  )}
+                  {item.status === 'approved' && item.freeBookingIssue === 'premium_required' && (
+                    <p className="field-help">Your first-product Free launch is already used or reserved.</p>
+                  )}
+                  {item.status === 'approved' && item.freeBookingIssue === 'no_seats' && (
+                    <div className="form-actions">
+                      <p className="field-help">No Free launch weeks have space right now.</p>
+                      {sourceDraft && (
+                        <button type="button" className="button button-small button-secondary" disabled={busy}
+                          onClick={() => void retryFreeBooking(sourceDraft)}>Retry Free booking</button>
+                      )}
+                    </div>
+                  )}
                   {item.assets.length > 0 && (
                     <div className="asset-grid">
                       {item.assets.map(asset => (

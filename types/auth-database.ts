@@ -41,6 +41,9 @@ export type ProductRow = {
   website_url: string;
   canonical_url: string | null;
   source_draft_id: string | null;
+  founding_free_requested: boolean;
+  launch_week_start: string | null;
+  free_booking_issue: 'premium_required' | 'no_seats' | null;
   audience: string;
   alternatives: string;
   features: string[];
@@ -432,6 +435,23 @@ export interface AuthDatabase {
           name: string;
           status: ProductStatus;
           canonical_url: string | null;
+        }[];
+      };
+      finalize_founding_free_launch: {
+        Args: {
+          p_product_id: string;
+          p_maker_id: string;
+          p_draft_id: string;
+          p_revision: number;
+          p_expected_asset_count: number;
+          p_flag: string | null;
+        };
+        Returns: {
+          id: string;
+          slug: string;
+          name: string;
+          status: ProductStatus;
+          launch_week_start: string | null;
         }[];
       };
       resubmit_product_revision: {

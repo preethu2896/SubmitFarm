@@ -5148,11 +5148,6 @@ body:has(.submit-page-shell) {
   margin-left: auto;
 }
 
-.wizard-account-actions {
-  display: grid;
-  gap: 12px;
-}
-
 .product-form-column {
   display: grid;
   gap: 24px;

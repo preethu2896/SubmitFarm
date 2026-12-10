@@ -217,8 +217,14 @@ describe('POST /api/account/submissions extended Page 02 persistence', () => {
     vi.resetModules();
   });
 
-  it('persists multi-category, platforms, technologies, social links, alternatives, custom slug, and isolated launch comment atomically', async () => {
+  it.each([
+    { launchFree: false, flag: null, status: 'pending_review' },
+    { launchFree: true, flag: null, status: 'approved' },
+    { launchFree: true, flag: 'Review the product website redirect.', status: 'pending_review' },
+  ])('preserves submission metadata with launchFree=$launchFree and review status $status', async ({ launchFree, flag, status }) => {
     let submittedRpcArgs: Record<string, unknown> | null = null;
+    const review = vi.fn(async () => flag);
+    vi.doMock('@/lib/products/founding-free-review', () => ({ foundingFreeReview: review }));
 
     vi.doMock('@/lib/auth/account', () => ({
       verifiedSession: vi.fn(async () => ({ userId: 'u1', getToken: async () => 'tok' })),
@@ -232,7 +238,7 @@ describe('POST /api/account/submissions extended Page 02 persistence', () => {
               select: () => ({
                 eq: () => ({
                   maybeSingle: async () => ({
-                    data: { id: '33333333-3333-4333-8333-333333333333', maker_id: 'prof-1', data: BASE_VALID },
+                    data: { id: '33333333-3333-4333-8333-333333333333', maker_id: 'prof-1', data: BASE_VALID, revision: 1 },
                     error: null,
                   }),
                 }),
@@ -270,11 +276,14 @@ describe('POST /api/account/submissions extended Page 02 persistence', () => {
                 }),
               };
             }
-            expect(fn).toBe('finalize_draft_product_submission');
+            expect(fn).toBe(launchFree ? 'finalize_founding_free_launch' : 'finalize_draft_product_submission');
             expect(params).toEqual({
               p_product_id: 'prod-99',
               p_maker_id: 'prof-1',
               p_expected_asset_count: 0,
+              ...(launchFree ? {
+                p_draft_id: '33333333-3333-4333-8333-333333333333', p_revision: 1, p_flag: flag,
+              } : {}),
             });
             return {
               single: async () => ({
@@ -282,7 +291,8 @@ describe('POST /api/account/submissions extended Page 02 persistence', () => {
                   id: 'prod-99',
                   slug: 'focuspad-app',
                   name: 'FocusPad',
-                  status: 'pending_review',
+                  status,
+                  launch_week_start: status === 'approved' ? '2026-12-14' : null,
                   canonical_url: 'example.com',
                 },
                 error: null,
@@ -302,11 +312,17 @@ describe('POST /api/account/submissions extended Page 02 persistence', () => {
       new Request('http://localhost:3000/api/account/submissions', {
         method: 'POST',
         headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' },
-        body: JSON.stringify({ draftId: '33333333-3333-4333-8333-333333333333' }),
+        body: JSON.stringify({
+          draftId: '33333333-3333-4333-8333-333333333333',
+          ...(launchFree ? { launchFree: true, revision: 1 } : {}),
+        }),
       }),
     );
 
     expect(res.status).toBe(201);
+    expect((await res.json()).product.status).toBe(status);
+    expect(review).toHaveBeenCalledTimes(launchFree ? 1 : 0);
+    vi.doUnmock('@/lib/products/founding-free-review');
     expect(submittedRpcArgs).toMatchObject({
       p_slug: 'focuspad-app',
       p_platform: 'Web, Mac, CLI',
@@ -841,10 +857,16 @@ describe('RPC route authorization, permitted state transitions, and asset transf
               return {
                 select: () => selectChain,
                 delete: () => ({
-                  eq: async (_col: string, val: string) => {
-                    deletedProductIds.push(val);
-                    return { error: null };
-                  },
+                  eq: (_col: string, val: string) => ({
+                    eq: () => ({
+                      select: () => ({
+                        maybeSingle: async () => {
+                          deletedProductIds.push(val);
+                          return { data: { id: val }, error: null };
+                        },
+                      }),
+                    }),
+                  }),
                 }),
               };
             }

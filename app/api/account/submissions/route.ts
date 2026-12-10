@@ -11,10 +11,12 @@ import {
   validateProductSlug,
 } from '@/lib/products/canonical-url';
 import { isMissingModerationSetup } from '@/lib/products/moderation';
+import { foundingFreeReview } from '@/lib/products/founding-free-review';
 import { createServiceDatabase, createUserDatabase } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 45;
 
 const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const reply = (data: unknown, status = 200): Response => Response.json(data, { status, headers });
@@ -24,6 +26,8 @@ const submitSchema = z
     draftId: z.uuid().optional(),
     productId: z.uuid().optional(),
     data: accountDraftData.optional(),
+    launchFree: z.literal(true).optional(),
+    revision: z.number().int().positive().optional(),
   })
   .strict();
 
@@ -89,7 +93,7 @@ export async function GET(): Promise<Response> {
   if (products.length === 0) return reply({ submissions: [] });
 
   const productIds = products.map(p => p.id);
-  const [catsRes, commentsRes, assetsRes, eventsRes] = await Promise.all([
+  const [catsRes, commentsRes, assetsRes, eventsRes, bookingRes] = await Promise.all([
     userDb.from('product_categories').select('product_id,category_slug').in('product_id', productIds),
     userDb.from('product_launch_comments').select('product_id,comment').in('product_id', productIds),
     userDb
@@ -102,6 +106,7 @@ export async function GET(): Promise<Response> {
       .select('id,product_id,action,from_status,to_status,maker_note,created_at')
       .in('product_id', productIds)
       .order('created_at', { ascending: false }),
+    userDb.from('products').select('id,founding_free_requested,launch_week_start,free_booking_issue').in('id', productIds),
   ]);
 
   if ((commentsRes.error || eventsRes.error) && isMissingModerationSetup(commentsRes.error ?? eventsRes.error)) {
@@ -109,6 +114,7 @@ export async function GET(): Promise<Response> {
   }
 
   const assets = assetsRes.data ?? [];
+  const bookingByProduct = new Map((bookingRes.data ?? []).map(booking => [booking.id, booking]));
   const signedMap = new Map<string, string>();
   if (assets.length > 0) {
     try {
@@ -166,6 +172,9 @@ export async function GET(): Promise<Response> {
       alternatives: product.alternatives ?? '',
       launchComment: launchCommentByProduct.get(product.id) ?? '',
       status: product.status,
+      foundingFreeRequested: bookingByProduct.get(product.id)?.founding_free_requested ?? false,
+      launchWeekStart: bookingByProduct.get(product.id)?.launch_week_start ?? null,
+      freeBookingIssue: bookingByProduct.get(product.id)?.free_booking_issue ?? null,
       completedTestCount: product.completed_test_count,
       outboundClickCount: product.outbound_click_count,
       publishedAt: product.published_at,
@@ -362,7 +371,7 @@ export async function POST(request: Request): Promise<Response> {
   // Submitting from a saved account_drafts record
   const draftRes = await userDb
     .from('account_drafts')
-    .select('id,maker_id,data')
+    .select('id,maker_id,data,revision')
     .eq('id', input.draftId!)
     .maybeSingle();
 
@@ -371,13 +380,36 @@ export async function POST(request: Request): Promise<Response> {
       ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
       : reply({ error: 'DRAFTS_UNAVAILABLE' }, 503);
   }
-  if (!draftRes.data) return reply({ error: 'DRAFT_NOT_FOUND' }, 404);
+  if (!draftRes.data || draftRes.data.maker_id !== account.profile.id) {
+    return reply({ error: 'DRAFT_NOT_FOUND' }, 404);
+  }
 
+  if (input.launchFree && input.revision !== draftRes.data.revision) {
+    return reply({ error: 'DRAFT_REVISION_CHANGED', message: 'The draft changed. Reload it and try again.' }, 409);
+  }
   const parsedDraft = accountDraftData.safeParse(draftRes.data.data);
   if (!parsedDraft.success) {
     return reply({ error: 'INVALID_DRAFT', message: 'Complete all required product fields before submitting.' }, 400);
   }
   const draftData = normalizeAccountDraftData(parsedDraft.data);
+
+  if (input.launchFree) {
+    const readiness = await serviceDb.from('products').select('launch_week_start').limit(0);
+    if (readiness.error) return reply({
+      error: 'FREE_LAUNCH_UNAVAILABLE',
+      message: 'Free booking is unavailable. Your account draft is saved.',
+    }, 503);
+  }
+
+  const finalizeFree = (productId: string, assetCount: number, flag: string | null) => serviceDb
+    .rpc('finalize_founding_free_launch', {
+      p_product_id: productId,
+      p_maker_id: account.profile.id,
+      p_draft_id: draftRes.data!.id,
+      p_revision: draftRes.data!.revision,
+      p_expected_asset_count: assetCount,
+      p_flag: flag,
+    }).single();
 
   const existingFromDraft = await serviceDb
     .from('products')
@@ -393,6 +425,12 @@ export async function POST(request: Request): Promise<Response> {
       : reply({ error: 'SUBMISSION_UNAVAILABLE' }, 503);
   }
   if (existingFromDraft.data) {
+    if (input.launchFree && ['pending_review', 'approved', 'published'].includes(existingFromDraft.data.status)) {
+      const existing = await finalizeFree(existingFromDraft.data.id, 0, null);
+      return existing.error
+        ? reply({ error: 'FREE_LAUNCH_UNAVAILABLE', message: 'Could not load this launch. Check your dashboard and retry.' }, 503)
+        : reply({ product: existing.data });
+    }
     return reply(
       {
         error:
@@ -469,6 +507,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const categoryList = draftData.categories ?? [draftData.category];
+  const reviewFlag = input.launchFree ? await foundingFreeReview(draftData) : null;
   const created = await serviceDb
     .rpc('submit_draft_product', {
       p_maker_id: account.profile.id,
@@ -517,14 +556,11 @@ export async function POST(request: Request): Promise<Response> {
 
   const rollbackCreatedSubmission = async (paths: string[]): Promise<void> => {
     try {
-      if (paths.length > 0) {
+      const removed = await serviceDb.from('products').delete()
+        .eq('id', created.data!.id).eq('status', 'draft').select('id').maybeSingle();
+      if (removed.data && paths.length > 0) {
         await serviceDb.storage.from('product-assets').remove(paths);
       }
-    } catch {
-      // Best-effort cleanup of copied product storage objects.
-    }
-    try {
-      await serviceDb.from('products').delete().eq('id', created.data!.id);
     } catch {
       // Best-effort cleanup of incomplete product submission.
     }
@@ -588,7 +624,10 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const finalized = await serviceDb
+  const finalized = input.launchFree
+    ? await finalizeFree(created.data.id, draftAssets.length, reviewFlag ??
+      (draftAssets.length ? 'Maker-uploaded images need review before this listing can be approved.' : null))
+    : await serviceDb
     .rpc('finalize_draft_product_submission', {
       p_product_id: created.data.id,
       p_maker_id: account.profile.id,
@@ -598,6 +637,12 @@ export async function POST(request: Request): Promise<Response> {
 
   if (finalized.error || !finalized.data) {
     await rollbackCreatedSubmission(transferredPaths);
+    if (finalized.error?.code === '40001') {
+      return reply({ error: 'DRAFT_REVISION_CHANGED', message: 'The draft changed while submitting. Reload it and try again.' }, 409);
+    }
+    if (input.launchFree && finalized.error?.message === 'FOUNDING_LAUNCH_DISABLED') {
+      return reply({ error: 'FREE_LAUNCH_UNAVAILABLE', message: 'Founding launch booking is closed. Your account draft is saved.' }, 503);
+    }
     return isMissingModerationSetup(finalized.error)
       ? reply({ error: 'MODERATION_NOT_CONFIGURED' }, 503)
       : reply(

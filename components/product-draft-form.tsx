@@ -10,7 +10,6 @@ import {
   Check,
   ExternalLink,
   Eye,
-  FileText,
   Globe,
   Image as ImageIcon,
   ImagePlus,
@@ -20,7 +19,6 @@ import {
   Save,
   Search,
   Send,
-  Trash2,
   X,
 } from 'lucide-react';
 import { categories } from '@/lib/catalog';
@@ -1299,13 +1297,10 @@ export function ProductDraftForm({
     }
   }
 
-  async function submitForReview(): Promise<void> {
-    if (!account || !cloud || busy) return;
-    if (!draftMatchesCloud(draft, cloud)) {
-      setStatusError(true);
-      setStatusMessage('Save your latest edits to your account draft before submitting for review.');
-      return;
-    }
+  async function launchForFree(): Promise<void> {
+    if (!account || busy || launchPlan !== 'free') return;
+    const launchDraft = cloud && draftMatchesCloud(draft, cloud) ? cloud : await saveAccountDraft();
+    if (!launchDraft) return;
 
     setBusy(true);
     setStatusError(false);
@@ -1315,7 +1310,7 @@ export function ProductDraftForm({
       const response = await fetch('/api/account/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draftId: cloud.id }),
+        body: JSON.stringify({ draftId: launchDraft.id, launchFree: true, revision: launchDraft.revision }),
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 503 && result.error === 'MODERATION_NOT_CONFIGURED') {
@@ -1336,15 +1331,13 @@ export function ProductDraftForm({
         );
       }
       if (!response.ok) {
-        throw new Error(result.message || 'Could not submit draft for moderation review.');
+        throw new Error(result.message || 'Could not submit this Free launch.');
       }
       setSubmittedState({ status: result.product?.status ?? 'pending_review', slug: result.product?.slug ?? '' });
-      setStatusMessage(
-        `“${cloud.data.name}” was submitted for moderation review. Approval never automatically publishes a product.`,
-      );
+      window.location.assign('/dashboard');
     } catch (failure) {
       setStatusError(true);
-      setStatusMessage(failure instanceof Error ? failure.message : 'Could not submit draft for moderation review.');
+      setStatusMessage(failure instanceof Error ? failure.message : 'Could not submit this Free launch.');
     } finally {
       setBusy(false);
     }
@@ -2448,11 +2441,12 @@ export function ProductDraftForm({
                 </div>
               </div>
 
-              {!account ? (
+              {!cloud && (
                 <div className="form-actions">
                   <button
                     type="button"
                     className="quiet-link"
+                    disabled={busy}
                     onClick={() => {
                       startNewProduct();
                       setStatusMessage('Browser preparation cleared.');
@@ -2460,63 +2454,6 @@ export function ProductDraftForm({
                   >
                     Clear browser preparation
                   </button>
-                </div>
-              ) : (
-                <div className="wizard-account-actions">
-                  {!cloud ? (
-                    <p className="field-help">
-                      Save a private account draft to continue. Your existing drafts won’t be overwritten.
-                    </p>
-                  ) : isDirtyCloud ? (
-                    <p className="field-help">
-                      Unsaved edits since revision {cloud.revision}. Save before submitting.
-                    </p>
-                  ) : (
-                    <p className="field-help">
-                      Saved privately in your account (revision {cloud.revision}).
-                      {!submittedState ? ' Submit for review when ready.' : ''}
-                    </p>
-                  )}
-
-                  <div className="form-actions">
-                    {(!cloud || isDirtyCloud) && (
-                      <button
-                        type="button"
-                        className="button"
-                        disabled={busy || !allComplete}
-                        onClick={() => void saveAccountDraft()}
-                      >
-                        <Save size={15} />{' '}
-                        {busy ? 'Saving…' : cloud ? 'Save changes to account draft' : 'Save as account draft'}
-                      </button>
-                    )}
-
-                    {cloud && !submittedState && (
-                      <button
-                        type="button"
-                        className="button"
-                        disabled={busy || isDirtyCloud || !allComplete}
-                        onClick={() => void submitForReview()}
-                      >
-                        <Send size={15} /> Submit for moderation review
-                      </button>
-                    )}
-
-                    {!cloud && (
-                      <button
-                        type="button"
-                        className="button button-secondary"
-                        disabled={busy}
-                        onClick={startNewProduct}
-                      >
-                        <Trash2 size={14} /> Clear browser preparation
-                      </button>
-                    )}
-
-                    <Link href="/dashboard" className="button button-secondary">
-                      <FileText size={14} /> Open dashboard
-                    </Link>
-                  </div>
                 </div>
               )}
 
@@ -2635,7 +2572,7 @@ export function ProductDraftForm({
 
             {step === 4 && !account && (
               <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} onClick={handleWizardSignIn} className="button">
-                Sign in to save <ArrowUpRight size={15} aria-hidden="true" />
+                {launchPlan === 'free' ? 'Sign in to launch' : 'Sign in to save'} <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}
 
@@ -2650,14 +2587,14 @@ export function ProductDraftForm({
               </button>
             )}
 
-            {step === 4 && account && cloud && !isDirtyCloud && !submittedState && (
+            {step === 4 && account && launchPlan === 'free' && !submittedState && (
               <button
                 type="button"
                 className="button"
                 disabled={busy || !allComplete}
-                onClick={() => void submitForReview()}
+                onClick={() => void launchForFree()}
               >
-                <Send size={15} aria-hidden="true" /> Submit for review
+                <Send size={15} aria-hidden="true" /> {busy ? 'Checking launch…' : 'Launch for free'}
               </button>
             )}
 
