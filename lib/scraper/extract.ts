@@ -32,6 +32,7 @@ export interface ScrapedMetadata {
   manifestUrl: string | null;
   secondaryUrls: string[];
   visibleCorpus: string;
+  productCopy: string;
   jsonLdOffers: Array<{ price?: string | number | null }>;
   jsonLdCategories: string[];
   jsonLdAudiences: string[];
@@ -309,17 +310,33 @@ export function detectBotBlock(
 }
 
 function isLikelyContentScreenshot(urlStr: string, attrs: Record<string, string>): boolean {
-  const lower = urlStr.toLowerCase();
-  if (/favicon|sprite|spacer|pixel|1x1|badge|avatar|emoji|logo\.(?:png|svg)|icon[-_.]/i.test(lower)) {
+  const url = new URL(urlStr);
+  const cues = `${url.pathname} ${url.searchParams.get('url') ?? ''} ${attrs.alt ?? ''} ${attrs.class ?? ''}`;
+  if (/(?:^|[^a-z0-9])(?:favicon|sprite|spacer|pixel|1x1|badge|avatar|emoji|icon|logo|wordmark|sponsor)(?=[^a-z0-9]|$)|\.(?:svg|ico|gif)(?=[?\s]|$)/i.test(cues)) {
     return false;
   }
-  if (/\.ico(?:$|\?)|\.gif(?:$|\?)/i.test(lower)) return false;
   const width = Number(attrs.width);
   const height = Number(attrs.height);
-  if ((Number.isFinite(width) && width > 0 && width < 180) || (Number.isFinite(height) && height > 0 && height < 100)) {
-    return false;
-  }
-  return true;
+  if ((width > 0 && width < 320) || (height > 0 && height < 180)) return false;
+  return (width >= 320 && height >= 180) ||
+    /\b(?:hero|screenshots?|cover|preview|dashboard|interface|product[- ]?(?:shot|image))(?=[_\W]|$)/i.test(cues);
+}
+
+const RELATED_PAGE_PATHS = {
+  pricing: /^(?:pricing|plans|pricing-plans)$/,
+  product: /^(?:features|product|how-it-works)$/,
+  download: /^(?:download|downloads|apps)$/,
+  about: /^(?:about|about-us)$/,
+} as const;
+
+export type RelatedPageKind = keyof typeof RELATED_PAGE_PATHS;
+
+export function relatedPageKind(url: URL): RelatedPageKind | undefined {
+  const segments = url.pathname.toLowerCase().split('/').filter(Boolean);
+  if (segments.length === 2 && /^[a-z]{2}(?:-[a-z]{2})?$/.test(segments[0])) segments.shift();
+  if (segments.length !== 1) return undefined;
+  return (Object.keys(RELATED_PAGE_PATHS) as RelatedPageKind[])
+    .find(kind => RELATED_PAGE_PATHS[kind].test(segments[0]));
 }
 
 export function extractMetadataFromHtml(
@@ -425,7 +442,7 @@ export function extractMetadataFromHtml(
 
   // Collect anchors, social links & discoverable secondary public pages (same origin only)
   const anchorHrefs: string[] = [];
-  const secondarySet = new Set<string>();
+  const relatedPages = new Map<RelatedPageKind, string>();
   let finalOrigin = '';
   try {
     finalOrigin = new URL(finalUrl).origin;
@@ -439,14 +456,13 @@ export function extractMetadataFromHtml(
     const resolved = resolvePublicAssetUrl(attrs.href, finalUrl);
     if (!resolved) continue;
     anchorHrefs.push(resolved);
-    if (finalOrigin && secondarySet.size < 4) {
+    if (finalOrigin && relatedPages.size < 4) {
       const linkedPage = new URL(resolved);
-      const pathname = linkedPage.pathname.toLowerCase().replace(/\/+$/, '');
-      if (linkedPage.origin === finalOrigin &&
-          ['/pricing', '/about', '/features', '/product', '/docs', '/download', '/apps'].includes(pathname)) {
+      const kind = relatedPageKind(linkedPage);
+      if (kind && linkedPage.origin === finalOrigin && !relatedPages.has(kind)) {
         linkedPage.hash = '';
         linkedPage.search = '';
-        if (linkedPage.href !== finalUrl) secondarySet.add(linkedPage.href);
+        if (linkedPage.pathname !== new URL(finalUrl).pathname) relatedPages.set(kind, linkedPage.href);
       }
     }
   }
@@ -464,7 +480,8 @@ export function extractMetadataFromHtml(
   addScreenshot(metas['twitter:image']);
   for (const candidate of [...jsonLd.images, ...jsonLd.screenshots]) addScreenshot(candidate);
   const imgRegex = /<img\b[^>]*>/gi;
-  while ((match = imgRegex.exec(cleanHtml)) !== null && screenshotSet.size < 6) {
+  const coverMarkup = mainCopy.replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi, ' ');
+  while ((match = imgRegex.exec(coverMarkup)) !== null && screenshotSet.size < 6) {
     const attrs = parseAttributes(match[0]);
     const candidate = attrs.src || attrs['data-src'];
     const resolved = resolvePublicAssetUrl(candidate, finalUrl);
@@ -484,7 +501,8 @@ export function extractMetadataFromHtml(
   const productBody = normalizeText(mainCopy.replace(/<[^>]*>/g, ' '))?.slice(0, 8000) ?? '';
   const detectedCategories = inferCategories(productBody, jsonLd.categories, headlineCorpus);
   const hasPublicSourceRepo = Boolean(socialLinks.github);
-  const pricing = inferPricing([headlineCorpus, productBody].join(' '), jsonLd.offers, hasPublicSourceRepo);
+  const productCopy = [headlineCorpus, productBody].join(' ');
+  const pricing = inferPricing(productCopy, jsonLd.offers, hasPublicSourceRepo);
   const { audience, alternatives } = extractAudienceAndAlternatives(
     [metaDescription, primaryH1, ...paragraphs].filter(Boolean).join('\n'),
     jsonLd.audiences,
@@ -536,8 +554,9 @@ export function extractMetadataFromHtml(
     alternatives,
     suggestedSlug,
     manifestUrl,
-    secondaryUrls: Array.from(secondarySet),
+    secondaryUrls: [...relatedPages.values()],
     visibleCorpus,
+    productCopy,
     jsonLdOffers: jsonLd.offers,
     jsonLdCategories: jsonLd.categories,
     jsonLdAudiences: jsonLd.audiences,

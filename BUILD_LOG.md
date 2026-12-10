@@ -797,3 +797,10 @@ Category suggestions now prioritize product metadata and the main heading, witho
 ## 10 December 2026 — Tighten metadata extraction across sites
 
 Excluded non-product text from audience and alternatives, required stronger platform evidence, fixed installer matching before subsequent links, and distinguished free-to-start from free pricing. Metadata ignores commented tags and secondary imports require the same origin. Tested ZIPora, OBS, Cal.com, Anytype, ProductsFarm, and Unfair with live public HTML. All 23 focused tests and targeted ESLint passed.
+
+
+## 10 December 2026 — Richer website import and preparation screen
+
+Extended the server budget to 18.5 seconds and the browser limit to 20 seconds. The importer checks at most one linked pricing, product, download and about page on the same origin. Real stages stream to the wizard while the JSON response remains available to existing callers. The maker can enter details manually during import. Cover selection prefers declared imagery and screens out decorative image fallbacks. One cover remains the maximum.
+
+Typecheck, targeted ESLint, 24 focused tests, and all three targeted Chromium scenarios passed. The first desktop run exposed early submission before hydration, fixed by giving the input the existing URL query name. Checked six public sites, including ZIPora’s social cover and OBS’s product hero after adjusting the fallback. No hosted schema or authentication changes.

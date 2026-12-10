@@ -295,6 +295,45 @@ describe('scrapePublicMetadata redirect, enrichment, image validation & bot-bloc
     expect(imageRequests).not.toContain('/tool.png');
   });
 
+  it('checks linked pages by purpose and reports the real import stages', async () => {
+    const stages: string[] = [];
+    const requests: string[] = [];
+    const pages: Record<string, string> = {
+      '/': `<title>Coast — Workflow planning</title>
+        <meta name="description" content="A shared planning workspace for small teams.">
+        <a href="/about-us">About</a><a href="/en/pricing">Plans</a><a href="/features">Features</a>
+        <a href="/downloads">Downloads</a><a href="/pricing">Duplicate pricing link</a>
+        <a href="https://coast.example.com.evil.test/pricing">External pricing</a>`,
+      '/about-us': '<p>Built for volunteer coordinators.</p><a href="https://x.com/coasttool">X</a>',
+      '/en/pricing': '<p>Start on a Free plan or upgrade to the Pro plan.</p>',
+      '/features': '<meta property="og:image" content="/official-cover.png"><h1>Features</h1>',
+      '/downloads': '<a href="/install/coast.dmg">Download</a>',
+    };
+    const result = await scrapePublicMetadata('https://coast.example.com', {
+      lookup: publicDns,
+      enableSecondaryFetch: true,
+      onStage: stage => stages.push(stage),
+      transport: async ({ url, method }) => {
+        requests.push(url.pathname);
+        if (method === 'HEAD' && url.pathname === '/official-cover.png') {
+          return { statusCode: 200, headers: { 'content-type': 'image/png' }, body: '' };
+        }
+        const body = pages[url.pathname];
+        return { statusCode: body ? 200 : 404, headers: { 'content-type': 'text/html' }, body: body ?? '' };
+      },
+    });
+    expect(stages).toEqual(['website', 'details', 'cover']);
+    expect(requests).toEqual(expect.arrayContaining(['/about-us', '/en/pricing', '/features', '/downloads']));
+    expect(requests).not.toContain('/pricing');
+    expect(result.title).toBe('Coast');
+    expect(result.description).toBe('A shared planning workspace for small teams.');
+    expect(result.pricing).toBe('Freemium');
+    expect(result.platforms).toContain('Mac');
+    expect(result.audience).toBe('volunteer coordinators');
+    expect(result.socialLinks.x).toBe('https://x.com/coasttool');
+    expect(result.screenshots).toEqual(['https://coast.example.com/official-cover.png']);
+  });
+
   it('enriches partial SPA metadata via manifest & pricing pages, validates images, and refuses bot-challenge bypass', async () => {
     await expect(
       scrapePublicMetadata('https://blocked.example.com', {
@@ -321,6 +360,8 @@ describe('scrapePublicMetadata redirect, enrichment, image validation & bot-bloc
             </head><body>
               <div id="app"></div>
               <a href="/pricing">Pricing</a>
+              <img src="/social/Discord.svg" class="icon-discord" />
+              <img src="/sponsors/red.png" alt="Partner logo" width="800" height="240" />
               <img src="/real-shot.png" width="1280" height="720" />
             </body></html>`,
           };
@@ -390,12 +431,13 @@ describe('POST /api/scrape route', () => {
     const { resetScrapeRateLimit } = await import('@/lib/scraper/rate-limit');
     resetScrapeRateLimit();
 
-    const makeReq = (body: unknown, opts?: { origin?: string; contentType?: string }): Request =>
+    const makeReq = (body: unknown, opts?: { origin?: string; contentType?: string; accept?: string }): Request =>
       new Request('http://localhost:3000/api/scrape', {
         method: 'POST',
         headers: {
           origin: opts?.origin ?? 'http://localhost:3000',
           'content-type': opts?.contentType ?? 'application/json',
+          accept: opts?.accept ?? 'application/json',
         },
         body: typeof body === 'string' ? body : JSON.stringify(body),
       });
@@ -417,7 +459,12 @@ describe('POST /api/scrape route', () => {
       screenshots: [],
     });
 
-    for (let i = 0; i < 9; i += 1) {
+    const streamed = await POST(makeReq({ url: 'https://demo.example' }, { accept: 'application/x-ndjson' }));
+    expect(streamed.headers.get('content-type')).toContain('application/x-ndjson');
+    const records = (await streamed.text()).trim().split('\n').map(line => JSON.parse(line));
+    expect(records.at(-1)).toMatchObject({ type: 'result', status: 200, data: { title: 'DemoTool' } });
+
+    for (let i = 0; i < 8; i += 1) {
       await POST(makeReq({ url: 'https://demo.example' }));
     }
     expect((await POST(makeReq({ url: 'https://demo.example' }))).status).toBe(429);

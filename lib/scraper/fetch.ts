@@ -7,17 +7,19 @@ import type { Readable } from 'node:stream';
 import {
   detectBotBlock,
   extractMetadataFromHtml,
+  relatedPageKind,
   resolvePublicAssetUrl,
   type ScrapedMetadata,
 } from './extract';
 import {
   detectPlatforms,
-  extractSocialLinks,
   inferPricing,
 } from './infer';
+import { slugifyProductName } from '@/lib/products/canonical-url';
+import type { ImportStage } from './progress';
 import { assertSafePublicUrl, UnsafeUrlError, type LookupAllFn } from './ssrf';
 
-export const SCRAPE_BUDGET_MS = 9500;
+export const SCRAPE_BUDGET_MS = 18_500;
 export const SCRAPE_ATTEMPT_MS = 4200;
 export const SCRAPE_MAX_REDIRECTS = 5;
 export const SCRAPE_MAX_BYTES = 1536 * 1024; // 1.5 MB HTML budget
@@ -217,6 +219,7 @@ export interface ScrapeOptions {
   transport?: ScrapeTransport;
   now?: () => number;
   enableSecondaryFetch?: boolean;
+  onStage?: (stage: ImportStage) => void;
 }
 
 interface FetchResult {
@@ -255,7 +258,13 @@ async function fetchWithRedirects(
     const remaining = options.deadline - options.now();
     if (remaining <= 0) throw new ScrapeTimeoutError();
 
-    const target = await assertSafePublicUrl(currentUrl, options.lookup);
+    let dnsTimer: ReturnType<typeof setTimeout> | undefined;
+    const target = await Promise.race([
+      assertSafePublicUrl(currentUrl, options.lookup),
+      new Promise<never>((_, reject) => {
+        dnsTimer = setTimeout(() => reject(new ScrapeTimeoutError()), Math.min(remaining, SCRAPE_ATTEMPT_MS));
+      }),
+    ]).finally(() => clearTimeout(dnsTimer));
     const remainingAfterDns = options.deadline - options.now();
     if (remainingAfterDns <= 0) throw new ScrapeTimeoutError();
 
@@ -471,6 +480,7 @@ export async function scrapePublicMetadata(
   const deadline = now() + budgetMs;
   const allowSecondary = options.enableSecondaryFetch ?? options.transport === undefined;
 
+  options.onStage?.('website');
   let primary: FetchResult | null = null;
   let lastError: Error | null = null;
 
@@ -538,32 +548,29 @@ export async function scrapePublicMetadata(
   const metadata = extractMetadataFromHtml(primary.body, primary.finalUrl, primary.headers);
 
   const origin = new URL(primary.finalUrl).origin;
-  if (allowSecondary && deadline - now() >= 1200) {
-    // Enrich from the manifest and a small number of related public pages.
-    const manifestCandidates = Array.from(
-      new Set(
-        [metadata.manifestUrl, `${origin}/manifest.webmanifest`, `${origin}/manifest.json`].filter(
-          (u): u is string => Boolean(u),
-        ),
-      ),
-    );
+  const relatedCovers: string[] = [];
+  const primaryCover = metadata.ogImage;
+  if (allowSecondary && deadline - now() >= 3500) {
+    options.onStage?.('details');
+    // Leave time to check the cover even when a related page is slow.
+    const detailsDeadline = Math.min(deadline - 2400, now() + 5800);
+    const manifestCandidates = [...new Set(
+      [metadata.manifestUrl, `${origin}/manifest.webmanifest`, `${origin}/manifest.json`]
+        .filter((url): url is string => Boolean(url)),
+    )];
 
-    const secondaryTargets = metadata.secondaryUrls.slice(0, 2);
-
-    const [manifestData, ...secondaryPages] = await Promise.all([
+    const [manifest, ...pages] = await Promise.all([
       !metadata.title || !metadata.description || !metadata.logo
         ? fetchManifestData(manifestCandidates, primary.finalUrl, {
-            deadline,
-            lookup: options.lookup,
-            transport,
-            now,
+            deadline: detailsDeadline, lookup: options.lookup, transport, now,
           })
         : Promise.resolve<ManifestData>({}),
-      ...secondaryTargets.map(async secUrl => {
-        if (deadline - now() < 1000) return null;
+      ...metadata.secondaryUrls.map(async url => {
+        const kind = relatedPageKind(new URL(url));
+        if (!kind) return null;
         try {
-          const res = await fetchWithRedirects(secUrl, {
-            deadline: Math.min(deadline, options.now ? options.now() + 2500 : Date.now() + 2500),
+          const result = await fetchWithRedirects(url, {
+            deadline: detailsDeadline,
             maxRedirects: 2,
             maxBytes: SECONDARY_HTML_MAX_BYTES,
             lookup: options.lookup,
@@ -571,63 +578,81 @@ export async function scrapePublicMetadata(
             now,
             requireHtml: true,
           });
-          if (res.statusCode < 200 || res.statusCode >= 300 || !res.body || new URL(res.finalUrl).origin !== origin) return null;
-          return extractMetadataFromHtml(res.body, res.finalUrl, res.headers);
+          const final = new URL(result.finalUrl);
+          if (result.statusCode < 200 || result.statusCode >= 300 || final.origin !== origin ||
+              relatedPageKind(final) !== kind || detectBotBlock(result.statusCode, result.headers, result.body)) return null;
+          return { kind, data: extractMetadataFromHtml(result.body, result.finalUrl, result.headers) };
         } catch {
           return null;
         }
       }),
     ]);
 
-    if (!metadata.title && manifestData.name) {
-      metadata.title = manifestData.name;
+    if (!metadata.title && manifest.name) {
+      metadata.title = manifest.name;
+      metadata.suggestedSlug = slugifyProductName(manifest.name, primary.finalUrl);
       metadata.provenance.name = 'imported';
     }
-    if (!metadata.description && manifestData.description) {
-      metadata.description = manifestData.description;
+    if (!metadata.description && manifest.description) {
+      metadata.description = manifest.description;
       metadata.provenance.description = 'imported';
     }
-    if (!metadata.logo && manifestData.iconUrl) {
-      metadata.logo = manifestData.iconUrl;
+    if (!metadata.logo && manifest.iconUrl) {
+      metadata.logo = manifest.iconUrl;
       metadata.provenance.logo = 'imported';
     }
 
-    // Merge pricing, platform and social-link evidence from related pages.
-    const validSecondary = secondaryPages.filter((p): p is ScrapedMetadata => p !== null);
-    if (validSecondary.length > 0) {
-      const mergedCorpus = [
-        metadata.visibleCorpus,
-        ...validSecondary.map(s => `${s.description ?? ''} ${s.visibleCorpus}`),
-      ]
-        .join(' ')
-        .slice(0, 20000);
-      const mergedHrefs = [...metadata.anchorHrefs, ...validSecondary.flatMap(s => s.anchorHrefs)];
-      const mergedSocials = extractSocialLinks(mergedHrefs, []);
-      metadata.socialLinks = { ...mergedSocials, ...metadata.socialLinks };
-      if (Object.keys(metadata.socialLinks).length > 0) {
-        metadata.provenance.socialLinks = 'imported';
+    const related = pages.flatMap(page => page ? [page] : []);
+    const productPages = related.filter(page => page.kind === 'product' || page.kind === 'about');
+    for (const { data } of productPages) {
+      if (!metadata.description && data.description) {
+        metadata.description = data.description;
+        metadata.provenance.description = 'imported';
       }
+      if (!metadata.audience && data.audience) {
+        metadata.audience = data.audience;
+        metadata.provenance.audience = 'imported';
+      }
+      if (!metadata.alternatives && data.alternatives) {
+        metadata.alternatives = data.alternatives;
+        metadata.provenance.alternatives = 'imported';
+      }
+      if (data.ogImage) relatedCovers.push(data.ogImage);
+      metadata.socialLinks = { ...data.socialLinks, ...metadata.socialLinks };
+    }
+    if (Object.keys(metadata.socialLinks).length > 0) metadata.provenance.socialLinks = 'imported';
 
-      const secondaryPlatforms = detectPlatforms(mergedCorpus, mergedHrefs, metadata.jsonLdOsValues);
-      metadata.platforms = Array.from(new Set([...metadata.platforms, ...secondaryPlatforms]));
-      if (metadata.platforms.length > 0) metadata.provenance.platforms = 'suggested';
+    const platformPages = related.filter(page => page.kind === 'download' || page.kind === 'product');
+    const platformText = platformPages.map(page => page.data.productCopy).join(' ');
+    const platformLinks = platformPages.flatMap(page => page.data.anchorHrefs);
+    const platformOs = platformPages.flatMap(page => page.data.jsonLdOsValues);
+    metadata.platforms = [...new Set([
+      ...metadata.platforms,
+      ...detectPlatforms(platformText, platformLinks, platformOs),
+    ])];
+    if (metadata.platforms.length > 0) metadata.provenance.platforms = 'suggested';
 
-      if (!metadata.pricing) {
-        const inferredPrice = inferPricing(
-          mergedCorpus,
-          [...metadata.jsonLdOffers, ...validSecondary.flatMap(s => s.jsonLdOffers)],
-          Boolean(metadata.socialLinks.github),
-        );
-        if (inferredPrice) {
-          metadata.pricing = inferredPrice;
-          metadata.provenance.pricing = 'suggested';
-        }
+    const pricingPage = related.find(page => page.kind === 'pricing')?.data;
+    if (pricingPage && metadata.pricing !== 'Open source') {
+      const pricing = inferPricing(
+        [pricingPage.productCopy, metadata.productCopy].join(' '),
+        [...pricingPage.jsonLdOffers, ...metadata.jsonLdOffers],
+        Boolean(metadata.socialLinks.github),
+      );
+      if (pricing) {
+        metadata.pricing = pricing;
+        metadata.provenance.pricing = 'suggested';
       }
     }
   }
 
   // Verify one usable cover, preferring the site's declared social image.
-  const coverCandidates = metadata.screenshots.slice(0, 4);
+  options.onStage?.('cover');
+  const coverCandidates = [...new Set([
+    ...(primaryCover && metadata.screenshots.includes(primaryCover) ? [primaryCover] : []),
+    ...relatedCovers,
+    ...metadata.screenshots,
+  ])].filter(candidate => candidate !== metadata.logo && candidate !== metadata.favicon);
   metadata.ogImage = null;
   metadata.screenshots = [];
   const imageOptions = { deadline, lookup: options.lookup, transport, now };
@@ -635,7 +660,7 @@ export async function scrapePublicMetadata(
     const faviconCandidate = metadata.favicon || `${origin}/favicon.ico`;
     const logoCandidate = metadata.logo && metadata.logo !== faviconCandidate ? metadata.logo : null;
     const findCover = async (): Promise<string | null> => {
-      for (const candidate of coverCandidates) {
+      for (const candidate of coverCandidates.slice(0, 4)) {
         if (deadline - now() < 300) break;
         const cover = await verifyPublicImage(candidate, imageOptions);
         if (cover) return cover;
@@ -654,6 +679,12 @@ export async function scrapePublicMetadata(
     if (!metadata.logo) delete metadata.provenance.logo;
   }
   if (!metadata.ogImage) delete metadata.provenance.screenshots;
+  else metadata.provenance.screenshots = 'imported';
+
+  if (metadata.title && metadata.description) {
+    metadata.extractionStatus = 'ok';
+    if (metadata.spaShellDetected) metadata.warnings = [];
+  }
 
   return { ...metadata, finalUrl: primary.finalUrl };
 }

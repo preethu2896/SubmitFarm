@@ -59,6 +59,7 @@ import {
   validateProductSlug,
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
+import { IMPORT_STAGES, readWebsiteImport, WEBSITE_IMPORT_STREAM, WEBSITE_IMPORT_TIMEOUT_MS, type ImportStage } from '@/lib/scraper/progress';
 import { LaunchPlanPicker } from '@/components/submit/launch-plan';
 import { LaunchBadge } from '@/components/submit/launch-badge';
 import type { LaunchPlan } from '@/lib/launch-week-preview';
@@ -264,6 +265,7 @@ export function ProductDraftForm({
 
   const [scraping, setScraping] = useState(false);
   const [scrapeElapsed, setScrapeElapsed] = useState(0);
+  const [importStage, setImportStage] = useState<ImportStage>('website');
   const [scrapeMessage, setScrapeMessage] = useState('');
   const [scrapeError, setScrapeError] = useState(false);
 
@@ -296,6 +298,7 @@ export function ProductDraftForm({
   const [recoveryReady, setRecoveryReady] = useState<boolean>(Boolean(initialDraft));
 
   const scrapeSeqRef = useRef(0);
+  const importAbortRef = useRef<AbortController | null>(null);
   const inFlightUrlRef = useRef<string | null>(null);
   const autoScrapedRef = useRef(false);
   const draftRef = useRef(draft);
@@ -399,6 +402,7 @@ export function ProductDraftForm({
       const attempt = ++scrapeSeqRef.current;
       inFlightUrlRef.current = candidate;
       setScraping(true);
+      setImportStage('website');
       setScrapeError(false);
       setScrapeMessage('Reading your website…');
       setDraft(current => ({
@@ -407,22 +411,23 @@ export function ProductDraftForm({
         slug: current.slug || slugifyProductName(current.name, candidate),
       }));
 
+      importAbortRef.current?.abort();
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      importAbortRef.current = controller;
+      const timeoutId = setTimeout(() => controller.abort(), WEBSITE_IMPORT_TIMEOUT_MS);
       try {
         const response = await fetch('/api/scrape', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: WEBSITE_IMPORT_STREAM },
           body: JSON.stringify({ url: candidate }),
           signal: controller.signal,
         });
-        const result = await response.json().catch(() => ({}));
+        const { ok, data: result } = await readWebsiteImport(response, stage => {
+          if (attempt === scrapeSeqRef.current) setImportStage(stage);
+        });
         if (attempt !== scrapeSeqRef.current) return;
-
-        if (!response.ok) {
-          throw new Error(
-            result.message || 'Could not fetch details from that website. Retry or prepare manually.',
-          );
+        if (!ok) {
+          throw new Error(result.message || 'Could not fetch details from that website. Retry or prepare manually.');
         }
 
         const resolvedFinalUrl =
@@ -477,7 +482,8 @@ export function ProductDraftForm({
         const useImportedCategories = base.categories.length === 0 ||
           (inferred.categories && base.categories === categoriesAtImport);
         if (useImportedCategories) nextInferred.categories = extractedCategories.length > 0;
-        if (!inferred.pricingManual && extractedPricing) nextInferred.pricing = true;
+        const useImportedPricing = !cloud && !inferred.pricingManual && extractedPricing !== null;
+        if (useImportedPricing) nextInferred.pricing = true;
         if (base.platforms.length === 0 && extractedPlatforms.length > 0) nextInferred.platforms = true;
         if (!base.audience.trim() && extractedAudience) nextInferred.audience = true;
         if (!base.alternatives.trim() && extractedAlternatives) nextInferred.alternatives = true;
@@ -518,12 +524,12 @@ export function ProductDraftForm({
             socialLinks: mergedSocials,
             categories: mergedCategories,
             category: mergedCategories[0] ?? current.category,
-            pricing: !inferred.pricingManual && extractedPricing ? extractedPricing : current.pricing,
+            pricing: useImportedPricing ? extractedPricing : current.pricing,
             platforms: current.platforms.length > 0 ? current.platforms : extractedPlatforms,
             audience: current.audience.trim() ? current.audience : extractedAudience,
             alternatives: current.alternatives.trim() ? current.alternatives : extractedAlternatives,
             slug:
-              !inferred.slugManual && mergedName.trim()
+              !cloud && !inferred.slugManual && mergedName.trim()
                 ? suggestedSlug
                 : current.slug || suggestedSlug,
           };
@@ -593,11 +599,12 @@ export function ProductDraftForm({
         clearTimeout(timeoutId);
         if (attempt === scrapeSeqRef.current) {
           inFlightUrlRef.current = null;
+          importAbortRef.current = null;
           setScraping(false);
         }
       }
     },
-    [inferred],
+    [cloud, inferred],
   );
 
   // Recover browser preparation on mount/refresh (never mixes into editing an existing account draft).
@@ -1001,6 +1008,13 @@ export function ProductDraftForm({
   }
 
   function openManualPreparation(): void {
+    if (scraping) {
+      scrapeSeqRef.current += 1;
+      importAbortRef.current?.abort();
+      importAbortRef.current = null;
+      inFlightUrlRef.current = null;
+      setScraping(false);
+    }
     setExtractionSource(scrapeError ? 'failed' : 'manual');
     setScrapeError(false);
     setChangeUrlOpen(false);
@@ -1026,6 +1040,8 @@ export function ProductDraftForm({
     setLaunchPlan('free');
     setPreferredWeek('');
     scrapeSeqRef.current += 1;
+    importAbortRef.current?.abort();
+    importAbortRef.current = null;
     inFlightUrlRef.current = null;
     autoScrapedRef.current = false;
     setScraping(false);
@@ -1336,26 +1352,23 @@ export function ProductDraftForm({
 
   // Dedicated preparation screen while extracting website details or recovering from initial failure
   if (!entered && preparing && !initialDraft) {
+    const activeStage = IMPORT_STAGES.findIndex(stage => stage.id === importStage);
     return (
       <div className="wizard-entry-wrap preparation-screen">
         <header className="wizard-entry-hero">
           <h1 id="wizard-entry-heading">
-            Paste your website.
-            <br />
-            We’ll prepare your launch.
+            {scrapeError ? 'Review your website' : 'Preparing your launch'}
           </h1>
-          <p className="field-help">
-            We’ll import your website details. You can edit everything before submitting.
-          </p>
+          <p className="field-help">We’ll check your public pages and select one cover. You can review everything before submitting.</p>
         </header>
 
-        <section className="preparation-card" aria-live="polite" aria-labelledby="wizard-entry-heading">
+        <section className="preparation-card" aria-labelledby="wizard-entry-heading">
           <div className="extraction-card-head">
             <span className="extraction-host">
               <Globe size={15} aria-hidden="true" />
               <span>{draft.website}</span>
             </span>
-            <span className="extraction-timer">
+            <span className="extraction-timer" aria-hidden="true">
               {scraping ? formatTimer(scrapeElapsed) : scrapeError ? 'Needs attention' : formatTimer(scrapeElapsed)}
             </span>
           </div>
@@ -1364,22 +1377,19 @@ export function ProductDraftForm({
             <div className={`extraction-progress-bar${scrapeError ? ' is-error' : ''}`} />
           </div>
 
-          <ul className="extraction-status-list">
-            <li className={scraping ? 'is-active' : scrapeError ? 'is-error' : 'is-done'}>
-              {scraping ? (
-                <LoaderCircle size={13} className="spin" aria-hidden="true" />
-              ) : scrapeError ? (
-                <AlertCircle size={13} aria-hidden="true" />
-              ) : (
-                <Check size={13} aria-hidden="true" />
-              )}
-              <span>Reading your website</span>
-            </li>
-            <li className={scraping ? '' : scrapeError ? 'is-muted' : 'is-active'}>
-              <span className="status-dot" aria-hidden="true" />
-              <span>Preparing your product</span>
-            </li>
-          </ul>
+          <ol className="extraction-status-list" aria-label="Import progress">
+            {IMPORT_STAGES.map((stage, index) => (
+              <li key={stage.id} className={index < activeStage ? 'is-done' : index === activeStage ? (scrapeError ? 'is-error' : 'is-active') : 'is-muted'}
+                aria-current={index === activeStage ? 'step' : undefined}>
+                {index < activeStage ? <Check size={14} aria-hidden="true" /> :
+                  index === activeStage && scraping ? <LoaderCircle size={14} className="spin" aria-hidden="true" /> :
+                  index === activeStage && scrapeError ? <AlertCircle size={14} aria-hidden="true" /> :
+                  <span className="status-dot" aria-hidden="true" />}
+                {stage.label}
+              </li>
+            ))}
+          </ol>
+          {scraping && <p className="sr-only" role="status">{IMPORT_STAGES[activeStage]?.label}</p>}
 
           {scraping && (
             <div className="extraction-skeleton-card" aria-hidden="true">
@@ -1389,6 +1399,13 @@ export function ProductDraftForm({
                 <span className="skeleton-line medium" />
                 <span className="skeleton-line short" />
               </div>
+            </div>
+          )}
+
+          {scraping && (
+            <div className="preparation-footer">
+              <span className="field-help">Up to 20 seconds</span>
+              <button type="button" className="quiet-link" onClick={openManualPreparation}>Enter details manually</button>
             </div>
           )}
 
@@ -1447,7 +1464,7 @@ export function ProductDraftForm({
                 <input
                   type="text"
                   inputMode="url"
-                  name="entryUrl"
+                  name="url"
                   aria-label="Product website URL"
                   placeholder="yourproduct.com"
                   maxLength={2048}
@@ -2227,6 +2244,9 @@ export function ProductDraftForm({
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
                   <span id="pricing-model-label">Pricing</span>
+                  {extractionSource === 'imported' && !cloud && !inferred.pricingManual && (
+                    <span className="field-help-inline">{inferred.pricing ? 'Suggested' : 'Confirm pricing'}</span>
+                  )}
                 </div>
                 <div className="pricing-segmented" role="radiogroup" aria-labelledby="pricing-model-label">
                   {PRICING_OPTIONS.map(option => {

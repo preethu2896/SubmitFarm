@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Richer website preparation — 10 December 2026
+
+The browser allows up to 20 seconds for preparation, with a bounded server scraper. It reads the submitted page and up to four linked pages on the same origin, one per purpose: pricing, product features, downloads and about. The preparation screen shows real stages and lets makers enter details manually while the import is running. It imports at most one usable cover and asks the maker to confirm pricing when it is unknown. Existing draft edits and the four-step flow remain available.
+
 ## Cross-site import accuracy — 10 December 2026
 
 The importer uses product copy rather than footer or navigation for optional fields, verifies platform evidence from individual download and store links, and distinguishes free-to-start pricing from explicitly free products. It continues to return one usable cover. Verified against ZIPora, OBS, Cal.com, Anytype, ProductsFarm, and Unfair. Missing public evidence can leave fields unfilled for review.

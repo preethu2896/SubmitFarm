@@ -2,12 +2,13 @@ import { z } from 'zod';
 import { isSameOriginMutation } from '@/lib/auth/navigation';
 import { BodyTooLarge, boundedBody } from '@/lib/auth/request-body';
 import { scrapePublicMetadata, ScrapeContentError, ScrapeTimeoutError } from '@/lib/scraper/fetch';
+import { WEBSITE_IMPORT_STREAM, type ImportStage } from '@/lib/scraper/progress';
 import { allowScrapeClient } from '@/lib/scraper/rate-limit';
 import { UnsafeUrlError } from '@/lib/scraper/ssrf';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export const maxDuration = 15;
+export const maxDuration = 25;
 
 const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const reply = (data: unknown, status = 200): Response => Response.json(data, { status, headers });
@@ -27,9 +28,35 @@ export async function POST(request: Request): Promise<Response> {
       : reply({ error: 'INVALID_URL' }, 400);
   }
 
+  if (!request.headers.get('accept')?.includes(WEBSITE_IMPORT_STREAM)) {
+    const result = await runImport(input.url);
+    return reply(result.data, result.status);
+  }
+
+  const encoder = new TextEncoder();
+  let active = true;
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const emit = (event: unknown) => {
+        if (active) controller.enqueue(encoder.encode(JSON.stringify(event) + '\n'));
+      };
+      const result = await runImport(input.url, stage => emit({ type: 'stage', stage }));
+      if (active) {
+        emit({ type: 'result', ...result });
+        controller.close();
+      }
+    },
+    cancel() { active = false; },
+  });
+  return new Response(stream, { headers: { ...headers, 'Content-Type': WEBSITE_IMPORT_STREAM } });
+}
+
+const importResult = <T,>(data: T, status = 200) => ({ data, status });
+
+async function runImport(url: string, onStage?: (stage: ImportStage) => void) {
   try {
-    const result = await scrapePublicMetadata(input.url);
-    return reply({
+    const result = await scrapePublicMetadata(url, { onStage });
+    return importResult({
       title: result.title,
       tagline: result.tagline,
       description: result.description,
@@ -52,9 +79,9 @@ export async function POST(request: Request): Promise<Response> {
       provenance: result.provenance ?? {},
     });
   } catch (error) {
-    if (error instanceof UnsafeUrlError) return reply({ error: 'UNSAFE_URL', message: error.message }, 400);
-    if (error instanceof ScrapeTimeoutError) return reply({ error: 'SCRAPE_TIMEOUT', message: error.message }, 504);
-    if (error instanceof ScrapeContentError) return reply({ error: 'SCRAPE_UNAVAILABLE', message: error.message }, 422);
-    return reply({ error: 'SCRAPE_UNAVAILABLE', message: 'Metadata could not be loaded; enter details manually.' }, 422);
+    if (error instanceof UnsafeUrlError) return importResult({ error: 'UNSAFE_URL', message: error.message }, 400);
+    if (error instanceof ScrapeTimeoutError) return importResult({ error: 'SCRAPE_TIMEOUT', message: error.message }, 504);
+    if (error instanceof ScrapeContentError) return importResult({ error: 'SCRAPE_UNAVAILABLE', message: error.message }, 422);
+    return importResult({ error: 'SCRAPE_UNAVAILABLE', message: 'Metadata could not be loaded; enter details manually.' }, 422);
   }
 }

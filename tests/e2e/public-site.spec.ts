@@ -108,6 +108,28 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
     await expect(page).toHaveURL(/\/signin\?returnTo=%2Fdashboard/, { timeout: 30_000 });
   }
 });
+test('richer preparation fits on mobile and can be skipped without losing the URL', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  let releaseImport!: () => void;
+  const pause = new Promise<void>(resolve => { releaseImport = resolve; });
+  await page.route('**/api/scrape', async route => {
+    await pause;
+    await route.abort().catch(() => {});
+  });
+
+  try {
+    await page.goto('/submit?url=https%3A%2F%2Fexample.org');
+    await expect(page.getByRole('heading', { name: 'Preparing your launch' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Import progress' })).toContainText('Check cover image');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.getByRole('button', { name: 'Enter details manually' }).click();
+    await expect(page.getByRole('link', { name: 'Visit', exact: true })).toHaveAttribute('href', 'https://example.org');
+    await expect(page.getByLabel('Product name', { exact: true })).toBeVisible();
+  } finally {
+    releaseImport();
+  }
+});
+
 test('Markdown parity, content negotiation, and private path exclusion', async ({ request }) => {
   const extension = await request.get('/products.md');
   expect(extension.headers()['content-type']).toContain('text/markdown');
@@ -385,12 +407,15 @@ test('Page 01 homepage structure, full-width navbar, real-data empty board, desk
 
 test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, launch comment, slug check, and 320px layout', async ({ page }) => {
   test.setTimeout(120_000);
+  let finishImport!: () => void;
+  const waitForPreparation = new Promise<void>(resolve => { finishImport = resolve; });
   await page.route('**/api/scrape', async route => {
-    await new Promise(r => setTimeout(r, 350));
-    return route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
+    await waitForPreparation;
+    const records = [
+      { type: 'stage', stage: 'website' },
+      { type: 'stage', stage: 'details' },
+      { type: 'stage', stage: 'cover' },
+      { type: 'result', status: 200, data: {
         title: 'LaunchPad',
         tagline: 'Plan every product release cleanly.',
         description: 'LaunchPad keeps release notes, screenshots, and launch tasks in one place.',
@@ -398,7 +423,12 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
         pricing: 'Freemium',
         favicon: null,
         ogImage: null,
-      }),
+      } },
+    ];
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/x-ndjson',
+      body: records.map(record => JSON.stringify(record) + '\n').join(''),
     });
   });
   await page.route('**/api/products/slug-check*', route => {
@@ -426,7 +456,11 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await page.getByRole('button', { name: 'Prepare product', exact: true }).click();
 
   // Dedicated preparation screen appears first, then auto-advances directly to Step 2 Product
-  await expect(page.locator('.preparation-card')).toBeVisible();
+  try {
+    await expect(page.locator('.preparation-card')).toBeVisible();
+  } finally {
+    finishImport();
+  }
   await expect(page.locator('#wizard-step-2-heading')).toBeVisible({ timeout: 10_000 });
   // Only Website shows complete after auto-extraction; Product & Details stay un-checked until user validates them
   await expect(page.locator('.wizard-step-tab').nth(0)).toHaveClass(/is-complete/);

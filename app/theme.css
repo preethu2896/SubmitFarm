@@ -3483,6 +3483,36 @@ body:has(.submit-page-shell) {
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
 }
 
+.preparation-screen .preparation-card {
+  max-width: 620px;
+  padding: clamp(16px, 3vw, 24px);
+  gap: 16px;
+}
+
+.preparation-screen .extraction-status-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+
+.preparation-screen .extraction-status-list li {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+
+.preparation-screen .extraction-status-list .is-active {
+  background: var(--brand-tint);
+}
+
+.preparation-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+
 .preparation-fallback {
   display: grid;
   gap: 12px;
