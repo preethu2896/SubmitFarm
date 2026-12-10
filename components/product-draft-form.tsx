@@ -395,6 +395,7 @@ export function ProductDraftForm({
         return;
       }
 
+      const categoriesAtImport = draftRef.current.categories;
       const attempt = ++scrapeSeqRef.current;
       inFlightUrlRef.current = candidate;
       setScraping(true);
@@ -473,7 +474,9 @@ export function ProductDraftForm({
         ) {
           nextInferred.socialLinks = true;
         }
-        if (base.categories.length === 0 && extractedCategories.length > 0) nextInferred.categories = true;
+        const useImportedCategories = base.categories.length === 0 ||
+          (inferred.categories && base.categories === categoriesAtImport);
+        if (useImportedCategories) nextInferred.categories = extractedCategories.length > 0;
         if (!inferred.pricingManual && extractedPricing) nextInferred.pricing = true;
         if (base.platforms.length === 0 && extractedPlatforms.length > 0) nextInferred.platforms = true;
         if (!base.audience.trim() && extractedAudience) nextInferred.audience = true;
@@ -491,7 +494,9 @@ export function ProductDraftForm({
 
         setDraft(current => {
           const mergedName = current.name.trim() ? current.name : result.title || '';
-          const mergedCategories = current.categories.length > 0 ? current.categories : extractedCategories;
+          const mergedCategories = useImportedCategories && current.categories === base.categories
+            ? extractedCategories
+            : current.categories;
           const mergedSocials = { ...current.socialLinks };
           for (const cfg of SOCIAL_PLATFORM_CONFIG) {
             if (!mergedSocials[cfg.key]?.trim() && extractedSocials[cfg.key]) {

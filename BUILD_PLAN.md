@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Better category and cover import — 10 December 2026
+
+The importer prioritizes the product’s title, tagline, description and main heading when suggesting categories. It checks for one usable cover, preferring the declared social image. ZIPora’s public page now imports as Productivity and Video and audio with its main social cover. Re-import refreshes inferred categories and preserves manual selections or saved-draft categories.
+
 ## Guest badge verification — 10 December 2026
 
 Step 4 can check a browser draft’s public badge before sign-in. The guest endpoint returns a result without writing records. A saved account draft still uses the authenticated endpoint to store verification for the current revision. Both paths use the same bounded public-page fetch and exact embed matcher.

@@ -29,7 +29,8 @@ const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string
   },
   {
     slug: 'productivity',
-    keywords: ['workflow', 'task management', 'notes', 'workspace', 'calendar', 'project management', 'productivity', 'todo', 'to-do', 'time tracking', 'automate', 'scheduling'],
+    keywords: ['workflow', 'task management', 'notes', 'workspace', 'calendar', 'project management', 'productivity', 'todo', 'to-do', 'time tracking', 'automate', 'scheduling', 'pdf tools', 'pdf converter', 'pdf editor', 'file tools', 'document tools', 'document converter'],
+    regex: /\b(?:merge|compress|convert|split|edit) (?:pdfs?|documents?|files?)\b/i,
   },
   {
     slug: 'design',
@@ -76,11 +77,11 @@ const CATEGORY_KEYWORDS: ReadonlyArray<{ slug: string; keywords: readonly string
   },
   {
     slug: 'video-audio',
-    keywords: ['video editor', 'podcast', 'audio', 'screen recording', 'transcription', 'captions', 'voiceover', 'text to speech'],
+    keywords: ['video editor', 'video tools', 'video converter', 'video compressor', 'podcast', 'audio editor', 'screen recording', 'transcription', 'captions', 'voiceover', 'text to speech'],
   },
   {
     slug: 'security',
-    keywords: ['encryption', 'password manager', 'authentication', 'compliance', 'soc 2', 'privacy', 'vulnerability', 'firewall', 'zero trust'],
+    keywords: ['encryption', 'password manager', 'authentication', 'compliance', 'soc 2', 'privacy tools', 'privacy protection', 'vulnerability scanner', 'firewall', 'zero trust'],
     regex: /\b(?:sso|2fa|mfa|security)\b/i,
   },
   {
@@ -116,7 +117,7 @@ const JSON_LD_CATEGORY_MAP: ReadonlyArray<{ pattern: RegExp; slug: string }> = [
   { pattern: /securityapplication|security/i, slug: 'security' },
   { pattern: /socialnetworking|communication/i, slug: 'communication' },
   { pattern: /shoppingapplication|ecommerce/i, slug: 'ecommerce' },
-  { pattern: /ai|artificialintelligence/i, slug: 'artificial-intelligence' },
+  { pattern: /\bai\b|artificial[ -]?intelligence/i, slug: 'artificial-intelligence' },
   { pattern: /analytics/i, slug: 'analytics' },
   { pattern: /marketing|seo/i, slug: 'marketing' },
 ];
@@ -310,23 +311,24 @@ export function inferCategories(
     }
   }
 
-  const lower = ` ${corpusText.toLowerCase()} `;
-  const lowerHeadline = ` ${headlineCorpus.toLowerCase()} `;
+  const words = (value: string) => ` ${value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const headlineWords = words(headlineCorpus);
+  const bodyWords = words(corpusText);
+  const bodyScores = new Map<string, number>();
+
   for (const entry of CATEGORY_KEYWORDS) {
-    let score = 0;
-    for (const kw of entry.keywords) {
-      if (lowerHeadline.includes(kw)) score += 2;
-      else if (lower.includes(kw)) score += 1;
-    }
-    if (entry.regex) {
-      if (entry.regex.test(headlineCorpus)) score += 2;
-      else if (entry.regex.test(corpusText)) score += 1;
-    }
-    if (score > 0) bump(entry.slug, score);
+    const headlineMatches = entry.keywords.filter(keyword => headlineWords.includes(words(keyword))).length
+      + Number(entry.regex?.test(headlineCorpus) ?? false);
+    const bodyMatches = entry.keywords.filter(keyword => bodyWords.includes(words(keyword))).length
+      + Number(entry.regex?.test(corpusText) ?? false);
+    if (headlineMatches > 0) bump(entry.slug, headlineMatches * 3 + Math.min(2, bodyMatches));
+    if (bodyMatches >= 3) bodyScores.set(entry.slug, bodyMatches);
   }
 
-  return Array.from(scores.entries())
-    .filter(([, score]) => score >= 2)
+  // Navigation and feature lists can support a headline match, but should not add
+  // unrelated categories when the page already describes what the product does.
+  const ranked = scores.size > 0 ? scores : bodyScores;
+  return Array.from(ranked.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, MAX_CATEGORIES)
     .map(([slug]) => slug);

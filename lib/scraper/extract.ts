@@ -450,7 +450,7 @@ export function extractMetadataFromHtml(
     }
   }
 
-  // Genuine product images / screenshots candidates (distinct from ogImage, up to 6 candidates before probe)
+  // Ordered cover candidates. Prefer publisher-supplied metadata before page images.
   const screenshotSet = new Set<string>();
   const addScreenshot = (raw: string | null | undefined): void => {
     const resolved = resolvePublicAssetUrl(raw, finalUrl);
@@ -458,8 +458,10 @@ export function extractMetadataFromHtml(
       screenshotSet.add(resolved);
     }
   };
-  for (const s of jsonLd.screenshots) addScreenshot(s);
   if (ogImage) addScreenshot(ogImage);
+  addScreenshot(metas['og:image']);
+  addScreenshot(metas['twitter:image']);
+  for (const candidate of [...jsonLd.images, ...jsonLd.screenshots]) addScreenshot(candidate);
   const imgRegex = /<img\b[^>]*>/gi;
   while ((match = imgRegex.exec(cleanHtml)) !== null && screenshotSet.size < 6) {
     const attrs = parseAttributes(match[0]);
@@ -472,13 +474,16 @@ export function extractMetadataFromHtml(
   const screenshots = Array.from(screenshotSet).slice(0, 6);
 
   const visibleCorpus = normalizeText(cleanHtml.replace(/<[^>]*>/g, ' '))?.slice(0, 12000) ?? '';
-  const headlineCorpus = [title, tagline, description, primaryH1, headings.join(' ')].filter(Boolean).join(' ');
+  const headlineCorpus = [title, rawTitleTag, tagline, metaDescription, primaryH1].filter(Boolean).join(' ');
   const combinedText = [headlineCorpus, paragraphs.join(' '), visibleCorpus].filter(Boolean).join(' ');
 
   const technologies = detectTechnologies(html, responseHeaders);
   const socialLinks = extractSocialLinks(anchorHrefs, jsonLd.sameAs, metas['twitter:site'] || metas['twitter:creator']);
   const platforms = detectPlatforms(combinedText, anchorHrefs, jsonLd.osValues);
-  const detectedCategories = inferCategories(combinedText, jsonLd.categories, headlineCorpus);
+  const categoryBody = normalizeText(cleanHtml
+    .replace(/<(nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>/g, ' '))?.slice(0, 8000) ?? '';
+  const detectedCategories = inferCategories(categoryBody, jsonLd.categories, headlineCorpus);
   const hasPublicSourceRepo = Boolean(socialLinks.github);
   const pricing = inferPricing(combinedText, jsonLd.offers, hasPublicSourceRepo);
   const { audience, alternatives } = extractAudienceAndAlternatives(combinedText, jsonLd.audiences);

@@ -787,3 +787,8 @@ The Step 4 preview and existing draft embed URLs now use the original Featured l
 ## 10 December 2026 — Verify badges before sign-in
 
 Enabled Verify badge on browser drafts in Step 4. A same-origin, rate-limited endpoint checks public HTML with the shared safe fetcher and records nothing. The signed-in saved-draft path still persists checks against the current revision. The Chromium wizard test passed with a signed-out check. Targeted ESLint, two badge matcher tests and direct handler checks against ZIPora passed, including matching and mismatched slugs and private/cross-origin rejection.
+
+
+## 10 December 2026 — Improve imported categories and cover selection
+
+Category suggestions now prioritize product metadata and the main heading, without adding unrelated secondary-page categories. The importer verifies one cover, preferring the declared social image and trying fallbacks only when needed. ZIPora returned Productivity and Video and audio with its official cover. Manual selections and uploaded screenshots remain available. Targeted ESLint and 21 scraper and workflow tests passed.

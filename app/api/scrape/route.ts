@@ -37,7 +37,7 @@ export async function POST(request: Request): Promise<Response> {
       ogImage: result.ogImage,
       finalUrl: result.finalUrl,
       logo: result.logo ?? null,
-      screenshots: Array.isArray(result.screenshots) ? result.screenshots.slice(0, 4) : [],
+      screenshots: Array.isArray(result.screenshots) ? result.screenshots.slice(0, 1) : [],
       technologies: result.technologies ?? [],
       socialLinks: result.socialLinks ?? {},
       categories: result.categories ?? [],

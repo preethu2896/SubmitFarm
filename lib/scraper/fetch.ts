@@ -14,7 +14,6 @@ import {
   detectPlatforms,
   extractAudienceAndAlternatives,
   extractSocialLinks,
-  inferCategories,
   inferPricing,
 } from './infer';
 import { assertSafePublicUrl, UnsafeUrlError, type LookupAllFn } from './ssrf';
@@ -539,150 +538,135 @@ export async function scrapePublicMetadata(
 
   const metadata = extractMetadataFromHtml(primary.body, primary.finalUrl, primary.headers);
 
-  if (!allowSecondary || deadline - now() < 1200) {
-    return { ...metadata, finalUrl: primary.finalUrl };
-  }
-
-  // Enrich concurrently from manifest + up to 2 secondary pages (/pricing, /about, /features) if budget permits
   const origin = new URL(primary.finalUrl).origin;
-  const manifestCandidates = Array.from(
-    new Set(
-      [metadata.manifestUrl, `${origin}/manifest.webmanifest`, `${origin}/manifest.json`].filter(
-        (u): u is string => Boolean(u),
+  if (allowSecondary && deadline - now() >= 1200) {
+    // Enrich from the manifest and a small number of related public pages.
+    const manifestCandidates = Array.from(
+      new Set(
+        [metadata.manifestUrl, `${origin}/manifest.webmanifest`, `${origin}/manifest.json`].filter(
+          (u): u is string => Boolean(u),
+        ),
       ),
-    ),
-  );
+    );
 
-  const secondaryTargets = metadata.secondaryUrls.slice(0, 2);
+    const secondaryTargets = metadata.secondaryUrls.slice(0, 2);
 
-  const [manifestData, ...secondaryPages] = await Promise.all([
-    !metadata.title || !metadata.description || !metadata.logo
-      ? fetchManifestData(manifestCandidates, primary.finalUrl, {
-          deadline,
-          lookup: options.lookup,
-          transport,
-          now,
-        })
-      : Promise.resolve<ManifestData>({}),
-    ...secondaryTargets.map(async secUrl => {
-      if (deadline - now() < 1000) return null;
-      try {
-        const res = await fetchWithRedirects(secUrl, {
-          deadline: Math.min(deadline, options.now ? options.now() + 2500 : Date.now() + 2500),
-          maxRedirects: 2,
-          maxBytes: SECONDARY_HTML_MAX_BYTES,
-          lookup: options.lookup,
-          transport,
-          now,
-          requireHtml: true,
-        });
-        if (res.statusCode < 200 || res.statusCode >= 300 || !res.body) return null;
-        return extractMetadataFromHtml(res.body, res.finalUrl, res.headers);
-      } catch {
-        return null;
-      }
-    }),
-  ]);
+    const [manifestData, ...secondaryPages] = await Promise.all([
+      !metadata.title || !metadata.description || !metadata.logo
+        ? fetchManifestData(manifestCandidates, primary.finalUrl, {
+            deadline,
+            lookup: options.lookup,
+            transport,
+            now,
+          })
+        : Promise.resolve<ManifestData>({}),
+      ...secondaryTargets.map(async secUrl => {
+        if (deadline - now() < 1000) return null;
+        try {
+          const res = await fetchWithRedirects(secUrl, {
+            deadline: Math.min(deadline, options.now ? options.now() + 2500 : Date.now() + 2500),
+            maxRedirects: 2,
+            maxBytes: SECONDARY_HTML_MAX_BYTES,
+            lookup: options.lookup,
+            transport,
+            now,
+            requireHtml: true,
+          });
+          if (res.statusCode < 200 || res.statusCode >= 300 || !res.body) return null;
+          return extractMetadataFromHtml(res.body, res.finalUrl, res.headers);
+        } catch {
+          return null;
+        }
+      }),
+    ]);
 
-  if (!metadata.title && manifestData.name) {
-    metadata.title = manifestData.name;
-    metadata.provenance.name = 'imported';
-  }
-  if (!metadata.description && manifestData.description) {
-    metadata.description = manifestData.description;
-    metadata.provenance.description = 'imported';
-  }
-  if (!metadata.logo && manifestData.iconUrl) {
-    metadata.logo = manifestData.iconUrl;
-    metadata.provenance.logo = 'imported';
-  }
-
-  // Merge secondary page signals (pricing, platforms, social links, missing description/audience/alternatives)
-  const validSecondary = secondaryPages.filter((p): p is ScrapedMetadata => p !== null);
-  if (validSecondary.length > 0) {
-    const mergedCorpus = [
-      metadata.visibleCorpus,
-      ...validSecondary.map(s => `${s.description ?? ''} ${s.visibleCorpus}`),
-    ]
-      .join(' ')
-      .slice(0, 20000);
-    const mergedHrefs = [...metadata.anchorHrefs, ...validSecondary.flatMap(s => s.anchorHrefs)];
-    const mergedSocials = extractSocialLinks(mergedHrefs, []);
-    metadata.socialLinks = { ...mergedSocials, ...metadata.socialLinks };
-    if (Object.keys(metadata.socialLinks).length > 0) {
-      metadata.provenance.socialLinks = 'imported';
+    if (!metadata.title && manifestData.name) {
+      metadata.title = manifestData.name;
+      metadata.provenance.name = 'imported';
+    }
+    if (!metadata.description && manifestData.description) {
+      metadata.description = manifestData.description;
+      metadata.provenance.description = 'imported';
+    }
+    if (!metadata.logo && manifestData.iconUrl) {
+      metadata.logo = manifestData.iconUrl;
+      metadata.provenance.logo = 'imported';
     }
 
-    const secondaryPlatforms = detectPlatforms(mergedCorpus, mergedHrefs, metadata.jsonLdOsValues);
-    metadata.platforms = Array.from(new Set([...metadata.platforms, ...secondaryPlatforms]));
-    if (metadata.platforms.length > 0) metadata.provenance.platforms = 'suggested';
-
-    if (!metadata.pricing) {
-      const inferredPrice = inferPricing(
-        mergedCorpus,
-        [...metadata.jsonLdOffers, ...validSecondary.flatMap(s => s.jsonLdOffers)],
-        Boolean(metadata.socialLinks.github),
-      );
-      if (inferredPrice) {
-        metadata.pricing = inferredPrice;
-        metadata.provenance.pricing = 'suggested';
+    // Merge secondary page signals (pricing, platforms, social links, missing description/audience/alternatives)
+    const validSecondary = secondaryPages.filter((p): p is ScrapedMetadata => p !== null);
+    if (validSecondary.length > 0) {
+      const mergedCorpus = [
+        metadata.visibleCorpus,
+        ...validSecondary.map(s => `${s.description ?? ''} ${s.visibleCorpus}`),
+      ]
+        .join(' ')
+        .slice(0, 20000);
+      const mergedHrefs = [...metadata.anchorHrefs, ...validSecondary.flatMap(s => s.anchorHrefs)];
+      const mergedSocials = extractSocialLinks(mergedHrefs, []);
+      metadata.socialLinks = { ...mergedSocials, ...metadata.socialLinks };
+      if (Object.keys(metadata.socialLinks).length > 0) {
+        metadata.provenance.socialLinks = 'imported';
       }
-    }
 
-    if (metadata.categories.length < 3) {
-      const secondaryHeadline = [metadata.title, metadata.tagline, metadata.description, ...validSecondary.map(s => `${s.title ?? ''} ${s.tagline ?? ''} ${s.description ?? ''}`)]
-        .filter(Boolean)
-        .join(' ');
-      const cats = inferCategories(mergedCorpus, metadata.jsonLdCategories, secondaryHeadline);
-      const combinedCats = Array.from(new Set([...metadata.categories, ...cats])).slice(0, 3);
-      if (combinedCats.length > 0) {
-        metadata.categories = combinedCats;
-        metadata.provenance.categories = 'suggested';
-      }
-    }
+      const secondaryPlatforms = detectPlatforms(mergedCorpus, mergedHrefs, metadata.jsonLdOsValues);
+      metadata.platforms = Array.from(new Set([...metadata.platforms, ...secondaryPlatforms]));
+      if (metadata.platforms.length > 0) metadata.provenance.platforms = 'suggested';
 
-    if (!metadata.audience || !metadata.alternatives) {
-      const extra = extractAudienceAndAlternatives(mergedCorpus, metadata.jsonLdAudiences);
-      if (!metadata.audience && extra.audience) {
-        metadata.audience = extra.audience;
-        metadata.provenance.audience = 'imported';
+      if (!metadata.pricing) {
+        const inferredPrice = inferPricing(
+          mergedCorpus,
+          [...metadata.jsonLdOffers, ...validSecondary.flatMap(s => s.jsonLdOffers)],
+          Boolean(metadata.socialLinks.github),
+        );
+        if (inferredPrice) {
+          metadata.pricing = inferredPrice;
+          metadata.provenance.pricing = 'suggested';
+        }
       }
-      if (!metadata.alternatives && extra.alternatives) {
-        metadata.alternatives = extra.alternatives;
-        metadata.provenance.alternatives = 'imported';
+
+      if (!metadata.audience || !metadata.alternatives) {
+        const extra = extractAudienceAndAlternatives(mergedCorpus, metadata.jsonLdAudiences);
+        if (!metadata.audience && extra.audience) {
+          metadata.audience = extra.audience;
+          metadata.provenance.audience = 'imported';
+        }
+        if (!metadata.alternatives && extra.alternatives) {
+          metadata.alternatives = extra.alternatives;
+          metadata.provenance.alternatives = 'imported';
+        }
       }
     }
   }
 
-  // Verify asset image URLs cleanly via SSRF-safe probe if enough budget remains
+  // Verify one usable cover, preferring the site's declared social image.
+  const coverCandidates = metadata.screenshots.slice(0, 4);
+  metadata.ogImage = null;
+  metadata.screenshots = [];
+  const imageOptions = { deadline, lookup: options.lookup, transport, now };
   if (deadline - now() > 900) {
     const faviconCandidate = metadata.favicon || `${origin}/favicon.ico`;
     const logoCandidate = metadata.logo && metadata.logo !== faviconCandidate ? metadata.logo : null;
-    const screenshotCandidates = metadata.screenshots.slice(0, 5);
-
-    const [verifiedFavicon, verifiedLogo, ...verifiedScreenshots] = await Promise.all([
-      verifyPublicImage(faviconCandidate, { deadline, lookup: options.lookup, transport, now }),
-      logoCandidate
-        ? verifyPublicImage(logoCandidate, { deadline, lookup: options.lookup, transport, now })
-        : Promise.resolve(null),
-      ...screenshotCandidates.map(img =>
-        verifyPublicImage(img, { deadline, lookup: options.lookup, transport, now }),
-      ),
+    const findCover = async (): Promise<string | null> => {
+      for (const candidate of coverCandidates) {
+        if (deadline - now() < 300) break;
+        const cover = await verifyPublicImage(candidate, imageOptions);
+        if (cover) return cover;
+      }
+      return null;
+    };
+    const [verifiedFavicon, verifiedLogo, cover] = await Promise.all([
+      verifyPublicImage(faviconCandidate, imageOptions),
+      logoCandidate ? verifyPublicImage(logoCandidate, imageOptions) : null,
+      findCover(),
     ]);
-
     metadata.favicon = verifiedFavicon;
     metadata.logo = verifiedLogo ?? metadata.favicon;
-    const cleanShots = Array.from(
-      new Set(verifiedScreenshots.filter((u): u is string => Boolean(u))),
-    ).slice(0, 4);
-    metadata.screenshots = cleanShots;
-    metadata.ogImage =
-      metadata.ogImage && cleanShots.includes(metadata.ogImage)
-        ? metadata.ogImage
-        : cleanShots[0] ?? null;
+    metadata.ogImage = cover;
+    metadata.screenshots = cover ? [cover] : [];
     if (!metadata.logo) delete metadata.provenance.logo;
-    if (metadata.screenshots.length === 0 && !metadata.ogImage) delete metadata.provenance.screenshots;
   }
+  if (!metadata.ogImage) delete metadata.provenance.screenshots;
 
   return { ...metadata, finalUrl: primary.finalUrl };
 }

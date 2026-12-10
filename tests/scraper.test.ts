@@ -229,6 +229,39 @@ describe('scrapePublicMetadata redirect, enrichment, image validation & bot-bloc
     expect(all).toHaveBeenCalledWith(null, [{ address: '93.184.216.34', family: 4 }]);
   });
 
+  it('prioritizes file-tool metadata and checks only the declared cover when it works', async () => {
+    const imageRequests: string[] = [];
+    const result = await scrapePublicMetadata('https://files.example.com', {
+      lookup: publicDns,
+      transport: async ({ url, method }) => {
+        if (method === 'HEAD') {
+          imageRequests.push(url.pathname);
+          return { statusCode: 200, headers: { 'content-type': 'image/png' }, body: '' };
+        }
+        return {
+          statusCode: 200,
+          headers: { 'content-type': 'text/html' },
+          body: `<html><head>
+            <title>Files — PDF, Image &amp; Video Tools</title>
+            <meta name="description" content="Merge PDFs and convert files in your browser.">
+            <meta property="og:image" content="/cover.png">
+            <script type="application/ld+json">{"@type":"SoftwareApplication","screenshot":"/dashboard.png"}</script>
+          </head><body>
+            <nav>SEO, marketing campaigns, social media and newsletter</nav>
+            <main><h1>File tools for everyone</h1><img src="/tool.png" width="800" height="500"></main>
+            <footer>Security, privacy and encryption</footer>
+          </body></html>`,
+        };
+      },
+    });
+    expect(result.categories).toEqual(['productivity', 'video-audio']);
+    expect(result.ogImage).toBe('https://files.example.com/cover.png');
+    expect(result.screenshots).toEqual([result.ogImage]);
+    expect(imageRequests).toContain('/cover.png');
+    expect(imageRequests).not.toContain('/dashboard.png');
+    expect(imageRequests).not.toContain('/tool.png');
+  });
+
   it('enriches partial SPA metadata via manifest & pricing pages, validates images, and refuses bot-challenge bypass', async () => {
     await expect(
       scrapePublicMetadata('https://blocked.example.com', {
