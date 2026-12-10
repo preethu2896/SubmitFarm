@@ -731,3 +731,9 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - Preserved markup structure, every JSX attribute/handler, fields, styles and business logic; verified through a full TypeScript AST comparison with line endings normalized.
 - Verification: targeted ESLint passed; `pnpm test:run tests/submit-workflow.test.ts --maxWorkers=1 --testTimeout=15000` passed 8/8 tests; `git diff --check` passed. No full build or browser/authenticated acceptance rerun for this copy-only change.
 - Next: owner reviews wording in the existing submit flow. No hosted migrations or unrelated features changed; untracked audit-output remains untouched.
+
+
+## 10 December 2026 — Center board-preview logo
+
+- Owner requested vertical centering of the logo beside the board-preview text. Changed only `.board-preview-card` cross-axis alignment to `center` in `app/theme.css`; card dimensions, contents and behaviour remain unchanged.
+- Verification: PostCSS parse and scoped declaration check passed; `git diff --check` passed. Browser appearance not reverified.

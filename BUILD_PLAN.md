@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Preview logo alignment — 10 December 2026
+
+Completed the owner-requested vertical centering in the board preview with one CSS alignment change. PostCSS/scoped declaration checks passed; browser appearance remains for owner review.
+
 ## Submit-step wording update — 10 December 2026
 
 Completed the owner-authorized text-only update for Steps 1–4: concise product details, private saving, moderation review and honest founding-phase/booking status. Restored layout, styles, fields and handlers remain unchanged. Targeted ESLint and all 8 submit-workflow tests passed; full TypeScript AST/JSX-attribute comparison confirmed copy-only changes. No hosted changes or browser acceptance performed.
