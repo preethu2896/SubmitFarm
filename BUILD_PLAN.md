@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Submit steps and live preview — 10 December 2026
+
+Owner explicitly authorized redesigning every existing submit step and live preview beyond shared styling. Implemented and locally verified: 112 regression tests, the full 12-test browser suite, all four steps at five widths and a final maximum-length-text/preview check passed. This supersedes the earlier shared-styling-only wizard status. Publishing follows the owner’s automatic push authorization; next acceptance is owner review of the deployed flow with a real signed-in account. Website identity/images, Product copy/technology/socials, Details categories/pricing/platforms/address, and Launch review now have dedicated layouts. No backend contracts, draft formats, uploads, moderation rules, booking or payment features were changed.
+
 ## Current redesign handoff — 10 December 2026
 
 Owner authorized the complete visual alignment from the attached redesign brief, including relevant checks and automatic commit/push. **Implemented and locally verified:** shared Unfair-inspired styling, real-data public discovery/Markdown alignment and production browser verification (112 unit/integration tests, 12 E2E tests, 68 routes at five widths). Source committed and pushed as `032a4c1`. Vercel readiness is checked through the commit status; authenticated/populated owner review remains the next acceptance step. Preserve Antigravity's working wizard, auth, drafts, uploads, moderation, badges and branding. No database migrations, hosted records, pricing changes or pending Step 4 features are authorized by this pass.

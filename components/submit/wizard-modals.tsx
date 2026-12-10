@@ -20,6 +20,7 @@ function WizardDialogShell({
   returnFocusRef,
   footer,
   children,
+  preview = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -28,8 +29,10 @@ function WizardDialogShell({
   returnFocusRef?: React.RefObject<HTMLElement | null>;
   footer?: ReactNode;
   children: ReactNode;
+  preview?: boolean;
 }): React.JSX.Element | null {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -45,6 +48,17 @@ function WizardDialogShell({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+      }
+      if (event.key === 'Tab') {
+        const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]',
+        ) ?? []).filter(element => element.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (first && last && ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last))) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
       }
     }
 
@@ -68,7 +82,7 @@ function WizardDialogShell({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="wizard-sheet-dialog" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
+      <div ref={dialogRef} className={`wizard-sheet-dialog${preview ? ' is-preview' : ''}`} role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
         <div className="wizard-sheet-head">
           <h2 id={labelledBy}>{title}</h2>
           <button
@@ -109,6 +123,7 @@ export function PreviewModalSheet({
       onClose={onClose}
       title="Preview your listing"
       labelledBy="preview-listing-heading"
+      preview
       returnFocusRef={returnFocusRef}
       footer={
         <button type="button" className="button button-secondary" onClick={onClose}>

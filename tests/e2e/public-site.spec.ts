@@ -365,8 +365,29 @@ test('Page 01 homepage structure, full-width navbar, real-data empty board, desk
   await expect(page).toHaveURL(/\/submit\?url=hero-example\.com/);
 });
 
-test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, launch comment, slug check, and 320px layout', async ({ page }) => {
-  test.setTimeout(120_000);
+test('every redesigned submit step preserves editing, recovery, preview and responsive controls', async ({ page }) => {
+  test.setTimeout(180_000);
+  async function inspectStepDesign(step: number): Promise<void> {
+    for (const width of [1440, 768, 390, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator(`#wizard-step-${step}-heading`)).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const type = await page.locator(`#wizard-step-${step}-heading`).evaluate(el => ({ family: getComputedStyle(el).fontFamily, weight: getComputedStyle(el).fontWeight }));
+      expect(type.family).toContain('Instrument Serif');
+      expect(type.weight).toBe('400');
+      for (const tab of await page.locator('.wizard-step-label').all()) await expect(tab).toBeVisible();
+      for (const control of await page.locator('.wizard-bottom-right > .button').all()) {
+        const bounds = await control.boundingBox();
+        expect(bounds).not.toBeNull();
+        expect(bounds!.x).toBeGreaterThanOrEqual(0);
+        expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
+        expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      }
+      if (width === 1440 || width === 390) await page.screenshot({ path: `.submitfarm/submit-redesign/step-${step}-${width}.png`, fullPage: true });
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   await page.route('**/api/scrape', async route => {
     await new Promise(r => setTimeout(r, 350));
     return route.fulfill({
@@ -429,6 +450,7 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   );
   await expect(page.locator('.screenshots-section')).toContainText('0 of 4');
   await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('LaunchPad');
+  await inspectStepDesign(1);
 
   // Signed-out logo/screenshot buttons show non-dead sign-in guidance
   await page.getByRole('button', { name: 'Edit logo', exact: true }).click();
@@ -443,6 +465,7 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   // Step 2: Dynamic heading, searchable technology library with brand SVG logos, 3x2 social validation
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.locator('#wizard-step-2-heading')).toHaveText('Introduce LaunchPad');
+  await inspectStepDesign(2);
   await page.getByRole('button', { name: /Add a technology/i }).click();
   await page.getByRole('button', { name: 'Next.js', exact: true }).click();
   await expect(page.locator('.tech-chip').first().locator('svg.tech-brand-svg')).toBeVisible();
@@ -478,6 +501,7 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await expect(page.locator('.slug-error-text')).toContainText('already taken', { timeout: 5000 });
   await page.getByLabel('Page address slug').fill('launchpad-app');
   await expect(page.locator('.slug-ok-text')).toContainText('Available', { timeout: 5000 });
+  await inspectStepDesign(3);
 
   // Step 4: Desktop Expanded Preview dialog + Escape restore focus, Launch comment dialog + reload recovery
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
@@ -485,6 +509,13 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await previewBtn.click();
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toContainText('/products/launchpad-app');
+  const closePreview = page.getByRole('button', { name: 'Close preview your listing' });
+  await expect(closePreview).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Keep editing', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(closePreview).toBeFocused();
+  await page.screenshot({ path: '.submitfarm/submit-redesign/preview-desktop.png' });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toHaveCount(0);
   await expect(previewBtn).toBeFocused();
@@ -496,6 +527,7 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   await expect(page.locator('.launch-comment-card')).toContainText('free starter workspace');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('.launch-comment-card')).toContainText('free starter workspace');
+  await inspectStepDesign(4);
 
   // Mobile 390px and 320px bottom sheet & zero overflow
   for (const w of [390, 320]) {
@@ -506,6 +538,23 @@ test('Page 02 wizard two-column preview, extended fields, modal/bottom sheet, la
   }
   await page.getByRole('button', { name: 'Preview your listing' }).click();
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toBeVisible();
+  await page.screenshot({ path: '.submitfarm/submit-redesign/preview-mobile.png' });
   await page.getByRole('button', { name: 'Keep editing' }).click();
   await expect(page.getByRole('dialog', { name: 'Preview your listing' })).toHaveCount(0);
+
+  // User-entered maximum-length text must wrap in both the editor and expanded preview.
+  await page.getByRole('button', { name: 'Step 1: Website', exact: true }).click();
+  await page.getByLabel('Product name', { exact: true }).fill('W'.repeat(60));
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Tagline', { exact: true }).fill('W'.repeat(120));
+  await page.getByLabel('Description', { exact: true }).fill('W'.repeat(2000));
+  await previewBtn.click();
+  const previewBody = page.locator('.wizard-sheet-body');
+  expect(await previewBody.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  expect(await page.locator('.wizard-summary-card').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
 });

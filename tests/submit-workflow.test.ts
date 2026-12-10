@@ -206,8 +206,8 @@ describe('/submit server continuation and signed-out header navigation', () => {
         initialWebsite: 'https://example.com',
       }),
     );
-    expect(signedOutHtml).toContain('Paste your website.');
-    expect(signedOutHtml).toContain('We’ll prepare your launch.');
+    expect(signedOutHtml).toContain('Preparing your product.');
+    expect(signedOutHtml).toContain('You can review and edit them next.');
     expect(signedOutHtml).toContain('https://example.com');
     expect(signedOutHtml).toContain('Reading your website');
     expect(signedOutHtml).toContain('Preparing your product');
