@@ -1,4 +1,4 @@
-import { Globe, MessageSquare, Image as ImageIcon } from 'lucide-react';
+import { Globe, MessageSquare } from 'lucide-react';
 import { getCategory } from '@/lib/catalog';
 import { SOCIAL_PLATFORM_CONFIG, type ProductDraft } from '@/lib/drafts';
 import type { DraftAssetItem } from '@/components/draft-assets';
@@ -45,9 +45,19 @@ export function ProductListingPreview({
 
   const isExpanded = variant === 'expanded';
 
-  const boardPreview = (
-    <section className="preview-group" aria-label="On the board preview">
-        <span className="preview-group-label">Discovery card</span>
+  return (
+    <div className={`listing-preview-stack ${isExpanded ? 'is-expanded' : ''}`}>
+      {isExpanded ? (
+        <div className="preview-privacy-bar">
+          <span className="status-pill">Private preview</span>
+          <span className="field-help">Unpublished · Live edits only</span>
+        </div>
+      ) : (
+        <span className="sr-only">Private preview · Unpublished · Live edits only</span>
+      )}
+
+      <section className="preview-group" aria-label="On the board preview">
+        <span className="preview-group-label">On the board</span>
         <div className="board-preview-frame">
           <article className="board-preview-card">
             <div className="board-preview-logo" aria-hidden="true">
@@ -74,49 +84,18 @@ export function ProductListingPreview({
           </article>
         </div>
       </section>
-  );
-
-  return (
-    <div className={`listing-preview-stack ${isExpanded ? 'is-expanded' : ''}`}>
-      {isExpanded ? (
-        <div className="preview-privacy-bar">
-          <span className="status-pill">Private preview</span>
-          <span className="field-help">Unpublished · Live edits only</span>
-        </div>
-      ) : (
-        <span className="sr-only">Private preview · Unpublished · Live edits only</span>
-      )}
-
-      {!isExpanded && boardPreview}
 
       <section className="preview-group" aria-label="Your product page preview">
-        <span className="preview-group-label">Product page</span>
+        <span className="preview-group-label">Your product page</span>
         <article className="product-page-preview-card">
-          <header className="preview-page-masthead">
-            <div className="preview-page-identity">
-              <div className="board-preview-logo small" aria-hidden="true">
-                {logoSrc ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logoSrc} alt="" referrerPolicy="no-referrer" />
-                ) : (
-                  <span>{name.charAt(0).toUpperCase()}</span>
-                )}
-              </div>
-              <div className="preview-page-identity-copy">
-                <h3 className="preview-product-name">{name}</h3>
-                <p>{tagline}</p>
-              </div>
-            </div>
-            <div className="preview-source"><Globe size={12} aria-hidden="true" /><span>{host}</span></div>
-          </header>
           <div className="preview-hero-media">
             {primaryHeroImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={primaryHeroImage} alt={`${name} visual preview`} referrerPolicy="no-referrer" />
             ) : (
               <div className="preview-hero-fallback">
-                <ImageIcon size={22} aria-hidden="true" />
-                <span>No image added yet</span>
+                <Globe size={20} aria-hidden="true" />
+                <span>{host}</span>
               </div>
             )}
           </div>
@@ -139,7 +118,20 @@ export function ProductListingPreview({
           )}
 
           <div className="preview-page-body">
-
+            <div className="preview-page-identity">
+              <div className="board-preview-logo small" aria-hidden="true">
+                {logoSrc ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logoSrc} alt="" referrerPolicy="no-referrer" />
+                ) : (
+                  <span>{name.charAt(0).toUpperCase()}</span>
+                )}
+              </div>
+              <div className="preview-page-identity-copy">
+                <strong>{name}</strong>
+                <p>{tagline}</p>
+              </div>
+            </div>
 
             {description && (
               <p className={`preview-description ${isExpanded ? 'is-full' : ''}`}>{description}</p>
@@ -228,7 +220,6 @@ export function ProductListingPreview({
           </div>
         </article>
       </section>
-      {isExpanded && boardPreview}
     </div>
   );
 }

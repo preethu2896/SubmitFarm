@@ -61,7 +61,6 @@ import {
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
-import { SubmitStepHeading, SubmitSectionHeading } from '@/components/submit/step-heading';
 import { PlatformIcon } from '@/components/submit/platform-icons';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
 import { TechnologyBrandIcon } from '@/components/submit/tech-icon';
@@ -1330,10 +1329,12 @@ export function ProductDraftForm({
       <div className="wizard-entry-wrap preparation-screen">
         <header className="wizard-entry-hero">
           <h1 id="wizard-entry-heading">
-            {scrapeError ? 'Let’s try another way.' : 'Preparing your product.'}
+            Paste your website.
+            <br />
+            We’ll prepare your launch.
           </h1>
           <p className="field-help">
-            {scrapeError ? 'Retry the import or continue manually. Your website URL is kept below.' : 'Reading the details available on your website. You can review and edit them next.'}
+            We’ll import your website details. You can edit everything before submitting.
           </p>
         </header>
 
@@ -1429,7 +1430,7 @@ export function ProductDraftForm({
         <section className="wizard-entry-card" aria-labelledby="wizard-entry-heading">
           <form onSubmit={handleEntrySubmit} className="wizard-entry-form" noValidate>
             <label className="form-field">
-              <span className="wizard-entry-label">Your product website</span>
+              <span className="sr-only">Product website URL</span>
               <div className="scrape-input-row">
                 <Globe size={16} aria-hidden="true" />
                 <input
@@ -1456,7 +1457,6 @@ export function ProductDraftForm({
               </p>
             )}
           </form>
-          <p className="wizard-entry-note">Review every detail before submitting. Nothing goes public automatically.</p>
           {legacyBrowserDraft && (
             <div className="wizard-resume-bar">
               <span>
@@ -1526,8 +1526,8 @@ export function ProductDraftForm({
 
   return (
     <div className="wizard-shell">
-      <div className="wizard-flow-header">
-        <div className="wizard-flow-context"><Link href="/products">Launch preparation</Link><span>Step {step} of 4</span></div>
+      <div className="wizard-workspace-grid">
+        <div className="wizard-form-column">
           <nav className="wizard-steps" aria-label="Launch preparation steps">
             {STEPS.map((item, idx) => {
               const active = step === item.num;
@@ -1558,9 +1558,7 @@ export function ProductDraftForm({
               );
             })}
           </nav>
-      </div>
-      <div className="wizard-workspace-grid">
-        <div className="wizard-form-column">
+
           {step === 1 && (() => {
             const normalizedSiteUrl = normalizeInputUrl(draft.website);
             const hasValidSiteUrl = isPublicWebUrl(normalizedSiteUrl);
@@ -1615,7 +1613,10 @@ export function ProductDraftForm({
 
             return (
               <section className="wizard-panel wizard-step1-panel" aria-labelledby="wizard-step-1-heading">
-                <SubmitStepHeading step={1} label="Website" id="wizard-step-1-heading" title={step1Heading} description={step1Subtext} />
+                <div className="wizard-panel-head">
+                  <h1 id="wizard-step-1-heading">{step1Heading}</h1>
+                  <p className="field-help">{step1Subtext}</p>
+                </div>
 
                 <div className="site-info-card">
                   <div className="site-info-row">
@@ -1717,8 +1718,6 @@ export function ProductDraftForm({
                   )}
                 </div>
 
-                <section className="wizard-editor-section wizard-identity-section">
-                  <SubmitSectionHeading title="Make it recognisable" description="The name and logo people will see across SubmitFarm." />
                 <div className="logo-name-row">
                   <div className="logo-field">
                     <span className="field-label-text">Logo</span>
@@ -1780,7 +1779,6 @@ export function ProductDraftForm({
                   </div>
                 </div>
 
-                </section>
                 {account && cloud?.id && (
                   <>
                     <input
@@ -1803,7 +1801,7 @@ export function ProductDraftForm({
                   </>
                 )}
 
-                <section className="screenshots-section wizard-editor-section" aria-labelledby="wizard-screenshots-heading">
+                <section className="screenshots-section" aria-labelledby="wizard-screenshots-heading">
                   <div className="screenshots-head">
                     <div className="screenshots-title-group">
                       <h2 id="wizard-screenshots-heading">Screenshots</h2>
@@ -1814,7 +1812,6 @@ export function ProductDraftForm({
                     </span>
                   </div>
 
-                  <p className="wizard-section-description">Show what your product does. Your first image becomes the cover.</p>
                   <div className="screenshots-grid">
                     {screenshotAssets.map((shot, idx) => (
                       <div className="screenshot-tile" key={shot.id}>
@@ -1953,9 +1950,14 @@ export function ProductDraftForm({
 
           {step === 2 && (
             <section className="wizard-panel wizard-step2-panel" aria-labelledby="wizard-step-2-heading">
-              <SubmitStepHeading step={2} label="Product" id="wizard-step-2-heading" title={draft.name.trim() ? `Introduce ${draft.name.trim()}` : 'Introduce your product'} description="A clear introduction, in your own words. Your preview updates as you write." />
-              <section className="wizard-editor-section wizard-story-section">
-                <SubmitSectionHeading title="The short version" description="Tell people what it does and why they should try it." />
+              <div className="wizard-panel-head">
+                <h1 id="wizard-step-2-heading">
+                  {draft.name.trim() ? `Introduce ${draft.name.trim()}` : 'Introduce your product'}
+                </h1>
+                <p className="field-help">
+                  What it does, what it’s built with and where else to find it.
+                </p>
+              </div>
 
               <label className="form-field wizard-clean-field">
                 <span className="field-label-row">
@@ -1996,10 +1998,9 @@ export function ProductDraftForm({
                 />
               </label>
 
-              </section>
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2>Built with</h2>
+                  <span>Built with</span>
                   <span className="field-help-inline">
                     {inferred.technologies ? 'Detected from your site' : 'Optional'}
                   </span>
@@ -2120,9 +2121,9 @@ export function ProductDraftForm({
                 )}
               </div>
 
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2>Where else to find it</h2>
+                  <span>Where else to find it</span>
                   <span className="field-help-inline">Optional</span>
                 </div>
                 <div className="social-links-grid">
@@ -2131,7 +2132,6 @@ export function ProductDraftForm({
                     const invalidMsg = value.trim() ? validateSocialUrl(cfg.key, value) : null;
                     return (
                       <div className="social-input-wrap" key={cfg.key}>
-                        <span className="social-field-label">{cfg.label}</span>
                         <label className={`social-input-box ${invalidMsg ? 'has-error' : ''}`}>
                           <span className="social-input-icon">
                             <SocialPlatformIcon platform={cfg.key} />
@@ -2157,14 +2157,18 @@ export function ProductDraftForm({
 
           {step === 3 && (
             <section className="wizard-panel wizard-step3-panel" aria-labelledby="wizard-step-3-heading">
-              <SubmitStepHeading step={3} label="Details" id="wizard-step-3-heading" title="Help the right people find it" description="Give your product a place, an audience and an address." />
+              <div className="wizard-panel-head">
+                <h1 id="wizard-step-3-heading">Help the right people find it</h1>
+                <p className="field-help">
+                  Its category, price, platforms and who it’s for.
+                </p>
+              </div>
 
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2><label htmlFor="wizard-category-select">Categories</label></h2>
+                  <label htmlFor="wizard-category-select">Categories</label>
                   <span className="field-help-inline">Up to 3</span>
                 </div>
-                <p className="wizard-section-description">Choose the best fit first, then add up to two related categories.</p>
                 <div className="categories-inline-row">
                   {draft.categories.map((slug, idx) => {
                     const label = categories.find(c => c.slug === slug)?.name ?? slug;
@@ -2209,9 +2213,9 @@ export function ProductDraftForm({
                 )}
               </div>
 
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2 id="pricing-model-label">Pricing</h2>
+                  <span id="pricing-model-label">Pricing</span>
                 </div>
                 <div className="pricing-segmented" role="radiogroup" aria-labelledby="pricing-model-label">
                   {PRICING_OPTIONS.map(option => {
@@ -2222,22 +2226,19 @@ export function ProductDraftForm({
                         type="button"
                         role="radio"
                         aria-checked={checked}
-                        aria-label={option}
                         className={`segmented-option ${checked ? 'is-selected' : ''}`}
                         onClick={() => updateField('pricing', option)}
                       >
-                        <span className="pricing-option-label">{option}<span className="pricing-option-indicator" aria-hidden="true">{checked && <Check size={12} />}</span></span>
-                        <span className="pricing-option-description">{{ Free: 'No payment required', Freemium: 'Free and paid options', Paid: 'A purchase is required', 'Open source': 'Source code available' }[option]}</span>
+                        {option}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2>Platforms</h2>
-                  <span className="field-help-inline">Select all that apply</span>
+                  <span>Platforms</span>
                 </div>
                 <div className="platform-pills-grid">
                   {PLATFORM_OPTIONS.map(platform => {
@@ -2258,8 +2259,6 @@ export function ProductDraftForm({
                 </div>
               </div>
 
-              <section className="wizard-editor-section">
-              <SubmitSectionHeading title="A little more context" description="Optional details that help people decide whether it’s for them." />
               <div className="details-two-col">
                 <label className="form-field wizard-clean-field">
                   <span>Who it’s for</span>
@@ -2286,11 +2285,10 @@ export function ProductDraftForm({
                 </label>
               </div>
 
-              </section>
-              <div className="wizard-subfield-block wizard-editor-section">
+              <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <h2><label htmlFor="wizard-slug-input">Page address</label></h2>
-                  <span className="field-help-inline">Your product’s own address</span>
+                  <label htmlFor="wizard-slug-input">Page address</label>
+                  <span className="field-help-inline">It stays for good</span>
                 </div>
                 <div className="slug-input-row">
                   <span className="slug-prefix" aria-hidden="true">
@@ -2332,16 +2330,21 @@ export function ProductDraftForm({
           )}
 
           {step === 4 && (
-            <section className="wizard-panel wizard-step4-panel" aria-labelledby="wizard-step-4-heading">
-              <SubmitStepHeading step={4} label="Launch" id="wizard-step-4-heading" title="One last look." description="Review your product before saving it privately or sending it for moderation." />
+            <section className="wizard-panel" aria-labelledby="wizard-step-4-heading">
+              <div className="wizard-panel-head">
+                <span className="page-context">Step 4 of 4</span>
+                <h1 id="wizard-step-4-heading">Get ready to launch.</h1>
+                <p className="field-help">
+                  Confirm your preparation details, save privately to your account, or submit for moderation review.
+                </p>
+              </div>
 
-              <article className="wizard-summary-card">
-                <div className="wizard-review-caption">Your product, at a glance</div>
+              <article className="reference-card wizard-summary-card">
                 <div className="moderation-card-head">
                   <div>
                     <h3>{draft.name.trim() || 'Untitled product'}</h3>
                     <p className="field-help">
-                      {draft.website || 'No URL entered'}
+                      {draft.website || 'No URL entered'} · {categoryNames} · {draft.pricing}
                     </p>
                   </div>
                   <span className="status-pill">
@@ -2353,13 +2356,7 @@ export function ProductDraftForm({
                   </span>
                 </div>
                 <p>{draft.tagline.trim() || 'No tagline added yet.'}</p>
-                <dl className="wizard-review-facts">
-                  <div><dt>Categories</dt><dd>{categoryNames}</dd></div>
-                  <div><dt>Pricing</dt><dd>{draft.pricing}</dd></div>
-                  <div><dt>Platforms</dt><dd>{draft.platforms.join(', ') || 'Not added'}</dd></div>
-                  <div><dt>Page address</dt><dd>/products/{draft.slug.trim() || 'Not set'}</dd></div>
-                </dl>
-                <p className="wizard-review-disclaimer">
+                <p className="field-help">
                   Preparation summary — not published. Saving or approval never publishes automatically.
                 </p>
               </article>
@@ -2557,8 +2554,6 @@ export function ProductDraftForm({
         </div>
 
         <aside className="wizard-preview-rail" aria-label="Live listing preview">
-          <div className="wizard-preview-heading"><span>Live preview</span><span className="preview-private-label">Private</span></div>
-          <p className="wizard-preview-intro">Your listing, as you shape it.</p>
           <ProductListingPreview
             draft={draft}
             scrapePreview={preview}
@@ -2609,7 +2604,6 @@ export function ProductDraftForm({
             )}
           </div>
 
-          <div className="wizard-save-note"><span>Step {step} of 4</span><p>{cloud && !isDirtyCloud ? 'Saved to your account' : 'Private preparation'}</p></div>
           <div className="wizard-bottom-right">
             <button
               ref={previewBtnRef}
@@ -2645,7 +2639,7 @@ export function ProductDraftForm({
 
             {step === 4 && !account && (
               <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
-                <span>Sign in<span className="wizard-continue-dest"> to continue</span></span> <ArrowUpRight size={15} aria-hidden="true" />
+                Sign in to launch <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}
 
@@ -2667,13 +2661,13 @@ export function ProductDraftForm({
                 disabled={busy || !allComplete}
                 onClick={() => void submitForReview()}
               >
-                <Send size={15} aria-hidden="true" /> <span>Submit<span className="wizard-continue-dest"> for review</span></span>
+                <Send size={15} aria-hidden="true" /> Submit for review
               </button>
             )}
 
             {step === 4 && account && submittedState && (
               <Link href="/dashboard" className="button">
-                <span><span className="wizard-continue-dest">View in </span>dashboard</span> <ArrowUpRight size={15} aria-hidden="true" />
+                View in dashboard <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}
           </div>

@@ -96,14 +96,3 @@ Visual authority: Unfair-inspired approved SubmitFarm design, implemented in `ap
 | `/resources/submission-guide` | 200 | `/directory-submission` | Pass |
 | `/refunds` | 200 | `/refund-policy` | Pass |
 | `/no-such-page-redesign` | 404 | `/no-such-page-redesign` | Pass |
-
-
-## Follow-up: each submit step and live preview
-
-Direct step layouts were redesigned after the shared-style pass. Website, Product, Details and Launch each received their own composition; the sidebar, expanded preview and dialogs were aligned to the approved design. See DESIGN_SYSTEM.md for the implemented rules.
-
-- All four steps checked at 1440/768/390/375/320px (20 layout states); all step labels remain visible, sticky actions remain inside the viewport with 44px targets, and no document overflow was observed.
-- Reviewed desktop and mobile captures of all four steps, plus desktop expanded preview and mobile preview sheet.
-- Extended the existing browser test to verify serif step headings, editing/selection and preview synchronization, recovery, modal focus trapping/restoration, and maximum-length unbroken user text in preview/review.
-- 112 regression tests passed; full 12-test E2E suite passed; final targeted wizard/long-text test passed after the last scoped CSS change. Typecheck, lint and production build passed. The only lint warning is the pre-existing untracked audit script.
-- Live authenticated uploads/account saves/moderation writes remain manual acceptance; existing backend regression tests passed. No new booking, payment, publication or entitlement functionality was introduced.
