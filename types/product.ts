@@ -7,6 +7,7 @@ export interface Category {
   guidance: string;
 }
 export interface Product {
+  website_url?: string;
   id: string;
   slug: string;
   name: string;

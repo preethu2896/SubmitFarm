@@ -3,11 +3,11 @@ import { NextRequest } from 'next/server';
 import { GET } from '@/app/api/markdown/route';
 
 test('forwarded Markdown target survives rewritten request URLs', async () => {
-  const response = await GET(new NextRequest('http://localhost:3000/products/margin.md', {
-    headers: { 'x-submitfarm-markdown-path': '/products/margin' },
+  const response = await GET(new NextRequest('http://localhost:3000/products.md', {
+    headers: { 'x-submitfarm-markdown-path': '/products' },
   }));
   expect(response.status).toBe(200);
-  expect(await response.text()).toMatch(/^# Margin\n/);
+  expect(await response.text()).toMatch(/^# Explore independent products\n/);
 });
 
 test('rewritten private paths stay excluded without returning homepage fallback', async () => {

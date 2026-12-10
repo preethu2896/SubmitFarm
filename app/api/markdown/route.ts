@@ -7,7 +7,9 @@ import { absoluteUrl } from '@/lib/site';
 export async function GET(request: NextRequest): Promise<Response> {
   const path = request.headers.get('x-submitfarm-markdown-path') || request.nextUrl.searchParams.get('path') || '/';
   const params = Object.fromEntries(request.nextUrl.searchParams);
-  const homepageData = path === '/' ? await getGenuineHomepageCatalog(parseFilters(params)) : undefined;
+  const needsProducts = /^(?:\/|\/(?:products|categories|c|tags)(?:\/[^/]+)?|\/(?:recent|top|today))$/.test(path);
+  const filters = parseFilters({ ...params, ...(path === '/recent' ? { sort: 'newest' } : path === '/top' ? { sort: 'most-tested' } : {}) });
+  const homepageData = needsProducts ? await getGenuineHomepageCatalog(filters, /^\/products\/[^/]+$/.test(path) ? path.split('/')[2] : undefined) : undefined;
   const body = markdownFor(path, params, homepageData);
   if (body === null) {
     return new Response('# Not found\n\nNo public Markdown page exists at this path.\n', {

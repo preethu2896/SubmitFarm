@@ -3,13 +3,14 @@ import { test, expect } from '@playwright/test';
 test('discover products in both views and filter on the server', async ({ page }) => {
   await page.goto('/products');
   await page.getByRole('button', { name: 'Directory', exact: true }).click();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Directory', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Cards', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(6);
-  await page.getByRole('searchbox', { name: 'Search products' }).fill('Patchwork');
+  await expect(page.getByRole('button', { name: 'Cards', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#explore')).not.toContainText('Patchwork');
+  await page.getByRole('searchbox', { name: 'Search products' }).fill('no-such-submitfarm-product-987654');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(1);
-  await expect(page.locator('.product-card').getByRole('heading', { name: 'Patchwork', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/q=no-such-submitfarm-product-987654/);
+  await expect(page.locator('.empty-state')).toContainText('No published products found.');
 });
 test('browser preparation wizard walks 4 steps, recovers on refresh, preserves across auth return, and clears cleanly', async ({ page }) => {
   test.setTimeout(150_000);
@@ -90,10 +91,10 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   }
 });
 test('Markdown parity, content negotiation, and private path exclusion', async ({ request }) => {
-  const extension = await request.get('/products/margin.md');
+  const extension = await request.get('/products.md');
   expect(extension.headers()['content-type']).toContain('text/markdown');
-  expect(await extension.text()).toContain('# Margin');
-  const negotiation = await request.get('/products/margin', { headers: { Accept: 'text/markdown' } });
+  expect(await extension.text()).toContain('# Explore independent products');
+  const negotiation = await request.get('/products', { headers: { Accept: 'text/markdown' } });
   expect(await negotiation.text()).toBe(await extension.text());
   expect((await request.get('/dashboard.md')).status()).toBe(404);
   expect((await request.get('/products/does-not-exist')).status()).toBe(404);
@@ -154,10 +155,10 @@ test('directory filtering and local brief preparation work without submission', 
 });
 test('reference page families and browser tools are usable', async ({ page, request }) => {
   test.setTimeout(120_000);
-  for (const retired of ['/portfolios', '/portfolios.md', '/portfolios/margin', '/portfolios/margin.md']) {
+  for (const retired of ['/founders/margin', '/founders/margin.md', '/products/margin', '/products/margin.md', '/portfolios', '/portfolios.md', '/portfolios/margin', '/portfolios/margin.md']) {
     expect((await request.get(retired)).status()).toBe(404);
   }
-  for (const path of ['/founders','/founders/margin','/upcoming','/recent','/top','/weeks/2026-48','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
+  for (const path of ['/founders','/upcoming','/recent','/top','/weeks/2026-48','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
     expect((await request.get(path)).status()).toBe(200);
     const md=await request.get(`${path}.md`);
     expect(md.status()).toBe(200);

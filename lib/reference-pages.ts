@@ -13,18 +13,18 @@ export const toolPages = [
   ['serp-preview','Search result preview','Preview your own title, description and website address.','serp'],
 ] as const;
 export const extraPages: Record<string, { title: string; lead: string; kind: string }> = {
-  recent: { title: 'Recently added products', lead: 'The newest entries in the sample catalog. Live publication is not connected yet.', kind: 'products' },
-  top: { title: 'Most tested products', lead: 'Sample products ordered by completed test-drives. Payment never changes organic order.', kind: 'top' },
+  recent: { title: 'Recently added products', lead: 'Recently published products from independent makers.', kind: 'products' },
+  top: { title: 'Most tested products', lead: 'Published products ordered by completed test-drives. Payment never changes organic order.', kind: 'top' },
   upcoming: { title: 'Upcoming launches', lead: 'Approved launches will appear here when publishing is connected. Private drafts are never exposed.', kind: 'empty' },
-  weeks: { title: 'Launch archives', lead: 'Browse the publication history of the sample catalog. Weekly scheduling is not enabled.', kind: 'weeks' },
-  founders: { title: 'Independent founders', lead: 'Explore the people behind the fictional sample products.', kind: 'makers' },
+  weeks: { title: 'Launch archives', lead: 'Weekly results will appear here when the launch system is available.', kind: 'weeks' },
+  founders: { title: 'Independent founders', lead: 'Meet the people behind published independent products.', kind: 'makers' },
   tags: { title: 'Browse product tags', lead: 'Find tools by category and pricing model.', kind: 'tags' },
-  'tech-stack': { title: 'Technology and platforms', lead: 'The sample catalog records platforms. Framework detection is not connected.', kind: 'platforms' },
-  countries: { title: 'Makers around the world', lead: 'Location is not collected for these sample makers. No country is inferred from a name.', kind: 'empty' },
-  compare: { title: 'Compare products', lead: 'Compare the same sample product records side by side.', kind: 'compare' },
+  'tech-stack': { title: 'Technology and platforms', lead: 'Technology records will appear when verified product information is available.', kind: 'platforms' },
+  countries: { title: 'Makers around the world', lead: 'Country discovery uses only locations makers explicitly choose to share.', kind: 'empty' },
+  compare: { title: 'Compare products', lead: 'Evidence-backed product comparisons will appear when available.', kind: 'compare' },
   alternatives: { title: 'Explore alternatives', lead: 'A starting point for comparing product launch and discovery approaches.', kind: 'alternatives' },
   blog: { title: 'The launch notebook', lead: 'Practical guides for preparing a listing and asking for useful feedback.', kind: 'blog' },
-  research: { title: 'What our sample catalog shows', lead: 'A transparent breakdown of six fictional examples. This is not market research or live community data.', kind: 'research' },
+  research: { title: 'Research and insights', lead: 'Research will be published with clear sources and methods.', kind: 'research' },
   'directory-submission': { title: 'A practical directory submission guide', lead: 'Prepare accurate product details, choose relevant directories, and track what actually happens.', kind: 'guide' },
 };
 export const articles = [

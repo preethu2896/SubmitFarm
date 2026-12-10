@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterProducts, growthStage, parseFilters } from '@/lib/catalog';
+import { filterProducts, growthStage, parseFilters, products } from '@/lib/catalog';
 import { parseDraft, isPublicWebUrl } from '@/lib/drafts';
 import { markdownFor } from '@/lib/markdown';
 import { contentPages } from '@/lib/content';
@@ -29,17 +29,19 @@ describe('public Markdown boundaries', () => {
     for (const key of Object.keys(contentPages)) expect(markdownFor(`/${key}`)).toContain(contentPages[key].title);
   });
   it('returns the same filtered product records in Markdown', () => {
-    const body = markdownFor('/products', { q: 'margin' });
+    const body = markdownFor('/products', { q: 'margin' }, { products: products.map(p => ({ ...p, is_sample: false })), populatedCategories: [] });
     expect(body).toContain('/products/margin');
     expect(body).not.toContain('/products/patchwork');
-    expect(body).toContain('fictional');
+    expect(body).not.toContain('fictional');
+    expect(markdownFor('/products')).not.toContain('/products/margin');
   });
   it('never exposes private paths or unknown records', () => {
     for (const path of ['/dashboard', '/admin', '/dashboard/orders/1', '/products/not-found', '/categories/not-found', '/portfolios', '/portfolios/margin']) expect(markdownFor(path)).toBeNull();
   });
   it('preserves founders HTML/Markdown discovery while omitting portfolios', () => {
     expect(markdownFor('/founders')).toContain('Independent founders');
-    expect(markdownFor('/founders/margin')).toContain('Alex Chen');
+    expect(markdownFor('/founders/margin')).toBeNull();
+    expect(markdownFor('/founders')).toContain('No public records');
   });
 });
 describe('local draft validation', () => {
@@ -63,8 +65,8 @@ describe('private preview storage boundaries', () => {
     expect(parsePracticeNotes([note, { ...note, slug: 'unknown' }, { ...note, comment: 'x'.repeat(801) }, { ...note, verdict: 'fake' }])).toEqual([note]);
   });
   it('keeps public practice parity without exposing workspace data', () => {
-    expect(markdownFor('/today')).toContain('No live test completion');
-    expect(markdownFor('/test-drive/margin')).toContain('counters remain unchanged');
+    expect(markdownFor('/today')).toBe(markdownFor('/'));
+    expect(markdownFor('/test-drive/margin')).toContain('Personal sessions remain private');
     expect(markdownFor('/dashboard/inbox')).toBeNull();
     expect(markdownFor('/dashboard/profile')).toBeNull();
   });

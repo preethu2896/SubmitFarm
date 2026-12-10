@@ -9,6 +9,7 @@ const VALID_PRICINGS = new Set<PricingModel>(['Free', 'Freemium', 'Paid', 'Open 
 interface PublicProductRow {
   id: string;
   slug: string;
+  website_url?: string;
   name: string;
   tagline: string;
   description: string;
@@ -30,7 +31,7 @@ export interface HomepageCatalogData {
 }
 
 function uncachedFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  return fetch(input, { ...init, cache: 'no-store' });
+  return fetch(input, { ...init, cache: 'no-store', signal: init?.signal ?? AbortSignal.timeout(5000) });
 }
 
 function pickAvatarColor(slug: string): string {
@@ -55,6 +56,7 @@ function normalizeRow(row: PublicProductRow): Product | null {
   return {
     id: row.id,
     slug: row.slug,
+    website_url: row.website_url,
     name: row.name,
     tagline: row.tagline,
     description: row.description,
@@ -105,7 +107,7 @@ export function buildHomepageCatalog(items: readonly Product[], filters: Catalog
  * Fetches genuine non-sample published products via anon RLS.
  * Returns empty results cleanly if Supabase is unconfigured or zero genuine products are published.
  */
-export async function getGenuineHomepageCatalog(filters: CatalogFilters): Promise<HomepageCatalogData> {
+export async function getGenuineHomepageCatalog(filters: CatalogFilters, slug?: string): Promise<HomepageCatalogData> {
   const configuration = supabasePublicConfiguration();
   if (!configuration) {
     return { products: [], populatedCategories: [] };
@@ -117,16 +119,18 @@ export async function getGenuineHomepageCatalog(filters: CatalogFilters): Promis
       global: { fetch: uncachedFetch },
     });
     const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+    let query = supabase
       .from('products')
       .select(
-        'id, slug, name, tagline, description, audience, features, pricing, platform, completed_test_count, outbound_click_count, published_at, is_sample, profiles(display_name), product_categories(category_slug)',
+        'id, slug, website_url, name, tagline, description, audience, features, pricing, platform, completed_test_count, outbound_click_count, published_at, is_sample, profiles(display_name), product_categories(category_slug)',
       )
       .eq('status', 'published')
       .eq('is_sample', false)
       .lte('published_at', nowIso)
       .order('published_at', { ascending: false })
       .limit(100);
+    if (slug) query = query.eq('slug', slug);
+    const { data, error } = await query;
 
     if (error || !Array.isArray(data)) {
       return { products: [], populatedCategories: [] };

@@ -5,7 +5,7 @@ export const contentPages: Record<string, ContentPage> = {
     title: 'A little feedback goes a long way.', description: 'How to prepare a product, submit it for review, and launch during SubmitFarm’s founding phase.', lead: 'A community exchange for people building something of their own. Give a little useful feedback. Make room for your next launch.',
     sections: [
       { title: 'Start with your product.', paragraphs: ['Paste your website URL, review the details, choose a category, and add screenshots. Your listing stays a private draft while you get it ready.'] },
-      { title: 'Submit for review.', paragraphs: ['Prepare your product and submit it for review. During the founding phase, no feedback credits are required.', 'You can still explore the feedback exchange and 15-second test-drive practice flow. Once mandatory feedback credits activate in a future phase after explicit owner approval, three eligible tests of distinct other makers’ products will apply to new launches.'] },
+      { title: 'Submit for review.', paragraphs: ['Prepare your product and submit it for review. During the founding phase, no feedback credits are required.', 'Eligible published products by other makers can be opened through the signed 15-second test-drive start flow. Test completion and feedback credits are not available yet. Once mandatory feedback credits activate in a future phase after explicit owner approval, three eligible tests of distinct other makers’ products will apply to new launches.'] },
       { title: 'Launch when scheduled.', paragraphs: ['Once your listing is approved during the founding phase, it satisfies review eligibility without waiting on feedback credits. Upcoming weekly booking and scheduled publication will activate approved products without manual relaunch; optional Product Premium never skips moderation approval.'] },
       { title: 'Keep learning.', paragraphs: ['Read feedback in your dashboard and improve your product. Recommendations prioritize listings with fewer completed tests, without promising a particular number of reviews or visitors.', 'A published product starts as a Sprout. At 6 completed tests it becomes a Crop, at 25 a Tree, and at 75 a Golden Harvest. Growth represents participation, not a quality rating.'] },
     ],
@@ -31,16 +31,16 @@ export const contentPages: Record<string, ContentPage> = {
       { title: 'Can I pay to rank higher?', paragraphs: ['No. Paid spotlights are separate sponsored placements. They never alter community ranking, review allocation, growth stages, or the three-test requirement.'] },
       { title: 'Are payments subscriptions?', paragraphs: ['No. All planned purchases are one-time payments. Spotlights expire without automatic renewal. Purchases are not available in this preview.'] },
       { title: 'What if a website will not open in the preview?', paragraphs: ['The test-drive flow will provide an external-tab fallback. We will not weaken a site’s embedding protections to force it into an iframe.'] },
-      { title: 'Are these real products?', paragraphs: ['The current catalog contains clearly labelled fictional examples. Their names, makers, features, and activity counts are sample data. Authentication and the live exchange are not connected yet.'] },
+      { title: 'Are these real products?', paragraphs: ['Public discovery shows genuine published products only. Drafts and products awaiting approval are excluded. If no products have been published, you will see an empty state.'] },
     ],
   },
   about: {
     title: 'Built for the things you are building.', description: 'Why SubmitFarm exists and how its feedback exchange works.', lead: 'Launching is a beginning. Useful feedback gives you somewhere to go next.',
     sections: [
       { title: 'A place to try each other’s work.', paragraphs: ['SubmitFarm is being built for independent founders, small software teams, and curious people who enjoy trying new tools. The idea is simple: contribute feedback to other makers, then launch your own product.'] },
-      { title: 'The farm is a way to see progress.', paragraphs: ['Plant illustrations reflect completed community tests. They add a little personality without replacing clear descriptions, useful feedback, or accessible discovery. A directory view is always available alongside the farm.'] },
-      { title: 'A straightforward business model.', paragraphs: ['The planned platform is funded by optional, clearly labelled spotlights and manual directory submission work. All purchases are one-time. Community ranking remains independent of payment.'] },
-      { title: 'Where we are today.', paragraphs: ['This is the first public-interface preview. The catalog is fictional sample content. Live accounts, moderation, test verification, and purchases will be connected in subsequent build phases.'] },
+      { title: 'The farm is a way to see progress.', paragraphs: ['Plant illustrations reflect completed community tests. They add a little personality without replacing clear descriptions, useful feedback, or accessible discovery. Cards and a directory table show the same product records.'] },
+      { title: 'A straightforward business model.', paragraphs: ['Proposed offers include per-product Premium and automated directory campaigns using the customer’s browser-capable assistant and our MCP. All purchases are one-time, and checkout is not yet available. Community ranking remains independent of payment.'] },
+      { title: 'Where we are today.', paragraphs: ['Product preparation, authentication, private account drafts, uploads, moderation APIs and signed test-drive starts are implemented. Hosted acceptance remains incomplete. Weekly booking, payments, voting and completed test credits are not live.'] },
     ],
   },
   contact: {

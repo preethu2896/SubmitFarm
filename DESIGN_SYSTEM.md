@@ -1,6 +1,6 @@
 # SubmitFarm design system
 
-Updated 6 December 2026. Latest explicit owner clarification: **Unfair.so for DESIGN; ProductsFarm for WORKFLOW.** The preceding instruction claiming ProductsFarm replaced Unfair styling was an assistant misunderstanding and is superseded. This document is the visual authority for every AI tool.
+Updated 10 December 2026. Latest explicit owner clarification: **Unfair.so for DESIGN; ProductsFarm for WORKFLOW.** The preceding instruction claiming ProductsFarm replaced Unfair styling was an assistant misunderstanding and is superseded. This document is the visual authority for every AI tool.
 
 ## Visual reference
 
@@ -8,9 +8,9 @@ Use https://unfair.so/ for appearance: white canvas, dark ink, electric blue act
 
 ## Typography and palette
 
-Body: self-hosted Inter Variable. Display: current self-hosted Instrument Serif 400 fallback for editorial hero, page and section headings, with light weight/tight tracking and responsive scale. Unfair's actual display font is That That New Pixel, but the owner has explicitly deferred pixel typography. Do not buy/download/implement it or treat licensing as a blocker. The current fallback is not an exact match. Brand wordmark & favicon (10 December 2026): the shared `SubmitFarm` brand mark in the navbar, mobile drawer, footer and auth uses the rounded-square `#0033ff` icon (`public/brand/logo.png`, favicon `app/icon.png` + `app/apple-icon.png`) paired with self-hosted `Instrument Serif` `400` (`24px` desktop, `22px` `<=640px`, `19px` `<=359px`, `letter-spacing: -0.025em`, `Submit` `#1a1a1a` and `Farm` `#0033ff`). Sponsored placement cards (`is-sponsored`) pair the `#EBEFFF` tint and subtle `#0033FF` border with the white crown inside a `#0033FF` circle SVG when authorized.
+Body: self-hosted Inter Variable. Display: current self-hosted Instrument Serif 400 fallback for editorial hero, page and section headings, with light weight/tight tracking and responsive scale. The owner has explicitly deferred proprietary pixel typography. Do not buy/download/implement it or treat licensing as a blocker. The current fallback is not an exact match. Brand wordmark & favicon (10 December 2026): the shared `SubmitFarm` brand mark in the navbar, mobile drawer, footer and auth uses the rounded-square `#0033ff` icon (`public/brand/logo.png`, favicon `app/icon.png` + `app/apple-icon.png`) paired with self-hosted `Instrument Serif` `400` (`24px` desktop, `22px` `<=640px`, `19px` `<=359px`, `letter-spacing: -0.025em`, `Submit` `#1a1a1a` and `Farm` `#0033ff`). Sponsored placement cards (`is-sponsored`) pair the `#EBEFFF` tint and subtle `#0033FF` border with the white crown inside a `#0033FF` circle SVG when authorized.
 
-Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(42px, 6.2vw, 90px)`, page H1 `clamp(34px, 4.5vw, 68px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets on mobile/interactive forms; the full-width desktop navigation (`60px` desktop, `36px` horizontal padding, `1px solid #e5e5e5` bottom border) places wordmark, `Launch board`, `All products`, `Upcoming`, `More` and the dark `Submit to directories` button (`#1a1a1a`) on the left, and blue `Launch` + `Sign in`/account controls on the right, with a `58px` mobile header and accessible `<=850px` grouped drawer. Keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
+Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(48px, 6.2vw, 88px)`, page H1 `clamp(40px, 4.5vw, 64px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets on mobile/interactive forms; the full-width desktop navigation (`60px` desktop, `36px` horizontal padding, `1px solid #e5e5e5` bottom border) places wordmark, `Launch board`, `All products`, `Upcoming`, `More` and the dark `Submit to directories` button (`#1a1a1a`) on the left, and blue `Launch` + `Sign in`/account controls on the right, with a `58px` mobile header and accessible `<=850px` grouped drawer. Keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
 
 ## Implementation
 
@@ -23,3 +23,17 @@ Read PRODUCTSFARM_WORKFLOW_REVIEW.md and WORKFLOW_ALIGNMENT.md for URL-first pre
 ## Acceptance
 
 Inspect desktop and 320/375px mobile pages, keyboard focus, overflow, long content and reduced motion. Compare appearance against Unfair and interaction sequencing against the ProductsFarm workflow review. Public Markdown twins remain safe and private data excluded. Do not claim full visual or workflow parity from shared CSS alone. B04 live acceptance and B03 webhook delivery status stay in BUILD_PLAN.md.
+
+
+## Implemented alignment — 10 December 2026
+
+`app/theme.css` remains the single application stylesheet. Shared rules were edited in place; duplicate selectors were consolidated and obsolete generated-product-artwork rules removed. The approved logo, favicon, medals, crown and badge assets remain intact.
+
+- Typography: Inter Variable 16px/1.65 body; 16px form inputs; 14px primary actions; 12px minimum ordinary captions. Instrument Serif 400 for editorial display, page and section headings; Inter 500–600 for cards, forms, workspace and moderation headings. No new fonts or pixel typography.
+- Composition: 1200px content container, 64–80px desktop page spacing, centred editorial homepage with a bounded 680px URL field, quiet neutral sections, consistent bordered panels and restrained blue actions. Existing responsive breakpoints remain; homepage spacing adapts down to 320px.
+- Surfaces: approved palette, 8px controls and 12px panels; status colours retain meaning. Shadows are limited to floating menus/dialogs. Initial-letter product avatars use the blue tint, never an invented product screenshot.
+- Real data: discovery, categories, recent/top feeds and product detail routes use the anonymous-RLS published/non-sample reader. Unknown product and fabricated founder detail URLs return 404. Unsupported archives, comparisons, locations, technology and founder datasets show clear empty states. No new profile, booking, payment or marketplace functionality was added.
+- Public Markdown uses the same genuine records, excludes private routes and contains no fixture products. Product detail lookup is by slug rather than limited to the latest catalog page. Catalog feeds retain the existing 100-record reader bound.
+- Accessibility: visible focus, semantic forms and existing keyboard/drawer behaviour retained; reduced-motion rules preserved; badge-copy buttons now have 44px targets.
+
+Verification and remaining authenticated acceptance are recorded in REDESIGN_COVERAGE.md and BUILD_LOG.md. Shared styling is not proof that unreleased workflows or signed-in states are live.
