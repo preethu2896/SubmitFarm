@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Submit-step wording update — 10 December 2026
+
+Completed the owner-authorized text-only update for Steps 1–4: concise product details, private saving, moderation review and honest founding-phase/booking status. Restored layout, styles, fields and handlers remain unchanged. Targeted ESLint and all 8 submit-workflow tests passed; full TypeScript AST/JSX-attribute comparison confirmed copy-only changes. No hosted changes or browser acceptance performed.
+
 ## Latest owner rollback — 10 December 2026
 
 Owner requested another rollback specifically for submit steps after the two submit-layout commits had already been reverted. Submit form/preview/modal code already matches `76f9dd5`; the remaining wizard styles and responsive rules are now restored from that baseline. Shared control/body styling is scoped back to the original values on the submit route only. The rest of the website’s public design and genuine-data changes remain. Do not reapply the rejected submit redesigns without a new request.

@@ -723,3 +723,11 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - Form, preview and modal source already matched `76f9dd5`. Restored 279 original wizard/responsive CSS rules from that baseline; restored four affected shared-control rules and body typography only on the submit route. Removed the added wizard-summary heading selector from a shared group while preserving the other page selectors. Public discovery, genuine-data work and unrelated site styling remain.
 - Validation: original-rule declaration comparison passed; PostCSS parsing/autoprefixer processing passed; `git diff --check` passed. No application logic changed, and full build/browser suites were not rerun for this style-only rollback. Unrelated untracked audit-output content remains untouched.
 - Next: owner reviews the restored original submit steps. No further step redesign is authorized by this rollback.
+
+
+## 10 December 2026 — Submit Steps 1–4 wording only
+
+- Owner requested text alignment only after restoring the original wizard. Updated `components/product-draft-form.tsx` copy for metadata review, product details, private saving, moderation and upcoming booking/publication. Founding-phase credit exemption remains explicit.
+- Preserved markup structure, every JSX attribute/handler, fields, styles and business logic; verified through a full TypeScript AST comparison with line endings normalized.
+- Verification: targeted ESLint passed; `pnpm test:run tests/submit-workflow.test.ts --maxWorkers=1 --testTimeout=15000` passed 8/8 tests; `git diff --check` passed. No full build or browser/authenticated acceptance rerun for this copy-only change.
+- Next: owner reviews wording in the existing submit flow. No hosted migrations or unrelated features changed; untracked audit-output remains untouched.

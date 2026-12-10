@@ -1598,18 +1598,18 @@ export function ProductDraftForm({
                   : `Website details for ${displayDomain}`;
             const step1Subtext =
               extractionSource === 'imported'
-                ? 'Check the name, logo and images imported from your site.'
+                ? 'Review your product name, logo and images.'
                 : extractionSource === 'failed'
-                  ? 'Automatic import did not finish cleanly. Add or review your name, logo and images below.'
-                  : 'Check your website, product name, logo and images.';
+                  ? 'Import unavailable. Add your product details below.'
+                  : 'Add your product name, logo and images.';
             const siteStatusCopy =
               extractionSource === 'imported'
-                ? 'We read this site and imported available details.'
+                ? 'Website details imported. Please review.'
                 : extractionSource === 'failed'
-                  ? 'Could not import automatically. Use Change to retry or edit.'
+                  ? 'Import unavailable. Use Change to retry.'
                   : cloud
-                    ? 'Saved website URL for this draft.'
-                    : 'Prepared manually without automatic import.';
+                    ? 'Website saved in your private draft.'
+                    : 'Details entered manually.';
 
             return (
               <section className="wizard-panel wizard-step1-panel" aria-labelledby="wizard-step-1-heading">
@@ -1955,7 +1955,7 @@ export function ProductDraftForm({
                   {draft.name.trim() ? `Introduce ${draft.name.trim()}` : 'Introduce your product'}
                 </h1>
                 <p className="field-help">
-                  What it does, what it’s built with and where else to find it.
+                  Describe your product and add its public links.
                 </p>
               </div>
 
@@ -2123,7 +2123,7 @@ export function ProductDraftForm({
 
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
-                  <span>Where else to find it</span>
+                  <span>Public links</span>
                   <span className="field-help-inline">Optional</span>
                 </div>
                 <div className="social-links-grid">
@@ -2158,9 +2158,9 @@ export function ProductDraftForm({
           {step === 3 && (
             <section className="wizard-panel wizard-step3-panel" aria-labelledby="wizard-step-3-heading">
               <div className="wizard-panel-head">
-                <h1 id="wizard-step-3-heading">Help the right people find it</h1>
+                <h1 id="wizard-step-3-heading">Product details.</h1>
                 <p className="field-help">
-                  Its category, price, platforms and who it’s for.
+                  Choose categories, pricing and platforms.
                 </p>
               </div>
 
@@ -2288,7 +2288,7 @@ export function ProductDraftForm({
               <div className="wizard-subfield-block">
                 <div className="field-label-row">
                   <label htmlFor="wizard-slug-input">Page address</label>
-                  <span className="field-help-inline">It stays for good</span>
+                  <span className="field-help-inline">Editable before publication</span>
                 </div>
                 <div className="slug-input-row">
                   <span className="slug-prefix" aria-hidden="true">
@@ -2333,9 +2333,9 @@ export function ProductDraftForm({
             <section className="wizard-panel" aria-labelledby="wizard-step-4-heading">
               <div className="wizard-panel-head">
                 <span className="page-context">Step 4 of 4</span>
-                <h1 id="wizard-step-4-heading">Get ready to launch.</h1>
+                <h1 id="wizard-step-4-heading">Review your product.</h1>
                 <p className="field-help">
-                  Confirm your preparation details, save privately to your account, or submit for moderation review.
+                  Check your details, save a private draft, then submit for review.
                 </p>
               </div>
 
@@ -2357,7 +2357,7 @@ export function ProductDraftForm({
                 </div>
                 <p>{draft.tagline.trim() || 'No tagline added yet.'}</p>
                 <p className="field-help">
-                  Preparation summary — not published. Saving or approval never publishes automatically.
+                  Preparation summary — not published. Approval is not publication.
                 </p>
               </article>
 
@@ -2370,7 +2370,7 @@ export function ProductDraftForm({
                   <p className="field-help">
                     {draft.launchComment.trim()
                       ? draft.launchComment.trim()
-                      : 'Draft an optional first comment for your product page. Saved with your draft and review submission; public posting is not available yet.'}
+                      : 'Draft a first comment. Saved privately; public posting is not available yet.'}
                   </p>
                 </div>
                 <div className="launch-comment-card-actions">
@@ -2396,7 +2396,7 @@ export function ProductDraftForm({
               </div>
 
               <div className="wizard-checklist">
-                <h3>Readiness checklist</h3>
+                <h3>Review checklist</h3>
                 <ul>
                   <li>
                     {completenessErrors[0] === null ? <Check size={14} /> : <AlertCircle size={14} />}
@@ -2435,18 +2435,16 @@ export function ProductDraftForm({
                   address <code>/products/{draft.slug.trim() || 'auto'}</code>.
                 </p>
                 <p className="field-help">
-                  During the founding launch phase, mandatory feedback credits are disabled. Moderation approval is
-                  required before weekly launch scheduling (weekly booking, scheduling, and publication are upcoming
-                  phases).
+                  Founding phase: no feedback credits required. Moderation approval is required.
+                  Weekly booking and publication are not live yet.
                 </p>
               </div>
 
               {!account ? (
                 <div className="notice-box">
-                  <h3>Sign in required to save to your account</h3>
+                  <h3>Save to your account</h3>
                   <p>
-                    Your preparation is currently saved in this browser only. Sign in to save privately to your account,
-                    upload a logo or screenshots, and submit for moderation review.
+                    This draft is saved in your browser. Sign in to save to your account and submit for review.
                   </p>
                   <div className="form-actions">
                     <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
@@ -2468,18 +2466,16 @@ export function ProductDraftForm({
                 <div className="wizard-account-actions">
                   {!cloud ? (
                     <p className="field-help">
-                      This preparation is only on this device. Click below to explicitly save it as a new private draft
-                      in your account without overwriting existing drafts.
+                      Save a private account draft to continue. Your existing drafts won’t be overwritten.
                     </p>
                   ) : isDirtyCloud ? (
                     <p className="field-help">
-                      You have unsaved edits compared to revision {cloud.revision} in your account. Save changes before
-                      submitting.
+                      Unsaved edits since revision {cloud.revision}. Save before submitting.
                     </p>
                   ) : (
                     <p className="field-help">
                       Saved privately in your account (revision {cloud.revision}).
-                      {!submittedState ? ' Submit for moderation review when ready.' : ''}
+                      {!submittedState ? ' Submit for review when ready.' : ''}
                     </p>
                   )}
 
@@ -2639,7 +2635,7 @@ export function ProductDraftForm({
 
             {step === 4 && !account && (
               <Link href={`/signin?returnTo=${encodeURIComponent(signInReturnUrl)}`} className="button">
-                Sign in to launch <ArrowUpRight size={15} aria-hidden="true" />
+                Sign in to save <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}
 
