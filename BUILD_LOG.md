@@ -744,3 +744,11 @@ Updated canonical root specs, execution handoff and docs index to reference that
 - Owner supplied a ProductsFarm screenshot as the sizing reference. Changed six CSS declarations in `app/theme.css`: workspace/action bar max-width 1152px, responsive preview width 296–348px, gap 32–56px, headings up to 28px and supporting text up to 18px. At 1920px viewport the form/preview/gap measure 748/348/56px. Existing typography family, blue identity, controls and application logic preserved.
 - Verification: existing four-step Chromium E2E passed (1/1), covering forward/back navigation, refresh recovery and auth-return preparation preservation. Standalone actual-CSS Chromium layout checks at 1920/1440/1024/850/768/390/320px showed no horizontal overflow and maintained the mobile preview collapse; `git diff --check` passed. Full build, authenticated write flows, 200% zoom and RTL were not reverified.
 - Next: owner visual review after automatic Vercel deployment. No database or unrelated source changes; untracked audit-output remains untouched.
+
+
+## 10 December 2026 — Step 4 launch plan preview
+
+- Added Free and Premium plan cards, a UTC availability selector, the Premium preview crown, and an optional Free badge panel with light/dark HTML embeds. Existing private comments, draft saves, and moderation remain the active workflow.
+- Added migration 010 for aggregate availability and revision-bound owner-private badge results. The badge endpoint checks saved website HTML using the pinned public fetcher. Published badge eligibility is enforced by the existing public badge API. Hosted migration and inventory setup remain pending owner approval.
+- Verified typecheck, targeted ESLint, 16 focused unit and database tests, and both existing Chromium wizard tests including the 320px preview flow and the new plan toggle. No hosted migration, live badge check, seat reservation or payment took place.
+- Next step is owner review of migration 010 and real launch inventory. Transactional booking, first-launch eligibility enforcement, activation and payment are separate work.

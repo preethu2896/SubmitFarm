@@ -94,6 +94,7 @@ export function PreviewModalSheet({
   draft,
   scrapePreview,
   uploadedAssets,
+  premiumPreview,
   returnFocusRef,
 }: {
   open: boolean;
@@ -101,6 +102,7 @@ export function PreviewModalSheet({
   draft: ProductDraft;
   scrapePreview?: PreviewMedia | null;
   uploadedAssets?: DraftAssetItem[];
+  premiumPreview?: boolean;
   returnFocusRef?: React.RefObject<HTMLElement | null>;
 }): React.JSX.Element | null {
   return (
@@ -120,6 +122,7 @@ export function PreviewModalSheet({
         draft={draft}
         scrapePreview={scrapePreview}
         uploadedAssets={uploadedAssets}
+        premiumPreview={premiumPreview}
         variant="expanded"
       />
     </WizardDialogShell>

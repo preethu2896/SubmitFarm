@@ -312,6 +312,22 @@ async function fetchWithRedirects(
   throw new ScrapeContentError('Website redirected too many times.');
 }
 
+/** Fetch one public HTML page with the same pinned transport and redirect checks as metadata import. */
+export async function fetchPublicHtml(url: string): Promise<{ body: string; finalUrl: string }> {
+  const result = await fetchWithRedirects(url, {
+    deadline: Date.now() + 5000,
+    maxRedirects: SCRAPE_MAX_REDIRECTS,
+    maxBytes: SCRAPE_MAX_BYTES,
+    transport: defaultTransport,
+    now: Date.now,
+    requireHtml: true,
+  });
+  if (result.statusCode < 200 || result.statusCode >= 300) {
+    throw new ScrapeContentError('Website did not return a successful HTML response.');
+  }
+  return result;
+}
+
 function buildFallbackUrlVariants(rawUrl: string): string[] {
   const out: string[] = [];
   try {

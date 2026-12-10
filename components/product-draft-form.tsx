@@ -60,6 +60,9 @@ import {
   validateProductSlug,
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
+import { LaunchPlanPicker } from '@/components/submit/launch-plan';
+import { LaunchBadge } from '@/components/submit/launch-badge';
+import type { LaunchPlan } from '@/lib/launch-week-preview';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
 import { PlatformIcon } from '@/components/submit/platform-icons';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
@@ -227,6 +230,10 @@ export function ProductDraftForm({
   const [entered, setEntered] = useState<boolean>(() => Boolean(initialDraft));
   const [preparing, setPreparing] = useState<boolean>(() => Boolean(!initialDraft && normalizedInitial));
   const [step, setStep] = useState<WizardStep>(1);
+  const [launchPlan, setLaunchPlan] = useState<LaunchPlan>('free');
+  const [preferredWeek, setPreferredWeek] = useState('');
+  const premiumPreview = step === 4 && launchPlan === 'premium';
+
   const [entryUrl, setEntryUrl] = useState<string>(normalizedInitial);
   const [entryError, setEntryError] = useState<string>('');
   const [legacyBrowserDraft, setLegacyBrowserDraft] = useState<ProductDraft | null>(null);
@@ -1012,6 +1019,8 @@ export function ProductDraftForm({
   }
 
   function startNewProduct(): void {
+    setLaunchPlan('free');
+    setPreferredWeek('');
     scrapeSeqRef.current += 1;
     inFlightUrlRef.current = null;
     autoScrapedRef.current = false;
@@ -2332,40 +2341,33 @@ export function ProductDraftForm({
           {step === 4 && (
             <section className="wizard-panel" aria-labelledby="wizard-step-4-heading">
               <div className="wizard-panel-head">
-                <span className="page-context">Step 4 of 4</span>
-                <h1 id="wizard-step-4-heading">Review your product.</h1>
-                <p className="field-help">
-                  Check your details, save a private draft, then submit for review.
-                </p>
+                <h1 id="wizard-step-4-heading">Pick your week and plan</h1>
+                <p className="field-help">Your launch goes on the board for that whole week.</p>
               </div>
-
-              <article className="reference-card wizard-summary-card">
-                <div className="moderation-card-head">
-                  <div>
-                    <h3>{draft.name.trim() || 'Untitled product'}</h3>
-                    <p className="field-help">
-                      {draft.website || 'No URL entered'} · {categoryNames} · {draft.pricing}
-                    </p>
-                  </div>
-                  <span className="status-pill">
-                    {submittedState
-                      ? `Submitted (${submittedState.status.replace('_', ' ')})`
-                      : cloud
-                        ? `Account draft (rev ${cloud.revision})`
-                        : 'Browser preparation'}
-                  </span>
-                </div>
-                <p>{draft.tagline.trim() || 'No tagline added yet.'}</p>
-                <p className="field-help">
-                  Preparation summary — not published. Approval is not publication.
-                </p>
-              </article>
+              <p className="field-help">Preparation summary — not published. Plan and week choices are previews until booking opens.</p>
+              <LaunchPlanPicker
+                plan={launchPlan}
+                onPlanChange={plan => {
+                  setLaunchPlan(plan);
+                  setPreferredWeek('');
+                }}
+                preferredWeek={preferredWeek}
+                onWeekChange={setPreferredWeek}
+              />
+              {launchPlan === 'free' && (
+                <LaunchBadge
+                  key={`${cloud?.id ?? ''}:${cloud?.revision ?? ''}:${draft.website}:${draft.slug}:${isDirtyCloud}`}
+                  domain={formatDisplayDomain(draft.website) || 'your website'}
+                  slug={draft.slug.trim()}
+                  saved={cloud && !isDirtyCloud ? cloud : undefined}
+                />
+              )}
 
               <div className="launch-comment-card">
                 <div className="launch-comment-card-copy">
                   <div className="field-label-row">
                     <strong>Launch comment</strong>
-                    <span className="opt-badge">Optional</span>
+                    <span className="opt-badge">Recommended</span>
                   </div>
                   <p className="field-help">
                     {draft.launchComment.trim()
@@ -2554,6 +2556,7 @@ export function ProductDraftForm({
             draft={draft}
             scrapePreview={preview}
             uploadedAssets={uploadedAssets}
+            premiumPreview={premiumPreview}
             variant="sidebar"
           />
         </aside>
@@ -2646,7 +2649,7 @@ export function ProductDraftForm({
                 disabled={busy || !allComplete}
                 onClick={() => void saveAccountDraft()}
               >
-                <Save size={15} aria-hidden="true" /> {busy ? 'Saving…' : 'Save draft'}
+                <Save size={15} aria-hidden="true" /> {busy ? 'Saving…' : 'Save as draft'}
               </button>
             )}
 
@@ -2676,6 +2679,7 @@ export function ProductDraftForm({
         draft={draft}
         scrapePreview={preview}
         uploadedAssets={uploadedAssets}
+        premiumPreview={premiumPreview}
         returnFocusRef={previewBtnRef}
       />
 

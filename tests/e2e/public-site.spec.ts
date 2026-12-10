@@ -66,12 +66,20 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
   // 6. Step 4 (Launch): Truthful summary, no booking/payment/publish buttons, automatic recovery on refresh
-  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
-  await expect(page.locator('.wizard-summary-card')).toContainText('Preparation summary — not published');
+  await expect(page.getByRole('region', { name: 'On the board preview' })).toContainText('Pilot project');
+  await expect(page.getByText(/Preparation summary — not published/)).toBeVisible();
+  const launch = page.getByRole('region', { name: 'Wizard navigation actions' });
+  await expect(launch.getByRole('link', { name: 'Sign in to save' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Optional website badge' })).toBeVisible();
+  await page.getByRole('radio', { name: /Premium/ }).check();
+  await expect(page.locator('.board-preview-card.is-sponsored')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Optional website badge' })).toHaveCount(0);
+  await page.getByRole('radio', { name: /One free first-product/ }).check();
+  await expect(page.locator('.board-preview-card.is-sponsored')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Book|Pay|Publish now/i })).toHaveCount(0);
 
   await page.reload();
-  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
+  await expect(page.getByRole('region', { name: 'On the board preview' })).toContainText('Pilot project');
   await expect(page.locator('.wizard-step-tab.is-active')).toContainText('Launch');
 
   // 7. Sign-in link preserves returnTo URL and browser preparation survives returning from /signin
@@ -80,7 +88,7 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
   await signInCta.click();
   await expect(page).toHaveURL(/\/signin\?returnTo=%2Fsubmit%3Furl%3Dhttps/, { timeout: 30_000 });
   await page.goto('/submit?url=https%3A%2F%2Fexample.org');
-  await expect(page.locator('.wizard-summary-card')).toContainText('Pilot project');
+  await expect(page.getByRole('region', { name: 'On the board preview' })).toContainText('Pilot project');
 
   // 8. Clearing browser preparation returns cleanly to URL-only entry and leaves dashboard empty
   await page.getByRole('button', { name: 'Clear browser preparation', exact: true }).click();

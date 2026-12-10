@@ -140,6 +140,12 @@ export type TestChallengeRow = {
 export interface AuthDatabase {
   public: {
     Tables: {
+      draft_badge_checks: {
+        Row: { draft_id: string; revision: number; badge_found: boolean; checked_at: string };
+        Insert: { draft_id: string; revision: number; badge_found: boolean; checked_at?: string };
+        Update: { revision?: number; badge_found?: boolean; checked_at?: string };
+        Relationships: [];
+      };
       account_drafts: {
         Row: {
           id: string;
@@ -339,6 +345,14 @@ export interface AuthDatabase {
     };
     Views: Record<never, never>;
     Functions: {
+      read_launch_week_availability: {
+        Args: Record<never, never>;
+        Returns: import('@/lib/launch-week-preview').LaunchWeek[];
+      };
+      record_draft_badge_check: {
+        Args: { p_draft_id: string; p_maker_id: string; p_revision: number; p_badge_found: boolean; p_checked_at: string };
+        Returns: boolean;
+      };
       my_account_context: {
         Args: Record<never, never>;
         Returns: { profile_id: string | null; is_admin: boolean; is_blocked: boolean }[];

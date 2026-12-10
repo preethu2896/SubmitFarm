@@ -1,3 +1,4 @@
+import { PremiumCrownIcon } from '@/components/ui/premium-crown';
 import { Globe, MessageSquare } from 'lucide-react';
 import { getCategory } from '@/lib/catalog';
 import { SOCIAL_PLATFORM_CONFIG, type ProductDraft } from '@/lib/drafts';
@@ -23,11 +24,13 @@ export function ProductListingPreview({
   scrapePreview,
   uploadedAssets = [],
   variant = 'sidebar',
+  premiumPreview = false,
 }: {
   draft: ProductDraft;
   scrapePreview?: PreviewMedia | null;
   uploadedAssets?: DraftAssetItem[];
   variant?: 'sidebar' | 'expanded';
+  premiumPreview?: boolean;
 }): React.JSX.Element {
   const name = draft.name.trim() || 'Untitled product';
   const tagline = draft.tagline.trim() || 'Your one-line tagline will appear here.';
@@ -59,7 +62,7 @@ export function ProductListingPreview({
       <section className="preview-group" aria-label="On the board preview">
         <span className="preview-group-label">On the board</span>
         <div className="board-preview-frame">
-          <article className="board-preview-card">
+          <article className={`board-preview-card${premiumPreview ? ' is-sponsored' : ''}`}>
             <div className="board-preview-logo" aria-hidden="true">
               {logoSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -69,7 +72,10 @@ export function ProductListingPreview({
               )}
             </div>
             <div className="board-preview-copy">
-              <strong>{name}</strong>
+              <strong className="board-preview-name">
+                {name}
+                {premiumPreview && <PremiumCrownIcon size={16} label="Premium preview" />}
+              </strong>
               <p>{tagline}</p>
               <div className="board-preview-meta">
                 {categories.length > 0 ? (
