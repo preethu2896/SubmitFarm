@@ -757,3 +757,8 @@ Updated canonical root specs, execution handoff and docs index to reference that
 ## 10 December 2026 — Remove extra Step 4 copy
 
 Removed the preparation summary, checklist and detail recap, founding-phase notice, and duplicate guest sign-in panel. Kept sign-in in the action bar and the browser draft reset as a quiet action. Targeted ESLint, git diff check and the Chromium four-step test passed, including the sign-in return URL, draft recovery and reset.
+
+
+## 10 December 2026 — Restyle the badge theme toggle
+
+Replaced separate Light and Dark buttons with a compact segmented control and sun/moon icons. The buttons retain their pressed state and original theme handlers. Targeted ESLint and CSS parsing passed.

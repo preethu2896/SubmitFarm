@@ -4705,8 +4705,7 @@ body:has(.submit-page-shell) {
 
 .launch-plan-title,
 .launch-plan-card li,
-.board-preview-name,
-.launch-badge-themes {
+.board-preview-name {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -4741,9 +4740,41 @@ body:has(.submit-page-shell) {
   flex-wrap: wrap;
 }
 
-.launch-badge-themes [aria-pressed="true"] {
-  border-color: var(--brand);
-  color: var(--brand);
+.launch-badge-themes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.launch-badge-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding-inline: 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.launch-badge-theme[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+@media (pointer: coarse) {
+  .launch-badge-theme {
+    min-height: 44px;
+  }
 }
 
 .launch-badge-embed {

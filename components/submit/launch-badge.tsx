@@ -1,5 +1,6 @@
 'use client';
 
+import { Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { launchBadgeUrls } from '@/lib/launch-badge';
 import { isValidBadgeSlug, type BadgeTheme } from '@/lib/badges';
@@ -65,8 +66,9 @@ export function LaunchBadge({ domain, slug, saved }: {
         <div><strong>Our badge on {domain}</strong> <small className="field-help">Recommended</small></div>
         <div className="launch-badge-themes" role="group" aria-label="Badge theme">
           {(['light', 'dark'] as const).map(option => (
-            <button key={option} type="button" className="button button-small button-secondary"
+            <button key={option} type="button" className="launch-badge-theme"
               aria-pressed={theme === option} onClick={() => { setTheme(option); setCopyFeedback(''); }}>
+              {option === 'light' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
               {option === 'light' ? 'Light' : 'Dark'}
             </button>
           ))}

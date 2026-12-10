@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Badge theme toggle — 10 December 2026
+
+Step 4 uses a compact segmented Light and Dark toggle with sun and moon icons and a visible selected state. The selected theme still controls the badge image and embed code.
+
 ## Step 4 copy cleanup — 10 December 2026
 
 Removed the preparation summary, readiness checklist, founding-phase notice and duplicate sign-in panel from Step 4. The bottom action bar handles sign-in for guests, and clearing browser preparation remains available. Existing server-side requirements and review actions still apply.
