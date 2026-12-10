@@ -142,7 +142,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
     const resumeHtml = renderToStaticMarkup(
       await SubmitPage({ searchParams: Promise.resolve({ draft: draftB.id }) }),
     );
-    expect(resumeHtml).toContain('Check your website.');
+    expect(resumeHtml).toContain('Website details for beta.example.com');
     expect(resumeHtml).toContain('Beta Tool');
 
     // Unowned / unknown draft UUID: never opens or leaks; falls back cleanly to URL-first entry
@@ -240,7 +240,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
       }),
     );
     expect(signedInHtml).toContain('first.example.com');
-    expect(signedInHtml).toContain('Check your website.');
+    expect(signedInHtml).toContain('Website details for first.example.com');
     expect(signedInHtml).toContain('Change');
     expect(signedInHtml).toContain('Screenshots');
     expect(signedInHtml).toContain('0 of 4');
