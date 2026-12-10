@@ -41,15 +41,22 @@ Verification and remaining authenticated acceptance are recorded in REDESIGN_COV
 
 ## Submit flow — direct step redesign (10 December 2026)
 
-The submission wizard has dedicated layouts, beyond the site-wide typography pass. Use `components/submit/step-heading.tsx` for step/section hierarchy, `components/product-draft-form.tsx` for the existing controlled workflow and `components/submit/listing-preview.tsx` for both preview sizes. Keep all styling in the wizard section and existing responsive blocks of `app/theme.css`.
+The submission wizard has dedicated layouts, beyond the site-wide typography pass. Use `components/submit/step-heading.tsx` for step headings, `components/product-draft-form.tsx` for the existing controlled workflow and `components/submit/listing-preview.tsx` for both preview sizes. Keep all styling in the wizard section and existing responsive blocks of `app/theme.css`.
 
 - A 1120px editing workspace, full-width four-step navigation, white editing surface and neutral preview rail. All four step labels stay visible on mobile.
 - Website: source/import status, identity/name/logo and screenshot areas are distinct. Existing URL retry/change, upload guidance and image actions are retained.
-- Product: pitch fields, technology selector and visibly labelled social links have separate sections.
-- Details: categories, a 2×2 pricing choice, platforms, optional audience/alternatives and page address are grouped clearly. Pricing choices describe the submitted product, not SubmitFarm billing.
+- Product: tagline and description stay on the page; Technologies and Social links open focused dialogs using the original controlled fields.
+- Details: a category-picker dialog, compact four-choice pricing row, platforms, optional audience/alternatives dialog and page address. Pricing choices describe the submitted product, not SubmitFarm billing.
 - Launch: actual draft facts, readiness/edit links, launch-comment drafting and account/review actions form a review screen. It does not imply booking, payment or publication is enabled.
-- Each step uses Instrument Serif 400 at 44px desktop / 36px mobile, with Inter for fields, section labels and controls. Controls have consistent 8px radii and primary footer actions remain at least 44px high.
+- Steps 1–3 use Instrument Serif 400 at 32px desktop / 28px mobile; the Launch review retains 44px / 36px. Inter is used for fields, labels and controls. Controls have consistent 8px radii and primary footer actions remain at least 44px high.
 - Sidebar preview shows discovery-card and product-page views; the wider expanded preview leads with the product page. Only draft text and existing extracted/uploaded media are used. An absent image has an explicit neutral placeholder. No invented engagement, awards or Premium states.
 - Preview is available from every step. Desktop dialog/mobile sheet retain Escape and trigger-focus restoration, and now trap keyboard focus. The fixed action bar uses short mobile labels and safe-area spacing.
 
 Do not replace these direct layouts with generic form cards or undo the existing handlers, recovery keys, validation, upload and moderation contracts. Pixel typography, booking and payments remain deferred.
+
+
+### Owner correction: compact first three steps
+
+Steps 1–3 must stay concise and fit a normal desktop/mobile viewport without page scrolling. Remove duplicate headings, helper paragraphs and oversized vertical spacing. Use `is-compact` on the wizard for this layout; do not restore the prior large section-based form.
+
+Keep required inputs visible. Secondary fields remain reachable in focused dialogs and preserve the same handlers, validation and draft data. The compact sidebar shows the product page only; expanded preview retains both views. No page-level `overflow: hidden` is used to conceal fields. Dialogs and text editors may scroll internally when their content requires it. Step 4 remains a full review screen.

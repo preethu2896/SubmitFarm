@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Latest correction — compact Steps 1–3 (10 December 2026)
+
+Owner requested shorter copy and no page scrolling in Steps 1–3. Required editing stays on the page; categories, technologies, social links and optional audience/alternatives use focused dialogs with the original controlled fields and validation. The compact sidebar shows the product page; the expanded preview retains both product and discovery-card views. Locally verified: all three steps fit without page scrolling at six viewports, including 1366×650; 112 regression tests and the final full 12-test browser suite passed. Typecheck, lint and production build passed. Publishing follows the owner’s automatic push authorization. This supersedes the large step-header/section-spacing instructions below for Steps 1–3 only. No backend, storage, pricing, upload or moderation contracts changed.
+
 ## Submit steps and live preview — 10 December 2026
 
 Owner explicitly authorized redesigning every existing submit step and live preview beyond shared styling. Implemented and locally verified: 112 regression tests, the full 12-test browser suite, all four steps at five widths and a final maximum-length-text/preview check passed. This supersedes the earlier shared-styling-only wizard status. Publishing follows the owner’s automatic push authorization; next acceptance is owner review of the deployed flow with a real signed-in account. Website identity/images, Product copy/technology/socials, Details categories/pricing/platforms/address, and Launch review now have dedicated layouts. No backend contracts, draft formats, uploads, moderation rules, booking or payment features were changed.

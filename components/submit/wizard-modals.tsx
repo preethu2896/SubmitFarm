@@ -12,7 +12,7 @@ const LAUNCH_COMMENT_PROMPTS = [
   { label: 'Ask for feedback', prefix: 'Feedback I am looking for: ' },
 ] as const;
 
-function WizardDialogShell({
+export function WizardDialogShell({
   open,
   onClose,
   title,
@@ -33,6 +33,11 @@ function WizardDialogShell({
 }): React.JSX.Element | null {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -47,7 +52,7 @@ function WizardDialogShell({
     function onKeyDown(event: KeyboardEvent): void {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
       if (event.key === 'Tab') {
         const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
@@ -70,7 +75,7 @@ function WizardDialogShell({
         focusTarget?.focus();
       });
     };
-  }, [open, onClose, returnFocusRef]);
+  }, [open, returnFocusRef]);
 
   if (!open) return null;
 

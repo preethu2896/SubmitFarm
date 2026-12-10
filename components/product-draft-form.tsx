@@ -61,12 +61,13 @@ import {
 } from '@/lib/products/canonical-url';
 import { MAX_DRAFT_SCREENSHOTS, useDraftAssets } from '@/components/draft-assets';
 import { ProductListingPreview, type PreviewMedia } from '@/components/submit/listing-preview';
-import { SubmitStepHeading, SubmitSectionHeading } from '@/components/submit/step-heading';
+import { SubmitStepHeading } from '@/components/submit/step-heading';
 import { PlatformIcon } from '@/components/submit/platform-icons';
 import { SocialPlatformIcon } from '@/components/submit/social-icons';
 import { TechnologyBrandIcon } from '@/components/submit/tech-icon';
 import type { TechBrandIcon } from '@/lib/technologies';
 import {
+  WizardDialogShell,
   LaunchCommentDialogSheet,
   PreviewModalSheet,
   StartOverConfirmDialog,
@@ -263,6 +264,7 @@ export function ProductDraftForm({
   const [scrapeError, setScrapeError] = useState(false);
 
   const [techPickerOpen, setTechPickerOpen] = useState(false);
+  const [extraPanel, setExtraPanel] = useState<'technology' | 'social' | 'categories' | 'audience' | null>(null);
   const [techQuery, setTechQuery] = useState('');
   const [techResults, setTechResults] = useState<TechBrandIcon[]>(() => initialTechIcons);
   const [techSearching, setTechSearching] = useState(false);
@@ -295,6 +297,10 @@ export function ProductDraftForm({
   const autoScrapedRef = useRef(false);
   const draftRef = useRef(draft);
   draftRef.current = draft;
+  const technologyBtnRef = useRef<HTMLButtonElement>(null);
+  const socialBtnRef = useRef<HTMLButtonElement>(null);
+  const categoryBtnRef = useRef<HTMLButtonElement>(null);
+  const audienceBtnRef = useRef<HTMLButtonElement>(null);
   const previewBtnRef = useRef<HTMLButtonElement>(null);
   const commentBtnRef = useRef<HTMLButtonElement>(null);
   const startOverBtnRef = useRef<HTMLButtonElement>(null);
@@ -1525,9 +1531,9 @@ export function ProductDraftForm({
   const step4Complete = Boolean(submittedState);
 
   return (
-    <div className="wizard-shell">
+    <div className={`wizard-shell${step < 4 ? ' is-compact' : ''}`}>
       <div className="wizard-flow-header">
-        <div className="wizard-flow-context"><Link href="/products">Launch preparation</Link><span>Step {step} of 4</span></div>
+        {step === 4 && <div className="wizard-flow-context"><Link href="/products">Launch preparation</Link><span>Step {step} of 4</span></div>}
           <nav className="wizard-steps" aria-label="Launch preparation steps">
             {STEPS.map((item, idx) => {
               const active = step === item.num;
@@ -1592,30 +1598,18 @@ export function ProductDraftForm({
               });
             };
 
-            const step1Heading =
-              extractionSource === 'imported'
-                ? `What we found on ${displayDomain}`
-                : extractionSource === 'failed'
-                  ? `Prepare ${displayDomain} manually`
-                  : `Website details for ${displayDomain}`;
-            const step1Subtext =
-              extractionSource === 'imported'
-                ? 'Check the name, logo and images imported from your site.'
-                : extractionSource === 'failed'
-                  ? 'Automatic import did not finish cleanly. Add or review your name, logo and images below.'
-                  : 'Check your website, product name, logo and images.';
             const siteStatusCopy =
               extractionSource === 'imported'
-                ? 'We read this site and imported available details.'
+                ? 'Imported'
                 : extractionSource === 'failed'
-                  ? 'Could not import automatically. Use Change to retry or edit.'
+                  ? 'Import unavailable'
                   : cloud
-                    ? 'Saved website URL for this draft.'
-                    : 'Prepared manually without automatic import.';
+                    ? 'Saved'
+                    : 'Manual';
 
             return (
               <section className="wizard-panel wizard-step1-panel" aria-labelledby="wizard-step-1-heading">
-                <SubmitStepHeading step={1} label="Website" id="wizard-step-1-heading" title={step1Heading} description={step1Subtext} />
+                <SubmitStepHeading step={1} label="Website" id="wizard-step-1-heading" title="Check your website." compact />
 
                 <div className="site-info-card">
                   <div className="site-info-row">
@@ -1638,7 +1632,7 @@ export function ProductDraftForm({
                         )}
                       </div>
                       <div className="site-info-copy">
-                        <strong>{displayDomain}</strong>
+                        <strong title={displayDomain}>{displayDomain}</strong>
                         <span>{siteStatusCopy}</span>
                       </div>
                     </div>
@@ -1649,7 +1643,7 @@ export function ProductDraftForm({
                           href={normalizedSiteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="site-visit-link"
+                          className="site-visit-link" aria-label="Visit"
                         >
                           <span>Visit</span>
                           <ExternalLink size={14} aria-hidden="true" />
@@ -1718,7 +1712,6 @@ export function ProductDraftForm({
                 </div>
 
                 <section className="wizard-editor-section wizard-identity-section">
-                  <SubmitSectionHeading title="Make it recognisable" description="The name and logo people will see across SubmitFarm." />
                 <div className="logo-name-row">
                   <div className="logo-field">
                     <span className="field-label-text">Logo</span>
@@ -1807,14 +1800,12 @@ export function ProductDraftForm({
                   <div className="screenshots-head">
                     <div className="screenshots-title-group">
                       <h2 id="wizard-screenshots-heading">Screenshots</h2>
-                      <span className="screenshots-recommended">Recommended</span>
                     </div>
                     <span className="screenshots-count">
                       {screenshotAssets.length} of {MAX_DRAFT_SCREENSHOTS}
                     </span>
                   </div>
 
-                  <p className="wizard-section-description">Show what your product does. Your first image becomes the cover.</p>
                   <div className="screenshots-grid">
                     {screenshotAssets.map((shot, idx) => (
                       <div className="screenshot-tile" key={shot.id}>
@@ -1953,14 +1944,13 @@ export function ProductDraftForm({
 
           {step === 2 && (
             <section className="wizard-panel wizard-step2-panel" aria-labelledby="wizard-step-2-heading">
-              <SubmitStepHeading step={2} label="Product" id="wizard-step-2-heading" title={draft.name.trim() ? `Introduce ${draft.name.trim()}` : 'Introduce your product'} description="A clear introduction, in your own words. Your preview updates as you write." />
+              <SubmitStepHeading step={2} label="Product" id="wizard-step-2-heading" title="Describe your product." compact />
               <section className="wizard-editor-section wizard-story-section">
-                <SubmitSectionHeading title="The short version" description="Tell people what it does and why they should try it." />
 
               <label className="form-field wizard-clean-field">
                 <span className="field-label-row">
                   <span>
-                    Tagline <span className="req-badge">Required</span>
+                    Tagline
                   </span>
                   <span className="char-counter">{draft.tagline.length}/120</span>
                 </span>
@@ -1979,7 +1969,7 @@ export function ProductDraftForm({
               <label className="form-field wizard-clean-field">
                 <span className="field-label-row">
                   <span>
-                    Description <span className="req-badge">Required</span>
+                    Description
                   </span>
                   <span className="char-counter">{draft.description.length}/2000</span>
                 </span>
@@ -1997,217 +1987,18 @@ export function ProductDraftForm({
               </label>
 
               </section>
-              <div className="wizard-subfield-block wizard-editor-section">
-                <div className="field-label-row">
-                  <h2>Built with</h2>
-                  <span className="field-help-inline">
-                    {inferred.technologies ? 'Detected from your site' : 'Optional'}
-                  </span>
-                </div>
-
-                <div className="tech-chip-list" aria-label="Selected technologies">
-                  {draft.technologies.map(tech => (
-                    <span className="tech-chip" key={tech}>
-                      <TechnologyBrandIcon icon={findTechIcon(tech, techIconMap)} size={14} />
-                      <span>{tech}</span>
-                      <button
-                        type="button"
-                        className="chip-remove"
-                        onClick={() => removeTechnology(tech)}
-                        aria-label={`Remove ${tech}`}
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    </span>
-                  ))}
-
-                  <button
-                    type="button"
-                    className={`tech-add-trigger ${techPickerOpen ? 'is-open' : ''}`}
-                    aria-expanded={techPickerOpen}
-                    onClick={() => setTechPickerOpen(current => !current)}
-                  >
-                    <Plus size={13} aria-hidden="true" />
-                    <span>Add a technology</span>
-                  </button>
-                </div>
-
-                {techPickerOpen && (
-                  <div className="tech-picker-panel" role="region" aria-label="Technology selector">
-                    <div className="tech-search-bar">
-                      <Search size={14} aria-hidden="true" />
-                      <input
-                        type="search"
-                        aria-label="Search technologies"
-                        maxLength={MAX_TECH_LENGTH}
-                        placeholder="Search frameworks, languages, databases, hosting…"
-                        value={techQuery}
-                        onChange={e => {
-                          setTechQuery(e.target.value);
-                          if (techError) setTechError('');
-                        }}
-                        onKeyDown={e => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            const trimmed = techQuery.trim();
-                            if (!trimmed) return;
-                            const exactMatch = techResults.find(
-                              item => item.title.toLowerCase() === trimmed.toLowerCase(),
-                            );
-                            if (exactMatch) {
-                              addTechnology(exactMatch.title, exactMatch);
-                            } else {
-                              addTechnology(trimmed);
-                            }
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="tech-search-close"
-                        onClick={() => setTechPickerOpen(false)}
-                      >
-                        Done
-                      </button>
-                    </div>
-
-                    <div className="tech-suggestions-grid">
-                      {techResults.map(item => {
-                        const already = draft.technologies.some(
-                          existing => existing.toLowerCase() === item.title.toLowerCase(),
-                        );
-                        return (
-                          <button
-                            key={item.slug}
-                            type="button"
-                            className={`pill-toggle tech-option ${already ? 'is-selected' : ''}`}
-                            disabled={already || draft.technologies.length >= MAX_TECHNOLOGIES}
-                            onClick={() => addTechnology(item.title, item)}
-                          >
-                            <TechnologyBrandIcon icon={item} size={14} />
-                            <span>{item.title}</span>
-                            {already && <Check size={12} aria-hidden="true" />}
-                          </button>
-                        );
-                      })}
-
-                      {techQuery.trim().length > 0 &&
-                        techQuery.trim().length <= MAX_TECH_LENGTH &&
-                        !techResults.some(
-                          item => item.title.toLowerCase() === techQuery.trim().toLowerCase(),
-                        ) && (
-                          <button
-                            type="button"
-                            className="pill-toggle tech-custom-option"
-                            disabled={draft.technologies.length >= MAX_TECHNOLOGIES}
-                            onClick={() => addTechnology(techQuery)}
-                          >
-                            <Plus size={13} aria-hidden="true" />
-                            <span>Add “{techQuery.trim()}”</span>
-                          </button>
-                        )}
-                    </div>
-
-                    {techSearching && techResults.length === 0 && (
-                      <p className="field-help">Searching technologies…</p>
-                    )}
-                  </div>
-                )}
-                {techError && (
-                  <p className="form-status error" role="alert">
-                    {techError}
-                  </p>
-                )}
-              </div>
-
-              <div className="wizard-subfield-block wizard-editor-section">
-                <div className="field-label-row">
-                  <h2>Where else to find it</h2>
-                  <span className="field-help-inline">Optional</span>
-                </div>
-                <div className="social-links-grid">
-                  {SOCIAL_PLATFORM_CONFIG.map(cfg => {
-                    const value = draft.socialLinks[cfg.key] ?? '';
-                    const invalidMsg = value.trim() ? validateSocialUrl(cfg.key, value) : null;
-                    return (
-                      <div className="social-input-wrap" key={cfg.key}>
-                        <span className="social-field-label">{cfg.label}</span>
-                        <label className={`social-input-box ${invalidMsg ? 'has-error' : ''}`}>
-                          <span className="social-input-icon">
-                            <SocialPlatformIcon platform={cfg.key} />
-                          </span>
-                          <span className="sr-only">{cfg.label} URL</span>
-                          <input
-                            type="url"
-                            aria-label={`${cfg.label} URL`}
-                            placeholder={cfg.placeholder}
-                            maxLength={300}
-                            value={value}
-                            onChange={e => updateSocialLink(cfg.key, e.target.value)}
-                          />
-                        </label>
-                        {invalidMsg && <span className="social-field-error">{invalidMsg}</span>}
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="wizard-optional-row">
+                <button ref={technologyBtnRef} type="button" className="wizard-detail-trigger" aria-label="Technologies" aria-haspopup="dialog" onClick={() => { setTechPickerOpen(true); setExtraPanel('technology'); }}><span>Technologies</span><span>{draft.technologies.length || <Plus size={14} />}</span></button>
+                <button ref={socialBtnRef} type="button" className="wizard-detail-trigger" aria-label="Social links" aria-haspopup="dialog" onClick={() => setExtraPanel('social')}><span>Social links</span><span>{Object.values(draft.socialLinks).filter(Boolean).length || <Plus size={14} />}</span></button>
               </div>
             </section>
           )}
 
           {step === 3 && (
             <section className="wizard-panel wizard-step3-panel" aria-labelledby="wizard-step-3-heading">
-              <SubmitStepHeading step={3} label="Details" id="wizard-step-3-heading" title="Help the right people find it" description="Give your product a place, an audience and an address." />
+              <SubmitStepHeading step={3} label="Details" id="wizard-step-3-heading" title="Product details." compact />
 
-              <div className="wizard-subfield-block wizard-editor-section">
-                <div className="field-label-row">
-                  <h2><label htmlFor="wizard-category-select">Categories</label></h2>
-                  <span className="field-help-inline">Up to 3</span>
-                </div>
-                <p className="wizard-section-description">Choose the best fit first, then add up to two related categories.</p>
-                <div className="categories-inline-row">
-                  {draft.categories.map((slug, idx) => {
-                    const label = categories.find(c => c.slug === slug)?.name ?? slug;
-                    return (
-                      <span className="category-chip" key={slug}>
-                        <span>{label}</span>
-                        {idx === 0 && <span className="category-primary-tag">Primary</span>}
-                        <button
-                          type="button"
-                          className="chip-remove"
-                          onClick={() => removeCategory(slug)}
-                          aria-label={`Remove category ${label}`}
-                        >
-                          <X size={12} aria-hidden="true" />
-                        </button>
-                      </span>
-                    );
-                  })}
-                  <select
-                    id="wizard-category-select"
-                    aria-label="Category"
-                    name="category"
-                    className="category-inline-select"
-                    value=""
-                    onChange={e => addCategory(e.target.value)}
-                  >
-                    <option value="" disabled>
-                      {draft.categories.length > 0 ? 'Add another' : 'Pick a category'}
-                    </option>
-                    {categories.map(c => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}
-                        {draft.categories.includes(c.slug) ? ' (selected)' : ''}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                {categoryError && (
-                  <p className="form-status error" role="alert">
-                    {categoryError}
-                  </p>
-                )}
-              </div>
+              <button ref={categoryBtnRef} type="button" className="wizard-detail-trigger wizard-category-summary" aria-label="Choose categories" aria-haspopup="dialog" onClick={() => setExtraPanel('categories')}><span>Categories</span><span className="wizard-trigger-value" title={categoryNames}>{draft.categories.length ? categoryNames : 'Choose'}</span><ArrowRight size={14} /></button>
 
               <div className="wizard-subfield-block wizard-editor-section">
                 <div className="field-label-row">
@@ -2226,8 +2017,7 @@ export function ProductDraftForm({
                         className={`segmented-option ${checked ? 'is-selected' : ''}`}
                         onClick={() => updateField('pricing', option)}
                       >
-                        <span className="pricing-option-label">{option}<span className="pricing-option-indicator" aria-hidden="true">{checked && <Check size={12} />}</span></span>
-                        <span className="pricing-option-description">{{ Free: 'No payment required', Freemium: 'Free and paid options', Paid: 'A purchase is required', 'Open source': 'Source code available' }[option]}</span>
+                        <span className="pricing-option-label">{option}</span>
                       </button>
                     );
                   })}
@@ -2237,7 +2027,6 @@ export function ProductDraftForm({
               <div className="wizard-subfield-block wizard-editor-section">
                 <div className="field-label-row">
                   <h2>Platforms</h2>
-                  <span className="field-help-inline">Select all that apply</span>
                 </div>
                 <div className="platform-pills-grid">
                   {PLATFORM_OPTIONS.map(platform => {
@@ -2258,39 +2047,11 @@ export function ProductDraftForm({
                 </div>
               </div>
 
-              <section className="wizard-editor-section">
-              <SubmitSectionHeading title="A little more context" description="Optional details that help people decide whether it’s for them." />
-              <div className="details-two-col">
-                <label className="form-field wizard-clean-field">
-                  <span>Who it’s for</span>
-                  <input
-                    aria-label="Who is this product for?"
-                    name="audience"
-                    maxLength={MAX_AUDIENCE_LENGTH}
-                    placeholder="Indie hackers, startup founders, product makers"
-                    value={draft.audience}
-                    onChange={e => updateField('audience', e.target.value)}
-                  />
-                </label>
+              <button ref={audienceBtnRef} type="button" className="wizard-detail-trigger" aria-label="Audience & alternatives" aria-haspopup="dialog" onClick={() => setExtraPanel('audience')}><span>Audience &amp; alternatives</span><Plus size={14} /></button>
 
-                <label className="form-field wizard-clean-field">
-                  <span>Alternatives</span>
-                  <input
-                    aria-label="What products do people compare it with?"
-                    name="alternatives"
-                    maxLength={MAX_ALTERNATIVES_LENGTH}
-                    placeholder="Product Hunt, BetaList, Peerlist"
-                    value={draft.alternatives}
-                    onChange={e => updateField('alternatives', e.target.value)}
-                  />
-                </label>
-              </div>
-
-              </section>
               <div className="wizard-subfield-block wizard-editor-section">
                 <div className="field-label-row">
                   <h2><label htmlFor="wizard-slug-input">Page address</label></h2>
-                  <span className="field-help-inline">Your product’s own address</span>
                 </div>
                 <div className="slug-input-row">
                   <span className="slug-prefix" aria-hidden="true">
@@ -2558,7 +2319,6 @@ export function ProductDraftForm({
 
         <aside className="wizard-preview-rail" aria-label="Live listing preview">
           <div className="wizard-preview-heading"><span>Live preview</span><span className="preview-private-label">Private</span></div>
-          <p className="wizard-preview-intro">Your listing, as you shape it.</p>
           <ProductListingPreview
             draft={draft}
             scrapePreview={preview}
@@ -2679,6 +2439,244 @@ export function ProductDraftForm({
           </div>
         </div>
       </div>
+
+      <WizardDialogShell
+        open={extraPanel !== null}
+        onClose={() => setExtraPanel(null)}
+        title={extraPanel === 'technology' ? 'Technologies' : extraPanel === 'social' ? 'Social links' : extraPanel === 'categories' ? 'Categories' : 'Audience & alternatives'}
+        labelledBy="wizard-extra-heading"
+        returnFocusRef={extraPanel === 'technology' ? technologyBtnRef : extraPanel === 'social' ? socialBtnRef : extraPanel === 'categories' ? categoryBtnRef : audienceBtnRef}
+        footer={<button type="button" className="button" onClick={() => setExtraPanel(null)}>Done</button>}
+      >
+        <div className="wizard-extra-fields">
+          {extraPanel === 'technology' && (<div className="wizard-subfield-block wizard-editor-section">
+                <div className="field-label-row">
+                  <h2>Built with</h2>
+                  <span className="field-help-inline">
+                    {inferred.technologies ? 'Detected from your site' : 'Optional'}
+                  </span>
+                </div>
+
+                <div className="tech-chip-list" aria-label="Selected technologies">
+                  {draft.technologies.map(tech => (
+                    <span className="tech-chip" key={tech}>
+                      <TechnologyBrandIcon icon={findTechIcon(tech, techIconMap)} size={14} />
+                      <span>{tech}</span>
+                      <button
+                        type="button"
+                        className="chip-remove"
+                        onClick={() => removeTechnology(tech)}
+                        aria-label={`Remove ${tech}`}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    </span>
+                  ))}
+
+                  <button
+                    type="button"
+                    className={`tech-add-trigger ${techPickerOpen ? 'is-open' : ''}`}
+                    aria-expanded={techPickerOpen}
+                    onClick={() => setTechPickerOpen(current => !current)}
+                  >
+                    <Plus size={13} aria-hidden="true" />
+                    <span>Add a technology</span>
+                  </button>
+                </div>
+
+                {techPickerOpen && (
+                  <div className="tech-picker-panel" role="region" aria-label="Technology selector">
+                    <div className="tech-search-bar">
+                      <Search size={14} aria-hidden="true" />
+                      <input
+                        type="search"
+                        aria-label="Search technologies"
+                        maxLength={MAX_TECH_LENGTH}
+                        placeholder="Search frameworks, languages, databases, hosting…"
+                        value={techQuery}
+                        onChange={e => {
+                          setTechQuery(e.target.value);
+                          if (techError) setTechError('');
+                        }}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            const trimmed = techQuery.trim();
+                            if (!trimmed) return;
+                            const exactMatch = techResults.find(
+                              item => item.title.toLowerCase() === trimmed.toLowerCase(),
+                            );
+                            if (exactMatch) {
+                              addTechnology(exactMatch.title, exactMatch);
+                            } else {
+                              addTechnology(trimmed);
+                            }
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="tech-search-close"
+                        onClick={() => setTechPickerOpen(false)}
+                      >
+                        Close search
+                      </button>
+                    </div>
+
+                    <div className="tech-suggestions-grid">
+                      {techResults.map(item => {
+                        const already = draft.technologies.some(
+                          existing => existing.toLowerCase() === item.title.toLowerCase(),
+                        );
+                        return (
+                          <button
+                            key={item.slug}
+                            type="button"
+                            className={`pill-toggle tech-option ${already ? 'is-selected' : ''}`}
+                            disabled={already || draft.technologies.length >= MAX_TECHNOLOGIES}
+                            onClick={() => addTechnology(item.title, item)}
+                          >
+                            <TechnologyBrandIcon icon={item} size={14} />
+                            <span>{item.title}</span>
+                            {already && <Check size={12} aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+
+                      {techQuery.trim().length > 0 &&
+                        techQuery.trim().length <= MAX_TECH_LENGTH &&
+                        !techResults.some(
+                          item => item.title.toLowerCase() === techQuery.trim().toLowerCase(),
+                        ) && (
+                          <button
+                            type="button"
+                            className="pill-toggle tech-custom-option"
+                            disabled={draft.technologies.length >= MAX_TECHNOLOGIES}
+                            onClick={() => addTechnology(techQuery)}
+                          >
+                            <Plus size={13} aria-hidden="true" />
+                            <span>Add “{techQuery.trim()}”</span>
+                          </button>
+                        )}
+                    </div>
+
+                    {techSearching && techResults.length === 0 && (
+                      <p className="field-help">Searching technologies…</p>
+                    )}
+                  </div>
+                )}
+                {techError && (
+                  <p className="form-status error" role="alert">
+                    {techError}
+                  </p>
+                )}
+              </div>)}
+          {extraPanel === 'social' && (<div className="wizard-subfield-block wizard-editor-section">
+                <div className="social-links-grid">
+                  {SOCIAL_PLATFORM_CONFIG.map(cfg => {
+                    const value = draft.socialLinks[cfg.key] ?? '';
+                    const invalidMsg = value.trim() ? validateSocialUrl(cfg.key, value) : null;
+                    return (
+                      <div className="social-input-wrap" key={cfg.key}>
+                        <span className="social-field-label">{cfg.label}</span>
+                        <label className={`social-input-box ${invalidMsg ? 'has-error' : ''}`}>
+                          <span className="social-input-icon">
+                            <SocialPlatformIcon platform={cfg.key} />
+                          </span>
+                          <span className="sr-only">{cfg.label} URL</span>
+                          <input
+                            type="url"
+                            aria-label={`${cfg.label} URL`}
+                            placeholder={cfg.placeholder}
+                            maxLength={300}
+                            value={value}
+                            onChange={e => updateSocialLink(cfg.key, e.target.value)}
+                          />
+                        </label>
+                        {invalidMsg && <span className="social-field-error">{invalidMsg}</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>)}
+          {extraPanel === 'categories' && (<div className="wizard-subfield-block wizard-editor-section">
+                <div className="field-label-row">
+                  <h2><label htmlFor="wizard-category-select">Categories</label></h2>
+                  <span className="field-help-inline">Up to 3</span>
+                </div>
+                <div className="categories-inline-row">
+                  {draft.categories.map((slug, idx) => {
+                    const label = categories.find(c => c.slug === slug)?.name ?? slug;
+                    return (
+                      <span className="category-chip" key={slug}>
+                        <span>{label}</span>
+                        {idx === 0 && <span className="category-primary-tag">Primary</span>}
+                        <button
+                          type="button"
+                          className="chip-remove"
+                          onClick={() => removeCategory(slug)}
+                          aria-label={`Remove category ${label}`}
+                        >
+                          <X size={12} aria-hidden="true" />
+                        </button>
+                      </span>
+                    );
+                  })}
+                  <select
+                    id="wizard-category-select"
+                    aria-label="Category"
+                    name="category"
+                    className="category-inline-select"
+                    value=""
+                    onChange={e => addCategory(e.target.value)}
+                  >
+                    <option value="" disabled>
+                      {draft.categories.length > 0 ? 'Add another' : 'Pick a category'}
+                    </option>
+                    {categories.map(c => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.name}
+                        {draft.categories.includes(c.slug) ? ' (selected)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {categoryError && (
+                  <p className="form-status error" role="alert">
+                    {categoryError}
+                  </p>
+                )}
+              </div>)}
+          {extraPanel === 'audience' && (<section className="wizard-editor-section">
+              <div className="details-two-col">
+                <label className="form-field wizard-clean-field">
+                  <span>Who it’s for</span>
+                  <input
+                    aria-label="Who is this product for?"
+                    name="audience"
+                    maxLength={MAX_AUDIENCE_LENGTH}
+                    placeholder="Indie hackers, startup founders, product makers"
+                    value={draft.audience}
+                    onChange={e => updateField('audience', e.target.value)}
+                  />
+                </label>
+
+                <label className="form-field wizard-clean-field">
+                  <span>Alternatives</span>
+                  <input
+                    aria-label="What products do people compare it with?"
+                    name="alternatives"
+                    maxLength={MAX_ALTERNATIVES_LENGTH}
+                    placeholder="Product Hunt, BetaList, Peerlist"
+                    value={draft.alternatives}
+                    onChange={e => updateField('alternatives', e.target.value)}
+                  />
+                </label>
+              </div>
+
+              </section>)}
+        </div>
+      </WizardDialogShell>
 
       <PreviewModalSheet
         open={previewModalOpen}

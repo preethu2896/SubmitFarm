@@ -107,3 +107,10 @@ Direct step layouts were redesigned after the shared-style pass. Website, Produc
 - Extended the existing browser test to verify serif step headings, editing/selection and preview synchronization, recovery, modal focus trapping/restoration, and maximum-length unbroken user text in preview/review.
 - 112 regression tests passed; full 12-test E2E suite passed; final targeted wizard/long-text test passed after the last scoped CSS change. Typecheck, lint and production build passed. The only lint warning is the pre-existing untracked audit script.
 - Live authenticated uploads/account saves/moderation writes remain manual acceptance; existing backend regression tests passed. No new booking, payment, publication or entitlement functionality was introduced.
+
+
+## Latest correction: compact first three steps
+
+Steps 1–3 now use short headings and dense layouts. Categories/technologies/socials/optional audience fields remain accessible in focused dialogs. The compact sidebar is a product-page preview; both preview types remain in the expanded dialog. No business or persistence contracts changed.
+
+Final verification: 112 regression tests, full 12-test browser suite, typecheck, lint and production build passed. No page scrolling in any of the first three steps at 1440×768, 1366×650, 768×812, 390×812, 375×812 or 320×812. Keyboard typing focus, panel close/restore, original validation and draft recovery were exercised. Step 4 remains a longer review screen. Arbitrary zoom, virtual-keyboard heights, every error combination and live authenticated uploads were not exhaustively tested; normal document flow remains available rather than hiding overflow.
