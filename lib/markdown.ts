@@ -6,6 +6,7 @@ import { categories, getCategory, type PopulatedCategory } from '@/lib/catalog';
 import { comparisonRows, findComparison } from '@/lib/product-comparison';
 import { directoryPreview } from '@/lib/directories/catalog';
 import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
+import { boardVotingWindow, votingWeekLabel } from '@/lib/board-voting-window';
 import type { Product } from '@/types/product';
 
 export interface HomepageMarkdownData {
@@ -47,6 +48,13 @@ export function markdownFor(
       + `| --- | --- | --- |\n${rows.join('\n')}\n`;
   }
   if (path === '/') {
+    const now = Date.now();
+    const week = currentLaunchWeekStart(new Date(now));
+    const status = boardVotingWindow(week, genuine.some(product => product.weekly_vote_count !== undefined), now);
+    const deadline = new Date(status.target).toISOString();
+    const votingStatus = status.phase === 'live' ? `Voting closes at ${deadline}.`
+      : status.phase === 'upcoming' ? `${votingWeekLabel(status.week)} voting window opens at ${deadline}.`
+        : status.phase === 'closed' ? 'This week’s voting has closed.' : 'The voting window is opening.';
     const genuineProducts = homepageData.products
       .filter(product => !product.is_sample)
       .map(productLine)
@@ -57,7 +65,7 @@ export function markdownFor(
     return (
       '# SubmitFarm — Launch your product. Get discovered.\n\n' +
       'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
-      `## This week’s launches\n\n${formatLaunchWeek(currentLaunchWeekStart())}\n\n` +
+      `## This week’s launches\n\n${formatLaunchWeek(week)}. ${votingStatus}\n\n[All-time launch rankings](/?view=all)\n\n` +
       (genuineProducts || 'No launches this week yet.') +
       '\n\n## Get discovered beyond SubmitFarm\n\n' +
       'Browse places to list your product.\n\n' +

@@ -7,12 +7,17 @@ import { buildHomepageCatalog, filterGenuineProducts } from '@/lib/products/publ
 import { markdownFor } from '@/lib/markdown';
 import { GET as getMarkdown } from '@/app/api/markdown/route';
 import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
+import { boardVotingWindow, formatVotingCountdown } from '@/lib/board-voting-window';
 import { Catalog } from '@/components/directory/catalog';
 import WeekResultsPage from '@/app/weeks/[week]/page';
 import type { Product } from '@/types/product';
 
 vi.mock('@/lib/products/weekly-vote-viewer', () => ({
   getWeeklyVoteViewer: async () => 'guest',
+}));
+vi.mock('next/navigation', async importOriginal => ({
+  ...await importOriginal<typeof import('next/navigation')>(),
+  useRouter: () => ({ refresh: vi.fn() }),
 }));
 
 let CompactCategoriesCard: typeof import('@/components/reference/launch-row').CompactCategoriesCard;
@@ -216,6 +221,19 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(currentLaunchWeekStart(new Date('2026-12-14T00:00:00.000Z'))).toBe('2026-12-14');
   });
 
+  it('counts toward the next opening and switches to the closing deadline after launches go live', () => {
+    const boundary = Date.parse('2026-12-14T00:00:00Z');
+    expect(boardVotingWindow('2026-12-07', false, boundary - 1000)).toEqual({
+      phase: 'upcoming', week: '2026-12-14', target: boundary,
+    });
+    expect(boardVotingWindow('2026-12-07', true, boundary).phase).toBe('closed');
+    expect(boardVotingWindow('2026-12-14', false, boundary).phase).toBe('opening');
+    expect(boardVotingWindow('2026-12-14', true, boundary)).toEqual({
+      phase: 'live', week: '2026-12-14', target: Date.parse('2026-12-21T00:00:00Z'),
+    });
+    expect(formatVotingCountdown(49 * 60 * 60 * 1000)).toBe('2d 1h');
+  });
+
   it('shows all published launches in All Products and only this week’s launches on the HTML and Markdown board', async () => {
     const activeWeek = currentLaunchWeekStart();
     const previousMonday = new Date(activeWeek + 'T00:00:00Z');
@@ -281,7 +299,14 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
       expect(catalog).toContain('/products/calcom');
       expect(html.indexOf('/products/obs')).toBeLessThan(html.indexOf('/products/zipora'));
       expect(html).toContain('Sign in to upvote ZIPora');
+      expect(html).toContain('Voting closes in');
       expect(md).toContain('3 weekly votes');
+      expect(md).toContain('Voting closes at');
+      const allHtml = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ view: 'all' }) }));
+      const allMd = await (await getMarkdown(new NextRequest('http://localhost:3000/api/markdown?path=/&view=all'))).text();
+      expect(allHtml.indexOf('/products/calcom')).toBeLessThan(allHtml.indexOf('/products/obs'));
+      expect(allHtml).not.toContain('Sign in to upvote ZIPora');
+      expect(allMd).toContain('1. [Cal.com](/products/calcom) · 4 votes');
       const archiveHtml = renderToStaticMarkup(await WeekResultsPage({ params: Promise.resolve({ week: previousWeek }) }));
       const archiveMd = await (await getMarkdown(new NextRequest(`http://localhost:3000/api/markdown?path=/weeks/${previousWeek}`))).text();
       expect(archiveHtml).toContain('/products/calcom');

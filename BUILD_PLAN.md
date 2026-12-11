@@ -8,6 +8,8 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site redesign and B12 discovery — 11 December 2026
 
+The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
+
 The responsive homepage pass brings the weekly board closer to the URL form, adds verified ranking positions and directory links, and pairs the launch guide with a more prominent closing form. The mobile order places the directory guide after the first five launches, or after the shorter list. The homepage includes no advertising slots or sponsored treatment.
 
 The owner requested a full redesign using the recorded ProductsFarm journey. SubmitFarm uses its own blue visual identity. The homepage, All Products, Recent, Most Tested, Upcoming and Archives now share discovery navigation. The homepage shows the previous week's leaders only when final results exist, with a matching Markdown section. Product detail, launch workspace, dashboard, authentication and directory campaign layouts received an interface pass. Compare now uses shareable selections of two published products with the same facts in HTML and Markdown. B12 remains in progress for approved public media, maker discovery and opt-in Upcoming records. B13 remains pending for launch management and sharing.

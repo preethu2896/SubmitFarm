@@ -152,9 +152,8 @@ export async function getGenuineHomepageCatalog(
   }
 }
 
-export async function getCurrentLaunchBoard(): Promise<HomepageCatalogData> {
+export async function getCurrentLaunchBoard(weekStart = currentLaunchWeekStart()): Promise<HomepageCatalogData> {
   const filters: CatalogFilters = { query: '', category: '', pricing: '', sort: 'newest', page: 1 };
-  const weekStart = currentLaunchWeekStart();
   const [board, fullCatalog, results] = await Promise.all([
     getGenuineHomepageCatalog(filters, undefined, weekStart),
     getGenuineHomepageCatalog(filters),

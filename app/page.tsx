@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { ArrowUpRight, Trophy } from 'lucide-react';
-import { getCurrentLaunchBoard } from '@/lib/products/public-catalog';
-import { readPreviousWeekLeaders } from '@/lib/products/weekly-votes';
-import { DiscoveryNav } from '@/components/discovery-nav';
-import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
+import { ArrowUpRight, ChevronDown, Trophy } from 'lucide-react';
+import { getCurrentLaunchBoard, getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
+import { parseFilters } from '@/lib/catalog';
+import { readAllTimeLaunchVotes, readPreviousWeekLeaders } from '@/lib/products/weekly-votes';
+import { BoardVotingCountdown } from '@/components/reference/board-voting-countdown';
+import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
 import {
   CompactCategoriesCard,
   DirectoryPromoCard,
@@ -23,12 +24,17 @@ export const metadata = pageMetadata(
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home(): Promise<React.JSX.Element> {
-  const [{ products: found, populatedCategories }, { week, leaders }] = await Promise.all([
-    getCurrentLaunchBoard(),
-    readPreviousWeekLeaders(),
+export default async function Home({ searchParams }: { searchParams?: Promise<{ view?: string | string[] }> } = {}): Promise<React.JSX.Element> {
+  const allTime = (await searchParams)?.view === 'all';
+  const now = new Date();
+  const currentWeek = currentLaunchWeekStart(now);
+  const [{ products: found, populatedCategories }, { week, leaders }, allTimeResults] = await Promise.all([
+    allTime ? getGenuineHomepageCatalog(parseFilters({})) : getCurrentLaunchBoard(currentWeek),
+    readPreviousWeekLeaders(now),
+    allTime ? readAllTimeLaunchVotes(currentWeek) : null,
   ]);
-  const voting = found.some(product => product.weekly_vote_count !== undefined)
+  const hasVoting = found.some(product => product.weekly_vote_count !== undefined);
+  const voting = !allTime && hasVoting
     ? await (await import('@/lib/products/weekly-vote-viewer')).getWeeklyVoteViewer()
     : 'unavailable';
 
@@ -48,11 +54,41 @@ export default async function Home(): Promise<React.JSX.Element> {
       <div className="reference-board-layout">
         <section className="home-board-column" aria-labelledby="weekly-launches-heading">
           <div className="board-title">
-            <h2 id="weekly-launches-heading">This week’s launches</h2>
+            <h2 id="weekly-launches-heading">{allTime ? 'All-time launch rankings' : 'This week’s launches'}</h2>
+            <nav className="board-view-switch" aria-label="Product discovery">
+              <details className="board-week-menu">
+                <summary className={!allTime ? 'is-current' : undefined}>This week <ChevronDown size={14} aria-hidden="true" /></summary>
+                <div className="board-week-links">
+                  <Link href="/" aria-current={!allTime ? 'page' : undefined}>This week’s launches</Link>
+                  <Link href="/upcoming">Upcoming launches</Link>
+                  <Link href="/weeks">Launch archives</Link>
+                </div>
+              </details>
+              <Link href="/?view=all" aria-current={allTime ? 'page' : undefined}>All time</Link>
+            </nav>
           </div>
-          <DiscoveryNav current="/" />
-          <p className="home-board-period">{formatLaunchWeek(currentLaunchWeekStart())}</p>
-          <DiscoveryFeed found={found} voting={voting} />
+          {allTime ? (
+            <>
+              <p className="home-board-period">Ranked by votes from this week and completed launch weeks.</p>
+              {allTimeResults?.length ? (
+                <ol className="board-all-time">
+                  {allTimeResults.map(result => (
+                    <li key={result.product_id} value={result.rank_order}>
+                      <span aria-hidden="true">{result.rank_order}</span>
+                      <Link href={`/products/${result.slug}`}>{result.name}</Link>
+                      <strong>{result.vote_count} {result.vote_count === 1 ? 'vote' : 'votes'}</strong>
+                    </li>
+                  ))}
+                </ol>
+              ) : <p className="reference-empty home-empty-board">{allTimeResults ? 'No ranked launches yet.' : 'All-time rankings are currently unavailable.'}</p>}
+              <div className="home-inline-promo"><DirectoryPromoCard headingLevel="h3" /></div>
+            </>
+          ) : (
+            <>
+              <BoardVotingCountdown week={currentWeek} hasVoting={hasVoting} serverNow={now.getTime()} />
+              <DiscoveryFeed found={found} voting={voting} />
+            </>
+          )}
           <Link className="board-all-link" href="/products">
             <span>Browse all products</span>
             <ArrowUpRight size={16} aria-hidden="true" />

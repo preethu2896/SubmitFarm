@@ -52,3 +52,25 @@ export async function readPreviousWeekLeaders(now = new Date()): Promise<{ week:
     .sort((a, b) => a.rank_order - b.rank_order);
   return { week, leaders };
 }
+
+export async function readAllTimeLaunchVotes(currentWeek: string): Promise<WeeklyVoteResult[] | null> {
+  const closedWeeks = await readClosedLaunchWeeks();
+  if (!closedWeeks) return null;
+  const weeks = [...new Set([currentWeek, ...closedWeeks])];
+  const totals = new Map<string, WeeklyVoteResult>();
+
+  for (let offset = 0; offset < weeks.length; offset += 6) {
+    const batches = await Promise.all(weeks.slice(offset, offset + 6).map(readWeeklyVoteResults));
+    for (const batch of batches) {
+      if (!batch) return null;
+      for (const result of batch) {
+        const total = totals.get(result.product_id);
+        totals.set(result.product_id, { ...result, vote_count: result.vote_count + (total?.vote_count ?? 0) });
+      }
+    }
+  }
+
+  return [...totals.values()]
+    .sort((a, b) => b.vote_count - a.vote_count || a.slug.localeCompare(b.slug))
+    .map((result, index) => ({ ...result, rank_order: index + 1 }));
+}

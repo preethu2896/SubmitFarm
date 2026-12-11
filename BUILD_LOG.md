@@ -873,3 +873,9 @@ The B12 comparison picker now opens a shareable two-product view from a public l
 Replaced the boxed hero with a compact open URL entry. Desktop pairs the ranked launch rows with directory links and archived results. Mobile keeps the directory links after the first five launches or after a shorter list. The guide and launch benefits sit side by side on desktop and stack on mobile. The closing form has a dark blue background. Weekly rank and votes come from the same public results, and the homepage excludes sponsored treatment. Directory examples and the date range are also in Markdown.
 
 Typecheck, targeted ESLint, and all 133 unit/database tests passed. The homepage regression covers rank display, placement of the inline directory links, and the absence of sponsored styling. No schema, booking, or voting policy changes were made. The B12 queue is unchanged.
+
+## 11 December 2026 — Compact board switch and voting countdown
+
+Replaced the homepage discovery strip with a week menu and All time switch. The countdown targets Monday 00:00 UTC and uses the public board state to distinguish an upcoming window from live voting. During rollover it refreshes the server view while scheduled publication catches up. The All time view combines current and archived votes, displays totals without vote actions, and has a Markdown equivalent. This uses the existing voting RPCs and requires no migration.
+
+All 134 unit/database tests passed. Coverage includes the opening and closing boundary, a zero-based countdown transition, and the ranking of archived and current products across HTML and Markdown. The first real hosted rollover for ZIPora remains pending.
