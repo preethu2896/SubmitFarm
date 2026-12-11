@@ -17,9 +17,11 @@ const fixture: Product = {
   published_at: '2026-12-01T00:00:00Z', is_sample: false,
 };
 let ProductPage: typeof import('@/app/products/[slug]/page').default;
+let ComparePage: typeof import('@/app/compare/page').default;
 beforeAll(async () => {
   (globalThis as { React?: typeof React }).React = React;
   ProductPage = (await import('@/app/products/[slug]/page')).default;
+  ComparePage = (await import('@/app/compare/page')).default;
 });
 beforeEach(() => {
   readCatalog.mockReset();
@@ -52,4 +54,25 @@ test('public Markdown omits sample rows even when a caller supplies mixed record
   });
   expect(md).toContain(fixture.name);
   expect(md).not.toContain('Never render me');
+});
+
+test('Compare renders two genuine products in HTML and Markdown and rejects duplicates or samples', async () => {
+  const peer: Product = { ...fixture, id: 'peer', slug: 'peer', name: 'Peer Listing', pricing: 'Paid', platform: 'API' };
+  const hidden: Product = { ...fixture, id: 'hidden', slug: 'hidden', name: 'Never render me', is_sample: true };
+  const products = [fixture, peer, hidden];
+  readCatalog.mockResolvedValue({ products: products.filter(product => !product.is_sample), populatedCategories: [] });
+  const selection = { a: fixture.slug, b: peer.slug };
+  const html = renderToStaticMarkup(await ComparePage({ searchParams: Promise.resolve(selection) }));
+  const md = markdownFor('/compare', selection, { products, populatedCategories: [] });
+  expect(html).toContain('Local render fixture vs Peer Listing');
+  expect(html).toContain('scope="row">Pricing');
+  expect(md).toContain('| Pricing | Free | Paid |');
+  expect(md).toContain('| Platform | Web | API |');
+  for (const slug of [fixture.slug, hidden.slug]) {
+    const invalid = { a: fixture.slug, b: slug };
+    const invalidHtml = renderToStaticMarkup(await ComparePage({ searchParams: Promise.resolve(invalid) }));
+    expect(invalidHtml).toContain('Choose two different published products.');
+    expect(invalidHtml).not.toContain('<table');
+    expect(markdownFor('/compare', invalid, { products, populatedCategories: [] })).not.toContain('Never render me');
+  }
 });

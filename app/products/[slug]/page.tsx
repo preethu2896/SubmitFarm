@@ -31,6 +31,7 @@ export default async function ProductPage({ params }: Props): Promise<React.JSX.
  <dl><div><dt>Maker</dt><dd>{p.maker}</dd></div><div><dt>Pricing</dt><dd>{p.pricing}</dd></div><div><dt>Platform</dt><dd>{p.platform}</dd></div>
  {p.categories.length > 0 && <div><dt>Categories</dt><dd className="product-fact-categories">{p.categories.map(category => <Link key={category} href={`/categories/${category}`}>{getCategory(category)?.name ?? category}</Link>)}</dd></div>}
  </dl>
+ <Link className="quiet-link" href={`/compare?a=${encodeURIComponent(p.slug)}`}>Compare this product <ArrowUpRight size={14} aria-hidden="true" /></Link>
  <dl className="product-metrics"><div><dt>Completed tests</dt><dd>{p.completed_test_count}</dd></div><div><dt>Recorded website clicks</dt><dd>{p.outbound_click_count}</dd></div></dl>
  </aside></div>
  {related.length > 0 && <section className="detail-section"><h2>More to explore</h2><div className="related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</div></section>}<StructuredData data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Products', item: absoluteUrl('/products') }, { '@type': 'ListItem', position: 2, name: p.name, item: absoluteUrl(`/products/${p.slug}`) }] }}/></div>;

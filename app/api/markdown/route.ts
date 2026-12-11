@@ -31,8 +31,12 @@ async function archiveMarkdown(path: string): Promise<string | null> {
 export async function GET(request: NextRequest): Promise<Response> {
   const path = request.headers.get('x-submitfarm-markdown-path') || request.nextUrl.searchParams.get('path') || '/';
   const params = Object.fromEntries(request.nextUrl.searchParams);
-  const needsProducts = /^(?:\/|\/(?:products|categories|c|tags)(?:\/[^/]+)?|\/(?:recent|top|today))$/.test(path);
-  const filters = parseFilters({ ...params, ...(path === '/recent' ? { sort: 'newest' } : path === '/top' ? { sort: 'most-tested' } : {}) });
+  const needsProducts = /^(?:\/|\/(?:products|categories|c|tags)(?:\/[^/]+)?|\/(?:recent|top|today|compare))$/.test(path);
+  const filters = parseFilters(path === '/compare' ? {} : { ...params, ...(path === '/recent' ? { sort: 'newest' } : path === '/top' ? { sort: 'most-tested' } : {}) });
+  if (path === '/compare') {
+    if (request.nextUrl.searchParams.getAll('a').length > 1) delete params.a;
+    if (request.nextUrl.searchParams.getAll('b').length > 1) delete params.b;
+  }
   const previousWeek = path === '/' ? readPreviousWeekLeaders() : undefined;
   const homepageData = path === '/' || path === '/today'
     ? await getCurrentLaunchBoard()

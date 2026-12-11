@@ -13,7 +13,6 @@ const unavailable: Record<string, [string, string]> = {
   platforms: ['No technology records yet.', 'Technology discovery will use verified product information.'],
   weeks: ['No launch archives yet.', 'Completed weekly launches will appear here when the launch system is available.'],
   research: ['Research is on its way.', 'Published research will include its sources and methodology.'],
-  compare: ['Nothing to compare yet.', 'Product comparisons are not available yet. Browse published products in the meantime.'],
   empty: ['No public records yet.', 'Private drafts remain private. We’ll show confirmed public information when available.'],
 };
 export async function ReferenceIndex({ slug }: { slug: string }): Promise<React.JSX.Element> {

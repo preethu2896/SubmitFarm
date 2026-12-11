@@ -861,3 +861,9 @@ Removed the account-draft listing and its styles from the signed-in launch entry
 Connected the homepage, catalog, Recent, Most Tested, Upcoming and Archives using shared navigation. The homepage reads the previous UTC week's finalized top three and mirrors them in Markdown. Redesigned the public product header and facts panel, introduced shared dashboard navigation, and aligned the submit, sign-in, footer and campaign surfaces with the blue design system. The launch wizard, account and campaign actions continue through their existing entry points.
 
 Typecheck, targeted ESLint, and all 132 unit/database tests passed. The homepage regression covers separation between current board products and archived leaders in HTML and Markdown. No hosted database changes were required. B12 remains in progress for approved public media, comparison, maker discovery, and opt-in Upcoming data. B13 launch management and share assets remain pending.
+
+## 11 December 2026 — Verify live redesign and connect Compare
+
+Vercel served redesign commit `1b6b84a`. Installed Chrome checked the homepage, All Products, Recent, Most Tested, Upcoming, Archives, Submit, Sign in, and the directory campaign at 1440, 390, and 320 pixels. All returned 200 without horizontal overflow. The directory campaign link and catalog view switch passed. The local Playwright server connection timed out. Live checks covered guests only.
+
+The B12 comparison picker now opens a shareable two-product view from a public listing or the navigation. HTML and Markdown use the same description, pricing, platform, categories, audience, and maker data. Repeat or unavailable choices produce a clear message, and draft data is excluded by the published catalog reader. Typecheck and all 133 unit/database tests passed, including a populated comparison and invalid selections. No hosted data changed. Next B12 work is approved media, maker discovery, opt-in Upcoming data, and distinct tags.

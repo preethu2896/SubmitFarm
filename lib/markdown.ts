@@ -3,6 +3,7 @@ import { authConfiguration } from '@/lib/auth/config';
 import { referenceMarkdown } from '@/lib/reference-markdown';
 import { contentPages } from '@/lib/content';
 import { categories, getCategory, type PopulatedCategory } from '@/lib/catalog';
+import { comparisonRows, findComparison } from '@/lib/product-comparison';
 import type { Product } from '@/types/product';
 
 export interface HomepageMarkdownData {
@@ -30,6 +31,19 @@ export function markdownFor(
   const preview = '> Premium checkout is not available yet.\n\n';
   const genuine = homepageData.products.filter(p => !p.is_sample);
   const filtered = genuine.filter(p => (!params.q || `${p.name} ${p.tagline}`.toLowerCase().includes(params.q.toLowerCase())) && (!params.category || p.categories.includes(params.category)) && (!params.pricing || p.pricing === params.pricing));
+  if (path === '/compare') {
+    const comparison = findComparison(genuine, params.a, params.b);
+    if (!comparison) {
+      const message = genuine.length < 2 ? 'Two published products are needed.' : 'Choose two different published products.';
+      return `# Compare products\n\n${message}\n\n[Browse products](/products)\n`;
+    }
+    const { left, right } = comparison;
+    const cell = (value: string) => escape(value.replace(/[\r\n]+/g, ' '));
+    const rows = comparisonRows(left, right).map(row => `| ${row.label} | ${cell(row.left)} | ${cell(row.right)} |`);
+    return `# ${cell(left.name)} vs ${cell(right.name)}\n\n`
+      + `| Detail | [${cell(left.name)}](/products/${left.slug}) | [${cell(right.name)}](/products/${right.slug}) |\n`
+      + `| --- | --- | --- |\n${rows.join('\n')}\n`;
+  }
   if (path === '/') {
     const genuineProducts = homepageData.products
       .filter(product => !product.is_sample)

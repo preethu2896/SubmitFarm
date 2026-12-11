@@ -21,7 +21,6 @@ export const extraPages: Record<string, { title: string; lead: string; kind: str
   tags: { title: 'Browse product tags', lead: 'Find tools by category and pricing model.', kind: 'tags' },
   'tech-stack': { title: 'Technology and platforms', lead: 'Technology records will appear when verified product information is available.', kind: 'platforms' },
   countries: { title: 'Makers around the world', lead: 'Country discovery uses only locations makers explicitly choose to share.', kind: 'empty' },
-  compare: { title: 'Compare products', lead: 'Evidence-backed product comparisons will appear when available.', kind: 'compare' },
   alternatives: { title: 'Explore alternatives', lead: 'A starting point for comparing product launch and discovery approaches.', kind: 'alternatives' },
   blog: { title: 'The launch notebook', lead: 'Practical guides for preparing a listing and asking for useful feedback.', kind: 'blog' },
   research: { title: 'Research and insights', lead: 'Research will be published with clear sources and methods.', kind: 'research' },
