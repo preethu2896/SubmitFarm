@@ -223,7 +223,7 @@ test('reference page families and browser tools are usable', async ({ page, requ
   for (const retired of ['/founders/margin', '/founders/margin.md', '/products/margin', '/products/margin.md', '/portfolios', '/portfolios.md', '/portfolios/margin', '/portfolios/margin.md']) {
     expect((await request.get(retired)).status()).toBe(404);
   }
-  for (const path of ['/founders','/upcoming','/recent','/top','/weeks/2026-48','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
+  for (const path of ['/founders','/upcoming','/recent','/top','/weeks','/tags/design','/tools','/tools/serp-preview','/blog/prepare-your-product-launch','/alternatives/product-hunt','/research','/directories/curlship']) {
     expect((await request.get(path)).status()).toBe(200);
     const md=await request.get(`${path}.md`);
     expect(md.status()).toBe(200);

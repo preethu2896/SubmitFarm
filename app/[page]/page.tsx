@@ -8,7 +8,7 @@ import { contentPages } from '@/lib/content';
 import { pageMetadata } from '@/lib/site';
 
 type Props = { params: Promise<{ page: string }> };
-export function generateStaticParams(): { page: string }[] { return [...Object.keys(contentPages), ...Object.keys(extraPages)].map(page => ({ page })); }
+export function generateStaticParams(): { page: string }[] { return [...Object.keys(contentPages), ...Object.keys(extraPages)].filter(page => page !== 'weeks').map(page => ({ page })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const key = (await params).page; const page = contentPages[key];
   return page ? pageMetadata(page.title, page.description, `/${key}`) : extraPages[key] ? pageMetadata(extraPages[key].title, extraPages[key].lead, `/${key}`, true) : {};

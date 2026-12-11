@@ -353,6 +353,22 @@ export interface AuthDatabase {
         Args: Record<never, never>;
         Returns: import('@/lib/launch-week-preview').LaunchWeek[];
       };
+      read_weekly_launch_votes: {
+        Args: { p_week_start: string };
+        Returns: { product_id: string; slug: string; name: string; vote_count: number; rank_order: number }[];
+      };
+      read_closed_launch_weeks: {
+        Args: Record<never, never>;
+        Returns: { week_start: string }[];
+      };
+      read_my_weekly_votes: {
+        Args: Record<never, never>;
+        Returns: { product_id: string; voted: boolean; is_own: boolean }[];
+      };
+      set_weekly_launch_vote: {
+        Args: { p_product_id: string; p_voted: boolean };
+        Returns: { voted: boolean; vote_count: number }[];
+      };
       cancel_founding_free_booking: {
         Args: { p_product_id: string };
         Returns: boolean;

@@ -3,6 +3,26 @@ import { parseFilters } from '@/lib/catalog';
 import { markdownFor } from '@/lib/markdown';
 import { getCurrentLaunchBoard, getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
 import { absoluteUrl } from '@/lib/site';
+import { formatLaunchWeek } from '@/lib/launch-week-preview';
+import { readArchivedLaunchWeek, readClosedLaunchWeeks } from '@/lib/products/weekly-votes';
+
+async function archiveMarkdown(path: string): Promise<string | null> {
+  if (path === '/weeks') {
+    const weeks = await readClosedLaunchWeeks();
+    return '# Launch archives\n\n' + (weeks?.length
+      ? weeks.map(week => `- [${formatLaunchWeek(week)}](/weeks/${week})`).join('\n')
+      : weeks ? 'No launch weeks have closed yet.' : 'Launch archives are currently unavailable.');
+  }
+  const week = path.slice('/weeks/'.length);
+  const results = await readArchivedLaunchWeek(week);
+  if (!results) return null;
+  return `# ${formatLaunchWeek(week)}\n\nVoting closed.\n\n` + (results.length
+    ? results.map(row => {
+      const title = row.name.replace(/[\\\[\]<>*_]/g, '\\$&').replace(/[\r\n]/g, ' ');
+      return `${row.rank_order}. [${title}](/products/${row.slug}) · ${row.vote_count} ${row.vote_count === 1 ? 'vote' : 'votes'}`;
+    }).join('\n')
+    : 'No public results for this week.');
+}
 
 export async function GET(request: NextRequest): Promise<Response> {
   const path = request.headers.get('x-submitfarm-markdown-path') || request.nextUrl.searchParams.get('path') || '/';
@@ -14,7 +34,9 @@ export async function GET(request: NextRequest): Promise<Response> {
     : needsProducts
       ? await getGenuineHomepageCatalog(filters, /^\/products\/[^/]+$/.test(path) ? path.split('/')[2] : undefined)
       : undefined;
-  const body = markdownFor(path, params, homepageData);
+  const body = path === '/weeks' || path.startsWith('/weeks/')
+    ? await archiveMarkdown(path)
+    : markdownFor(path, params, homepageData);
   if (body === null) {
     return new Response('# Not found\n\nNo public Markdown page exists at this path.\n', {
       status: 404,

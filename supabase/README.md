@@ -74,6 +74,14 @@ The release needs two scripts in this order on the same project used by Vercel.
 
 The private job records real publication time, updates one confirmed Free claim per product, and retries safely. It releases missed claims after the five-minute start window and shows a manual rebooking action in the maker dashboard. Review-blocked products stay private. Check the dashboard and both the launch board and All Products at the booked start. Never force the clock forward on hosted data to test activation.
 
+## Weekly voting and rankings
+
+1. Apply [migration 013](migrations/202612110013_weekly_voting.sql) once after migration 012.
+2. Run [the vote closure setup](operations/enable_weekly_vote_closure.sql) as the database owner after enabling Supabase Cron for B10.
+3. Confirm `submitfarm-close-weekly-votes` is active and runs successfully in **Integrations → Cron**. This is a separate job from scheduled publication and leaves the publication job in place.
+
+The vote mutation stops at Monday midnight UTC regardless of Cron timing. The job saves final rankings from each ended week with activated launch records and can safely retry. The public archive reads the saved aggregate results. Individual votes and voter identities are private.
+
 The engine is a pinned dev dependency and never imported by the website or production MCP. Existing preview records are not switched to this database in B02. Test fixture data is not retained, and no live directory request is sent.
 
 Current progress: [BUILD_PLAN.md](../BUILD_PLAN.md), [BUILD_LOG.md](../BUILD_LOG.md). Hosted application is not claimed until recorded there. No secret values belong in repository docs or test output.

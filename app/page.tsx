@@ -22,6 +22,9 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home(): Promise<React.JSX.Element> {
   const { products: found, populatedCategories } = await getCurrentLaunchBoard();
+  const voting = found.some(product => product.weekly_vote_count !== undefined)
+    ? await (await import('@/lib/products/weekly-vote-viewer')).getWeeklyVoteViewer()
+    : 'unavailable';
 
   return (
     <div className="wrap reference-home">
@@ -45,9 +48,10 @@ export default async function Home(): Promise<React.JSX.Element> {
             <h2 id="weekly-launches-heading">This week’s launches</h2>
             <div>
               <Link href="/top">Most tested</Link>
+              <Link href="/weeks">Launch archives</Link>
             </div>
           </div>
-          <DiscoveryFeed found={found} />
+          <DiscoveryFeed found={found} voting={voting} />
           <Link className="board-all-link" href="/products">
             <span>Browse all products</span>
             <ArrowUpRight size={16} aria-hidden="true" />

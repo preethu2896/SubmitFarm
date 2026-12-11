@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getPopulatedCategories, type PopulatedCategory } from '@/lib/catalog';
 import { supabasePublicConfiguration } from '@/lib/auth/config';
 import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
+import { readWeeklyVoteResults } from '@/lib/products/weekly-votes';
 import type { CatalogFilters, PricingModel, Product } from '@/types/product';
 
 const AVATAR_COLORS = ['sage', 'peach', 'lavender', 'blue', 'yellow', 'pink'] as const;
@@ -153,9 +154,15 @@ export async function getGenuineHomepageCatalog(
 
 export async function getCurrentLaunchBoard(): Promise<HomepageCatalogData> {
   const filters: CatalogFilters = { query: '', category: '', pricing: '', sort: 'newest', page: 1 };
-  const [board, fullCatalog] = await Promise.all([
-    getGenuineHomepageCatalog(filters, undefined, currentLaunchWeekStart()),
+  const weekStart = currentLaunchWeekStart();
+  const [board, fullCatalog, results] = await Promise.all([
+    getGenuineHomepageCatalog(filters, undefined, weekStart),
     getGenuineHomepageCatalog(filters),
+    readWeeklyVoteResults(weekStart),
   ]);
-  return { products: board.products, populatedCategories: fullCatalog.populatedCategories };
+  const byProduct = new Map(results?.map(result => [result.product_id, result]));
+  const products = board.products.sort((a, b) =>
+    (byProduct.get(a.id)?.rank_order ?? Number.MAX_SAFE_INTEGER) - (byProduct.get(b.id)?.rank_order ?? Number.MAX_SAFE_INTEGER),
+  ).map(product => ({ ...product, weekly_vote_count: byProduct.get(product.id)?.vote_count }));
+  return { products, populatedCategories: fullCatalog.populatedCategories };
 }

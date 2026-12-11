@@ -8,7 +8,12 @@ import { markdownFor } from '@/lib/markdown';
 import { GET as getMarkdown } from '@/app/api/markdown/route';
 import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
 import { Catalog } from '@/components/directory/catalog';
+import WeekResultsPage from '@/app/weeks/[week]/page';
 import type { Product } from '@/types/product';
+
+vi.mock('@/lib/products/weekly-vote-viewer', () => ({
+  getWeeklyVoteViewer: async () => 'guest',
+}));
 
 let CompactCategoriesCard: typeof import('@/components/reference/launch-row').CompactCategoriesCard;
 let DiscoveryFeed: typeof import('@/components/reference/launch-row').DiscoveryFeed;
@@ -219,8 +224,21 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     ];
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://test-project.supabase.co');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
-    vi.stubGlobal('fetch', async (input: string | URL) => {
-      const query = new URL(input).searchParams;
+    vi.stubGlobal('fetch', async (input: string | URL, init?: RequestInit) => {
+      const url = new URL(input);
+      const query = url.searchParams;
+      if (url.pathname.endsWith('/rpc/read_closed_launch_weeks')) {
+        return Response.json([{ week_start: previousWeek }]);
+      }
+      if (url.pathname.endsWith('/rpc/read_weekly_launch_votes')) {
+        const requestedWeek = JSON.parse(String(init?.body ?? '{}')).p_week_start;
+        return Response.json(requestedWeek === previousWeek
+          ? [{ product_id: 'calcom', slug: 'calcom', name: 'Cal.com', vote_count: 4, rank_order: 1 }]
+          : [
+            { product_id: 'obs', slug: 'obs', name: 'OBS Studio', vote_count: 3, rank_order: 1 },
+            { product_id: 'zipora', slug: 'zipora', name: 'ZIPora', vote_count: 1, rank_order: 2 },
+          ]);
+      }
       return Response.json(fixtures.filter(product =>
         query.get('status') === `eq.${product.status}`
         && (!query.has('launch_week_start') || query.get('launch_week_start') === `eq.${product.launch_week_start}`)
@@ -251,6 +269,13 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
       expect(html).not.toContain('/products/calcom');
       expect(md).not.toContain('/products/calcom');
       expect(catalog).toContain('/products/calcom');
+      expect(html.indexOf('/products/obs')).toBeLessThan(html.indexOf('/products/zipora'));
+      expect(html).toContain('Sign in to upvote ZIPora');
+      expect(md).toContain('3 weekly votes');
+      const archiveHtml = renderToStaticMarkup(await WeekResultsPage({ params: Promise.resolve({ week: previousWeek }) }));
+      const archiveMd = await (await getMarkdown(new NextRequest(`http://localhost:3000/api/markdown?path=/weeks/${previousWeek}`))).text();
+      expect(archiveHtml).toContain('/products/calcom');
+      expect(archiveMd).toContain('1. [Cal.com](/products/calcom) · 4 votes');
     } finally {
       vi.unstubAllGlobals();
       vi.unstubAllEnvs();

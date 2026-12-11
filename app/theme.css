@@ -2395,6 +2395,29 @@ main#main {
   color: var(--muted);
 }
 
+.weekly-vote-control {
+  position: relative;
+}
+
+.weekly-vote:hover,
+.weekly-vote[aria-pressed='true'] {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.weekly-vote-error {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  width: min(200px, 65vw);
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

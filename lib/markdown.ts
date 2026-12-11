@@ -12,7 +12,9 @@ export interface HomepageMarkdownData {
 
 function escape(value: string): string { return value.replace(/[\\`*_{}\[\]<>|]/g, '\\$&'); }
 function productLine(p: Product): string {
-  const countLabel = p.is_sample ? `${p.completed_test_count} sample completed tests` : `${p.completed_test_count} completed tests`;
+  const countLabel = p.weekly_vote_count === undefined
+    ? `${p.completed_test_count}${p.is_sample ? ' sample' : ''} completed tests`
+    : `${p.weekly_vote_count} weekly ${p.weekly_vote_count === 1 ? 'vote' : 'votes'}`;
   return `- [${escape(p.name)}](/products/${p.slug}): ${escape(p.tagline)} | ${p.pricing} | ${countLabel}`;
 }
 export function markdownFor(

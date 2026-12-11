@@ -69,6 +69,8 @@ No relaunch button, recurring fee, automatic weekly rebilling or new week entitl
 
 ## Voting, feedback and ranking are separate
 
+The initial B11 release implements the weekly vote and archive. It ends vote changes at the UTC boundary and saves standings through a separate Supabase Cron job. All-time voting and staff correction workflows described below remain planned.
+
 1. Voting requires an authenticated account. Reject own-product votes, unpublished/hidden/deleted products and restricted accounts. A published product whose launch week has ended remains eligible for all-time-only voting; ended weekly participation is not an inactive product. A vote is not a completed test, a launch credit, or proof of human attention.
 2. One active upvote per account/product for the initial non-relaunch model. Within launch week it contributes to both weekly and all-time totals. The owner can retract their vote while that week is open; if recast it must still count only once.
 3. At week close, freeze the weekly vote result and tie-break deterministically by actual activation time, then product ID. Payment, tier and booking priority do not influence rank. Moderation corrections produce an audited revised result rather than pretending a fraud correction never happened.

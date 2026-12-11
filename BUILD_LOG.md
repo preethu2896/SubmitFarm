@@ -837,3 +837,9 @@ All 126 Vitest tests passed with the embedded PostgreSQL and public rendering ca
 ## 11 December 2026 — Verify the hosted publication scheduler
 
 The owner’s Supabase Cron screenshot showed the publication job succeeding at 10:44 IST. Read-only verification confirmed the migration 012 fields are available, ZIPora is approved for 14 December with no activation issue or publication timestamp, its anonymous query returns no record, the board and All Products omit it, and the public product URL returns 404 before launch. The next acceptance check is actual publication after the booked start.
+
+## 11 December 2026 — B11 weekly voting and rankings
+
+Migration 013 adds private weekly votes, per-account throttling and frozen results. The server accepts one active upvote per account and product, blocks self-votes and restricted or nonpublic launches, and allows retraction before the UTC cutoff. At the boundary the API closes voting immediately. A separate Cron job freezes the final standings by vote count, activation time and product ID. The live board uses weekly totals, while the archive and its Markdown twin read the frozen ranks. All-time voting and audited corrections remain future work.
+
+All 131 Vitest tests passed. Embedded PostgreSQL tested anonymous permission denial, same-account duplicates, distinct voters, self-votes, retraction and recast, restricted accounts, past-week rejection, the exact UTC closure boundary and an immutable saved result after live vote rows were removed in the rollback fixture. Route and rendering tests covered request authorization, live ordering, guest controls and archive Markdown. Targeted ESLint and the isolated production build passed. No hosted migration or Cron change was made. Next apply migration 013, register the vote-closure job, and verify signed-in voting when the first eligible launch opens.

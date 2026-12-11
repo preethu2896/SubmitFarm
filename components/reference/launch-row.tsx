@@ -6,6 +6,8 @@ import { MedalBadge } from '@/components/ui/medal';
 import { PremiumCrownIcon } from '@/components/ui/premium-crown';
 import type { Product } from '@/types/product';
 import { getCategory, type PopulatedCategory } from '@/lib/catalog';
+import { WeeklyVote } from '@/components/reference/weekly-vote';
+import type { WeeklyVoteMode } from '@/lib/products/weekly-votes';
 
 export { LaunchUrlForm };
 
@@ -50,7 +52,7 @@ const WHY_LAUNCH_BENEFITS = [
   },
 ] as const;
 
-export function LaunchRow({ product }: { product: Product }): React.JSX.Element {
+export function LaunchRow({ product, voteMode = 'unavailable' }: { product: Product; voteMode?: WeeklyVoteMode }): React.JSX.Element {
   const isSponsored = Boolean(product.is_sponsored);
   const showCrown = Boolean(product.is_premium || isSponsored);
   const weeklyRank = product.weekly_rank === 1 || product.weekly_rank === 2 || product.weekly_rank === 3 ? product.weekly_rank : null;
@@ -85,10 +87,10 @@ export function LaunchRow({ product }: { product: Product }): React.JSX.Element 
       <Link href={`/products/${product.slug}`} className="row-open" aria-label={`Open ${product.name}`}>
         <ArrowUpRight size={17} aria-hidden="true" />
       </Link>
-      <Link href={`/products/${product.slug}#test-drive`} className="test-count">
+      {product.weekly_vote_count === undefined ? <Link href={`/products/${product.slug}#test-drive`} className="test-count">
         <strong>{product.completed_test_count}</strong>
         <span>tests</span>
-      </Link>
+      </Link> : <WeeklyVote productId={product.id} name={product.name} voteCount={product.weekly_vote_count} mode={voteMode} />}
     </article>
   );
 }
@@ -140,7 +142,10 @@ export function CompactCategoriesCard({
 }
 
 /** Places inline mobile directory promo once: after first 5 products, after fewer products, or after empty state. */
-export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.JSX.Element {
+export function DiscoveryFeed({ found, voting = 'unavailable' }: {
+  found: readonly Product[];
+  voting?: 'guest' | 'unavailable' | Record<string, WeeklyVoteMode>;
+}): React.JSX.Element {
   const initialProducts = found.slice(0, 5);
   const remainingProducts = found.slice(5);
 
@@ -162,7 +167,7 @@ export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.J
     <div className="launch-feed-group">
       <div className="launch-feed">
         {initialProducts.map(product => (
-          <LaunchRow key={product.id} product={product} />
+          <LaunchRow key={product.id} product={product} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
         ))}
       </div>
       <div className="home-inline-promo">
@@ -171,7 +176,7 @@ export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.J
       {remainingProducts.length > 0 && (
         <div className="launch-feed launch-feed-tail">
           {remainingProducts.map(product => (
-            <LaunchRow key={product.id} product={product} />
+            <LaunchRow key={product.id} product={product} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
           ))}
         </div>
       )}

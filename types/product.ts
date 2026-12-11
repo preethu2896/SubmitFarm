@@ -28,6 +28,7 @@ export interface Product {
   is_premium?: boolean;
   is_sponsored?: boolean;
   weekly_rank?: 1 | 2 | 3 | null;
+  weekly_vote_count?: number;
 }
 export type SortOrder = 'needs-feedback' | 'newest' | 'most-tested';
 export interface CatalogFilters {
