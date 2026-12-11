@@ -891,3 +891,7 @@ All 134 unit/database tests and targeted ESLint passed. Local Chrome checked the
 ## 11 December 2026 — Correct the homepage typography reference
 
 The owner confirmed Unfair as the typography reference for the homepage. Its regular Reckless display headings and Geist body were inspected in Chrome. Added pinned, self-hosted Newsreader (an open-source display serif) and Geist packages and scoped them to the homepage. The existing wordmark, page layout, and voting timer remain in place. The local production build served both fonts, and Chrome verified the actual faces, countdown, and absence of horizontal overflow at 320, 390, 640, 641, and 1440 pixels.
+
+## 11 December 2026 — Put the mobile launch controls beside the title
+
+At 640px and below, the board header keeps the title and week controls side by side. The title can wrap on narrow screens, controls retain 44px targets, and the opened week menu stays inside the viewport. Chrome tested the updated stylesheet at 320, 360, 390, 640, and 1024 pixels with no overflow. The countdown, week menu, and All time navigation passed.
