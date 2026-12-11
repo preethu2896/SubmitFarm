@@ -7006,14 +7006,17 @@ body:has(.submit-page-shell){
    16. Launch and Discovery Layout
    ========================================================================== */
 .reference-home {
-  --home-display-size: clamp(2.25rem, 4.7vw, 3.75rem);
-  --home-section-size: clamp(1.375rem, 2vw, 1.75rem);
+  --font-body: 'Geist Variable', 'Inter Variable', Arial, sans-serif;
+  --font-display: 'Newsreader Variable', 'Instrument Serif', Georgia, serif;
+  --home-display-size: clamp(2.65rem, 5.25vw, 4.75rem);
+  --home-section-size: clamp(1.75rem, 2.5vw, 2.25rem);
   --home-subheading-size: 1rem;
   --home-note-size: 0.875rem;
   --home-board-tint: #f6f7ff;
   --home-closing-bg: #142552;
   --home-closing-text: #e1e9ff;
   --home-closing-error: #ffdcda;
+  font-family: var(--font-body);
 }
 .reference-home h1,
 .reference-home h2,
@@ -7026,12 +7029,13 @@ body:has(.submit-page-shell){
 }
 .reference-home .reference-hero h1 {
   max-width: none;
+  font-family: var(--font-display);
   font-size: var(--home-display-size);
-  font-weight: 680;
-  line-height: 1.08;
-  letter-spacing: -0.05em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
-.reference-home .reference-hero > p { margin-block: 12px 20px; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.reference-home .reference-hero > p { margin-block: 12px 20px; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
 .reference-home .reference-hero > small { font-size: var(--home-note-size); line-height: 1.5; }
 .reference-home .reference-hero .launch-url-form { max-width: 570px; }
 .reference-home .reference-board-layout { padding-top: 0; gap: clamp(20px, 3vw, 36px); margin-bottom: 24px; }
@@ -7040,10 +7044,11 @@ body:has(.submit-page-shell){
 .home-launch-guide .reference-how > h2,
 .home-launch-guide .why-launch-head h2,
 .reference-home .reference-closing-copy h2 {
+  font-family: var(--font-display);
   font-size: var(--home-section-size);
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.028em;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 .home-board-period, .board-voting-status { margin: 8px 0 12px; font-size: var(--home-note-size); line-height: 1.5; color: var(--muted); }
 .board-voting-status { display: flex; align-items: flex-start; gap: 8px; }
@@ -7271,7 +7276,7 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
 
 @media (max-width: 640px) {
   .board-view-switch > a, .board-week-menu summary, .board-week-links a { min-height: 44px; }
-  .reference-home { --home-display-size: clamp(1.75rem, 8.4vw, 2.25rem); }
+  .reference-home { --home-display-size: clamp(2.05rem, 9.1vw, 2.65rem); }
   .reference-home .reference-hero h1 > span { display: block; }
   .reference-home .reference-hero > p { font-size: 0.9375rem; }
   .home-board-column .launch-row.product-card { padding-inline: 8px; gap: 7px; }
