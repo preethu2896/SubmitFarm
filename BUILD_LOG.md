@@ -901,3 +901,5 @@ The follow-up mobile adjustment makes the title fit on one line at the supplied 
 A second mobile adjustment reduces the switch labels to 12px and tightens the padding. Chrome applied the updated CSS at 393px and measured the switch at 145×48px, down from 159×52px. The heading stayed at 21px, the control retained a 44px tap target, and the voting timer remained present.
 
 Raised the mobile heading to 23px at 393px. Chrome verified the heading and controls fit on one row without overflow at 320, 360, 375, 393, 640, and 1024px, with the voting timer present.
+
+Moved the mobile controls beside the heading text with an 8px gap. Enlarged the hero headline and put each phrase on its own line at every viewport. Chrome verified the updated CSS at 320, 360, 393, 640, 641, 1024, and 1440px with the timer visible and no horizontal overflow.
