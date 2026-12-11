@@ -8,6 +8,8 @@ const mockState = vi.hoisted(() => ({
   existingImportResult: { data: null as unknown, error: null as null | { code?: string } },
   mutateResult: { data: null as unknown, error: null as null | { code?: string } },
   deleteResult: { data: [] as unknown[], error: null as null | { code?: string } },
+  websiteResult: null as null | { maker_id: string; status: string; slug: string },
+  websiteFilters: [] as Array<[string, unknown]>,
   calls: {
     eqs: [] as Array<[string, unknown]>,
     insertPayload: null as unknown,
@@ -15,6 +17,8 @@ const mockState = vi.hoisted(() => ({
     deleteCalled: false,
   },
 }));
+
+vi.mock('server-only', () => ({}));
 
 vi.mock('@/lib/auth/account', () => ({
   verifiedSession: vi.fn(async () => mockState.session),
@@ -28,6 +32,18 @@ vi.mock('@/lib/auth/account', () => ({
 vi.mock('@/lib/supabase/server', () => ({
   createUserDatabase: vi.fn(() => ({
     from: (table: string) => {
+      if (table === 'products') {
+        const chain = {
+          eq: (column: string, value: unknown) => {
+            mockState.websiteFilters.push([column, value]);
+            return chain;
+          },
+          lte: (column: string, value: unknown) => chain.eq(column, value),
+          or: (filter: string) => chain.eq('or', filter),
+          limit: () => ({ maybeSingle: async () => ({ data: mockState.websiteResult, error: null }) }),
+        };
+        return { select: () => chain };
+      }
       if (table !== 'account_drafts') throw new Error(`Unexpected table: ${table}`);
       return {
         select: () => ({
@@ -79,6 +95,7 @@ vi.mock('@/lib/supabase/server', () => ({
 }));
 
 import { DELETE, GET, POST } from '@/app/api/account/drafts/route';
+import { POST as checkWebsite } from '@/app/api/products/website-check/route';
 
 const valid = {
   website: 'https://example.com',
@@ -131,7 +148,31 @@ describe('/api/account/drafts route handlers', () => {
     mockState.existingImportResult = { data: null, error: null };
     mockState.mutateResult = { data: { id: draftId, data: valid, revision: 1, updated_at: '2026-12-06T00:00:00Z' }, error: null };
     mockState.deleteResult = { data: [{ id: draftId }], error: null };
+    mockState.websiteResult = null;
+    mockState.websiteFilters = [];
     mockState.calls = { eqs: [], insertPayload: null, updatePayload: null, deleteCalled: false };
+  });
+
+  it('blocks a second ZIPora draft and directs the maker to the existing submission', async () => {
+    mockState.websiteResult = { maker_id: 'prof-1', status: 'approved', slug: 'zipora' };
+    const website = 'http://www.zipora.online./?source=test';
+    const checked = await checkWebsite(makeRequest('POST', { website }));
+    expect(checked.status).toBe(409);
+    expect(await checked.json()).toMatchObject({ error: 'DUPLICATE_URL', href: '/dashboard' });
+    expect(mockState.websiteFilters).toContainEqual(['canonical_url', 'zipora.online']);
+    expect(mockState.websiteFilters.find(([column]) => column === 'or')?.[1]).toContain('maker_id.eq.prof-1');
+
+    const saved = await POST(makeRequest('POST', { data: { ...valid, website } }));
+    expect(saved.status).toBe(409);
+    expect(mockState.calls.insertPayload).toBeNull();
+  });
+
+  it('queries only published products for a guest website check', async () => {
+    mockState.session = null;
+    const response = await checkWebsite(makeRequest('POST', { website: 'https://zipora.online' }));
+    expect(response.status).toBe(200);
+    expect(mockState.websiteFilters).toContainEqual(['status', 'published']);
+    expect(mockState.websiteFilters.some(([column]) => column === 'or')).toBe(false);
   });
 
   it('rejects unauthenticated GET and incomplete accounts with 401', async () => {

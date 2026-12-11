@@ -108,6 +108,31 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
     await expect(page).toHaveURL(/\/signin\?returnTo=%2Fdashboard/, { timeout: 30_000 });
   }
 });
+test('an existing website returns to URL entry with a dashboard link before scraping', async ({ page }) => {
+  let scraped = false;
+  await page.route('**/api/products/website-check', async route => {
+    expect(route.request().postDataJSON()).toEqual({ website: 'https://zipora.online' });
+    await route.fulfill({
+      status: 409,
+      json: {
+        error: 'DUPLICATE_URL',
+        message: 'This website already has a submission in your account.',
+        href: '/dashboard',
+        linkLabel: 'View your submission',
+      },
+    });
+  });
+  await page.route('**/api/scrape', async route => {
+    scraped = true;
+    await route.abort();
+  });
+  await page.goto('/submit?url=https%3A%2F%2Fzipora.online');
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('already has a submission');
+  await expect(page.getByRole('link', { name: 'View your submission' })).toHaveAttribute('href', '/dashboard');
+  await expect(page.getByLabel('Product website URL')).toBeVisible();
+  expect(scraped).toBe(false);
+});
+
 test('richer preparation fits on mobile and can be skipped without losing the URL', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   let releaseImport!: () => void;

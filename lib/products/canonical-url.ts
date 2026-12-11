@@ -134,7 +134,7 @@ export function canonicalProductUrl(rawUrl: string): string {
     throw new Error('INVALID_PRODUCT_URL');
   }
   const parsed = new URL(trimmed);
-  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
   const isDefaultPort =
     !parsed.port ||
     (parsed.protocol === 'http:' && parsed.port === '80') ||

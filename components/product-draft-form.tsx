@@ -70,6 +70,27 @@ import {
   StartOverConfirmDialog,
 } from '@/components/submit/wizard-modals';
 
+interface WebsiteConflict {
+  message: string;
+  href: string;
+  linkLabel: string;
+}
+
+async function checkWebsiteListing(website: string, signal?: AbortSignal): Promise<WebsiteConflict | null> {
+  try {
+    const deadline = AbortSignal.timeout(4000);
+    const response = await fetch('/api/products/website-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ website }),
+      signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+    });
+    return response.status === 409 ? await response.json() as WebsiteConflict : null;
+  } catch {
+    return null;
+  }
+}
+
 export interface ProductDraftFormProps {
   initialWebsite?: string;
   account?: boolean;
@@ -235,6 +256,9 @@ export function ProductDraftForm({
 
   const [entryUrl, setEntryUrl] = useState<string>(normalizedInitial);
   const [entryError, setEntryError] = useState<string>('');
+  const [websiteConflict, setWebsiteConflict] = useState<WebsiteConflict | null>(null);
+  const [checkingWebsite, setCheckingWebsite] = useState(false);
+  const reopenedWebsiteRef = useRef(initialDraft?.data.website ?? '');
   const [legacyBrowserDraft, setLegacyBrowserDraft] = useState<ProductDraft | null>(null);
 
   const [cloud, setCloud] = useState<AccountDraft | undefined>(initialDraft);
@@ -396,17 +420,30 @@ export function ProductDraftForm({
       setImportStage('website');
       setScrapeError(false);
       setScrapeMessage('Reading your website…');
-      setDraft(current => ({
-        ...current,
-        website: candidate,
-        slug: current.slug || slugifyProductName(current.name, candidate),
-      }));
+      setCheckingWebsite(true);
 
       importAbortRef.current?.abort();
       const controller = new AbortController();
       importAbortRef.current = controller;
       const timeoutId = setTimeout(() => controller.abort(), WEBSITE_IMPORT_TIMEOUT_MS);
+      function showWebsiteConflict(conflict: WebsiteConflict): void {
+        if (autoAdvance) {
+          setEntryUrl(candidate);
+          setWebsiteConflict(conflict);
+          setPreparing(false);
+          setEntered(false);
+        } else {
+          setChangeUrlError(conflict.message);
+        }
+      }
       try {
+        const conflict = await checkWebsiteListing(candidate, controller.signal);
+        if (attempt !== scrapeSeqRef.current) return;
+        setCheckingWebsite(false);
+        if (conflict) {
+          showWebsiteConflict(conflict);
+          return;
+        }
         const response = await fetch('/api/scrape', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: WEBSITE_IMPORT_STREAM },
@@ -423,6 +460,14 @@ export function ProductDraftForm({
 
         const resolvedFinalUrl =
           typeof result.finalUrl === 'string' && isPublicWebUrl(result.finalUrl) ? result.finalUrl : candidate;
+        if (resolvedFinalUrl !== candidate) {
+          const redirectedConflict = await checkWebsiteListing(resolvedFinalUrl, controller.signal);
+          if (attempt !== scrapeSeqRef.current) return;
+          if (redirectedConflict) {
+            showWebsiteConflict(redirectedConflict);
+            return;
+          }
+        }
         const extractedTech = normalizeTechnologyList(result.technologies);
         const extractedSocials = normalizeSocialLinks(result.socialLinks);
         const extractedCategories: string[] = Array.isArray(result.categories)
@@ -592,6 +637,7 @@ export function ProductDraftForm({
           inFlightUrlRef.current = null;
           importAbortRef.current = null;
           setScraping(false);
+          setCheckingWebsite(false);
         }
       }
     },
@@ -626,6 +672,7 @@ export function ProductDraftForm({
             (parsedWizard && normalizeInputUrl(parsedWizard.website) === normalizedInitial));
 
         if (matchesSaved && parsedWizard?.entered) {
+          reopenedWebsiteRef.current = parsedDraft.website;
           setDraft(parsedDraft);
           setStep(parsedWizard.step);
           setLaunchPlan(parsedWizard.launchPlan ?? 'free');
@@ -649,6 +696,7 @@ export function ProductDraftForm({
           });
         }
       } else if (parsedWizard?.entered && parsedDraft) {
+        reopenedWebsiteRef.current = parsedDraft.website;
         setDraft(parsedDraft);
         setStep(parsedWizard.step);
         setLaunchPlan(parsedWizard.launchPlan ?? 'free');
@@ -668,6 +716,21 @@ export function ProductDraftForm({
       setRecoveryReady(true);
     }
   }, [accountScope, initialDraft, normalizedInitial]);
+
+  useEffect(() => {
+    if (!recoveryReady || !entered || !reopenedWebsiteRef.current) return;
+    const website = reopenedWebsiteRef.current;
+    const controller = new AbortController();
+    void checkWebsiteListing(website, controller.signal).then(conflict => {
+      if (controller.signal.aborted) return;
+      reopenedWebsiteRef.current = '';
+      if (!conflict || draftRef.current.website !== website) return;
+      setEntryUrl(website);
+      setWebsiteConflict(conflict);
+      setEntered(false);
+    });
+    return () => controller.abort();
+  }, [entered, recoveryReady]);
 
   // Trigger initial metadata fetch when arriving from ?url=... for a fresh preparation.
   useEffect(() => {
@@ -978,6 +1041,7 @@ export function ProductDraftForm({
   function handleEntrySubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     setEntryError('');
+    setWebsiteConflict(null);
     const candidate = normalizeInputUrl(entryUrl);
     if (!isPublicWebUrl(candidate)) {
       setEntryError('Enter a valid public HTTP or HTTPS website URL (for example, https://yourproduct.com).');
@@ -1012,6 +1076,7 @@ export function ProductDraftForm({
   }
 
   function openManualPreparation(): void {
+    if (checkingWebsite) return;
     if (scraping) {
       scrapeSeqRef.current += 1;
       importAbortRef.current?.abort();
@@ -1030,6 +1095,7 @@ export function ProductDraftForm({
 
   function resumeLegacyDraft(): void {
     if (!legacyBrowserDraft) return;
+    reopenedWebsiteRef.current = legacyBrowserDraft.website;
     setDraft(legacyBrowserDraft);
     setInferred({});
     setValidatedSteps({});
@@ -1056,6 +1122,7 @@ export function ProductDraftForm({
     setDraft(emptyDraft);
     setEntryUrl('');
     setEntryError('');
+    setWebsiteConflict(null);
     setInferred({});
     setValidatedSteps({});
     setPreview(null);
@@ -1094,11 +1161,18 @@ export function ProductDraftForm({
     setChangeUrlOpen(true);
   }
 
-  function applyChangedUrlOnly(): void {
+  async function applyChangedUrlOnly(): Promise<void> {
     setChangeUrlError('');
     const candidate = normalizeInputUrl(changeUrlValue);
     if (!isPublicWebUrl(candidate)) {
       setChangeUrlError('Enter a valid public HTTP or HTTPS website URL without embedded credentials.');
+      return;
+    }
+    setCheckingWebsite(true);
+    const conflict = await checkWebsiteListing(candidate);
+    setCheckingWebsite(false);
+    if (conflict) {
+      setChangeUrlError(conflict.message);
       return;
     }
     setDraft(current => ({
@@ -1262,6 +1336,13 @@ export function ProductDraftForm({
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (result.error === 'DUPLICATE_URL') {
+          setWebsiteConflict(result as WebsiteConflict);
+          setEntryUrl(normalizedWebsite);
+          setPreparing(false);
+          setEntered(false);
+          return null;
+        }
         throw new Error(
           response.status === 409
             ? result.error === 'IMPORT_RETRY'
@@ -1334,6 +1415,7 @@ export function ProductDraftForm({
         throw new Error(result.message || 'Could not submit this Free launch.');
       }
       setSubmittedState({ status: result.product?.status ?? 'pending_review', slug: result.product?.slug ?? '' });
+      if (!initialDraft) clearBrowserPreparation();
       window.location.assign('/dashboard');
     } catch (failure) {
       setStatusError(true);
@@ -1428,7 +1510,7 @@ export function ProductDraftForm({
           {scraping && (
             <div className="preparation-footer">
               <span className="field-help">Up to 20 seconds</span>
-              <button type="button" className="quiet-link" onClick={openManualPreparation}>Enter details manually</button>
+              <button type="button" className="quiet-link" disabled={checkingWebsite} onClick={openManualPreparation}>Enter details manually</button>
             </div>
           )}
 
@@ -1459,6 +1541,18 @@ export function ProductDraftForm({
             </div>
           )}
         </section>
+      </div>
+    );
+  }
+
+  if (!entered && initialDraft && websiteConflict) {
+    return (
+      <div className="wizard-entry-wrap">
+        <p className="form-status" role="status">{websiteConflict.message}</p>
+        <div className="form-actions">
+          <Link className="button" href={websiteConflict.href}>{websiteConflict.linkLabel}</Link>
+          <Link className="button button-secondary" href="/submit">Prepare another product</Link>
+        </div>
       </div>
     );
   }
@@ -1495,6 +1589,7 @@ export function ProductDraftForm({
                   onChange={e => {
                     setEntryUrl(e.target.value);
                     if (entryError) setEntryError('');
+                    if (websiteConflict) setWebsiteConflict(null);
                   }}
                 />
                 <button type="submit" className="button button-small">
@@ -1505,6 +1600,12 @@ export function ProductDraftForm({
             {entryError && (
               <p className="form-status error" role="alert">
                 {entryError}
+              </p>
+            )}
+            {websiteConflict && (
+              <p className="form-status error" role="alert">
+                {websiteConflict.message}{' '}
+                <Link className="quiet-link" href={websiteConflict.href}>{websiteConflict.linkLabel}</Link>
               </p>
             )}
           </form>
@@ -1733,6 +1834,7 @@ export function ProductDraftForm({
                             autoComplete="url"
                             placeholder="https://yourproduct.com"
                             value={changeUrlValue}
+                            disabled={checkingWebsite}
                             onChange={e => {
                               setChangeUrlValue(e.target.value);
                               if (changeUrlError) setChangeUrlError('');
@@ -1746,14 +1848,14 @@ export function ProductDraftForm({
                         </p>
                       )}
                       <div className="site-change-actions">
-                        <button type="submit" className="button button-small" disabled={scraping}>
+                        <button type="submit" className="button button-small" disabled={scraping || checkingWebsite}>
                           {scraping ? <LoaderCircle size={14} className="spin" aria-hidden="true" /> : null}
                           {scraping ? 'Importing…' : 'Fetch details'}
                         </button>
                         <button
                           type="button"
                           className="button button-small button-secondary"
-                          disabled={scraping}
+                          disabled={scraping || checkingWebsite}
                           onClick={applyChangedUrlOnly}
                         >
                           Use URL without fetch

@@ -4,6 +4,7 @@ import { createUserDatabase } from '@/lib/supabase/server';
 import { isSameOriginMutation } from '@/lib/auth/navigation';
 import { BodyTooLarge, boundedBody } from '@/lib/auth/request-body';
 import { accountDraftData, normalizeAccountDraftData } from '@/lib/account-drafts';
+import { findWebsiteListing } from '@/lib/products/website-listing';
 
 export const dynamic = 'force-dynamic';
 const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
@@ -17,17 +18,18 @@ const inputSchema = z
   })
   .strict();
 
-async function database(): Promise<ReturnType<typeof createUserDatabase> | null> {
+async function database() {
   const session = await verifiedSession();
   if (!session) return null;
   const account = await readAccount(session);
   if (account.state !== 'ready') return null;
-  return createUserDatabase(session.getToken);
+  return { db: createUserDatabase(session.getToken), makerId: account.profile.id };
 }
 
 export async function GET(): Promise<Response> {
-  const db = await database();
-  if (!db) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const access = await database();
+  if (!access) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const { db } = access;
   const result = await db
     .from('account_drafts')
     .select('id,data,revision,updated_at')
@@ -46,8 +48,9 @@ export async function POST(request: Request): Promise<Response> {
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
     return reply({ error: 'JSON_REQUIRED' }, 415);
   }
-  const db = await database();
-  if (!db) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const access = await database();
+  if (!access) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const { db, makerId } = access;
 
   let input: z.infer<typeof inputSchema>;
   try {
@@ -61,6 +64,12 @@ export async function POST(request: Request): Promise<Response> {
   if (input.id && !input.revision) return reply({ error: 'REVISION_REQUIRED' }, 400);
 
   const normalizedData = normalizeAccountDraftData(input.data);
+  try {
+    const listing = await findWebsiteListing(db, normalizedData.website, makerId);
+    if (listing) return reply({ error: 'DUPLICATE_URL', ...listing }, 409);
+  } catch {
+    return reply({ error: 'DRAFTS_UNAVAILABLE' }, 503);
+  }
 
   if (!input.id && input.importKey) {
     const existing = await db
@@ -93,8 +102,9 @@ export async function DELETE(request: Request): Promise<Response> {
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
     return reply({ error: 'JSON_REQUIRED' }, 415);
   }
-  const db = await database();
-  if (!db) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const access = await database();
+  if (!access) return reply({ error: 'SIGN_IN_REQUIRED' }, 401);
+  const { db } = access;
 
   let input: { id: string; revision: number };
   try {
