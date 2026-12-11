@@ -881,3 +881,9 @@ Replaced the homepage discovery strip with a week menu and All time switch. The 
 All 134 unit/database tests passed. Coverage includes the opening and closing boundary, a zero-based countdown transition, and the ranking of archived and current products across HTML and Markdown. The first real hosted rollover for ZIPora remains pending.
 
 Vercel rejected the first commit because the homepage component allowed its entire props argument to be undefined. The component now requires the App Router's `searchParams` promise, and the rendering tests pass it explicitly.
+
+## 11 December 2026 — Homepage typography and responsive polish
+
+The live desktop and phone audit found mixed display faces across adjacent sections, an oversized hero, and competing directory and launch buttons. The homepage now uses self-hosted Inter across the content, a shared section scale, tighter hero spacing, and a quieter directory action. The blue brand and existing wordmark, ad-free page order, and timer code are preserved.
+
+All 134 unit/database tests and targeted ESLint passed. Local Chrome checked the computed heading hierarchy, the voting deadline, absence of overflow and sponsored markers from 320 to 1920 pixels, and the keyboard dropdown, All time navigation, return to the timer, and URL validation. Hallmark's Puppeteer render tier could not run with the installed dependencies. Used the project's Playwright and Chrome checks for browser verification. The width sweep identified a type size jump at 640px, so the phone hero scale now meets the desktop minimum at that breakpoint.

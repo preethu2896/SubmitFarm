@@ -8,6 +8,8 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site redesign and B12 discovery — 11 December 2026
 
+The landing page uses a consistent Inter hierarchy from the URL entry through the closing form. The SubmitFarm wordmark keeps Instrument Serif. The guide and weekly board use the same section-heading scale, the voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
+
 The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
 
 The responsive homepage pass brings the weekly board closer to the URL form, adds verified ranking positions and directory links, and pairs the launch guide with a more prominent closing form. The mobile order places the directory guide after the first five launches, or after the shorter list. The homepage includes no advertising slots or sponsored treatment.

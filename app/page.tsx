@@ -46,7 +46,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
           {' '}
           <span>Get discovered.</span>
         </h1>
-        <p>Paste your website to build a launch page. Discover what other makers are launching this week.</p>
+        <p>Paste your website to build a launch page.</p>
         <LaunchUrlForm />
         <small>Your first product can launch for free once approved.</small>
       </section>

@@ -4,7 +4,7 @@ Updated 10 December 2026. Latest explicit owner clarification: **Unfair.so for D
 
 ## Visual reference
 
-Homepage layout: a compact open hero, ranked rows alongside directory and results links on desktop, and a single feed on mobile with the directory card after five launches. Use the SubmitFarm blue palette and serif headings. The homepage has no ad slots, sponsored treatment, or floating ad.
+Homepage layout: a compact open hero, ranked rows alongside directory and results links on desktop, and a single feed on mobile with the directory card after five launches. Use the SubmitFarm blue palette and Inter for the hero, section headings, and body. The homepage uses a 28–60px responsive hero, 22–28px section headings, 16px subheadings, and 14px supporting copy. The Instrument Serif wordmark keeps its established proportions. The homepage has no ad slots, sponsored treatment, or floating ad.
 
 The 11 December site redesign uses connected discovery navigation across board, catalog and archives. Pale blue surfaces mark high-priority areas such as the homepage URL entry, listing heading, and campaign entry. The dashboard uses a separate workspace navigation column that wraps into a row on smaller screens. Keep the launch step content and primary actions inside the existing wizard flow.
 
