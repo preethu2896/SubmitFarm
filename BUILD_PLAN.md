@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Site redesign and B12 discovery — 11 December 2026
+
+The owner requested a full redesign using the recorded ProductsFarm journey. SubmitFarm uses its own blue visual identity. The homepage, All Products, Recent, Most Tested, Upcoming and Archives now share discovery navigation. The homepage shows the previous week's leaders only when final results exist, with a matching Markdown section. Product detail, launch workspace, dashboard, authentication and directory campaign layouts received an interface pass. B12 remains in progress. Approved public media, real comparisons, maker discovery and opt-in Upcoming records still need implementation. B13 remains pending for launch management and sharing.
+
 ## Duplicate website notice — 11 December 2026
 
 The launch form keeps the entered URL visible during its duplicate check, flags the field inline, and links a published duplicate to its public page and the dashboard. An approved, scheduled submission is identified to its owner through the dashboard link. Saved account drafts are managed in the dashboard. An explicit `/submit?draft=…` link can still open its owner's draft. B12 discovery implementation remains the next build unit.

@@ -855,3 +855,9 @@ The duplicate lookup now happens while the URL entry stays on screen. A publishe
 ## 11 December 2026 — Remove saved-draft cards from launch entry
 
 Removed the account-draft listing and its styles from the signed-in launch entry. Fresh visits no longer fetch saved draft rows. The dashboard continues to manage drafts; direct links still load the specified draft by ID and owner. No drafts were deleted. The submission route regression checks both fresh visits and direct draft links.
+
+## 11 December 2026 — Site redesign and B12 discovery interface
+
+Connected the homepage, catalog, Recent, Most Tested, Upcoming and Archives using shared navigation. The homepage reads the previous UTC week's finalized top three and mirrors them in Markdown. Redesigned the public product header and facts panel, introduced shared dashboard navigation, and aligned the submit, sign-in, footer and campaign surfaces with the blue design system. The launch wizard, account and campaign actions continue through their existing entry points.
+
+Typecheck, targeted ESLint, and all 132 unit/database tests passed. The homepage regression covers separation between current board products and archived leaders in HTML and Markdown. No hosted database changes were required. B12 remains in progress for approved public media, comparison, maker discovery, and opt-in Upcoming data. B13 launch management and share assets remain pending.

@@ -115,17 +115,17 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     // Approved hero & supporting copy
     expect(html).toContain('Launch your product.');
     expect(html).toContain('Get discovered.');
-    expect(html).toContain('Prepare your product page for launch and future discovery.');
-    expect(html).toContain(
-      'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
-    );
+    expect(html).toContain('Paste your website to build a launch page.');
+    expect(html).toContain('Your first product can launch for free once approved.');
+    expect(html).toContain('no feedback credits are required.');
+    expect(html).toContain('aria-label="Product discovery"');
 
     // Permanent real-data rule: zero sample products, sample notices, or fake weekly winners
     expect(html).not.toContain('Sample catalog');
     expect(html).not.toContain('Margin');
     expect(html).not.toContain('Patchwork');
     expect(html).toContain('No launches this week yet.');
-    expect(html).not.toMatch(/Previous week.?s winners|Last week.?s winners/i);
+    expect(html).not.toContain('Last week’s top launches');
 
     // Consolidated directory promotion destinations
     expect(html).toContain('Get discovered beyond SubmitFarm');
@@ -155,7 +155,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
 
     // Bottom CTA copy
     expect(html).toContain('Your launch starts with a product URL.');
-    expect(html).toContain('Prepare a draft now. Nothing is published until the live requirements are met.');
+    expect(html).toContain('Review your draft before you book a launch.');
 
     // Two independent LaunchUrlForm inputs with distinct IDs
     const inputIds = [...html.matchAll(/<input id="([^"]+)"[^>]*name="url"/g)].map(m => m[1]);
@@ -266,8 +266,13 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
         expect(output).toContain('/products/obs');
         expect(output).not.toContain('/products/anytype');
       }
-      expect(html).not.toContain('/products/calcom');
-      expect(md).not.toContain('/products/calcom');
+      const boardHtml = html.slice(html.indexOf('class="home-board-column"'), html.indexOf('class="reference-rail"'));
+      const [boardMarkdown, previousWeekMarkdown] = md.split('## Last week’s top launches');
+      expect(boardHtml).not.toContain('/products/calcom');
+      expect(boardMarkdown).not.toContain('/products/calcom');
+      expect(html).toContain('Last week’s top launches');
+      expect(previousWeekMarkdown).toContain('1. [Cal.com](/products/calcom)');
+      expect(previousWeekMarkdown).toContain(`[Full results](/weeks/${previousWeek})`);
       expect(catalog).toContain('/products/calcom');
       expect(html.indexOf('/products/obs')).toBeLessThan(html.indexOf('/products/zipora'));
       expect(html).toContain('Sign in to upvote ZIPora');

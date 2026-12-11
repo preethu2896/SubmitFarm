@@ -17,7 +17,7 @@ export default async function SignInPage({ searchParams, params: routeParams }: 
   const state = authConfiguration();
   if (state !== 'ready') return <div className="wrap page-section"><section className="auth-panel">
     <h1>{state === 'preview' ? 'Sign-in is not connected yet.' : 'Sign-in is temporarily unavailable.'}</h1>
-    <p>{state === 'preview' ? 'You can explore sample products and prepare a draft in this browser. No account is created by saving a local draft.' : 'Account setup needs attention. Your local draft is unchanged.'}</p>
+    <p>{state === 'preview' ? 'Browse published products or prepare a draft in this browser.' : 'You can still prepare a draft in this browser.'}</p>
     <Link className="button" href="/submit">Prepare a local draft</Link><Link className="button button-secondary" href="/products">Explore products</Link>
   </section></div>;
   const segments = (await routeParams)['sign-in'];

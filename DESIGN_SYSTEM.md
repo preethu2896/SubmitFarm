@@ -4,6 +4,8 @@ Updated 10 December 2026. Latest explicit owner clarification: **Unfair.so for D
 
 ## Visual reference
 
+The 11 December site redesign uses connected discovery navigation across board, catalog and archives. Pale blue surfaces mark high-priority areas such as the homepage URL entry, listing heading, and campaign entry. The dashboard uses a separate workspace navigation column that wraps into a row on smaller screens. Keep the launch step content and primary actions inside the existing wizard flow.
+
 Use https://unfair.so/ for appearance: white canvas, dark ink, electric blue actions, generous spacing, display-led headings, quiet surfaces and restrained rounded controls. Apply this language to our homepage, product discovery, detail, forms, dashboard and authentication. ProductsFarm informs what pages do and how users progress; do not import its pink branding or typography as the visual target.
 
 ## Typography and palette

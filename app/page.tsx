@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Trophy } from 'lucide-react';
 import { getCurrentLaunchBoard } from '@/lib/products/public-catalog';
+import { readPreviousWeekLeaders } from '@/lib/products/weekly-votes';
+import { DiscoveryNav } from '@/components/discovery-nav';
 import {
   CompactCategoriesCard,
   DirectoryPromoCard,
@@ -21,7 +23,10 @@ export const metadata = pageMetadata(
 export const dynamic = 'force-dynamic';
 
 export default async function Home(): Promise<React.JSX.Element> {
-  const { products: found, populatedCategories } = await getCurrentLaunchBoard();
+  const [{ products: found, populatedCategories }, { week, leaders }] = await Promise.all([
+    getCurrentLaunchBoard(),
+    readPreviousWeekLeaders(),
+  ]);
   const voting = found.some(product => product.weekly_vote_count !== undefined)
     ? await (await import('@/lib/products/weekly-vote-viewer')).getWeeklyVoteViewer()
     : 'unavailable';
@@ -34,23 +39,17 @@ export default async function Home(): Promise<React.JSX.Element> {
           <br />
           <span>Get discovered.</span>
         </h1>
-        <p>Prepare your product page for launch and future discovery.</p>
+        <p>Paste your website to build a launch page. Discover what other makers are launching this week.</p>
         <LaunchUrlForm />
-        <small>
-          Launch your first product for free during our founding phase. Product approval is required, but feedback
-          credits are not.
-        </small>
+        <small>Your first product can launch for free once approved.</small>
       </section>
 
       <div className="reference-board-layout">
         <section className="home-board-column" aria-labelledby="weekly-launches-heading">
           <div className="board-title">
             <h2 id="weekly-launches-heading">This week’s launches</h2>
-            <div>
-              <Link href="/top">Most tested</Link>
-              <Link href="/weeks">Launch archives</Link>
-            </div>
           </div>
+          <DiscoveryNav current="/" />
           <DiscoveryFeed found={found} voting={voting} />
           <Link className="board-all-link" href="/products">
             <span>Browse all products</span>
@@ -62,6 +61,19 @@ export default async function Home(): Promise<React.JSX.Element> {
           <div className="rail-directory-promo">
             <DirectoryPromoCard />
           </div>
+          {leaders.length > 0 && (
+            <section className="reference-card previous-week">
+              <h2><Trophy size={16} aria-hidden="true" /> Last week’s top launches</h2>
+              <ol>
+                {leaders.map(result => (
+                  <li key={result.product_id} value={result.rank_order}>
+                    <Link href={`/products/${result.slug}`}>{result.name}</Link>
+                  </li>
+                ))}
+              </ol>
+              <Link className="quiet-link" href={`/weeks/${week}`}>Full results <ArrowUpRight size={14} aria-hidden="true" /></Link>
+            </section>
+          )}
           <CompactCategoriesCard populated={populatedCategories} />
         </aside>
       </div>
@@ -76,7 +88,7 @@ export default async function Home(): Promise<React.JSX.Element> {
       <section className="reference-closing" aria-labelledby="closing-cta-heading">
         <div className="reference-closing-copy">
           <h2 id="closing-cta-heading">Your launch starts with a product URL.</h2>
-          <p>Prepare a draft now. Nothing is published until the live requirements are met.</p>
+          <p>Review your draft before you book a launch.</p>
         </div>
         <div className="reference-closing-form">
           <LaunchUrlForm />

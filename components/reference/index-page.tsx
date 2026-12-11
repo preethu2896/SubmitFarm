@@ -6,6 +6,7 @@ import { extraPages, articles, alternativeNames } from '@/lib/reference-pages';
 import { LaunchRow, ReferenceBenefits } from './launch-row';
 import { Catalog } from '@/components/directory/catalog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { DiscoveryNav } from '@/components/discovery-nav';
 
 const unavailable: Record<string, [string, string]> = {
   makers: ['Meet the makers, soon.', 'Public maker profiles will appear when that workflow is available.'],
@@ -21,8 +22,10 @@ export async function ReferenceIndex({ slug }: { slug: string }): Promise<React.
   const isFeed = page.kind === 'products' || page.kind === 'top';
   const feed = isFeed ? (await getGenuineHomepageCatalog(parseFilters({ sort: page.kind === 'top' ? 'most-tested' : 'newest' }))).products : [];
   const empty = unavailable[page.kind];
-  return <div className="wrap page-section reference-index">
+  const discovery = isFeed || slug === 'upcoming';
+  return <div className={`wrap page-section reference-index${discovery ? ' discovery-page' : ''}`}>
     <header className="page-heading"><h1>{page.title}</h1><p>{page.lead}</p></header>
+    {discovery && <DiscoveryNav current={`/${slug}`} />}
     {isFeed ? <div className="launch-feed">{feed.length ? feed.map(p => <LaunchRow key={p.id} product={p}/>) : <EmptyState title="No published products yet." description="Products will appear here after publication. You can prepare a private draft now."/>}</div>
     : empty ? <EmptyState title={empty[0]} description={empty[1]} href="/products" action="Browse products"/>
     : page.kind === 'tags' ? <div className="reference-grid">{categories.map(c => <Link className="reference-card" key={c.slug} href={`/categories/${c.slug}`}><h2>{c.name}</h2><p>{c.description}</p></Link>)}</div>

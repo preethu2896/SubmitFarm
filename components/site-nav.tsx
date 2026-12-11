@@ -47,7 +47,7 @@ const MORE_ITEMS = [
   { href: '/tools', label: 'Free tools' },
   { href: '/alternatives', label: 'Explore alternatives' },
   { href: '/blog', label: 'The launch notebook' },
-  { href: '/research', label: 'What our sample catalog shows' },
+  { href: '/research', label: 'Research' },
   { href: '/directory-submission', label: 'Directory submission guide' },
   { href: '/mcp', label: 'Directory MCP' },
   { href: '/pricing', label: 'Pricing' },

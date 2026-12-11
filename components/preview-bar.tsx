@@ -10,7 +10,7 @@ export function PreviewBar(): React.JSX.Element | null {
   return (
     <div className="preview-bar">
       <strong>Build preview</strong>
-      <span>Product preparation is available · Weekly booking and checkout are coming later</span>
+      <span>Founding launches are open · Premium checkout is in development</span>
     </div>
   );
 }

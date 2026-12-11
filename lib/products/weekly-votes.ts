@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { supabasePublicConfiguration } from '@/lib/auth/config';
+import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
 import type { AuthDatabase } from '@/types/auth-database';
 
 export type WeeklyVoteResult = AuthDatabase['public']['Functions']['read_weekly_launch_votes']['Returns'][number];
@@ -40,4 +41,14 @@ export async function readArchivedLaunchWeek(weekStart: string): Promise<WeeklyV
   if (!/^\d{4}-\d{2}-\d{2}$/.test(weekStart)) return null;
   const weeks = await readClosedLaunchWeeks();
   return weeks?.includes(weekStart) ? readWeeklyVoteResults(weekStart) : null;
+}
+
+export async function readPreviousWeekLeaders(now = new Date()): Promise<{ week: string; leaders: WeeklyVoteResult[] }> {
+  const previousWeek = new Date(now);
+  previousWeek.setUTCDate(previousWeek.getUTCDate() - 7);
+  const week = currentLaunchWeekStart(previousWeek);
+  const results = await readArchivedLaunchWeek(week);
+  const leaders = (results ?? []).filter(result => result.rank_order <= 3)
+    .sort((a, b) => a.rank_order - b.rank_order);
+  return { week, leaders };
 }

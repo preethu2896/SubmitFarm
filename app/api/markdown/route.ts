@@ -4,7 +4,11 @@ import { markdownFor } from '@/lib/markdown';
 import { getCurrentLaunchBoard, getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
 import { absoluteUrl } from '@/lib/site';
 import { formatLaunchWeek } from '@/lib/launch-week-preview';
-import { readArchivedLaunchWeek, readClosedLaunchWeeks } from '@/lib/products/weekly-votes';
+import { readArchivedLaunchWeek, readClosedLaunchWeeks, readPreviousWeekLeaders } from '@/lib/products/weekly-votes';
+
+function markdownLinkLabel(value: string): string {
+  return value.replace(/[\\\[\]<>*_]/g, '\\$&').replace(/[\r\n]/g, ' ');
+}
 
 async function archiveMarkdown(path: string): Promise<string | null> {
   if (path === '/weeks') {
@@ -18,7 +22,7 @@ async function archiveMarkdown(path: string): Promise<string | null> {
   if (!results) return null;
   return `# ${formatLaunchWeek(week)}\n\nVoting closed.\n\n` + (results.length
     ? results.map(row => {
-      const title = row.name.replace(/[\\\[\]<>*_]/g, '\\$&').replace(/[\r\n]/g, ' ');
+      const title = markdownLinkLabel(row.name);
       return `${row.rank_order}. [${title}](/products/${row.slug}) · ${row.vote_count} ${row.vote_count === 1 ? 'vote' : 'votes'}`;
     }).join('\n')
     : 'No public results for this week.');
@@ -29,12 +33,13 @@ export async function GET(request: NextRequest): Promise<Response> {
   const params = Object.fromEntries(request.nextUrl.searchParams);
   const needsProducts = /^(?:\/|\/(?:products|categories|c|tags)(?:\/[^/]+)?|\/(?:recent|top|today))$/.test(path);
   const filters = parseFilters({ ...params, ...(path === '/recent' ? { sort: 'newest' } : path === '/top' ? { sort: 'most-tested' } : {}) });
+  const previousWeek = path === '/' ? readPreviousWeekLeaders() : undefined;
   const homepageData = path === '/' || path === '/today'
     ? await getCurrentLaunchBoard()
     : needsProducts
       ? await getGenuineHomepageCatalog(filters, /^\/products\/[^/]+$/.test(path) ? path.split('/')[2] : undefined)
       : undefined;
-  const body = path === '/weeks' || path.startsWith('/weeks/')
+  let body = path === '/weeks' || path.startsWith('/weeks/')
     ? await archiveMarkdown(path)
     : markdownFor(path, params, homepageData);
   if (body === null) {
@@ -42,6 +47,13 @@ export async function GET(request: NextRequest): Promise<Response> {
       status: 404,
       headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' },
     });
+  }
+  if (previousWeek) {
+    const { week, leaders } = await previousWeek;
+    if (leaders.length) {
+      const rows = leaders.map(row => `${row.rank_order}. [${markdownLinkLabel(row.name)}](/products/${row.slug})`);
+      body += `\n\n## Last week’s top launches\n\n${rows.join('\n')}\n\n[Full results](/weeks/${week})\n`;
+    }
   }
   return new Response(body, {
     headers: {

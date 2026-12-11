@@ -4,5 +4,28 @@ import { directoryOffers } from '@/lib/offers';
 import { pageMetadata } from '@/lib/site';
 export const metadata = pageMetadata('Prepare directory submissions', 'Prepare a brief for your browser-capable assistant. Commercial campaigns are unreleased.', '/submit-to-directories');
 export default function DirectoryService() {
-return <div className="wrap page-section"><header className="page-heading centered"><h1>One product brief.<br/>Your assistant does the forms.</h1><p>Approve product details, connect our MCP tools, and track acknowledged submissions.</p><Link className="button button-secondary" href="/mcp">Explore the local prototype</Link></header><p className="sample-notice">Proposed offers. Commercial campaigns and checkout are not released.</p><div className="service-offers">{directoryOffers.map(({count,price}) => <section key={count}><h2>{count} submissions</h2><strong>${price} <small>one time</small></strong><p>For one product, including required MCP access. Your browser-capable assistant handles relevant submissions using our guides and tracking.</p><span>Not released · No checkout</span></section>)}</div><p>Login, verification, payments and required badges may need your decision. No paid directory tier is purchased or badge installed without approval. Submissions do not guarantee acceptance, live listings, backlinks, traffic or rankings.</p><p>The local prototype includes one verified API adapter. Broader browser execution and commercial licensing remain unfinished.</p><SubmissionPlanner/></div>;
+  return (
+    <div className="wrap page-section directory-campaign">
+      <header className="page-heading directory-campaign-header">
+        <div><h1>Submit to directories</h1><p>Prepare one product brief for your browser-capable assistant.</p></div>
+        <Link className="button button-secondary" href="/directories">Browse directories</Link>
+      </header>
+      <section className="directory-campaign-plans" aria-labelledby="campaign-plans">
+        <h2 id="campaign-plans">Planned campaign packages</h2>
+        <p className="sample-notice">Campaign checkout is in development.</p>
+        <div className="service-offers">
+          {directoryOffers.map(({ count, price }) => (
+            <section key={count}>
+              <h3>{count} submissions</h3>
+              <strong>${price} <small>one time</small></strong>
+              <p>For one product, with MCP access and submission tracking.</p>
+            </section>
+          ))}
+        </div>
+      </section>
+      <SubmissionPlanner />
+      <p className="directory-campaign-note">Your approval is required for paid directory tiers and badge installation. Each directory decides whether to accept a submission.</p>
+      <Link className="quiet-link" href="/mcp">Explore the MCP prototype</Link>
+    </div>
+  );
 }
