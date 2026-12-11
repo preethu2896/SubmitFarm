@@ -16,6 +16,12 @@ export function canPreviewWeek(week: LaunchWeek, plan: LaunchPlan): boolean {
   return !week.is_live && !week.closed && availableSeats(week, plan) > 0;
 }
 
+export function currentLaunchWeekStart(now = new Date()): string {
+  const monday = new Date(now);
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  return monday.toISOString().slice(0, 10);
+}
+
 const weekDates = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });

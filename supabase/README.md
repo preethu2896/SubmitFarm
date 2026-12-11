@@ -64,6 +64,16 @@ select count(*) as profiles from public.profiles;    -- expected 0 in a fresh pr
 
 `pnpm test:db` runs the same SQL migration/test against development-only PGlite (embedded PostgreSQL), with Supabase role and `auth.jwt()` shims. It checks real SQL constraints, grants, RLS and rollback behavior without Docker or a hosted connection. The shim does **not** validate signatures, configured issuers, PostgREST, actual Storage policies or hosted project settings. Hosted SQL Editor tests and later B03 integration checks are still required.
 
+## Scheduled founding Free publication
+
+The release needs two scripts in this order on the same project used by Vercel.
+
+1. Apply [migration 012](migrations/202612110012_scheduled_free_publication.sql) once after migration 011.
+2. Run [the scheduler setup](operations/enable_scheduled_free_publication.sql) as the project database owner. The setup uses one named Supabase Cron job. Rerunning it updates that job. [Supabase Cron quickstart](https://supabase.com/docs/guides/cron/quickstart)
+3. Check that `submitfarm-activate-free-launches` appears as active in **Integrations → Cron** and has a successful run. The job checks the database clock every minute and keeps future bookings private.
+
+The private job records real publication time, updates one confirmed Free claim per product, and retries safely. It releases missed claims after the five-minute start window and shows a manual rebooking action in the maker dashboard. Review-blocked products stay private. Check the dashboard and both the launch board and All Products at the booked start. Never force the clock forward on hosted data to test activation.
+
 The engine is a pinned dev dependency and never imported by the website or production MCP. Existing preview records are not switched to this database in B02. Test fixture data is not retained, and no live directory request is sent.
 
 Current progress: [BUILD_PLAN.md](../BUILD_PLAN.md), [BUILD_LOG.md](../BUILD_LOG.md). Hosted application is not claimed until recorded there. No secret values belong in repository docs or test output.

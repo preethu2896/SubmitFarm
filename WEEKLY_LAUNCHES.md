@@ -48,6 +48,8 @@ The earlier $9 day spotlight and $29 week spotlight are held as optional future 
 
 Use database-enforced unique booking/product/week constraints, locked seat/credit allocation, one active booking per product, bounded checkout leases and an audit trail. Current-week rank must not depend on tier, booking pool or payment time.
 
+The founding Free implementation uses Supabase Cron once a minute. It checks the PostgreSQL clock in UTC and accepts retries during the first five minutes of the booked week. It records the actual publication time. A booking missed beyond that recovery window releases its seat and lets the maker explicitly rebook. A listing with an eligibility issue stays private and needs review. After publication, the product appears on the current launch board and remains in All Products after its launch week. Hosted setup is documented in [Supabase setup](supabase/README.md).
+
 ## Rescheduling, cancellation and upgrading
 
 | Situation | Target behavior |

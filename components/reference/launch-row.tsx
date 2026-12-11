@@ -23,7 +23,7 @@ const HOW_IT_WORKS_STEPS = [
   {
     num: '03',
     title: 'Get ready to launch',
-    text: 'Once approved, your product will be ready for the upcoming weekly launch system.',
+    text: 'Once your launch is approved and booked, your product goes live when its week starts.',
   },
 ] as const;
 
@@ -148,7 +148,7 @@ export function DiscoveryFeed({ found }: { found: readonly Product[] }): React.J
     return (
       <div className="launch-feed-group">
         <div className="reference-empty home-empty-board">
-          <h3>No published products yet.</h3>
+          <h3>No launches this week yet.</h3>
           <p>Prepare your product URL above or explore all categories and directories.</p>
         </div>
         <div className="home-inline-promo">

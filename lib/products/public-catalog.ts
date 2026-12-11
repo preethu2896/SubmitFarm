@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { getPopulatedCategories, type PopulatedCategory } from '@/lib/catalog';
 import { supabasePublicConfiguration } from '@/lib/auth/config';
+import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
 import type { CatalogFilters, PricingModel, Product } from '@/types/product';
 
 const AVATAR_COLORS = ['sage', 'peach', 'lavender', 'blue', 'yellow', 'pink'] as const;
@@ -107,7 +108,11 @@ export function buildHomepageCatalog(items: readonly Product[], filters: Catalog
  * Fetches genuine non-sample published products via anon RLS.
  * Returns empty results cleanly if Supabase is unconfigured or zero genuine products are published.
  */
-export async function getGenuineHomepageCatalog(filters: CatalogFilters, slug?: string): Promise<HomepageCatalogData> {
+export async function getGenuineHomepageCatalog(
+  filters: CatalogFilters,
+  slug?: string,
+  launchWeekStart?: string,
+): Promise<HomepageCatalogData> {
   const configuration = supabasePublicConfiguration();
   if (!configuration) {
     return { products: [], populatedCategories: [] };
@@ -130,6 +135,7 @@ export async function getGenuineHomepageCatalog(filters: CatalogFilters, slug?: 
       .order('published_at', { ascending: false })
       .limit(100);
     if (slug) query = query.eq('slug', slug);
+    if (launchWeekStart) query = query.eq('launch_week_start', launchWeekStart);
     const { data, error } = await query;
 
     if (error || !Array.isArray(data)) {
@@ -143,4 +149,13 @@ export async function getGenuineHomepageCatalog(filters: CatalogFilters, slug?: 
   } catch {
     return { products: [], populatedCategories: [] };
   }
+}
+
+export async function getCurrentLaunchBoard(): Promise<HomepageCatalogData> {
+  const filters: CatalogFilters = { query: '', category: '', pricing: '', sort: 'newest', page: 1 };
+  const [board, fullCatalog] = await Promise.all([
+    getGenuineHomepageCatalog(filters, undefined, currentLaunchWeekStart()),
+    getGenuineHomepageCatalog(filters),
+  ]);
+  return { products: board.products, populatedCategories: fullCatalog.populatedCategories };
 }

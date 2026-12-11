@@ -34,6 +34,8 @@ interface SubmissionItem {
   foundingFreeRequested?: boolean;
   launchWeekStart?: string | null;
   freeBookingIssue?: 'premium_required' | 'no_seats' | null;
+  launchActivationIssue?: 'cancelled' | 'eligibility' | 'missed_start' | null;
+  cancellationAvailable?: boolean;
   categories: string[];
   assets: Array<{ id: string; kind: string; status: string; signedUrl: string | null }>;
   events: Array<{ id: string; action: string; toStatus: string | null; makerNote: string; createdAt: string }>;
@@ -259,6 +261,26 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
       setMessage(result.product?.launch_week_start ? 'Your Free launch is scheduled.' : 'No Free week could be booked.');
     } catch (failure) {
       setMessage(failure instanceof Error ? failure.message : 'Could not submit draft for moderation.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function cancelFreeBooking(item: SubmissionItem): Promise<void> {
+    if (busy || !window.confirm(`Cancel the Free launch for “${item.name}”? This releases its seat.`)) return;
+    setBusy(true);
+    try {
+      const response = await fetch('/api/account/launch-booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: item.id }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(result?.message || 'Could not cancel the booking.');
+      await load({ preserveMessage: true });
+      setMessage('Free launch booking cancelled. Your listing is still saved.');
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Could not cancel the booking.');
     } finally {
       setBusy(false);
     }
@@ -522,21 +544,35 @@ export function AccountDrafts({ accountScope, isAdmin = false }: { accountScope:
                     <span className={`status-pill status-${item.status}`}>{statusLabel}</span>
                   </div>
                   <p>{item.tagline}</p>
-                  {item.status === 'approved' && item.launchWeekStart && (
+                  {item.status === 'approved' && item.launchWeekStart && !item.launchActivationIssue && (
                     <p>Scheduled for the week of <time dateTime={item.launchWeekStart}>{
                       new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' })
                         .format(new Date(item.launchWeekStart))
                     }</time> · Free</p>
                   )}
+                  {item.cancellationAvailable && (
+                    <button type="button" className="button button-small button-secondary" disabled={busy}
+                      onClick={() => void cancelFreeBooking(item)}>Cancel booking</button>
+                  )}
+                  {item.launchActivationIssue === 'eligibility' && (
+                    <p className="field-help">This launch needs a review before it can go live. <Link href="/contact">Contact support</Link> for help.</p>
+                  )}
                   {item.status === 'approved' && item.freeBookingIssue === 'premium_required' && (
                     <p className="field-help">Your first-product Free launch is already used or reserved.</p>
                   )}
-                  {item.status === 'approved' && item.freeBookingIssue === 'no_seats' && (
+                  {item.status === 'approved' && (item.freeBookingIssue === 'no_seats'
+                    || item.launchActivationIssue === 'cancelled' || item.launchActivationIssue === 'missed_start') && (
                     <div className="form-actions">
-                      <p className="field-help">No Free launch weeks have space right now.</p>
+                      <p className="field-help">{item.freeBookingIssue === 'no_seats'
+                        ? 'No Free launch weeks have space right now.'
+                        : item.launchActivationIssue === 'missed_start'
+                          ? 'This booking missed its launch window.'
+                          : 'This Free booking was cancelled.'}</p>
                       {sourceDraft && (
                         <button type="button" className="button button-small button-secondary" disabled={busy}
-                          onClick={() => void retryFreeBooking(sourceDraft)}>Retry Free booking</button>
+                          onClick={() => void retryFreeBooking(sourceDraft)}>
+                          {item.freeBookingIssue === 'no_seats' ? 'Retry Free booking' : 'Book the next Free week'}
+                        </button>
                       )}
                     </div>
                   )}

@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NextRequest } from 'next/server';
@@ -6,6 +6,8 @@ import { categories, parseFilters, products } from '@/lib/catalog';
 import { buildHomepageCatalog, filterGenuineProducts } from '@/lib/products/public-catalog';
 import { markdownFor } from '@/lib/markdown';
 import { GET as getMarkdown } from '@/app/api/markdown/route';
+import { currentLaunchWeekStart } from '@/lib/launch-week-preview';
+import { Catalog } from '@/components/directory/catalog';
 import type { Product } from '@/types/product';
 
 let CompactCategoriesCard: typeof import('@/components/reference/launch-row').CompactCategoriesCard;
@@ -88,7 +90,7 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
 
     // Empty list -> honest empty state + promo
     const emptyHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: [] }));
-    expect(emptyHtml).toContain('No published products yet.');
+    expect(emptyHtml).toContain('No launches this week yet.');
     expect(emptyHtml).not.toContain('No sample products');
     expect(emptyHtml).toContain('Get discovered beyond SubmitFarm');
     expect(emptyHtml.match(/class="launch-row product-card"/g)).toBeNull();
@@ -103,7 +105,7 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
 
 describe('Homepage SSR structure, real-data isolation, sorting, and Markdown parity', () => {
   it('renders approved headline, founding-phase copy, honest empty board without fictional samples, and unique URL inputs', async () => {
-    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
+    const html = renderToStaticMarkup(await Home());
 
     // Approved hero & supporting copy
     expect(html).toContain('Launch your product.');
@@ -117,7 +119,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(html).not.toContain('Sample catalog');
     expect(html).not.toContain('Margin');
     expect(html).not.toContain('Patchwork');
-    expect(html).toContain('No published products yet.');
+    expect(html).toContain('No launches this week yet.');
     expect(html).not.toMatch(/Previous week.?s winners|Last week.?s winners/i);
 
     // Consolidated directory promotion destinations
@@ -139,7 +141,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(html).toContain('Submit for review');
     expect(html).toContain('03');
     expect(html).toContain('Get ready to launch');
-    expect(html).toContain('upcoming weekly launch system');
+    expect(html).toContain('your product goes live when its week starts');
     expect(html).toContain('Why launch on SubmitFarm?');
     expect(html).toContain('A permanent product page');
     expect(html).toContain('Useful feedback');
@@ -171,7 +173,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(homeMd).not.toContain('Build preview');
     expect(homeMd).not.toContain('## Sample products');
     expect(homeMd).not.toContain('Margin');
-    expect(homeMd).toContain('No published products yet.');
+    expect(homeMd).toContain('No launches this week yet.');
     expect(homeMd).toContain('Prepare your product page for launch and future discovery.');
     expect(homeMd).toContain(
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
@@ -197,5 +199,61 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(formHtml).toContain('Prepare a launch');
     expect(renderToStaticMarkup(React.createElement(ReferenceBenefits))).toContain('01');
     expect(renderToStaticMarkup(React.createElement(WhyLaunchSection))).toContain('Directory automation');
+  });
+
+  it('changes the current launch week at Monday midnight UTC', () => {
+    expect(currentLaunchWeekStart(new Date('2026-12-13T23:59:59.999Z'))).toBe('2026-12-07');
+    expect(currentLaunchWeekStart(new Date('2026-12-14T00:00:00.000Z'))).toBe('2026-12-14');
+  });
+
+  it('shows all published launches in All Products and only this week’s launches on the HTML and Markdown board', async () => {
+    const activeWeek = currentLaunchWeekStart();
+    const previousMonday = new Date(activeWeek + 'T00:00:00Z');
+    previousMonday.setUTCDate(previousMonday.getUTCDate() - 7);
+    const previousWeek = previousMonday.toISOString().slice(0, 10);
+    const fixtures = [
+      { slug: 'zipora', name: 'ZIPora', status: 'published', launch_week_start: activeWeek },
+      { slug: 'obs', name: 'OBS Studio', status: 'published', launch_week_start: activeWeek },
+      { slug: 'calcom', name: 'Cal.com', status: 'published', launch_week_start: previousWeek },
+      { slug: 'anytype', name: 'Anytype', status: 'approved', launch_week_start: activeWeek },
+    ];
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://test-project.supabase.co');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      const query = new URL(input).searchParams;
+      return Response.json(fixtures.filter(product =>
+        query.get('status') === `eq.${product.status}`
+        && (!query.has('launch_week_start') || query.get('launch_week_start') === `eq.${product.launch_week_start}`)
+      ).map(product => ({
+        id: product.slug,
+        ...product,
+        website_url: `https://${product.slug}.example.com`,
+        tagline: 'Software for makers',
+        description: 'Public listing fixture.',
+        pricing: 'Free',
+        platform: 'Web',
+        completed_test_count: 0,
+        outbound_click_count: 0,
+        published_at: product.launch_week_start + 'T00:00:00Z',
+        is_sample: false,
+      })));
+    });
+
+    try {
+      const html = renderToStaticMarkup(await Home());
+      const md = await (await getMarkdown(new NextRequest('http://localhost:3000/api/markdown?path=/'))).text();
+      const catalog = renderToStaticMarkup(await Catalog({ filters: parseFilters({}) }));
+      for (const output of [html, md, catalog]) {
+        expect(output).toContain('/products/zipora');
+        expect(output).toContain('/products/obs');
+        expect(output).not.toContain('/products/anytype');
+      }
+      expect(html).not.toContain('/products/calcom');
+      expect(md).not.toContain('/products/calcom');
+      expect(catalog).toContain('/products/calcom');
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
   });
 });

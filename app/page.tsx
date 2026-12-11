@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { parseFilters } from '@/lib/catalog';
-import { getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
+import { getCurrentLaunchBoard } from '@/lib/products/public-catalog';
 import {
   CompactCategoriesCard,
   DirectoryPromoCard,
@@ -19,13 +18,10 @@ export const metadata = pageMetadata(
   true,
 );
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}): Promise<React.JSX.Element> {
-  const filters = parseFilters(await searchParams);
-  const { products: found, populatedCategories } = await getGenuineHomepageCatalog(filters);
+export const dynamic = 'force-dynamic';
+
+export default async function Home(): Promise<React.JSX.Element> {
+  const { products: found, populatedCategories } = await getCurrentLaunchBoard();
 
   return (
     <div className="wrap reference-home">
@@ -44,16 +40,11 @@ export default async function Home({
       </section>
 
       <div className="reference-board-layout">
-        <section className="home-board-column" aria-labelledby="discover-products-heading">
+        <section className="home-board-column" aria-labelledby="weekly-launches-heading">
           <div className="board-title">
-            <h2 id="discover-products-heading">Discover independent products</h2>
+            <h2 id="weekly-launches-heading">This week’s launches</h2>
             <div>
-              <Link className={filters.sort === 'needs-feedback' ? 'active' : ''} href="/">
-                Needs feedback
-              </Link>
-              <Link className={filters.sort === 'most-tested' ? 'active' : ''} href="/?sort=most-tested">
-                Most tested
-              </Link>
+              <Link href="/top">Most tested</Link>
             </div>
           </div>
           <DiscoveryFeed found={found} />

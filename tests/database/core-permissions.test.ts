@@ -31,6 +31,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
       '202612090009_page_02_product_metadata.sql',
       '202612100010_launch_week_preview.sql',
       '202612100011_founding_free_launch.sql',
+      '202612110012_scheduled_free_publication.sql',
     ]);
     for (const file of files) await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
     await db.exec(await readFile('supabase/tests/b02_permissions.sql', 'utf8'));
@@ -41,6 +42,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     await db.exec(await readFile('supabase/tests/b09_page02_metadata.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/launch_week_preview.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/founding_free_launch.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/scheduled_free_publication.sql', 'utf8'));
     // Reproduce hosted drift (RPC missing its guard), then exercise the corrective migration.
     const definition = await db.query<{ body: string }>(
       "select pg_get_functiondef('public.issue_test_challenge(uuid,uuid,uuid,text,text,text,timestamptz,timestamptz)'::regprocedure) as body",

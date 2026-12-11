@@ -93,7 +93,7 @@ export async function GET(): Promise<Response> {
   if (products.length === 0) return reply({ submissions: [] });
 
   const productIds = products.map(p => p.id);
-  const [catsRes, commentsRes, assetsRes, eventsRes, bookingRes] = await Promise.all([
+  const [catsRes, commentsRes, assetsRes, eventsRes, bookingRes, activationRes] = await Promise.all([
     userDb.from('product_categories').select('product_id,category_slug').in('product_id', productIds),
     userDb.from('product_launch_comments').select('product_id,comment').in('product_id', productIds),
     userDb
@@ -107,6 +107,7 @@ export async function GET(): Promise<Response> {
       .in('product_id', productIds)
       .order('created_at', { ascending: false }),
     userDb.from('products').select('id,founding_free_requested,launch_week_start,free_booking_issue').in('id', productIds),
+    userDb.from('products').select('id,launch_activation_issue').in('id', productIds),
   ]);
 
   if ((commentsRes.error || eventsRes.error) && isMissingModerationSetup(commentsRes.error ?? eventsRes.error)) {
@@ -115,6 +116,7 @@ export async function GET(): Promise<Response> {
 
   const assets = assetsRes.data ?? [];
   const bookingByProduct = new Map((bookingRes.data ?? []).map(booking => [booking.id, booking]));
+  const activationByProduct = new Map((activationRes.data ?? []).map(activation => [activation.id, activation.launch_activation_issue]));
   const signedMap = new Map<string, string>();
   if (assets.length > 0) {
     try {
@@ -175,6 +177,11 @@ export async function GET(): Promise<Response> {
       foundingFreeRequested: bookingByProduct.get(product.id)?.founding_free_requested ?? false,
       launchWeekStart: bookingByProduct.get(product.id)?.launch_week_start ?? null,
       freeBookingIssue: bookingByProduct.get(product.id)?.free_booking_issue ?? null,
+      launchActivationIssue: activationByProduct.get(product.id) ?? null,
+      cancellationAvailable: !activationRes.error && product.status === 'approved'
+        && Boolean(bookingByProduct.get(product.id)?.launch_week_start)
+        && !activationByProduct.get(product.id)
+        && Date.now() < Date.parse(bookingByProduct.get(product.id)!.launch_week_start + 'T00:00:00Z') - 86_400_000,
       completedTestCount: product.completed_test_count,
       outboundClickCount: product.outbound_click_count,
       publishedAt: product.published_at,

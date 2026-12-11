@@ -43,6 +43,7 @@ export type ProductRow = {
   source_draft_id: string | null;
   founding_free_requested: boolean;
   launch_week_start: string | null;
+  launch_activation_issue: 'cancelled' | 'eligibility' | 'missed_start' | null;
   free_booking_issue: 'premium_required' | 'no_seats' | null;
   audience: string;
   alternatives: string;
@@ -351,6 +352,10 @@ export interface AuthDatabase {
       read_launch_week_availability: {
         Args: Record<never, never>;
         Returns: import('@/lib/launch-week-preview').LaunchWeek[];
+      };
+      cancel_founding_free_booking: {
+        Args: { p_product_id: string };
+        Returns: boolean;
       };
       record_draft_badge_check: {
         Args: { p_draft_id: string; p_maker_id: string; p_revision: number; p_badge_found: boolean; p_checked_at: string };

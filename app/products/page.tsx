@@ -10,5 +10,5 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 export default async function ProductsPage({ searchParams }: Props): Promise<React.JSX.Element> {
   const filters = parseFilters(await searchParams);
-  return <div className="wrap page-section"><div className="page-heading"><span className="page-context">All products</span><h1>Find your next useful tool.</h1><p>Find a tool for your next project, or lend a fresh pair of eyes to someone else’s.</p></div><Catalog filters={filters} /></div>;
+  return <div className="wrap page-section"><div className="page-heading"><span className="page-context">All products</span><h1>Find your next useful tool.</h1><p>Browse published products from current and past launch weeks.</p></div><Catalog filters={filters} /></div>;
 }
