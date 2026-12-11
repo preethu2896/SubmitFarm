@@ -97,8 +97,7 @@ export interface ProductDraftFormProps {
   account?: boolean;
   accountScope?: string;
   initialDraft?: AccountDraft;
-  existingDrafts?: AccountDraft[];
-  draftsLoadError?: boolean;
+  draftLoadError?: boolean;
   initialTechIcons?: TechBrandIcon[];
 }
 
@@ -241,8 +240,7 @@ export function ProductDraftForm({
   account = false,
   accountScope,
   initialDraft,
-  existingDrafts = [],
-  draftsLoadError = false,
+  draftLoadError = false,
   initialTechIcons = [],
 }: ProductDraftFormProps): React.JSX.Element {
   const normalizedInitial = normalizeInputUrl(initialWebsite);
@@ -1635,50 +1633,10 @@ export function ProductDraftForm({
           )}
         </section>
 
-        {account && draftsLoadError && (
+        {draftLoadError && (
           <div className="notice-box">
-            <p>
-              Could not load your saved account drafts right now. You can still start a new product above or open your{' '}
-              <Link href="/dashboard" className="quiet-link">
-                dashboard
-              </Link>
-              .
-            </p>
+            <p>Could not open that saved draft. <Link href="/dashboard" className="quiet-link">Open dashboard</Link></p>
           </div>
-        )}
-
-        {account && !draftsLoadError && existingDrafts.length > 0 && (
-          <section className="wizard-existing-drafts" aria-labelledby="existing-drafts-heading">
-            <div className="moderation-card-head">
-              <div>
-                <h2 id="existing-drafts-heading">Continue an existing account draft</h2>
-                <p className="field-help">
-                  Choose a saved draft from your account, or start a new product above. Nothing is opened automatically.
-                </p>
-              </div>
-              <Link href="/dashboard" className="quiet-link">
-                Manage all drafts in dashboard <ArrowUpRight size={14} />
-              </Link>
-            </div>
-            <div className="account-drafts-list">
-              {existingDrafts.slice(0, 4).map(item => (
-                <article className="reference-card moderation-card" key={item.id}>
-                  <div className="moderation-card-head">
-                    <div>
-                      <h3>{item.data.name}</h3>
-                      <p className="field-help">
-                        {item.data.website} · Updated {new Date(item.updated_at).toLocaleDateString()}
-                      </p>
-                    </div>
-                    <Link href={`/submit?draft=${item.id}`} className="button button-small button-secondary">
-                      Continue draft
-                    </Link>
-                  </div>
-                  <p>{item.data.tagline}</p>
-                </article>
-              ))}
-            </div>
-          </section>
         )}
       </div>
     );

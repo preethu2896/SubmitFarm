@@ -851,3 +851,7 @@ The owner confirmed both migration 013 functions are installed and registered th
 ## 11 December 2026 — Show existing listings on the launch entry form
 
 The duplicate lookup now happens while the URL entry stays on screen. A published match gets a domain-specific inline warning with links to the listing and dashboard. A scheduled match shows its status and submission link only to its maker. The form associates the warning with the URL input, keeps the typed value, and clears the warning when the URL changes. No migration or hosted records changed. Typecheck, targeted ESLint and all three focused Chromium tests passed, including keyboard submission, preserving the warning links, and continuing through the regular wizard.
+
+## 11 December 2026 — Remove saved-draft cards from launch entry
+
+Removed the account-draft listing and its styles from the signed-in launch entry. Fresh visits no longer fetch saved draft rows. The dashboard continues to manage drafts; direct links still load the specified draft by ID and owner. No drafts were deleted. The submission route regression checks both fresh visits and direct draft links.

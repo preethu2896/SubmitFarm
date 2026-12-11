@@ -115,28 +115,33 @@ describe('/submit server continuation and signed-out header navigation', () => {
       })),
     }));
 
-    vi.doMock('@/lib/supabase/server', () => ({
-      createUserDatabase: vi.fn(() => ({
-        from: () => ({
-          select: () => ({
-            order: () => ({
-              limit: async () => ({ data: [draftA, draftB], error: null }),
+    const from = vi.fn(() => ({
+      select: () => ({
+        eq: (_column: string, draftId: string) => ({
+          eq: (_ownerColumn: string, makerId: string) => ({
+            maybeSingle: async () => ({
+              data: makerId === 'prof-1' ? [draftA, draftB].find(row => row.id === draftId) ?? null : null,
+              error: null,
             }),
           }),
         }),
-      })),
+      }),
+    }));
+    vi.doMock('@/lib/supabase/server', () => ({
+      createUserDatabase: vi.fn(() => ({ from })),
     }));
 
     const { default: SubmitPage } = await import('@/app/submit/page');
 
-    // Fresh visit: shows URL-first entry + both existing drafts, without auto-opening draftA
+    // Fresh visits show URL entry without querying or rendering the account's saved drafts.
     const freshHtml = renderToStaticMarkup(await SubmitPage({ searchParams: Promise.resolve({}) }));
     expect(freshHtml).toContain('Paste your website.');
-    expect(freshHtml).toContain('Continue an existing account draft');
-    expect(freshHtml).toContain('Alpha App');
-    expect(freshHtml).toContain('Beta Tool');
-    expect(freshHtml).toContain('Manage all drafts in dashboard');
+    expect(freshHtml).not.toContain('Continue an existing account draft');
+    expect(freshHtml).not.toContain('Alpha App');
+    expect(freshHtml).not.toContain('Beta Tool');
+    expect(freshHtml).not.toContain('Manage all drafts in dashboard');
     expect(freshHtml).not.toContain('wizard-step1-panel');
+    expect(from).not.toHaveBeenCalled();
 
     // Explicit draft selection: opens that specific draft in Step 1 of the wizard
     const resumeHtml = renderToStaticMarkup(

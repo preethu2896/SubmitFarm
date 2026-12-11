@@ -3591,19 +3591,6 @@ body:has(.submit-page-shell) {
   color: var(--muted);
 }
 
-.wizard-existing-drafts {
-  display: grid;
-  gap: 14px;
-  padding-top: 8px;
-}
-
-.wizard-existing-drafts h2 {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
 .wizard-shell {
   display: grid;
   gap: 20px;

@@ -8,7 +8,7 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Duplicate website notice — 11 December 2026
 
-The launch form keeps the entered URL visible during its duplicate check, flags the field inline, and links a published duplicate to its public page and the dashboard. An approved, scheduled submission is identified to its owner through the dashboard link. B12 discovery implementation remains the next build unit.
+The launch form keeps the entered URL visible during its duplicate check, flags the field inline, and links a published duplicate to its public page and the dashboard. An approved, scheduled submission is identified to its owner through the dashboard link. Saved account drafts are managed in the dashboard. An explicit `/submit?draft=…` link can still open its owner's draft. B12 discovery implementation remains the next build unit.
 
 ## Weekly voting and rankings — 11 December 2026
 

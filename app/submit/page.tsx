@@ -28,35 +28,27 @@ export default async function SubmitPage({
   const account = session ? await readAccount(session) : null;
   const accountReady = account?.state === 'ready';
 
-  let existingDrafts: AccountDraft[] = [];
   let initialDraft: AccountDraft | undefined;
-  let draftsLoadError = false;
+  let draftLoadError = false;
+  const requestedDraftId = uuidSchema.safeParse(draft);
 
-  if (accountReady && session) {
+  if (accountReady && session && requestedDraftId.success) {
     try {
       const userDb = createUserDatabase(session.getToken);
       const result = await userDb
         .from('account_drafts')
         .select('id,data,revision,updated_at')
-        .order('updated_at', { ascending: false })
-        .limit(25);
-
-      if (result.error) {
-        draftsLoadError = true;
+        .eq('id', requestedDraftId.data)
+        .eq('maker_id', account.profile.id)
+        .maybeSingle();
+      const parsed = accountDraftData.safeParse(result.data?.data);
+      if (!result.error && result.data && parsed.success) {
+        initialDraft = { ...result.data, data: normalizeAccountDraftData(parsed.data) };
       } else {
-        existingDrafts = (result.data ?? []).flatMap(row => {
-          const parsed = accountDraftData.safeParse(row.data);
-          return parsed.success
-            ? [{ id: row.id, data: normalizeAccountDraftData(parsed.data), revision: row.revision, updated_at: row.updated_at }]
-            : [];
-        });
-        const requestedDraftId = uuidSchema.safeParse(draft);
-        if (requestedDraftId.success) {
-          initialDraft = existingDrafts.find(item => item.id === requestedDraftId.data);
-        }
+        draftLoadError = true;
       }
     } catch {
-      draftsLoadError = true;
+      draftLoadError = true;
     }
   }
 
@@ -80,8 +72,7 @@ export default async function SubmitPage({
         accountScope={accountReady ? account.profile.id : undefined}
         initialWebsite={typeof url === 'string' && url.length <= 2048 ? url : ''}
         initialDraft={initialDraft}
-        existingDrafts={existingDrafts}
-        draftsLoadError={draftsLoadError}
+        draftLoadError={draftLoadError}
         initialTechIcons={initialTechCatalog}
       />
     </div>
