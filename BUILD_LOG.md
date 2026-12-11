@@ -895,3 +895,5 @@ The owner confirmed Unfair as the typography reference for the homepage. Its reg
 ## 11 December 2026 — Put the mobile launch controls beside the title
 
 At 640px and below, the board header keeps the title and week controls side by side. The title can wrap on narrow screens, controls retain 44px targets, and the opened week menu stays inside the viewport. Chrome tested the updated stylesheet at 320, 360, 390, 640, and 1024 pixels with no overflow. The countdown, week menu, and All time navigation passed.
+
+The follow-up mobile adjustment makes the title fit on one line at the supplied 393px width. Chrome confirmed one line at 360, 375, 393, and 640px, with the controls still alongside the two-line title at 320px.

@@ -7281,9 +7281,11 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
     align-items: center;
     gap: 8px;
   }
-  .reference-home .board-title h2 { font-size: clamp(1.25rem, 5.9vw, 1.625rem); }
+  .reference-home .board-title h2 { font-size: clamp(1.1875rem, 5.35vw, 1.5rem); }
   .board-view-switch { white-space: nowrap; }
-  .board-view-switch > a, .board-week-menu summary { padding-inline: 8px; font-size: 0.8125rem; }
+  .board-view-switch > a, .board-week-menu summary { padding-inline: 6px; font-size: 0.8125rem; }
+  .board-week-menu summary { gap: 4px; }
+  .board-week-menu summary svg { width: 12px; }
   .board-view-switch > a, .board-week-menu summary, .board-week-links a { min-height: 44px; }
   .board-week-links { inset-inline-start: auto; inset-inline-end: 0; }
   .reference-home { --home-display-size: clamp(2.05rem, 9.1vw, 2.65rem); }
