@@ -76,7 +76,9 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
 
   it('places inline directory promotion after 5 genuine products (or after fewer / empty state) without Sample labels', () => {
     // 7 genuine products -> promo strictly after 5th and before 6th, no Sample pill
-    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(7, false) }));
+    const products = makeProducts(7, false);
+    products[0] = { ...products[0], is_sponsored: true, weekly_rank: 1 };
+    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: products }));
     const promoIdx = sevenHtml.indexOf('class="home-inline-promo"');
     const fifthIdx = sevenHtml.indexOf('Genuine 5');
     const sixthIdx = sevenHtml.indexOf('Genuine 6');
@@ -86,6 +88,9 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
     expect(sevenHtml.match(/Get discovered beyond SubmitFarm/g)).toHaveLength(1);
     expect(sevenHtml).not.toContain('<span><svg');
     expect(sevenHtml).not.toContain('>Sample<');
+    expect(sevenHtml).not.toContain('is-sponsored');
+    expect(sevenHtml).not.toContain('>Sponsored<');
+    expect(sevenHtml).toContain('aria-label="Rank 1"');
 
     // Short list (<5 products) -> promo strictly after all 3 products
     const threeHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(3, false) }));

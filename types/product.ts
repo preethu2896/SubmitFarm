@@ -27,7 +27,7 @@ export interface Product {
   /** Optional flags populated only when verified backend state grants entitlement/placement. */
   is_premium?: boolean;
   is_sponsored?: boolean;
-  weekly_rank?: 1 | 2 | 3 | null;
+  weekly_rank?: number | null;
   weekly_vote_count?: number;
 }
 export type SortOrder = 'needs-feedback' | 'newest' | 'most-tested';

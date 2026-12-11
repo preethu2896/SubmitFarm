@@ -245,9 +245,7 @@ test('reference page families and browser tools are usable', async ({ page, requ
   await page.getByLabel('Description', { exact: true }).fill('A useful description for a preview.');
   await expect(page.locator('.serp-result')).toContainText('A useful launch title');
   await page.goto('/');
-  await expect(page.locator('.reference-hero')).toContainText(
-    'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
-  );
+  await expect(page.locator('.reference-hero')).toContainText('Your first product can launch for free once approved.');
   await page.getByRole('textbox', { name: 'Your product website', exact: true }).first().fill('example.org');
   await page.locator('.reference-hero').getByRole('button', { name: 'Prepare a launch', exact: true }).click();
   await expect(page).toHaveURL(/\/submit\?url=example\.org/);

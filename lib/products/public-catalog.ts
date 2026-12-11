@@ -163,6 +163,9 @@ export async function getCurrentLaunchBoard(): Promise<HomepageCatalogData> {
   const byProduct = new Map(results?.map(result => [result.product_id, result]));
   const products = board.products.sort((a, b) =>
     (byProduct.get(a.id)?.rank_order ?? Number.MAX_SAFE_INTEGER) - (byProduct.get(b.id)?.rank_order ?? Number.MAX_SAFE_INTEGER),
-  ).map(product => ({ ...product, weekly_vote_count: byProduct.get(product.id)?.vote_count }));
+  ).map(product => {
+    const result = byProduct.get(product.id);
+    return { ...product, weekly_vote_count: result?.vote_count, weekly_rank: result?.rank_order };
+  });
   return { products, populatedCategories: fullCatalog.populatedCategories };
 }

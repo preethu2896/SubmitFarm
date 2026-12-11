@@ -6,6 +6,7 @@ import { MedalBadge } from '@/components/ui/medal';
 import { PremiumCrownIcon } from '@/components/ui/premium-crown';
 import type { Product } from '@/types/product';
 import { getCategory, type PopulatedCategory } from '@/lib/catalog';
+import { directoryPreview } from '@/lib/directories/catalog';
 import { WeeklyVote } from '@/components/reference/weekly-vote';
 import type { WeeklyVoteMode } from '@/lib/products/weekly-votes';
 
@@ -52,13 +53,17 @@ const WHY_LAUNCH_BENEFITS = [
   },
 ] as const;
 
-export function LaunchRow({ product, voteMode = 'unavailable' }: { product: Product; voteMode?: WeeklyVoteMode }): React.JSX.Element {
-  const isSponsored = Boolean(product.is_sponsored);
+export function LaunchRow({ product, voteMode = 'unavailable', showSponsorship = true }: { product: Product; voteMode?: WeeklyVoteMode; showSponsorship?: boolean }): React.JSX.Element {
+  const isSponsored = showSponsorship && Boolean(product.is_sponsored);
   const showCrown = Boolean(product.is_premium || isSponsored);
   const weeklyRank = product.weekly_rank === 1 || product.weekly_rank === 2 || product.weekly_rank === 3 ? product.weekly_rank : null;
   return (
     <article className={`launch-row product-card${isSponsored ? ' is-sponsored' : ''}`}>
-      {weeklyRank && <MedalBadge rank={weeklyRank} size={24} />}
+      {product.weekly_rank != null && (
+        <span className="launch-rank" aria-label={`Rank ${product.weekly_rank}`}>
+          {weeklyRank ? <MedalBadge rank={weeklyRank} size={24} /> : product.weekly_rank}
+        </span>
+      )}
       <ProductLogo product={product} />
       <div className="launch-row-copy">
         <h3 className={showCrown ? 'launch-row-heading' : undefined}>
@@ -100,7 +105,16 @@ export function DirectoryPromoCard({ headingLevel = 'h2' }: { headingLevel?: 'h2
   return (
     <div className="directory-promo-card">
       <Heading>Get discovered beyond SubmitFarm</Heading>
-      <p>Explore relevant directories and prepare your product submissions.</p>
+      <p>Browse places to list your product.</p>
+      <ul className="home-directory-list">
+        {directoryPreview.map(directory => (
+          <li key={directory.id}>
+            <Link href={`/directories/${directory.id}`}>
+              {directory.name}<ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
       <div className="directory-promo-actions">
         <Link href="/directories" className="button button-small">
           Explore directories
@@ -167,7 +181,7 @@ export function DiscoveryFeed({ found, voting = 'unavailable' }: {
     <div className="launch-feed-group">
       <div className="launch-feed">
         {initialProducts.map(product => (
-          <LaunchRow key={product.id} product={product} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
+          <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
         ))}
       </div>
       <div className="home-inline-promo">
@@ -176,7 +190,7 @@ export function DiscoveryFeed({ found, voting = 'unavailable' }: {
       {remainingProducts.length > 0 && (
         <div className="launch-feed launch-feed-tail">
           {remainingProducts.map(product => (
-            <LaunchRow key={product.id} product={product} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
+            <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
           ))}
         </div>
       )}

@@ -4,6 +4,8 @@ import { referenceMarkdown } from '@/lib/reference-markdown';
 import { contentPages } from '@/lib/content';
 import { categories, getCategory, type PopulatedCategory } from '@/lib/catalog';
 import { comparisonRows, findComparison } from '@/lib/product-comparison';
+import { directoryPreview } from '@/lib/directories/catalog';
+import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
 import type { Product } from '@/types/product';
 
 export interface HomepageMarkdownData {
@@ -55,10 +57,11 @@ export function markdownFor(
     return (
       '# SubmitFarm — Launch your product. Get discovered.\n\n' +
       'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
-      '## This week’s launches\n\n' +
+      `## This week’s launches\n\n${formatLaunchWeek(currentLaunchWeekStart())}\n\n` +
       (genuineProducts || 'No launches this week yet.') +
       '\n\n## Get discovered beyond SubmitFarm\n\n' +
-      'Explore relevant directories and prepare your product submissions.\n\n' +
+      'Browse places to list your product.\n\n' +
+      directoryPreview.map(directory => `- [${directory.name}](/directories/${directory.id})\n`).join('') + '\n' +
       '[Explore directories](/directories) · [Directory MCP](/mcp)\n\n' +
       '## Categories\n\n' +
       (populatedCategories || 'No populated categories are available right now.') +

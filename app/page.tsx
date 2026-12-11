@@ -3,6 +3,7 @@ import { ArrowUpRight, Trophy } from 'lucide-react';
 import { getCurrentLaunchBoard } from '@/lib/products/public-catalog';
 import { readPreviousWeekLeaders } from '@/lib/products/weekly-votes';
 import { DiscoveryNav } from '@/components/discovery-nav';
+import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
 import {
   CompactCategoriesCard,
   DirectoryPromoCard,
@@ -36,7 +37,7 @@ export default async function Home(): Promise<React.JSX.Element> {
       <section className="reference-hero">
         <h1>
           Launch your product.
-          <br />
+          {' '}
           <span>Get discovered.</span>
         </h1>
         <p>Paste your website to build a launch page. Discover what other makers are launching this week.</p>
@@ -50,6 +51,7 @@ export default async function Home(): Promise<React.JSX.Element> {
             <h2 id="weekly-launches-heading">This week’s launches</h2>
           </div>
           <DiscoveryNav current="/" />
+          <p className="home-board-period">{formatLaunchWeek(currentLaunchWeekStart())}</p>
           <DiscoveryFeed found={found} voting={voting} />
           <Link className="board-all-link" href="/products">
             <span>Browse all products</span>
@@ -57,7 +59,7 @@ export default async function Home(): Promise<React.JSX.Element> {
           </Link>
         </section>
 
-        <aside className="reference-rail" aria-label="Directory promotion and categories">
+        <aside className="reference-rail" aria-label="Directories and launch results">
           <div className="rail-directory-promo">
             <DirectoryPromoCard />
           </div>
@@ -78,12 +80,13 @@ export default async function Home(): Promise<React.JSX.Element> {
         </aside>
       </div>
 
-      <section className="reference-how" aria-labelledby="how-it-works-heading">
-        <h2 id="how-it-works-heading">How it works</h2>
-        <ReferenceBenefits />
-      </section>
-
-      <WhyLaunchSection />
+      <div className="home-launch-guide">
+        <section className="reference-how" aria-labelledby="how-it-works-heading">
+          <h2 id="how-it-works-heading">How it works</h2>
+          <ReferenceBenefits />
+        </section>
+        <WhyLaunchSection />
+      </div>
 
       <section className="reference-closing" aria-labelledby="closing-cta-heading">
         <div className="reference-closing-copy">

@@ -7006,17 +7006,56 @@ body:has(.submit-page-shell){
    16. Launch and Discovery Layout
    ========================================================================== */
 .reference-home .reference-hero {
-  padding: clamp(40px, 7vw, 88px) clamp(12px, 4vw, 40px) clamp(34px, 5vw, 60px);
-  margin-top: 20px;
-  background: #f6f7ff;
-  border: 1px solid var(--brand-tint);
-  border-radius: 20px;
+  padding: clamp(32px, 4.5vw, 66px) 0 clamp(25px, 4vw, 48px);
 }
-
-.reference-home .reference-hero > p { margin-block: 16px 20px; }
-.reference-home .reference-board-layout { padding-top: 26px; gap: clamp(20px, 3vw, 38px); }
+.reference-home .reference-hero h1 { font-size: clamp(42px, 5.4vw, 76px); max-width: none; }
+.reference-home .reference-hero > p { margin-block: 13px 19px; font-size: 16px; }
+.reference-home .reference-hero .launch-url-form { max-width: 570px; }
+.reference-home .reference-board-layout { padding-top: 0; gap: clamp(20px, 3vw, 36px); margin-bottom: 24px; }
 .reference-home .board-title { margin-bottom: 0; }
-.reference-home .discovery-nav { margin-bottom: 14px; }
+.reference-home .discovery-nav { margin-bottom: 7px; }
+.home-board-period { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.home-board-column { min-width: 0; }
+.home-board-column .launch-feed {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+.home-board-column .launch-row.product-card { border: 0; border-radius: 0; min-height: 68px; padding-block: 10px; }
+.home-board-column .launch-row:first-child { border-start-start-radius: inherit; border-start-end-radius: inherit; }
+.home-board-column .launch-row:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit; }
+.home-board-column .launch-row + .launch-row { border-top: 1px solid var(--border); }
+.home-board-column .launch-row:hover { background: #f6f7ff; }
+.home-board-column .home-empty-board { min-height: 104px; padding: 20px 14px; }
+.launch-rank { flex: 0 0 26px; display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.home-directory-list { list-style: none; margin: 12px 0; padding: 0; }
+.home-directory-list li { border-top: 1px solid var(--border); }
+.home-directory-list li:last-child { border-bottom: 1px solid var(--border); }
+.home-directory-list a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; min-height: 40px; font-size: 13px; }
+.home-directory-list a:hover { color: var(--brand); }
+
+.home-launch-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 60px);
+  margin-bottom: 36px;
+  padding-block: 32px;
+  border-top: 1px solid var(--border);
+}
+.home-launch-guide .reference-how, .home-launch-guide .why-launch-section { margin: 0; padding: 0; background: transparent; }
+.home-launch-guide .reference-how > h2, .home-launch-guide .why-launch-head h2 { text-align: left; font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
+.home-launch-guide .reference-benefits, .home-launch-guide .why-launch-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 0; }
+.home-launch-guide .how-step-card { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 2px 8px; padding: 0; }
+.home-launch-guide .how-step-num { grid-row: span 2; margin: 3px 0 0; }
+.home-launch-guide .reference-benefits p { margin: 0; }
+.home-launch-guide .why-launch-section { border-inline-start: 1px solid var(--border); padding-inline-start: clamp(24px, 4vw, 48px); }
+.home-launch-guide .why-launch-card { display: block; padding: 0; border: 0; }
+.home-launch-guide .why-launch-icon { display: none; }
+
+.reference-home .reference-closing { padding: clamp(20px, 3vw, 34px); background: #142552; color: #fff; border: 0; }
+.reference-home .reference-closing-copy p { color: #e1e9ff; }
+.reference-home .reference-closing .launch-url-error { color: #ffdcda; }
 
 .discovery-page { padding-top: clamp(30px, 5vw, 60px); }
 .discovery-page .page-heading { margin-bottom: 20px; }
@@ -7155,13 +7194,31 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
 .comparison-table th:first-child { width: 18%; }
 .comparison-table thead { background: #f6f7ff; }
 
+@media (min-width: 851px) {
+  .home-board-column .launch-feed-group:has(.launch-feed-tail) { gap: 0; }
+  .home-board-column .launch-feed-group:has(.launch-feed-tail) .launch-feed:not(.launch-feed-tail) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .home-board-column .launch-feed-tail { border-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
+}
+
 @media (max-width: 850px) {
+  .home-launch-guide { grid-template-columns: minmax(0, 1fr); }
+  .home-launch-guide .why-launch-section { border-inline-start: 0; padding-inline-start: 0; }
+  .home-directory-list a { min-height: 44px; }
   .dashboard-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .dashboard-nav { flex-direction: row; flex-wrap: wrap; }
   .submit-page-shell .wizard-preview-rail { border-inline-start: 0; padding-inline-start: 0; }
 }
 
 @media (max-width: 640px) {
+  .reference-home .reference-hero h1 { font-size: clamp(36px, 10.5vw, 52px); }
+  .reference-home .reference-hero h1 > span { display: block; }
+  .reference-home .reference-hero > p { font-size: 15px; }
+  .home-board-column .launch-row.product-card { padding-inline: 8px; gap: 7px; }
+  .home-board-column .launch-rank { flex-basis: 20px; }
+  .home-board-column .launch-rank svg { width: 20px; height: 20px; }
   .reference-home .reference-board-layout { gap: 20px; }
   .discovery-nav { column-gap: 10px; }
   .discovery-nav a { font-size: 13px; }

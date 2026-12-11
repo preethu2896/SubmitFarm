@@ -867,3 +867,9 @@ Typecheck, targeted ESLint, and all 132 unit/database tests passed. The homepage
 Vercel served redesign commit `1b6b84a`. Installed Chrome checked the homepage, All Products, Recent, Most Tested, Upcoming, Archives, Submit, Sign in, and the directory campaign at 1440, 390, and 320 pixels. All returned 200 without horizontal overflow. The directory campaign link and catalog view switch passed. The local Playwright server connection timed out. Live checks covered guests only.
 
 The B12 comparison picker now opens a shareable two-product view from a public listing or the navigation. HTML and Markdown use the same description, pricing, platform, categories, audience, and maker data. Repeat or unavailable choices produce a clear message, and draft data is excluded by the published catalog reader. Typecheck and all 133 unit/database tests passed, including a populated comparison and invalid selections. No hosted data changed. Next B12 work is approved media, maker discovery, opt-in Upcoming data, and distinct tags.
+
+## 11 December 2026 — Compact desktop and mobile homepage
+
+Replaced the boxed hero with a compact open URL entry. Desktop pairs the ranked launch rows with directory links and archived results. Mobile keeps the directory links after the first five launches or after a shorter list. The guide and launch benefits sit side by side on desktop and stack on mobile. The closing form has a dark blue background. Weekly rank and votes come from the same public results, and the homepage excludes sponsored treatment. Directory examples and the date range are also in Markdown.
+
+Typecheck, targeted ESLint, and all 133 unit/database tests passed. The homepage regression covers rank display, placement of the inline directory links, and the absence of sponsored styling. No schema, booking, or voting policy changes were made. The B12 queue is unchanged.

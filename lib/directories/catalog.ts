@@ -17,3 +17,4 @@ export const directories: readonly Directory[] = [
   ].map(([id,name,url,submitUrl,kind]) => ({ id,name,url,submitUrl,kind:kind as Directory['kind'],method:'browser' as const,status:'needs-review' as const,description:`A destination to evaluate for a relevant product listing. Check ${name}’s current eligibility, submission form, and terms before submitting.`,source:url })),
 ];
 export function getDirectory(id: string): Directory | undefined { return directories.find(d => d.id === id); }
+export const directoryPreview = directories.slice(0, 4);
