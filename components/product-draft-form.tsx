@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -74,6 +74,7 @@ interface WebsiteConflict {
   message: string;
   href: string;
   linkLabel: string;
+  dashboardHref?: string;
 }
 
 async function checkWebsiteListing(website: string, signal?: AbortSignal): Promise<WebsiteConflict | null> {
@@ -247,7 +248,7 @@ export function ProductDraftForm({
   const normalizedInitial = normalizeInputUrl(initialWebsite);
 
   const [entered, setEntered] = useState<boolean>(() => Boolean(initialDraft));
-  const [preparing, setPreparing] = useState<boolean>(() => Boolean(!initialDraft && normalizedInitial));
+  const [preparing, setPreparing] = useState(false);
   const [step, setStep] = useState<WizardStep>(1);
   const [launchPlan, setLaunchPlan] = useState<LaunchPlan>('free');
   const [preferredWeek, setPreferredWeek] = useState('');
@@ -258,8 +259,18 @@ export function ProductDraftForm({
   const [entryError, setEntryError] = useState<string>('');
   const [websiteConflict, setWebsiteConflict] = useState<WebsiteConflict | null>(null);
   const [checkingWebsite, setCheckingWebsite] = useState(false);
+  const entryInputRef = useRef<HTMLInputElement>(null);
+  const entryErrorId = useId();
   const reopenedWebsiteRef = useRef(initialDraft?.data.website ?? '');
   const [legacyBrowserDraft, setLegacyBrowserDraft] = useState<ProductDraft | null>(null);
+
+  useEffect(() => {
+    if (!entryError && !websiteConflict) return;
+    const input = entryInputRef.current;
+    if (input && (input.form?.contains(document.activeElement) || document.activeElement === document.body)) {
+      input.focus({ preventScroll: true });
+    }
+  }, [entryError, websiteConflict]);
 
   const [cloud, setCloud] = useState<AccountDraft | undefined>(initialDraft);
   const [draft, setDraft] = useState<ProductDraft>(() =>
@@ -405,8 +416,9 @@ export function ProductDraftForm({
       const autoAdvance = options?.autoAdvance ?? false;
       const candidate = normalizeInputUrl(rawUrl);
       if (!isPublicWebUrl(candidate)) {
-        setScrapeError(true);
-        setScrapeMessage('Enter a valid public HTTP or HTTPS website URL, or prepare manually.');
+        const message = 'Enter a valid public HTTP or HTTPS website URL.';
+        if (autoAdvance) setEntryError(message);
+        else setChangeUrlError(message);
         return;
       }
       if (inFlightUrlRef.current === candidate) {
@@ -416,7 +428,6 @@ export function ProductDraftForm({
       const categoriesAtImport = draftRef.current.categories;
       const attempt = ++scrapeSeqRef.current;
       inFlightUrlRef.current = candidate;
-      setScraping(true);
       setImportStage('website');
       setScrapeError(false);
       setScrapeMessage('Reading your website…');
@@ -428,7 +439,7 @@ export function ProductDraftForm({
       const timeoutId = setTimeout(() => controller.abort(), WEBSITE_IMPORT_TIMEOUT_MS);
       function showWebsiteConflict(conflict: WebsiteConflict): void {
         if (autoAdvance) {
-          setEntryUrl(candidate);
+          setEntryUrl(current => current || candidate);
           setWebsiteConflict(conflict);
           setPreparing(false);
           setEntered(false);
@@ -444,6 +455,8 @@ export function ProductDraftForm({
           showWebsiteConflict(conflict);
           return;
         }
+        setScraping(true);
+        if (autoAdvance) setPreparing(true);
         const response = await fetch('/api/scrape', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: WEBSITE_IMPORT_STREAM },
@@ -686,7 +699,6 @@ export function ProductDraftForm({
           autoScrapedRef.current = true;
         } else {
           setEntered(false);
-          setPreparing(true);
           setStep(1);
           setValidatedSteps({});
           setDraft({
@@ -1040,6 +1052,7 @@ export function ProductDraftForm({
 
   function handleEntrySubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
+    if (checkingWebsite) return;
     setEntryError('');
     setWebsiteConflict(null);
     const candidate = normalizeInputUrl(entryUrl);
@@ -1070,7 +1083,6 @@ export function ProductDraftForm({
     setTechError('');
     setStep(1);
     setEntered(false);
-    setPreparing(true);
     autoScrapedRef.current = true;
     void fetchMetadata(candidate, { autoAdvance: true });
   }
@@ -1551,6 +1563,7 @@ export function ProductDraftForm({
         <p className="form-status" role="status">{websiteConflict.message}</p>
         <div className="form-actions">
           <Link className="button" href={websiteConflict.href}>{websiteConflict.linkLabel}</Link>
+          {websiteConflict.dashboardHref && <Link className="button button-secondary" href={websiteConflict.dashboardHref}>Open dashboard</Link>}
           <Link className="button button-secondary" href="/submit">Prepare another product</Link>
         </div>
       </div>
@@ -1579,12 +1592,16 @@ export function ProductDraftForm({
               <div className="scrape-input-row">
                 <Globe size={16} aria-hidden="true" />
                 <input
+                  ref={entryInputRef}
                   type="text"
                   inputMode="url"
                   name="url"
                   aria-label="Product website URL"
                   placeholder="yourproduct.com"
                   maxLength={2048}
+                  aria-invalid={Boolean(entryError || websiteConflict)}
+                  aria-describedby={entryError || websiteConflict ? entryErrorId : undefined}
+                  readOnly={checkingWebsite}
                   value={entryUrl}
                   onChange={e => {
                     setEntryUrl(e.target.value);
@@ -1592,22 +1609,18 @@ export function ProductDraftForm({
                     if (websiteConflict) setWebsiteConflict(null);
                   }}
                 />
-                <button type="submit" className="button button-small">
-                  Prepare product
+                <button type="submit" className="button button-small" aria-disabled={checkingWebsite}>
+                  {checkingWebsite ? 'Checking…' : 'Prepare product'}
                 </button>
               </div>
             </label>
-            {entryError && (
-              <p className="form-status error" role="alert">
-                {entryError}
-              </p>
-            )}
-            {websiteConflict && (
-              <p className="form-status error" role="alert">
+            <p className="form-status error wizard-entry-message" role="alert" id={entryErrorId}>
+              {websiteConflict ? <>
                 {websiteConflict.message}{' '}
                 <Link className="quiet-link" href={websiteConflict.href}>{websiteConflict.linkLabel}</Link>
-              </p>
-            )}
+                {websiteConflict.dashboardHref && <> · <Link className="quiet-link" href={websiteConflict.dashboardHref}>Open dashboard</Link></>}
+              </> : entryError}
+            </p>
           </form>
           {legacyBrowserDraft && (
             <div className="wizard-resume-bar">

@@ -206,11 +206,10 @@ describe('/submit server continuation and signed-out header navigation', () => {
         initialWebsite: 'https://example.com',
       }),
     );
-    expect(signedOutHtml).toContain('Preparing your launch');
-    expect(signedOutHtml).toContain('Check cover image');
+    expect(signedOutHtml).toContain('Paste your website.');
     expect(signedOutHtml).toContain('https://example.com');
-    expect(signedOutHtml).toContain('Read website');
-    expect(signedOutHtml).toContain('Check product details');
+    expect(signedOutHtml).toContain('Product website URL');
+    expect(signedOutHtml).toContain('Prepare product');
     expect(signedOutHtml).not.toContain('Step 1 of 4');
     expect(signedOutHtml).not.toContain('5-second');
     expect(signedOutHtml).not.toContain('Book week');

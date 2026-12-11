@@ -108,7 +108,7 @@ test('browser preparation wizard walks 4 steps, recovers on refresh, preserves a
     await expect(page).toHaveURL(/\/signin\?returnTo=%2Fdashboard/, { timeout: 30_000 });
   }
 });
-test('an existing website returns to URL entry with a dashboard link before scraping', async ({ page }) => {
+test('a published duplicate stays at URL entry with public and dashboard links before scraping', async ({ page }) => {
   let scraped = false;
   await page.route('**/api/products/website-check', async route => {
     expect(route.request().postDataJSON()).toEqual({ website: 'https://zipora.online' });
@@ -116,9 +116,10 @@ test('an existing website returns to URL entry with a dashboard link before scra
       status: 409,
       json: {
         error: 'DUPLICATE_URL',
-        message: 'This website already has a submission in your account.',
-        href: '/dashboard',
-        linkLabel: 'View your submission',
+        message: 'zipora.online is already listed.',
+        href: '/products/zipora',
+        linkLabel: 'View product',
+        dashboardHref: '/dashboard',
       },
     });
   });
@@ -126,11 +127,21 @@ test('an existing website returns to URL entry with a dashboard link before scra
     scraped = true;
     await route.abort();
   });
-  await page.goto('/submit?url=https%3A%2F%2Fzipora.online');
-  await expect(page.getByRole('main').getByRole('alert')).toContainText('already has a submission');
-  await expect(page.getByRole('link', { name: 'View your submission' })).toHaveAttribute('href', '/dashboard');
-  await expect(page.getByLabel('Product website URL')).toBeVisible();
+  await page.goto('/submit');
+  const url = page.getByLabel('Product website URL');
+  await url.fill('zipora.online');
+  await url.press('Enter');
+  const notice = page.locator('.wizard-entry-form').getByRole('alert');
+  await expect(notice).toContainText('zipora.online is already listed.');
+  await expect(notice.getByRole('link', { name: 'View product' })).toHaveAttribute('href', '/products/zipora');
+  await expect(notice.getByRole('link', { name: 'Open dashboard' })).toHaveAttribute('href', '/dashboard');
+  await expect(url).toHaveValue('zipora.online');
+  await expect(url).toHaveAttribute('aria-invalid', 'true');
+  await expect(url).toBeFocused();
+  await expect(page.locator('.preparation-card')).toHaveCount(0);
   expect(scraped).toBe(false);
+  await url.fill('another-product.example');
+  await expect(notice).toBeEmpty();
 });
 
 test('richer preparation fits on mobile and can be skipped without losing the URL', async ({ page }) => {

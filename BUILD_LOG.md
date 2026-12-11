@@ -847,3 +847,7 @@ All 131 Vitest tests passed. Embedded PostgreSQL tested anonymous permission den
 ## 11 December 2026 — Verify hosted weekly voting setup
 
 The owner confirmed both migration 013 functions are installed and registered the vote-closure Cron job. The owner’s screenshot showed publication and vote closure both succeeded at 11:28 IST. Read-only checks returned HTTP 200 for the public closed-weeks function, `/weeks`, and `/weeks.md`. All showed the expected empty archive before any launch week ends. A successful run with no ended weeks verifies job execution. Live vote acceptance and the first frozen ranking remain pending.
+
+## 11 December 2026 — Show existing listings on the launch entry form
+
+The duplicate lookup now happens while the URL entry stays on screen. A published match gets a domain-specific inline warning with links to the listing and dashboard. A scheduled match shows its status and submission link only to its maker. The form associates the warning with the URL input, keeps the typed value, and clears the warning when the URL changes. No migration or hosted records changed. Typecheck, targeted ESLint and all three focused Chromium tests passed, including keyboard submission, preserving the warning links, and continuing through the regular wizard.

@@ -3560,6 +3560,25 @@ body:has(.submit-page-shell) {
   gap: 10px;
 }
 
+.wizard-entry-form .scrape-input-row:has(input[aria-invalid='true']) {
+  border-color: var(--danger);
+}
+
+.wizard-entry-message {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wizard-entry-message:empty {
+  position: absolute;
+  margin: 0;
+}
+
+.wizard-entry-message a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .wizard-resume-bar {
   display: flex;
   align-items: center;

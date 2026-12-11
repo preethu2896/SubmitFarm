@@ -8,7 +8,9 @@ const mockState = vi.hoisted(() => ({
   existingImportResult: { data: null as unknown, error: null as null | { code?: string } },
   mutateResult: { data: null as unknown, error: null as null | { code?: string } },
   deleteResult: { data: [] as unknown[], error: null as null | { code?: string } },
-  websiteResult: null as null | { maker_id: string; status: string; slug: string },
+  websiteResult: null as null | {
+    maker_id: string; status: string; slug: string; published_at?: string; launch_week_start?: string;
+  },
   websiteFilters: [] as Array<[string, unknown]>,
   calls: {
     eqs: [] as Array<[string, unknown]>,
@@ -154,17 +156,35 @@ describe('/api/account/drafts route handlers', () => {
   });
 
   it('blocks a second ZIPora draft and directs the maker to the existing submission', async () => {
-    mockState.websiteResult = { maker_id: 'prof-1', status: 'approved', slug: 'zipora' };
+    mockState.websiteResult = { maker_id: 'prof-1', status: 'approved', slug: 'zipora', launch_week_start: '2026-12-14' };
     const website = 'http://www.zipora.online./?source=test';
     const checked = await checkWebsite(makeRequest('POST', { website }));
     expect(checked.status).toBe(409);
-    expect(await checked.json()).toMatchObject({ error: 'DUPLICATE_URL', href: '/dashboard' });
+    expect(await checked.json()).toMatchObject({
+      error: 'DUPLICATE_URL', href: '/dashboard', message: 'zipora.online is already scheduled.',
+    });
     expect(mockState.websiteFilters).toContainEqual(['canonical_url', 'zipora.online']);
     expect(mockState.websiteFilters.find(([column]) => column === 'or')?.[1]).toContain('maker_id.eq.prof-1');
 
     const saved = await POST(makeRequest('POST', { data: { ...valid, website } }));
     expect(saved.status).toBe(409);
     expect(mockState.calls.insertPayload).toBeNull();
+  });
+
+  it('links an already published website to its public page and the dashboard', async () => {
+    mockState.websiteResult = {
+      maker_id: 'prof-1', status: 'published', slug: 'zipora', published_at: '2026-12-01T00:00:00Z',
+    };
+    for (const session of [mockState.session, null]) {
+      mockState.session = session;
+      const response = await checkWebsite(makeRequest('POST', { website: 'https://www.zipora.online/' }));
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({
+        message: 'zipora.online is already listed.',
+        href: '/products/zipora',
+        dashboardHref: '/dashboard',
+      });
+    }
   });
 
   it('queries only published products for a guest website check', async () => {

@@ -6,6 +6,10 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+## Duplicate website notice — 11 December 2026
+
+The launch form keeps the entered URL visible during its duplicate check, flags the field inline, and links a published duplicate to its public page and the dashboard. An approved, scheduled submission is identified to its owner through the dashboard link. B12 discovery implementation remains the next build unit.
+
 ## Weekly voting and rankings — 11 December 2026
 
 B11 implements authenticated weekly upvotes and retractions, one vote per account and product, self-vote rejection, live board ordering, and saved results in the launch archive. Voting stops at Monday 00:00 UTC even if the closure worker is delayed. Migration 013 is installed on SubmitFarm-dev, and the owner’s Cron screenshot showed both jobs succeeding on 11 December at 11:28 IST. The live HTML and Markdown archive show that no weeks have closed yet. Check the signed-in board after ZIPora publishes, then verify the first real closed results after the following Monday.

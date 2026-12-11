@@ -8,7 +8,8 @@ export async function findWebsiteListing(
   makerId?: string,
 ) {
   const key = canonicalProductUrl(website);
-  const base = db.from('products').select('maker_id,status,slug').eq('canonical_url', key).eq('is_sample', false);
+  const base = db.from('products').select('maker_id,status,slug,published_at,launch_week_start')
+    .eq('canonical_url', key).eq('is_sample', false);
   const visiblePublication = 'and(status.eq.published,published_at.lte.now)';
   const result = await (makerId
     ? base.or(`${visiblePublication},and(maker_id.eq.${makerId},status.in.(pending_review,approved,published))`)
@@ -17,17 +18,23 @@ export async function findWebsiteListing(
   if (result.error) throw result.error;
   if (!result.data) return null;
 
-  if (makerId === result.data.maker_id) {
+  const listing = result.data;
+  const host = new URL(website).hostname.replace(/\.$/, '').replace(/^www\./, '');
+  if (listing.status === 'published' && listing.published_at && Date.parse(listing.published_at) <= Date.now()) {
     return {
-      message: 'This website already has a submission in your account.',
-      href: '/dashboard',
-      linkLabel: 'View your submission',
+      message: `${host} is already listed.`,
+      href: `/products/${encodeURIComponent(listing.slug)}`,
+      linkLabel: 'View product',
+      dashboardHref: '/dashboard',
     };
   }
 
+  if (makerId !== listing.maker_id) return null;
   return {
-    message: 'This website already has a product listing.',
-    href: `/products/${encodeURIComponent(result.data.slug)}`,
-    linkLabel: 'View existing listing',
+    message: listing.status === 'approved' && listing.launch_week_start
+      ? `${host} is already scheduled.`
+      : `${host} already has a submission in your account.`,
+    href: '/dashboard',
+    linkLabel: 'View your submission',
   };
 }
