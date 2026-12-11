@@ -7281,7 +7281,7 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
     align-items: center;
     gap: 8px;
   }
-  .reference-home .board-title h2 { font-size: clamp(1.1875rem, 5.35vw, 1.5rem); }
+  .reference-home .board-title h2 { font-size: clamp(1.1875rem, 5.85vw, 1.5rem); }
   .board-view-switch { padding: 1px 2px; white-space: nowrap; }
   .board-view-switch > a, .board-week-menu summary { padding-inline: 5px; font-size: 0.75rem; }
   .board-week-menu summary { gap: 4px; }
