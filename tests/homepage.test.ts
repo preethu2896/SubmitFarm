@@ -120,7 +120,7 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
 
 describe('Homepage SSR structure, real-data isolation, sorting, and Markdown parity', () => {
   it('renders approved headline, founding-phase copy, honest empty board without fictional samples, and unique URL inputs', async () => {
-    const html = renderToStaticMarkup(await Home());
+    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
 
     // Approved hero & supporting copy
     expect(html).toContain('Launch your product.');
@@ -281,7 +281,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     });
 
     try {
-      const html = renderToStaticMarkup(await Home());
+      const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
       const md = await (await getMarkdown(new NextRequest('http://localhost:3000/api/markdown?path=/'))).text();
       const catalog = renderToStaticMarkup(await Catalog({ filters: parseFilters({}) }));
       for (const output of [html, md, catalog]) {

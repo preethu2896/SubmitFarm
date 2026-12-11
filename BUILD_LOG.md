@@ -879,3 +879,5 @@ Typecheck, targeted ESLint, and all 133 unit/database tests passed. The homepage
 Replaced the homepage discovery strip with a week menu and All time switch. The countdown targets Monday 00:00 UTC and uses the public board state to distinguish an upcoming window from live voting. During rollover it refreshes the server view while scheduled publication catches up. The All time view combines current and archived votes, displays totals without vote actions, and has a Markdown equivalent. This uses the existing voting RPCs and requires no migration.
 
 All 134 unit/database tests passed. Coverage includes the opening and closing boundary, a zero-based countdown transition, and the ranking of archived and current products across HTML and Markdown. The first real hosted rollover for ZIPora remains pending.
+
+Vercel rejected the first commit because the homepage component allowed its entire props argument to be undefined. The component now requires the App Router's `searchParams` promise, and the rendering tests pass it explicitly.

@@ -24,8 +24,8 @@ export const metadata = pageMetadata(
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home({ searchParams }: { searchParams?: Promise<{ view?: string | string[] }> } = {}): Promise<React.JSX.Element> {
-  const allTime = (await searchParams)?.view === 'all';
+export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }): Promise<React.JSX.Element> {
+  const allTime = (await searchParams).view === 'all';
   const now = new Date();
   const currentWeek = currentLaunchWeekStart(now);
   const [{ products: found, populatedCategories }, { week, leaders }, allTimeResults] = await Promise.all([
