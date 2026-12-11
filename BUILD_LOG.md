@@ -897,3 +897,5 @@ The owner confirmed Unfair as the typography reference for the homepage. Its reg
 At 640px and below, the board header keeps the title and week controls side by side. The title can wrap on narrow screens, controls retain 44px targets, and the opened week menu stays inside the viewport. Chrome tested the updated stylesheet at 320, 360, 390, 640, and 1024 pixels with no overflow. The countdown, week menu, and All time navigation passed.
 
 The follow-up mobile adjustment makes the title fit on one line at the supplied 393px width. Chrome confirmed one line at 360, 375, 393, and 640px, with the controls still alongside the two-line title at 320px.
+
+A second mobile adjustment reduces the switch labels to 12px and tightens the padding. Chrome applied the updated CSS at 393px and measured the switch at 145×48px, down from 159×52px. The heading stayed at 21px, the control retained a 44px tap target, and the voting timer remained present.

@@ -7282,8 +7282,8 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
     gap: 8px;
   }
   .reference-home .board-title h2 { font-size: clamp(1.1875rem, 5.35vw, 1.5rem); }
-  .board-view-switch { white-space: nowrap; }
-  .board-view-switch > a, .board-week-menu summary { padding-inline: 6px; font-size: 0.8125rem; }
+  .board-view-switch { padding: 1px 2px; white-space: nowrap; }
+  .board-view-switch > a, .board-week-menu summary { padding-inline: 5px; font-size: 0.75rem; }
   .board-week-menu summary { gap: 4px; }
   .board-week-menu summary svg { width: 12px; }
   .board-view-switch > a, .board-week-menu summary, .board-week-links a { min-height: 44px; }
