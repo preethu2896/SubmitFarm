@@ -12,6 +12,8 @@ The landing page uses Newsreader regular for the hero, weekly board, guide and c
 
 The homepage hero uses a larger two-line headline on desktop and mobile. On phones, the week controls sit directly beside the board heading.
 
+The landing-page spacing pass groups the hero form and its note, and aligns launch row identity, metadata, and voting controls on desktop and mobile. A populated layout was verified privately using genuine product copy while the live board was empty.
+
 The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
 
 The responsive homepage pass brings the weekly board closer to the URL form, adds verified ranking positions and directory links, and pairs the launch guide with a more prominent closing form. The mobile order places the directory guide after the first five launches, or after the shorter list. The homepage includes no advertising slots or sponsored treatment.
