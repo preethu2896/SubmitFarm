@@ -67,13 +67,11 @@ export function markdownFor(
       'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
       `## This week’s launches\n\n${formatLaunchWeek(week)}. ${votingStatus}\n\n[All-time launch rankings](/?view=all)\n\n` +
       (genuineProducts || 'No launches this week yet.') +
-      '\n\n## Get discovered beyond SubmitFarm\n\n' +
+      '\n\n[Browse all products](/products)\n\n## Get discovered beyond SubmitFarm\n\n' +
       'Browse places to list your product.\n\n' +
       directoryPreview.map(directory => `- [${directory.name}](/directories/${directory.id})\n`).join('') + '\n' +
       '[Explore directories](/directories) · [Directory MCP](/mcp)\n\n' +
-      '## Categories\n\n' +
-      (populatedCategories || 'No populated categories are available right now.') +
-      '\n\n[View all categories](/categories)\n\n' +
+      (populatedCategories ? `## Categories\n\n${populatedCategories}\n\n[View all categories](/categories)\n\n` : '') +
       '## How it works\n\n' +
       '01. Prepare your product — Paste your website, review the extracted information and prepare your product page.\n' +
       '02. Submit for review — Complete your product details and submit them for moderation. During the founding phase, no feedback credits are required.\n' +

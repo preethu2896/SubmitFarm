@@ -63,7 +63,7 @@ function makeProducts(count: number, isSample: boolean): Product[] {
   });
 }
 
-describe('Page 01 & Homepage real-data filtering, categories, and promo placement', () => {
+describe('Page 01 & Homepage real-data filtering, categories, and rankings', () => {
   it('excludes sample products from genuine catalog/categories and caps categories at six', () => {
     const mixed = [...products, ...makeProducts(10, false)];
     const catalog = buildHomepageCatalog(mixed, parseFilters({}));
@@ -79,35 +79,31 @@ describe('Page 01 & Homepage real-data filtering, categories, and promo placemen
     });
   });
 
-  it('places inline directory promotion after 5 genuine products (or after fewer / empty state) without Sample labels', () => {
-    // 7 genuine products -> promo strictly after 5th and before 6th, no Sample pill
-    const products = makeProducts(7, false);
-    products[0] = { ...products[0], is_sponsored: true, weekly_rank: 1 };
-    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: products }));
-    const promoIdx = sevenHtml.indexOf('class="home-inline-promo"');
-    const fifthIdx = sevenHtml.indexOf('Genuine 5');
-    const sixthIdx = sevenHtml.indexOf('Genuine 6');
-    expect(promoIdx).toBeGreaterThan(fifthIdx);
-    expect(sixthIdx).toBeGreaterThan(promoIdx);
+  it('highlights verified leaders and keeps launch rows in order without inserting directories', () => {
+    const ranked = makeProducts(7, false).map((product, index) => ({
+      ...product, weekly_rank: index + 1, is_sponsored: index === 0,
+    }));
+    const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: ranked }));
+    expect(sevenHtml).toContain('launch-feed-ranked');
+    expect(sevenHtml.indexOf('Genuine 5')).toBeLessThan(sevenHtml.indexOf('Genuine 6'));
     expect(sevenHtml.match(/class="launch-row product-card"/g)).toHaveLength(7);
-    expect(sevenHtml.match(/Get discovered beyond SubmitFarm/g)).toHaveLength(1);
+    expect(sevenHtml).not.toContain('Get discovered beyond SubmitFarm');
     expect(sevenHtml).not.toContain('<span><svg');
     expect(sevenHtml).not.toContain('>Sample<');
     expect(sevenHtml).not.toContain('is-sponsored');
     expect(sevenHtml).not.toContain('>Sponsored<');
     expect(sevenHtml).toContain('aria-label="Rank 1"');
 
-    // Short list (<5 products) -> promo strictly after all 3 products
     const threeHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(3, false) }));
-    expect(threeHtml.indexOf('class="home-inline-promo"')).toBeGreaterThan(threeHtml.indexOf('Genuine 3'));
+    expect(threeHtml).not.toContain('launch-feed-ranked');
+    expect(threeHtml).not.toContain('Get discovered beyond SubmitFarm');
     expect(threeHtml.match(/class="launch-row product-card"/g)).toHaveLength(3);
-    expect(threeHtml.match(/Get discovered beyond SubmitFarm/g)).toHaveLength(1);
 
-    // Empty list -> honest empty state + promo
     const emptyHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: [] }));
     expect(emptyHtml).toContain('No launches this week yet.');
+    expect(emptyHtml).toContain('Browse all products');
     expect(emptyHtml).not.toContain('No sample products');
-    expect(emptyHtml).toContain('Get discovered beyond SubmitFarm');
+    expect(emptyHtml).not.toContain('Get discovered beyond SubmitFarm');
     expect(emptyHtml.match(/class="launch-row product-card"/g)).toBeNull();
   });
 
@@ -143,10 +139,9 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(html).toContain('href="/mcp"');
     expect(html).toContain('Explore directories');
     expect(html).toContain('Directory MCP');
+    expect(html.match(/class="directory-promo-card"/g)).toHaveLength(1);
 
-    // Empty categories notice & /categories link when zero genuine products exist
-    expect(html).toContain('View all categories');
-    expect(html).toContain('No populated categories are available right now.');
+    expect(html).not.toContain('No populated categories are available right now.');
 
     // Numbered How it works (01-03) + Why launch on SubmitFarm? (4 benefits)
     expect(html).toContain('How it works');
@@ -194,8 +189,8 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
     );
     expect(homeMd).toContain('## Get discovered beyond SubmitFarm');
-    expect(homeMd).toContain('## Categories');
-    expect(homeMd).toContain('[View all categories](/categories)');
+    expect(homeMd).not.toContain('## Categories');
+    expect(homeMd).toContain('[Browse all products](/products)');
     expect(homeMd).toContain('## How it works');
     expect(homeMd).toContain('03. Get ready to launch');
     expect(homeMd).toContain('## Why launch on SubmitFarm?');

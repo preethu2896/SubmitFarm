@@ -75,5 +75,5 @@ export async function GET(request: NextRequest): Promise<Response> {
 async function allTimeMarkdown(results: ReturnType<typeof readAllTimeLaunchVotes>): Promise<string> {
   const rows = await results;
   const rankings = rows?.map(row => `${row.rank_order}. [${markdownLinkLabel(row.name)}](/products/${row.slug}) · ${row.vote_count} ${row.vote_count === 1 ? 'vote' : 'votes'}`).join('\n');
-  return `# All-time launch rankings\n\nRanked by votes from this week and completed launch weeks.\n\n${rankings || (rows ? 'No ranked launches yet.' : 'All-time rankings are currently unavailable.')}\n\n[This week’s launches](/)\n`;
+  return `# All-time launch rankings\n\nRanked by votes from this week and completed launch weeks.\n\n${rankings || (rows ? 'No ranked launches yet.' : 'All-time rankings are currently unavailable.')}\n\n[This week’s launches](/) · [Browse all products](/products)\n`;
 }

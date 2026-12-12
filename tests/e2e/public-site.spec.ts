@@ -356,7 +356,7 @@ test('live test-drive route requires auth on API and serves static Markdown safe
   await expect(page).toHaveURL(/\/signin\?returnTo=%2Ftest-drive/);
 });
 
-test('Page 01 homepage structure, full-width navbar, real-data empty board, desktop/mobile promo placement, and dual URL forms', async ({ page }) => {
+test('Page 01 homepage structure, full-width navbar, real-data board, directory section, and dual URL forms', async ({ page }) => {
   test.setTimeout(120_000);
 
   // Desktop 1440x900 checks
@@ -396,10 +396,8 @@ test('Page 01 homepage structure, full-width navbar, real-data empty board, desk
   // Permanent real-data rule: zero fictional Sample catalog label on homepage
   await expect(page.locator('.preview-note')).toHaveCount(0);
 
-  // Only sidebar promo is visible on desktop; inline mobile promo is hidden (not focusable)
-  await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeVisible();
-  await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeHidden();
-  await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
+  await expect(page.locator('.reference-rail .directory-promo-card')).toBeVisible();
+  await expect(page.locator('.directory-promo-card')).toHaveCount(1);
   expect(await page.locator('.rail-categories-card .rail-category').count()).toBeLessThanOrEqual(6);
 
   // 4 Why launch benefits & 3 numbered How it works steps
@@ -422,12 +420,11 @@ test('Page 01 homepage structure, full-width navbar, real-data empty board, desk
   await page.goto('/products', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.preview-bar')).toBeVisible();
 
-  // Mobile 390x844 checks: inline promo visible; sidebar promo hidden; no overflow
+  // The same directory card follows the board on mobile.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.home-inline-promo .directory-promo-card')).toBeVisible();
-  await expect(page.locator('.rail-directory-promo .directory-promo-card')).toBeHidden();
-  await expect(page.locator('.directory-promo-card:visible')).toHaveCount(1);
+  await expect(page.locator('.reference-rail .directory-promo-card')).toBeVisible();
+  await expect(page.locator('.directory-promo-card')).toHaveCount(1);
   const mobileOverflow = await page.evaluate(
     () => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
   );

@@ -155,45 +155,25 @@ export function CompactCategoriesCard({
   );
 }
 
-/** Places inline mobile directory promo once: after first 5 products, after fewer products, or after empty state. */
 export function DiscoveryFeed({ found, voting = 'unavailable' }: {
   found: readonly Product[];
   voting?: 'guest' | 'unavailable' | Record<string, WeeklyVoteMode>;
 }): React.JSX.Element {
-  const initialProducts = found.slice(0, 5);
-  const remainingProducts = found.slice(5);
-
   if (found.length === 0) {
     return (
-      <div className="launch-feed-group">
-        <div className="reference-empty home-empty-board">
-          <h3>No launches this week yet.</h3>
-          <p>Prepare your product URL above or explore all categories and directories.</p>
-        </div>
-        <div className="home-inline-promo">
-          <DirectoryPromoCard headingLevel="h3" />
-        </div>
+      <div className="reference-empty home-empty-board">
+        <h3>No launches this week yet.</h3>
+        <Link href="/products" className="board-all-link">Browse all products <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
     );
   }
 
+  const hasTopThree = found.length >= 3 && found.slice(0, 3).every((product, index) => product.weekly_rank === index + 1);
   return (
-    <div className="launch-feed-group">
-      <div className="launch-feed">
-        {initialProducts.map(product => (
-          <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
-        ))}
-      </div>
-      <div className="home-inline-promo">
-        <DirectoryPromoCard headingLevel="h3" />
-      </div>
-      {remainingProducts.length > 0 && (
-        <div className="launch-feed launch-feed-tail">
-          {remainingProducts.map(product => (
-            <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
-          ))}
-        </div>
-      )}
+    <div className={hasTopThree ? 'launch-feed launch-feed-ranked' : 'launch-feed'}>
+      {found.map(product => (
+        <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
+      ))}
     </div>
   );
 }

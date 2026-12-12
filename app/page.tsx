@@ -36,6 +36,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
     allTime ? readAllTimeLaunchVotes(currentWeek) : null,
   ]);
   const hasVoting = found.some(product => product.weekly_vote_count !== undefined);
+  const hasBoardEntries = allTime ? Boolean(allTimeResults?.length) : found.length > 0;
   const voting = !allTime && hasVoting
     ? await (await import('@/lib/products/weekly-vote-viewer')).getWeeklyVoteViewer()
     : 'unavailable';
@@ -82,8 +83,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
                     </li>
                   ))}
                 </ol>
-              ) : <p className="reference-empty home-empty-board">{allTimeResults ? 'No ranked launches yet.' : 'All-time rankings are currently unavailable.'}</p>}
-              <div className="home-inline-promo"><DirectoryPromoCard headingLevel="h3" /></div>
+              ) : (
+                <div className="reference-empty home-empty-board">
+                  <h3>{allTimeResults ? 'No ranked launches yet.' : 'All-time rankings are currently unavailable.'}</h3>
+                  <Link className="board-all-link" href="/products">Browse all products <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -91,16 +96,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
               <DiscoveryFeed found={found} voting={voting} />
             </>
           )}
-          <Link className="board-all-link" href="/products">
-            <span>Browse all products</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          {hasBoardEntries && (
+            <Link className="board-all-link" href="/products">Browse all products <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          )}
         </section>
 
         <aside className="reference-rail" aria-label="Directories and launch results">
-          <div className="rail-directory-promo">
-            <DirectoryPromoCard />
-          </div>
           {leaders.length > 0 && (
             <section className="reference-card previous-week">
               <h2><Trophy size={16} aria-hidden="true" /> Last week’s top launches</h2>
@@ -114,7 +115,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
               <Link className="quiet-link" href={`/weeks/${week}`}>Full results <ArrowUpRight size={14} aria-hidden="true" /></Link>
             </section>
           )}
-          <CompactCategoriesCard populated={populatedCategories} />
+          {populatedCategories.length > 0 && <CompactCategoriesCard populated={populatedCategories} />}
+          <DirectoryPromoCard />
         </aside>
       </div>
 
