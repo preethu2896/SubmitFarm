@@ -7168,10 +7168,6 @@ body:has(.submit-page-shell){
   .reference-home .directory-promo-actions .button { padding-inline: 8px; }
 }
 
-@media (min-width: 1024px) {
-  .reference-home .reference-hero h1 > span { display: inline; }
-}
-
 .discovery-page { padding-top: clamp(30px, 5vw, 60px); }
 .discovery-page .page-heading { margin-bottom: 20px; }
 .discovery-nav {

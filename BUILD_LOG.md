@@ -925,3 +925,5 @@ Chrome verified 320–1920px, both sides of the new breakpoint, RTL, 44px contro
 Reviewed the public ProductsFarm homepage and applied its URL-first and weekly-feed structure using SubmitFarm's own Newsreader and Geist, blue accent, copy, and content. The URL form is centered, current launches use a single ranked list, and the directory panel and any real past results sit beside the board on desktop and below it on phones. The existing empty state, opening and closing countdown, and All time view remain connected. This change adds no ads, demo records, or schema changes.
 
 All 134 Vitest checks passed with two workers and a 20-second test timeout. Targeted ESLint passed. Chrome verified both sides of the 901px sidebar breakpoint, a 320–1920px range, the brand fonts and color, keyboard week switching and countdown restoration, and valid and invalid form submissions.
+
+Removed the desktop inline style so “Get discovered.” always appears on the second line. Chrome verified both phrases fit and the countdown stays visible at six widths from 320px to 1920px.

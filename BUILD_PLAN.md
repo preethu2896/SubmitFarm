@@ -14,7 +14,7 @@ The homepage hero uses a larger two-line headline on desktop and mobile. On phon
 
 The landing-page spacing pass groups the hero form and its note, and aligns launch row identity, metadata, and voting controls on desktop and mobile. A populated layout was verified privately using genuine product copy while the live board was empty.
 
-The 12 December homepage uses a centered headline and URL form above a single ranked weekly feed. Directories and available historical results sit beside the board on desktop and follow it on mobile. The headline and body use SubmitFarm's Newsreader and Geist, with its existing blue accent. B12 discovery work remains pending.
+The 12 December homepage uses a centered two-line headline and URL form above a single ranked weekly feed. Directories and available historical results sit beside the board on desktop and follow it on mobile. The headline and body use SubmitFarm's Newsreader and Geist, with its existing blue accent. B12 discovery work remains pending.
 
 The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
 
