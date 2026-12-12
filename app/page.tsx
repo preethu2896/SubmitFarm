@@ -43,15 +43,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <div className="wrap reference-home">
-      <section className="reference-hero">
-        <h1>
+      <section className="reference-hero" aria-labelledby="launch-hero-heading">
+        <h1 id="launch-hero-heading">
           Launch your product.
           {' '}
           <span>Get discovered.</span>
         </h1>
-        <p>Paste your website to build a launch page.</p>
-        <LaunchUrlForm />
-        <small>Your first product can launch for free once approved.</small>
+        <div className="home-hero-entry">
+          <p>Paste your website to build a launch page.</p>
+          <LaunchUrlForm />
+          <small>Your first product can launch for free once approved.</small>
+        </div>
       </section>
 
       <div className="reference-board-layout">

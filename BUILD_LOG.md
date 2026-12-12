@@ -913,3 +913,9 @@ Chrome checked nine widths from 320px to 1440px, the RTL mirror, a long title, m
 Used the supplied Engage page's action-first and leaderboard structure as a reference. Its visual render was unavailable behind the browser verification screen. The SubmitFarm homepage has a pale-blue hero, centered leaderboard, a compact empty state, and directories below the board. Verified weekly leaders appear as cards at 741px and above, with an ordered list on phones. No demonstration records were published. The existing submission form, voting logic, and shared navigation and footer remain in place.
 
 `node node_modules/vitest/vitest.mjs run --maxWorkers=2 --testTimeout=20000` passed all 134 tests. TypeScript passed. Chrome checked 320–1920px, RTL, keyboard week switching and countdown restoration, invalid and valid URL form handling, and private populated rankings at six widths. Actual browser zoom was not tested. No migration was required.
+
+## 12 December 2026 — Image-free homepage redesign
+
+Applied the Unslop and UI UX Pro Max guidance to the real homepage. The hero uses the existing SubmitFarm blue as a solid background, a white two-line title, and a single URL form. It stacks on mobile and pairs the headline and form on desktop. The board occupies its own section, the empty state keeps its browse link beside the message when space permits, and the directory section uses rules and links with shared page alignment. No artwork was included.
+
+Chrome verified 320–1920px, both sides of the new breakpoint, RTL, 44px controls, keyboard navigation, the live countdown across board views, and invalid and valid form paths. All 22 focused homepage, voting, and submission tests passed. Browser zoom was not separately tested. The shared header, footer, listing logic, and database were outside this change.

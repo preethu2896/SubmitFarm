@@ -14,7 +14,7 @@ The homepage hero uses a larger two-line headline on desktop and mobile. On phon
 
 The landing-page spacing pass groups the hero form and its note, and aligns launch row identity, metadata, and voting controls on desktop and mobile. A populated layout was verified privately using genuine product copy while the live board was empty.
 
-The 12 December homepage refresh uses a pale-blue hero around the existing URL form and a centered launch board. When the weekly board has three verified rankings, desktop shows those leaders as cards and mobile keeps them in the ranked list. Directories follow the board at all sizes. B12 discovery work remains pending.
+The 12 December homepage refresh uses a solid brand-blue hero with the existing URL form. On desktop, the headline and form sit beside each other. On narrow screens they stack above the separate launch board. Desktop shows the three leaders as cards when the board has verified rankings, and mobile presents the ordered list. Directories follow the board at all sizes. B12 discovery work remains pending.
 
 The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
 
