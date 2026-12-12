@@ -6988,7 +6988,6 @@ body:has(.submit-page-shell){
    ========================================================================== */
 .reference-home {
   --font-body: 'Geist Variable', 'Inter Variable', Arial, sans-serif;
-  --font-display: 'Newsreader Variable', 'Instrument Serif', Georgia, serif;
   --home-display-size: clamp(3rem, 4.55vw, 4.25rem);
   --home-section-size: clamp(1.75rem, 2.5vw, 2.25rem);
   --home-subheading-size: 1rem;

@@ -927,3 +927,5 @@ Reviewed the public ProductsFarm homepage and applied its URL-first and weekly-f
 All 134 Vitest checks passed with two workers and a 20-second test timeout. Targeted ESLint passed. Chrome verified both sides of the 901px sidebar breakpoint, a 320–1920px range, the brand fonts and color, keyboard week switching and countdown restoration, and valid and invalid form submissions.
 
 Removed the desktop inline style so “Get discovered.” always appears on the second line. Chrome verified both phrases fit and the countdown stays visible at six widths from 320px to 1920px.
+
+Unified the homepage display typography with the existing Instrument Serif wordmark by inheriting the site display font and removing the Newsreader import. Chrome verified the loaded display face, two-line heading, controls beside the board title at 393px, and countdown across six phone and desktop widths from 320px to 1920px.
