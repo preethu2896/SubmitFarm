@@ -104,6 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
         </section>
 
         <aside className="reference-rail" aria-label="Directories and launch results">
+          <DirectoryPromoCard />
           {leaders.length > 0 && (
             <section className="reference-card previous-week">
               <h2><Trophy size={16} aria-hidden="true" /> Last week’s top launches</h2>
@@ -118,7 +119,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
             </section>
           )}
           {populatedCategories.length > 0 && <CompactCategoriesCard populated={populatedCategories} />}
-          <DirectoryPromoCard />
         </aside>
       </div>
 

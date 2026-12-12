@@ -919,3 +919,9 @@ Used the supplied Engage page's action-first and leaderboard structure as a refe
 Applied the Unslop and UI UX Pro Max guidance to the real homepage. The hero uses the existing SubmitFarm blue as a solid background, a white two-line title, and a single URL form. It stacks on mobile and pairs the headline and form on desktop. The board occupies its own section, the empty state keeps its browse link beside the message when space permits, and the directory section uses rules and links with shared page alignment. No artwork was included.
 
 Chrome verified 320–1920px, both sides of the new breakpoint, RTL, 44px controls, keyboard navigation, the live countdown across board views, and invalid and valid form paths. All 22 focused homepage, voting, and submission tests passed. Browser zoom was not separately tested. The shared header, footer, listing logic, and database were outside this change.
+
+## 12 December 2026 — Launch board-first homepage
+
+Reviewed the public ProductsFarm homepage and applied its URL-first and weekly-feed structure using SubmitFarm's own Newsreader and Geist, blue accent, copy, and content. The URL form is centered, current launches use a single ranked list, and the directory panel and any real past results sit beside the board on desktop and below it on phones. The existing empty state, opening and closing countdown, and All time view remain connected. This change adds no ads, demo records, or schema changes.
+
+All 134 Vitest checks passed with two workers and a 20-second test timeout. Targeted ESLint passed. Chrome verified both sides of the 901px sidebar breakpoint, a 320–1920px range, the brand fonts and color, keyboard week switching and countdown restoration, and valid and invalid form submissions.

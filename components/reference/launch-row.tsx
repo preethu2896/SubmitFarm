@@ -168,9 +168,8 @@ export function DiscoveryFeed({ found, voting = 'unavailable' }: {
     );
   }
 
-  const hasTopThree = found.length >= 3 && found.slice(0, 3).every((product, index) => product.weekly_rank === index + 1);
   return (
-    <div className={hasTopThree ? 'launch-feed launch-feed-ranked' : 'launch-feed'}>
+    <div className="launch-feed">
       {found.map(product => (
         <LaunchRow key={product.id} product={product} showSponsorship={false} voteMode={typeof voting === 'string' ? voting : voting[product.id]} />
       ))}

@@ -79,12 +79,12 @@ describe('Page 01 & Homepage real-data filtering, categories, and rankings', () 
     });
   });
 
-  it('highlights verified leaders and keeps launch rows in order without inserting directories', () => {
+  it('keeps verified ranks in a single ordered launch feed without inserting directories', () => {
     const ranked = makeProducts(7, false).map((product, index) => ({
       ...product, weekly_rank: index + 1, is_sponsored: index === 0,
     }));
     const sevenHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: ranked }));
-    expect(sevenHtml).toContain('launch-feed-ranked');
+    expect(sevenHtml.match(/<div class="launch-feed">/g)).toHaveLength(1);
     expect(sevenHtml.indexOf('Genuine 5')).toBeLessThan(sevenHtml.indexOf('Genuine 6'));
     expect(sevenHtml.match(/class="launch-row product-card"/g)).toHaveLength(7);
     expect(sevenHtml).not.toContain('Get discovered beyond SubmitFarm');
@@ -95,7 +95,7 @@ describe('Page 01 & Homepage real-data filtering, categories, and rankings', () 
     expect(sevenHtml).toContain('aria-label="Rank 1"');
 
     const threeHtml = renderToStaticMarkup(React.createElement(DiscoveryFeed, { found: makeProducts(3, false) }));
-    expect(threeHtml).not.toContain('launch-feed-ranked');
+    expect(threeHtml).not.toContain('aria-label="Rank');
     expect(threeHtml).not.toContain('Get discovered beyond SubmitFarm');
     expect(threeHtml.match(/class="launch-row product-card"/g)).toHaveLength(3);
 
