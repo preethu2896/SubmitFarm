@@ -7019,7 +7019,7 @@ body:has(.submit-page-shell){
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--home-display-size);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
@@ -7157,6 +7157,7 @@ body:has(.submit-page-shell){
 .reference-home .reference-closing .launch-url-error { color: var(--home-closing-error); }
 
 @media (min-width: 901px) {
+  .reference-home .reference-hero h1 > span { display: inline; }
   .reference-home .reference-board-layout {
     grid-template-columns: minmax(0, 1fr) minmax(256px, 27%);
     gap: 32px;

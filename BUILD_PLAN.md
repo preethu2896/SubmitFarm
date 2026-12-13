@@ -8,15 +8,15 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site redesign and B12 discovery — 11 December 2026
 
-The landing page uses the wordmark's Instrument Serif regular for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
+The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold, while the other display headings use regular weight. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
 
-The homepage hero uses a larger two-line headline on desktop and mobile. On phones, the week controls sit directly beside the board heading.
+The homepage hero uses one line on desktop and two lines below 901px. On phones, the week controls sit directly beside the board heading.
 
 The homepage introduction describes drafting a launch page from a website, reviewing it, and submitting it to the weekly board. The Markdown homepage uses the same copy.
 
 The landing-page spacing pass groups the hero form and its note, and aligns launch row identity, metadata, and voting controls on desktop and mobile. A populated layout was verified privately using genuine product copy while the live board was empty.
 
-The 12 December homepage uses a centered two-line headline and URL form above a single ranked weekly feed. Directories and available historical results sit beside the board on desktop and follow it on mobile. The headline and body use Instrument Serif and Geist, with SubmitFarm's blue accent. B12 discovery work remains pending.
+The homepage uses a centered headline and URL form above a single ranked weekly feed. Directories and available historical results sit beside the board on desktop and follow it on mobile. The headline and body use Instrument Serif and Geist, with SubmitFarm's blue accent. B12 discovery work remains pending.
 
 The homepage board has compact week and all-time controls. Its timer counts toward the next Monday 00:00 UTC opening when the board has no live voting, and toward the closing boundary when voting is live. At rollover the page refreshes for the scheduled state. The all-time view combines current and finalized vote totals using the existing public results functions.
 
