@@ -943,3 +943,5 @@ Restored regular weight on desktop after the owner's visual feedback. Chrome che
 Updated the All Products introduction in HTML, metadata, and Markdown. The copy reflects maker names, name search, and category and pricing filters supported by the catalog. All 32 catalog, homepage, and Markdown route tests passed.
 
 Replaced the shared discovery navigation with Products, Top, Recent, Upcoming, and Weeks, with an ink underline on the current page. Chrome verified all five destinations and active states at 320–1440px. Updated a workflow test that still expected the old All Products Markdown introduction. All 28 catalog and workflow tests passed.
+
+Raised discovery tab text to medium and the active tab to semibold. Chrome verified the five tabs still fit on one line and the dark underline remains visible at 320, 393, 768, and 1440px.

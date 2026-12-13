@@ -7185,13 +7185,14 @@ body:has(.submit-page-shell){
   padding-inline: 12px;
   border-bottom: 2px solid transparent;
   font-size: 14px;
+  font-weight: 500;
   color: var(--muted);
 }
 .discovery-nav a:hover { color: var(--brand); }
 .discovery-nav a[aria-current="page"] {
   border-color: var(--ink);
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .previous-week h2, .previous-week .quiet-link {
