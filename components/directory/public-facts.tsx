@@ -9,14 +9,22 @@ export function DirectoryIcon({ directory }: { directory: PublicDirectory }) {
   </span>;
 }
 
-export function DirectoryRatings({ directory, showDate = false }: { directory: PublicDirectory; showDate?: boolean }) {
+export function DirectoryRatingAttribution() {
+  return <a href="https://ahrefs.com/" rel="noopener noreferrer" target="_blank">Domain Rating by Ahrefs</a>;
+}
+
+export function DirectoryRatings({ directory, showDate = false, sharedAttribution = false }: {
+  directory: PublicDirectory;
+  showDate?: boolean;
+  sharedAttribution?: boolean;
+}) {
   const [dr3, dr4] = getDirectoryRatings(directory);
   return <div className="directory-rating">
     <dl>
       <div><dt>DR3</dt><dd>{dr3 ?? 'Unknown'}</dd></div>
       <div><dt>DR4</dt><dd>{dr4 ?? 'Unknown'}</dd></div>
     </dl>
-    <a href="https://ahrefs.com/" rel="noopener noreferrer" target="_blank">Domain Rating by Ahrefs</a>
+    {!sharedAttribution && <DirectoryRatingAttribution />}
     {showDate && directoryRatingDate && (dr3 !== null || dr4 !== null) && <small>Retrieved <time dateTime={directoryRatingDate}>{directoryRatingDate}</time></small>}
   </div>;
 }

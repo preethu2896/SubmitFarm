@@ -99,12 +99,12 @@ export function getDirectoryRatings(directory: PublicDirectory): Ratings {
 }
 
 type SearchParams = Record<string, string | string[] | undefined>;
-const pageSize = 20;
 export const pricingFilters = ['Free option', 'Paid option listed', 'Unknown'] as const;
+export const defaultDirectorySort = 'dr4';
 export const sortOptions = {
-  name: 'Name A–Z',
   dr4: 'DR4 highest',
   dr3: 'DR3 highest',
+  name: 'Name A–Z',
 } as const;
 
 const legacyCategories: Record<string, string> = {
@@ -125,8 +125,7 @@ export function searchPublicDirectories(params: SearchParams) {
   const method = typeof params.method === 'string' && (
     Object.hasOwn(directoryWorkflows, params.method) || params.method === 'api' || params.method === 'browser'
   ) ? params.method : '';
-  const sort = params.sort === 'dr4' || params.sort === 'dr3' ? params.sort : 'name';
-  const wantedPage = typeof params.page === 'string' && /^\d{1,4}$/.test(params.page) ? Number(params.page) : 1;
+  const sort = params.sort === 'name' || params.sort === 'dr3' ? params.sort : defaultDirectorySort;
   const keyword = query.toLowerCase();
   const matching = publicDirectories.filter(directory => {
     if (keyword && ![directory.name, directory.domain, directory.accepts, ...directory.categories]
@@ -145,22 +144,5 @@ export function searchPublicDirectories(params: SearchParams) {
     }
     return a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en');
   });
-  const count = matching.length;
-  const pageCount = Math.max(1, Math.ceil(count / pageSize));
-  const page = Math.max(1, Math.min(wantedPage, pageCount));
-  const start = (page - 1) * pageSize;
-  const entries = matching.slice(start, start + pageSize);
-
-  function pageLink(next: number): string {
-    const search = new URLSearchParams();
-    if (query) search.set('q', query);
-    if (category) search.set('category', category);
-    if (price) search.set('pricing', price);
-    if (method) search.set('method', method);
-    if (sort !== 'name') search.set('sort', sort);
-    if (next !== 1) search.set('page', String(next));
-    return search.size ? `/directories?${search}` : '/directories';
-  }
-
-  return { entries, count, page, pageCount, query, category, price, method, sort, pageLink };
+  return { entries: matching, count: matching.length, query, category, price, method, sort };
 }

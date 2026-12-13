@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
-import { DirectoryIcon, DirectoryRatings, DirectoryStatus } from '@/components/directory/public-facts';
+import { DirectoryIcon, DirectoryRatingAttribution, DirectoryRatings, DirectoryStatus } from '@/components/directory/public-facts';
 import {
-  directoryCategories, directoryWorkflows, isTestedDirectory, pricingFilters,
+  defaultDirectorySort, directoryCategories, directoryWorkflows, isTestedDirectory, pricingFilters,
   publicDirectories, searchPublicDirectories, sortOptions, workflowLabel,
 } from '@/lib/directories/public-catalog';
 import { getPublicGuide } from '@/lib/directories/public-guides';
@@ -55,34 +55,32 @@ export default async function Directories({ searchParams }: Props) {
       </form>
       <div className="directory-results-line">
         <p>{results.count} {results.count === 1 ? 'directory' : 'directories'}</p>
-        {(results.query || results.category || results.price || results.method || results.sort !== 'name') && <Link href="/directories">Clear filters</Link>}
+        {(results.query || results.category || results.price || results.method || results.sort !== defaultDirectorySort) && <Link href="/directories">Clear filters</Link>}
       </div>
-      {results.count ? <ul className="directory-results">
-        {results.entries.map(directory => <li key={directory.id} className="directory-result">
-          <div className="directory-result-identity">
-            <DirectoryIcon directory={directory} />
-            <div>
-              <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
-              <p>{directory.domain}</p>
+      {results.count ? <div className="directory-results-group">
+        <div id="directory-ratings-source" className="directory-ratings-source"><DirectoryRatingAttribution /></div>
+        <ul className="directory-results" aria-describedby="directory-ratings-source">
+          {results.entries.map(directory => <li key={directory.id} className="directory-result">
+            <div className="directory-result-identity">
+              <DirectoryIcon directory={directory} />
+              <div>
+                <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
+                <p>{directory.domain}</p>
+              </div>
             </div>
-          </div>
-          <div className="directory-result-context">
-            <p>{directory.categories.length ? directory.categories.join(' · ') : 'Category unknown'}</p>
-            <div className="directory-tags">
-              <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
-              {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
-              {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+            <div className="directory-result-context">
+              <p>{directory.categories.length ? directory.categories.join(' · ') : 'Category unknown'}</p>
+              <div className="directory-tags">
+                <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
+                {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
+                {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+              </div>
             </div>
-          </div>
-          <DirectoryRatings directory={directory} />
-          <Link href={`/directories/${directory.id}`} className="directory-result-link" aria-label={`View ${directory.name} details`}><ArrowRight aria-hidden="true" size={18} /></Link>
-        </li>)}
-      </ul> : <div className="reference-empty"><h2>No matching directories.</h2><Link href="/directories">Clear filters</Link></div>}
-      {results.pageCount > 1 && <nav className="pagination" aria-label="Directory catalogue pages">
-        {results.page > 1 && <Link href={results.pageLink(results.page - 1)}>Previous page</Link>}
-        <span>Page {results.page} of {results.pageCount}</span>
-        {results.page < results.pageCount && <Link href={results.pageLink(results.page + 1)}>Next page</Link>}
-      </nav>}
+            <DirectoryRatings directory={directory} sharedAttribution />
+            <Link href={`/directories/${directory.id}`} className="directory-result-link" aria-label={`View ${directory.name} details`}><ArrowRight aria-hidden="true" size={18} /></Link>
+          </li>)}
+        </ul>
+      </div> : <div className="reference-empty"><h2>No matching directories.</h2><Link href="/directories">Clear filters</Link></div>}
     </section>
   </div>;
 }

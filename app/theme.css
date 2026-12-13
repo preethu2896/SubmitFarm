@@ -1956,10 +1956,22 @@ main#main {
 
 .directory-results-line a,
 .directory-sources a,
+.directory-ratings-source a,
 .directory-rating a {
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.directory-ratings-source {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 72px 8px 16px;
+  background: var(--bg);
+  font-size: 12px;
 }
 
 .directory-results {
@@ -2180,6 +2192,7 @@ main#main {
   .directory-catalog-filters :is(input, select) { font-size: 16px; }
   .directory-query,
   .directory-catalog-filters button { grid-column: 1 / -1; }
+  .directory-ratings-source { justify-content: flex-start; padding-inline: 12px; }
   .directory-result { grid-template-columns: minmax(0, 1fr) 44px; gap: 8px 12px; padding: 12px; }
   .directory-result-identity,
   .directory-result-context,

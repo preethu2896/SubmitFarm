@@ -981,3 +981,9 @@ Local Chrome checked both pages at 320, 375, 768 and 1440 pixels, including icon
 After explicit owner approval, added `DIRECTORY_RATING_SNAPSHOT` as an encrypted Production variable for the existing SubmitFarm Vercel project. The payload contains only 134 verified hostnames, both Ahrefs scores, and the shared 13 December 2026 UTC retrieval date. The Ahrefs key, research CSV, private rankings and other workspace files were excluded. The exact-host lookup shipped in `eb647ca`. TypeScript, scoped ESLint, all three Markdown route tests and a local comparison of all 268 values passed.
 
 Vercel production reached Ready. Signed-out checks matched both ratings on CurlShip, Launch Llama and LinkCentre detail pages and Markdown output, including linked Ahrefs attribution. Verified both rating sort orders on pages 1, 2 and 7, the 134-entry catalogue count, search, combined category/pricing/submission filters, the tested-MCP filter and filtered Markdown. All six tested raw snapshot, research-file and raw API paths returned HTTP 404. No submission workflows or payment behavior changed.
+
+### Single-page directory catalogue
+
+Removed catalogue pagination and made descending DR4 the default. All matching directories now share one visible linked Ahrefs attribution header, with attribution beside each rating pair on individual details. The Markdown catalogue preserves the full filtered and sorted list and links to each directory for its attributed ratings.
+
+TypeScript, scoped ESLint and all three Markdown route tests passed. Chrome verified all 134 entries on one page at 320px and 1440px, DR4 and DR3 ordering, search, one shared attribution during scrolling, no overflow, and directory Markdown.

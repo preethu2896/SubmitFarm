@@ -18,19 +18,19 @@ export function directoryMarkdown(slug: string | undefined, params: Record<strin
   if (!slug) {
     const results = searchPublicDirectories(params);
     const rows = results.entries.map(directory => {
-      const [dr3, dr4] = getDirectoryRatings(directory);
       const guide = getPublicGuide(directory.id) ? ` · [Guide](/directories/${directory.id}#submission-guide)` : '';
       const tags = directory.categories.length ? directory.categories.join(', ') : 'Category unknown';
       const workflow = isTestedDirectory(directory) ? 'Tested SubmitFarm MCP' : workflowLabel(directory);
-      return `- [${escape(directory.name)}](/directories/${directory.id}) · ${escape(tags)} · ${directory.packs} · ${workflow} · DR3 ${dr3 ?? 'Unknown'}, DR4 ${dr4 ?? 'Unknown'} · ${attribution}${guide}`;
+      return `- [${escape(directory.name)}](/directories/${directory.id}) · ${escape(tags)} · ${directory.packs} · ${workflow}${guide}`;
     });
-    const previous = results.page > 1 ? `[Previous page](${results.pageLink(results.page - 1)}) · ` : '';
-    const next = results.page < results.pageCount ? ` · [Next page](${results.pageLink(results.page + 1)})` : '';
+    const order = results.sort === 'name'
+      ? 'Sorted by name. See each directory for its ratings.'
+      : `Sorted by ${results.sort.toUpperCase()} (highest first). See each directory for its ratings. ${attribution}`;
     return [
       '# Product launch directories', '',
       `${results.count} ${results.count === 1 ? 'directory' : 'directories'}`, '',
+      order, '',
       rows.join('\n') || 'No matching directories.', '',
-      `${previous}Page ${results.page} of ${results.pageCount}${next}`, '',
       '[Prepare submissions](/submit-to-directories) · [Directory MCP](/mcp)', '',
     ].join('\n');
   }
