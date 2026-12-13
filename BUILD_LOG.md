@@ -937,3 +937,5 @@ Applied the approved introduction above the URL form and in the Markdown homepag
 Shortened the shared introduction to 112 characters. Chrome measured three lines on phones and two at 640px and 1440px, with the form and countdown visible. All 12 homepage and Markdown route tests passed again.
 
 Made both phrases of the Instrument Serif hero headline bold using the browser's synthesized weight. The phrases share a line at 901px and above and stack at narrower widths. Chrome checked eight widths from 320px to 1920px with no overflow and the voting timer visible.
+
+Restored regular weight on desktop after the owner's visual feedback. Chrome checked the one-line regular heading from 901px to 1920px and the two-line bold heading below 901px, with the timer visible throughout.

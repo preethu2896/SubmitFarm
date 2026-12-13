@@ -7157,6 +7157,7 @@ body:has(.submit-page-shell){
 .reference-home .reference-closing .launch-url-error { color: var(--home-closing-error); }
 
 @media (min-width: 901px) {
+  .reference-home .reference-hero h1 { font-weight: 400; }
   .reference-home .reference-hero h1 > span { display: inline; }
   .reference-home .reference-board-layout {
     grid-template-columns: minmax(0, 1fr) minmax(256px, 27%);

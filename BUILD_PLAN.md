@@ -8,7 +8,7 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site redesign and B12 discovery — 11 December 2026
 
-The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold, while the other display headings use regular weight. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
+The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold below 901px and regular on desktop. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
 
 The homepage hero uses one line on desktop and two lines below 901px. On phones, the week controls sit directly beside the board heading.
 
