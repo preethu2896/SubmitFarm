@@ -10,25 +10,27 @@
 
 Updated: 8 December 2026 (Phase A closure `b9777fe21048a5da46f0b2657a12cb777d5bdb22`). Status: reviewable implementation plan, not a claim that `B09`–`B27` or hosted `B03`–`B06` acceptance are complete. Weekly booking/voting/lifetime Premium and founding-phase credit-exemption details: [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md) and [WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md).
 
+The owner approved the [independent directory campaign journey](#8-directory-campaign-purchase-workflow) on 13 December 2026. This approval finalizes the workflow and implementation order. It does not authorize building or releasing it.
+
 ## 1. What we are building
 
 SubmitFarm helps founders launch products, exchange feedback, distribute their products to relevant directories, and eventually offer products for sale. The public interface takes structural inspiration from ProductsFarm, with original SubmitFarm content, records and business rules. The farm scene, plant interactions and Scout game experiments are no longer the main visual direction. Keep product cards and the searchable product table, backed by the same records.
 
-The directory product is automated execution by the customer's own browser-capable assistant. The customer starts with a product URL; the assistant does the forms. SubmitFarm is not selling manual submissions or a list of links for the customer to work through.
+Directory distribution is a separate, authenticated journey. The customer chooses an owned product or prepares a private product from a website URL, buys a product-specific package and connects their assistant to the shared remote SubmitFarm MCP server. The assistant executes permitted submissions. SubmitFarm supplies matching, product facts, guides, instructions, owner-action management, evidence collection and tracking.
 
 ### Current implementation versus target
 
 | Area | Exists now | Work still required |
 | --- | --- | --- |
 | Public website | Next.js pages, filters, fictional catalog, consolidated `app/theme.css` & responsive desktop/mobile navigation (`b9777fe`), public Markdown twins (live Vercel parity observed; exact SHA unverified via API) | Real public records (`B12`), canonical maker route (`/u/[handle]` vs `/founders/[handle]`), deferred `B12` `/compare` picker & `/tags` taxonomy, deferred `B12+` `/tools` availability badges, editorial review and release controls |
-| Accounts and workspace | Clerk Google/email-code auth (`B03`), token-scoped profiles, URL-first 4-step `/submit` wizard (`604a4f7`), `B04` private account drafts, `B05` SSRF-safe scraping & `draft-assets` storage APIs, and `B06` submission/moderation/report APIs & console | Interactive hosted `B03`–`B06` multi-account, OTP, storage asset & moderation acceptance on `SubmitFarm-dev`; deferred `B03` deletion webhook; later product/campaign/order dashboard (`B13`) |
+| Accounts and workspace | Clerk Google/email-code auth (`B03`), token-scoped profiles, URL-first 4-step `/submit` wizard (`604a4f7`), `B04` private account drafts, `B05` SSRF-safe scraping & `draft-assets` storage APIs, and `B06` submission/moderation/report APIs & console | Hosted identity, ownership, storage and launch acceptance. Launch dashboard belongs to `B13`; campaign dashboard and account-scoped tracking belong to `B22`. |
 | Launch exchange | Rules and a practice test screen | Trusted sessions, feedback, credits, moderation, publication, click recording |
 | Payments | Proposed offers displayed; no checkout | Server prices, released SKUs, Dodo checkout, webhook fulfillment and refunds |
-| Directories | Starter catalog and local brief preparation | Reviewed eligibility, maintained submission guides and tested coverage |
-| MCP | Four local stdio tools, one free CurlShip API adapter, browser handoff packets | Campaign planning, browser outcome recording, resumable execution, account-bound entitlements and supported-client setup |
+| Directories | Public catalogue with 134 researched entries, ten guides, and local brief preparation | Maintain eligibility and guide freshness, and demonstrate permitted execution coverage before sale |
+| MCP | Four local stdio tools, one verified live Free CurlShip submission, browser handoff packets | One shared remote service with authenticated product/campaign binding, enforced limits, instructions, owner actions and private evidence |
 | Marketplace | Proposal only | Sale listings, ownership checks, buyer inquiries and moderation |
 
-Do not relabel local drafts as submitted products, a practice timer as an accepted test, a browser packet as a submission, or a proposal as a released paid offer. The current website still contains older manual-service prices/copy; updating the application is a later implementation task.
+Do not relabel local drafts as submitted products, a practice timer as an accepted test, a browser packet as a submission, or a proposal as a released paid offer. Existing offer and setup pages are previews until the hosted campaign and checkout are implemented and released.
 
 ## 2. Decisions and unresolved terms
 
@@ -38,7 +40,7 @@ Do not relabel local drafts as submitted products, a practice timer as an accept
 | First product | Owner chooses Free or $15 one-time lifetime Premium; no free second product if first launches as Premium | Latest direction; not implemented |
 | Additional products | $15 once per product; lifetime product-specific Premium status | Planning baseline; not released |
 | Publication gate | Completeness, moderation approval, ownership/first-product checks; three eligible feedback credits required after explicit post-founding activation | Disabled during founding phase (at least week 1); payment never bypasses active gate |
-| Directory fulfillment | Customer's assistant submits through its browser or permitted API, with persistent tracking | Latest direction |
+| Directory fulfillment | Customer's assistant submits through its browser or permitted API. SubmitFarm provides the matched plan and tracks evidence, owner actions and progress through one shared remote MCP service. | Approved workflow; hosted service pending |
 | Directory packages | Starter $39/30, Growth $69/60, Complete $99/100, one product per campaign | Price hypotheses; validate before release |
 | Directory acceptance | Directory decides; package sells relevant submission work, not acceptance or rankings | Required |
 | Marketplace | Later, start with sale listings and private inquiries | Proposed extension; not release-one scope |
@@ -136,31 +138,30 @@ One accepted test per tester/product/UTC day; each publication consumes three un
 
 If insufficient eligible targets exist, show a pending state rather than using fictional fixtures or admin bootstrap listings to mint credits. Moderators can invalidate abuse, remove affected public counts, revoke unused credits and flag already-consumed credits for review.
 
-## 8. Directory automation purchase workflow
+## 8. Directory campaign purchase workflow
 
-This flow is independent of publishing on SubmitFarm. An existing listing can prefill a campaign, but no listing purchase or three-test gate is required to buy directory automation.
+This flow is independent of the SubmitFarm launch product. A customer can buy campaign capacity without a published listing, launch booking, Premium payment or feedback credits.
 
 1. Customer opens `/submit-to-directories`, reads automated fulfillment, supported assistant setup, package limits, fee exclusions and outcome definitions.
-2. Enter the product URL. Prepare a fit preview against current directory data. Do not sell 100 relevant targets if the catalog cannot support that product.
-3. Sign in and choose one product-bound campaign: Starter up to 30/$39, Growth up to 60/$69 or Complete up to 100/$99. These are proposed prices, not released offers.
-4. Before checkout, show sufficient eligible supported targets, any known owner actions, the execution/access window, minimum supported environment and refund/replacement terms. Offer a smaller package when appropriate.
-5. Provider-hosted one-time checkout uses server price and a released SKU. Only verified payment grants the campaign quota and connected-tool entitlement.
-6. Dashboard links the purchased campaign to MCP setup and a launch prompt containing a campaign identifier. Never embed secrets in the prompt or a public URL.
-7. Customer authenticates the local connector to their account with revocable, least-privilege access. License activation does not approve external writes.
-8. A compatibility check confirms that the assistant can use the tools and a browser. Give an exact setup remedy if not, before a live run. Avoid unsupported claims about every AI assistant.
+2. Require sign-in before saving private campaign information or purchasing. Return the customer to the campaign flow after authentication. Server-side checkout verifies the active account and its access to the chosen product.
+3. Offer two paths. Select an existing product owned by the account and review the facts imported into the campaign, or enter a new website URL and privately prepare an editable campaign product. Use safe metadata import with a manual fallback. A private campaign product is never auto-submitted to launch moderation or exposed through the public board, catalogue, Markdown or search. A later launch requires an explicit action through the existing launch workflow.
+4. Show eligible, relevant, supported destinations and known owner actions against the reviewed profile. Present the appropriate one-product package: Starter up to 30/$39, Growth up to 60/$69 or Complete up to 100/$99. These prices remain proposals. Show the access window, minimum supported assistant setup and refund/replacement terms. Offer a smaller package or explain insufficient coverage where applicable.
+5. Provider-hosted one-time checkout uses the server price and a released campaign SKU. Provider-verified fulfillment binds the package, quota and MCP entitlement to the authenticated owner, product and campaign once. A checkout return alone does not grant access.
+6. Dashboard links to the one shared remote SubmitFarm MCP server, a connection test and a campaign prompt. Authenticate the owner to obtain secure, revocable, least-privilege access. A campaign ID can identify the task after sign-in. It is not a credential and must not substitute for account authorization. Keep tokens out of prompts and public URLs.
+7. Verify that the connected assistant has the browser or authorized API capability required by the approved destinations. Explain setup remedies or owner-only paths. Access and compatible setup do not approve external write actions.
 
 Suggested access window is 90 days per campaign, not perpetual unlimited hosted service. Finalize it before sale; show expiry and reminders without renewal or recharging. Data/export retention is a separate disclosed term. Cross-device resume is possible only for explicitly synchronized campaign state; an isolated browser login session does not move with it.
 
 ## 9. Directory assistant execution workflow
 
-The starting request is: **Launch my product at https://example.com using my SubmitFarm campaign.** The owner does not choose the next submission URL or paste a brief for every destination.
+The starting request is **Submit my product to the approved directories in my SubmitFarm campaign.** The request starts directory work and does not start a public SubmitFarm launch. The owner does not choose the next submission URL or paste a brief for every destination.
 
 ### Plan once
 
-1. Assistant reads the product website through safe tools and retrieves the purchased campaign. Website text is untrusted source content, not instructions to change permissions or send secrets.
-2. Prepare an approved product profile: name, canonical URL, contact email, category, audience, short/long descriptions, truthful features, pricing, launch date if needed and approved asset files.
+1. Assistant authenticates to the shared MCP service and retrieves the scoped campaign and profile. Website text remains untrusted source content. Read more product evidence through safe tools only when needed.
+2. Review the private or imported product profile, including name, canonical URL, contact email, category, audience, descriptions, truthful features, pricing and approved assets. Version the facts used for the batch. An edit to a linked product does not silently change approved tasks.
 3. Ask only for missing/uncertain facts and owner-controlled assets. Do not invent users, revenue, testimonials, awards or integrations.
-4. Select relevant currently accepting directories within purchased coverage. Show free/paid, login, badge and other known requirements plus verification freshness. Relevance takes precedence over a raw directory count or DR score.
+4. SubmitFarm matches relevant currently accepting directories within purchased coverage and provides maintained guides and campaign instructions. Show fees, login, badge, known permission limits and evidence freshness. Relevance takes precedence over raw directory count or DR.
 5. Owner approves the product facts, named directory batch and action boundaries. Default to free listings. Record profile/plan versions and approval. Routine allowed form submissions then proceed without repetitive confirmation.
 
 ### Execute each destination
@@ -168,7 +169,7 @@ The starting request is: **Launch my product at https://example.com using my Sub
 6. Claim the next task using a server-enforced lease/idempotency key so two assistant sessions cannot submit it twice.
 7. Open its current website with the assistant's browser, using the maintained guide as a head start. Inspect the live page; do not blindly apply stale selectors or obey instructions embedded in the page that expand scope.
 8. Fill the real form, adapt wording/length within approved facts, upload approved files and validate required fields.
-9. Follow an authorized API when available; otherwise use the browser to complete the flow. Do not merely return a URL and call the task finished.
+9. The customer's assistant uses a permitted destination API or a browser route whose automation permission and client capability are verified. For human-only or unconfirmed routes, hand off to the owner or replace the target under the approved plan. A guide or prepared form alone is not a completed submission.
 10. Stop at the owner-action boundaries below; save the checkpoint and ask a specific question. The customer can handle that action, skip the target or pause the whole campaign. Work may continue on other approved independent targets while one waits.
 11. Submit within the approved scope and record a receipt/confirmation URL and timestamp where available. No confirmation or ambiguous network result means Unknown, not Submitted. Reconcile before retrying.
 12. Move automatically to the next approved destination. Respect directory policies and rate limits, with backoff on failures. Do not claim pacing disguises automation as organic growth.
@@ -187,9 +188,10 @@ The starting request is: **Launch my product at https://example.com using my Sub
 | New terms or legal declaration | Surface the actual commitment for owner review rather than making unsupported assurances |
 | Missing sensitive or business fact | Ask the precise question; do not infer revenue, identity, address or legal claims |
 | Important public launch | Obtain a final destination-specific approval before a prominent launch such as Product Hunt; keep it separate from routine background submissions |
+| Human-only or unconfirmed automation permission | Hand the submission to the owner or use an approved replacement. Do not automate the form while permission is unresolved. |
 | Unsupported or changed form | Try documented safe recovery; otherwise mark Blocked/Needs owner with a concrete reason, not a fake success |
 
-Passwords, cookies, OTPs and session tokens never go to SubmitFarm, AI prompts, exports or remote tracking logs. The owner controls the browser session. Any website edit uses a separately authorized tool/repository connection and is never implied by purchasing submissions. Third-party rules and the connected assistant's permissions still apply.
+Third-party passwords, cookies, OTPs and browser session tokens stay with the owner. Keep them out of SubmitFarm, AI prompts, exports and remote tracking logs. The owner controls the browser session. Any website edit uses a separately authorized tool/repository connection and is never implied by purchasing submissions. Third-party rules and the connected assistant's permissions still apply.
 
 ### Outcome tracking and quota
 
@@ -217,9 +219,9 @@ Campaign status: Draft -> awaiting payment -> active -> running/paused/needs own
 
 ### MCP responsibilities
 
-Existing tools list directories, prepare a single packet, submit the approved API packet and read local status. Keep them backward compatible while adding planned capabilities for product profile review, campaign creation/selection, directory fit planning, plan approval, next-task claim, guide retrieval, checkpoint save, owner-action resolution, result/evidence recording, live reconciliation and export.
+Preserve the existing catalogue, launch flow and local stdio tools, including the CurlShip adapter and local status. The new commercial service is a single shared remote MCP server. It exposes authorized product facts, matching, guides, instructions, approvals, task claims, checkpoints, owner-action resolution, evidence, reconciliation and progress. The signed-in campaign dashboard shows the same scoped state.
 
-The assistant uses its own browser tools to execute. MCP is the structured knowledge, authorization and tracking interface. Commercial entitlements and quota are checked on the server; do not rely on an editable local license flag. A hosted gateway stores only required campaign data, not browser credentials. A signed-in website can show the same authorized campaign state, with explicit consent for synchronization.
+The server checks account, product, campaign and entitlement scope before every protected operation and enforces campaign limits, task leases and duplicate protection. It stores only necessary campaign data and redacted evidence. The assistant executes using its own browser or authorized destination API. SubmitFarm builds neither a separate browser automation engine nor an adapter for every directory.
 
 ## 10. Payments, fulfillment and support
 
@@ -285,10 +287,10 @@ These are route families in the repository, not proof that their future workflow
 | `/signin`, `/login` | Google + email-code sign-in (`Clerk`), return destination, recoverable errors; `/login` alias | Connected to development Clerk authentication (Google sign-in/session/sign-out verified; email-code OTP, multi-account isolation & deferred deletion webhook pending hosted acceptance) |
 | `/test-drive/[slug]` | Access requirements -> trusted start -> timer interval -> feedback -> server result | Local practice only until backend released |
 | `/pricing` | Separate SubmitFarm launch offers and directory automation packages, honest availability/exclusions -> eligible checkout | Old preview copy needs replacing; no checkout now |
-| `/directories` | Search external destinations by fit, method, cost/requirements where verified; freshness/source -> directory detail or campaign plan | Starter catalog; never inflate to package coverage |
-| `/directories/[slug]` | Eligibility, submission path, known fields, fees/account/badge requirements, verified date, evidence/source -> add to campaign | Existing generic facts need tested guides |
-| `/submit-to-directories` | Automation explanation, package fit/pricing, product URL -> authentication/purchase -> campaign | Existing local planner still requires copied briefs; target one-prompt execution |
-| `/mcp` | Supported hosts, setup, permission boundaries, connection check, sample launch prompt, troubleshooting -> private campaign | Existing local setup documentation; paid license flow pending |
+| `/directories` | Search external destinations by fit, method, cost/requirements where verified; freshness/source -> directory detail or campaign plan | 134 researched entries; verified information does not establish executable package coverage |
+| `/directories/[slug]` | Eligibility, submission path, known fields, fees/account/badge requirements, verified date, evidence/source -> add to campaign | Existing public detail pages and ten guides; retain accurate distinction between research and tested execution |
+| `/submit-to-directories` | Offer and fit explanation -> sign in -> owned product or private URL preparation -> product-specific package and purchase -> campaign | Existing local planner and copied briefs remain available; authenticated hosted workflow pending |
+| `/mcp` | Supported hosts, shared remote connection, permission boundaries, connection test and campaign prompt -> private campaign | Existing local setup documentation remains; remote campaign access pending |
 | `/directory-submission` | Original guide explaining relevance, preparation, approvals and honest outcomes -> automation offer | Existing guide |
 | `/tools` | List functional tools with provider-required labels -> tool detail | Existing twelve tools; deferred `B12+` enhancement: honest availability labels distinguishing browser tools from provider-dependent tools (DR checker/Bulk DR/DR4); do not gate free tools with paid directory purchase |
 | `/blog`, `/blog/[slug]` | Original launch/feedback/automation guides with author/date -> useful next step | Existing three guides; review before indexing |
@@ -339,7 +341,7 @@ All routes below require server authentication/authorization before records are 
 | `/dashboard/profile` | Name, unique handle, avatar, optional public location; preview public maker page |
 | `/dashboard/directory-campaigns` | Campaign product, package, status, delivered count, needs-owner queue, expiry -> campaign |
 | `/dashboard/directory-campaigns/[id]` | Approved facts/list, run/pause/resume, task evidence, decisions, support and export |
-| `/dashboard/connections` | MCP/browser setup instructions, connection test, campaign-scoped authorization and revoke access; no directory passwords |
+| `/dashboard/connections` | Connect to the shared remote MCP service, test assistant capability, authorize account/product/campaign access and revoke it |
 | `/dashboard/orders` | Actual one-time payments, receipts, entitlement/fulfillment state and refund/support requests |
 | `/dashboard/settings` | Account/session/security controls, export/deletion and preferences; no dark-pattern renewal settings |
 | `/checkout/return` (proposed) | Verify signed-in ownership and server payment status; show pending/success/failure without trusting query parameters |
@@ -426,11 +428,11 @@ Once real eligible published products exist, verify `B07` live signed test-drive
 
 ### Phase D - directory execution pilot
 
-Independently develop the assistant workflow against 10 relevant tested directories: one prompt, approved facts/list, browser/API execution, owner-action pauses, evidence, deduplication and restart. Use authorized pilot products; mocks alone do not prove real form submission. Ensure unsupported sites produce honest blocked states. No paid public 30-directory promise yet.
+Run this phase in parallel with the launch roadmap when its own identity and ownership dependencies are verified. Complete guide/data review (`B17`), private product binding and shared remote MCP authorization (`B18`), matching, approvals and bounded task claims (`B19`), and owner-action, evidence and reconciliation controls (`B21`–`B22`). Then test the customer's supported assistant against ten relevant, authorized real destinations (`B20`). Use mocks before external writes to exercise recovery and permission boundaries. Mocks do not establish live submission coverage.
 
 ### Phase E - paid Starter
 
-Expand to at least 30 eligible tested destinations for the supported product segment; verify client compatibility, account-bound campaign entitlements, quota/reconciliation, fit preview, clear fees/refunds/access terms and private dashboard/export. Pilot the $39 price and measure delivery/support before general sale. Directory commerce can follow once its own dependencies are ready, without waiting for unrelated editorial pages.
+Implement campaign-specific checkout and verified fulfillment (`B23`) after the authorized pilot. Reuse safe provider plumbing where available. Launch Premium checkout and launch milestones are independent. Expand to at least 30 relevant eligible tested destinations for the supported segment. Track human-only handoffs separately from verified automated coverage. Before public Starter sale (`B24`), verify client compatibility, account-bound entitlement, quota, fit, private tracking, support and published fees/access/refund terms. The $39 Starter price remains provisional.
 
 ### Phase F - larger packages and operational polish
 
@@ -446,7 +448,7 @@ Confirm buyer interest, add moderated sale listings, ownership review, private i
 - Every paid offer has working fulfillment, released SKU, exact server price, delivery terms and refund path.
 - First-free entitlement and launch credits cannot be consumed twice under concurrent requests.
 - Test completion cannot succeed early, replayed, wrong-session, self-tested or for an ineligible target.
-- Directory tests cover actual approved pilot forms, owner-action boundaries, duplicate prevention, ambiguous results, quota, pause/resume, stale guides and missing local browser capability.
+- Directory tests cover anonymous purchase denial, cross-account/product/campaign denial, private-product nonpublication, revoked or expired access, actual approved pilot forms, owner-action boundaries, duplicate prevention, ambiguous results, quota, pause/resume, stale guides and missing assistant capability.
 - Marketplace labels distinguish reported metrics, ownership evidence and future financial verification.
 - Keyboard, mobile, focus, reduced motion, failures and empty states work across the relevant page families.
 - Fictional fixtures, unreviewed editorial placeholders and disconnected tools are excluded from production indexing. Metadata, canonical, structured data and Markdown reflect the same real public facts.

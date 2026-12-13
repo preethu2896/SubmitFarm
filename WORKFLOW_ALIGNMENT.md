@@ -4,6 +4,8 @@ Updated 8 December 2026 (Phase A closure at commit `b9777fe21048a5da46f0b2657a12
 
 ## Authority and latest scope
 
+The owner approved the independent directory campaign workflow on 13 December 2026. The [approved campaign workflow](#approved-directory-campaign-workflow) supersedes earlier campaign sequencing and connector assumptions. This is a documentation decision. Existing catalogue, launch and local MCP behavior stays in place.
+
 Unfair.so remains the design reference. ProductsFarm supplies workflow inspiration. Retain blue Farm branding and existing design; pixel work remains deferred. Preserve PRD.md commercial rules and WEEKLY_LAUNCHES.md transactional contracts unless explicitly changed here.
 
 **Permanent real-data rule (9 December 2026):** Pages modified in SubmitFarm must not display fictional, sample, synthetic, or fabricated content (including fake extracted data, fabricated technology/category detection, fake progress percentages, or sample metrics). Use only genuine extracted metadata, real user input, legitimate loading skeletons during active fetches, and truthful empty states. Existing untouched preview routes stay isolated until replaced in their scheduled milestone.
@@ -28,7 +30,7 @@ URL counts including index routes: compare 1,173; product 589; maker `/u/` 496; 
 | Portfolio | Separate personal-site wizard/leaderboard | Incorrectly modelled as maker collection | Exclude; owner chose deferred Marketplace instead |
 | Compare | Product-pair comparison routes | Wide all-fixture table | Pair selection and evidence-backed pair view, later expansion |
 | Tags | Attributes distinct from categories | Duplicate category surface | Distinct taxonomy over published records |
-| Directory orders | Separate manual order/tracking | Local packet/MCP prototype | Separate automated product-bound campaigns |
+| Directory orders | Separate manual order/tracking | Public directory catalogue and local packet/MCP prototype | Authenticated, product-specific campaigns through one shared remote MCP service |
 
 ## One founder journey
 
@@ -96,7 +98,17 @@ Bound loading; preserve inputs on error; provide retry, true empty states and cl
 - $15 lifetime per product; no paid organic advantage. Labelled launch-week Sponsored presentation separate from ranking; no perpetual homepage placement, required badge or paid dofollow promise.
 - Existing weekly/all-time vote and tie contracts remain in WEEKLY_LAUNCHES.md. Do not reopen them merely because the external chatbot marked them unresolved. Explicit policy changes need owner approval.
 - Directory $39/30, $69/60, $99/100 are proposed automated campaigns with included MCP access, not manual offers. Validate inventory before purchase; acknowledged evidence-backed unique submissions fulfil quota; live verification never double-counts. Owner decides login/verification/fees/badges; no blind unknown retries or credential collection.
-- Directory purchases do not require a SubmitFarm launch or feedback credits. Marketplace buy/sell is separate later scope; no chosen fee, escrow or acquisition checkout.
+- Marketplace buy/sell is separate later scope. No chosen fee, escrow or acquisition checkout.
+
+## Approved directory campaign workflow
+
+1. The customer signs in, then selects an existing product they own or enters a new website URL and privately reviews the recovered product information. Allow correction and manual fallback. A guest can browse the catalogue and offers. Saving a campaign product or purchasing a package requires an authenticated account.
+2. SubmitFarm checks relevant supported destination availability and presents a one-time package for that product. A provider-verified payment grants the purchaser access to that product's campaign. An on-site launch, published listing, launch booking, Premium entitlement or feedback credit is never a prerequisite. A private campaign product appears only in its authorized workspace. Public launch requires a separate, explicit submission through the existing launch workflow.
+3. The customer connects their AI assistant to one shared remote MCP server. Access is secure, revocable and bound to the account, product and campaign. The server enforces entitlements and campaign limits and checks scope on protected reads and writes. A copied setup URL or campaign ID does not grant access.
+4. SubmitFarm supplies the approved product profile, destination matching, versioned guides and campaign instructions. The owner approves the named batch and action scope. The customer's assistant performs permitted submissions using its own browser or a destination's authorized API. Hand off owner-only or unconfirmed automation routes. SubmitFarm manages owner requests, evidence and progress. A documented API or guide does not establish permission for other execution methods.
+5. Record acknowledged unique submissions, follow-up status and public listing evidence separately. Pending owner action, a prepared packet and an ambiguous request do not count as delivery. Enforce quota and duplicate protection at the server, including on resumed and concurrent sessions.
+
+Preserve the public catalogue and the existing local stdio prototype, including its CurlShip adapter. The commercial service does not require a separate browser automation engine, a private MCP server per customer, or a connector adapter for every directory. Pricing, term length and partial-delivery remedies still require commercial validation. See [the purchase and execution journeys](END_TO_END_PLAN.md#8-directory-campaign-purchase-workflow) and [the campaign build order](BUILD_PLAN.md#directory-campaign-implementation-order).
 
 ## Founding launch phase and credit-activation policy (7 December 2026)
 
@@ -121,7 +133,7 @@ Owner-reported live: Google sign-in/session/sign-out; private draft create/list/
 
 Code/local & live-parity verification: repository hygiene (`b9fefc0`), Phase 1 URL-first 4-step `/submit` wizard (`604a4f7`), and Phase A UI/CSS consolidation, responsive navigation, `320px` wizard/directory fixes, and founding-phase copy alignment (`b9777fe`) passed full local regression (`13` Vitest files / `79` tests, `10` Chromium Playwright tests) and live runtime parity checks on `https://submit-farm.vercel.app/` (`1440×900`, `390×844`, `320×568`; exact deployed Vercel SHA remains unverified via API; no physical mobile device testing performed). No backend, schema, or hosted configuration changes occurred in Phase A.
 
-Still pending: hosted `B03`–`B06` multi-account/email-code/storage/moderation acceptance on `SubmitFarm-dev` (`B03` deletion-webhook delivery deferred), canonical maker route selection (`/u/[handle]` vs `/founders/[handle]`), founding-phase eligibility/scheduling/booking/activation (`B09`–`B10`), real public discovery & deferred `B12` (`BUG-7` distinct `/tags`, `BUG-8` `/compare` picker) / `B12+` (`/tools` availability labels), voting/archive (`B11`), maker/admin launch dashboards (`B13`), Dodo payments (`B14`–`B16`), `B07`–`B08` test-drive completion/credits, and commercial directory campaigns (`B17`–`B25`).
+Still pending: hosted `B03`–`B06` multi-account/email-code/storage/moderation acceptance on `SubmitFarm-dev` (`B03` deletion-webhook delivery deferred), canonical maker route selection (`/u/[handle]` vs `/founders/[handle]`), founding-phase eligibility/scheduling/booking/activation (`B09`–`B10`), real public discovery & deferred `B12` (`BUG-7` distinct `/tags`, `BUG-8` `/compare` picker) / `B12+` (`/tools` availability labels), voting/archive (`B11`), maker/admin launch dashboards (`B13`), Dodo payments (`B14`–`B16`), `B07`–`B08` test-drive completion/credits, and hosted directory campaign implementation (`B18`–`B25`).
 
 ## Complete-journey implementation order (not authorization to code)
 
@@ -134,7 +146,7 @@ Still pending: hosted `B03`–`B06` multi-account/email-code/storage/moderation 
 7. **Premium launches & Dodo payments (`B14`–`B16`):** one-time `$15` Premium checkout, verified webhooks, selectable Premium weeks, atomic upgrades/reschedules, refunds and launch pilot hardening.
 8. **Feedback completion & credit system (`B07`–`B08`):** verify live `B07` against real published products and implement/verify `B08` completion, atomic launch credits and abuse handling.
 9. **Activate mandatory credits (post-`B08`, explicit owner approval):** enforce the three-credit requirement for new bookings per owner-approved tier scope and transition/grandfathering rules.
-10. **Directory automation pilot & commercial campaigns (`B17`–`B24`, `B25` deferred):** product-bound assistant campaign pilot, owner-action/resume, acknowledgement/evidence, quotas/revocation and validated coverage before selling.
+10. **Parallel directory track (`B17`–`B24`, `B25` deferred):** reuse the researched catalogue, then build the authenticated private product and shared remote MCP foundation, planning and claims, owner actions and evidence, authorized live assistant pilot, and independent campaign checkout and release. This track can start as its own dependencies are ready. It does not wait for Steps 4–9 or purchase through Premium checkout. [Campaign build order](BUILD_PLAN.md#directory-campaign-implementation-order)
 11. **Expansion & deferred Marketplace (`B26`–`B27`):** comparison/tag/stack/editorial depth as real data supports it; buy/sell Marketplace remains deferred with no portfolio milestone.
 
 Reuse working foundations. Mark a milestone complete only after its entire browser journey and relevant failure/recovery/permissions checks pass. Do not reset reported verified work to unbuilt or call mocks/SQL tests a live launch. Preserve historical BUILD_LOG entries as dated evidence, not current instructions.

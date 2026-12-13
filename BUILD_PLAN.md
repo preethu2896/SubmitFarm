@@ -6,6 +6,8 @@ Updated: 5 December 2026. Implementation authorization: **B03 authorized by the 
 
 This is the operational progress source of truth. Product rules remain in [PRD.md](PRD.md), [WEEKLY_LAUNCHES.md](WEEKLY_LAUNCHES.md), [END_TO_END_PLAN.md](END_TO_END_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md). [BUILD_LOG.md](BUILD_LOG.md) is the append-only history of completed attempts and handoffs. Installed skills and competitor research do not override these sources.
 
+**13 December 2026. Directory campaign workflow finalized.** The owner approved the [independent directory campaign workflow](WORKFLOW_ALIGNMENT.md#approved-directory-campaign-workflow) as a documentation decision. The [directory implementation order](#directory-campaign-implementation-order) supersedes earlier campaign dependencies. No new build unit, checkout, hosted migration or external submission is authorized here.
+
 ## Site redesign and B12 discovery — 11 December 2026
 
 The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold below 901px and regular on desktop. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
@@ -184,7 +186,7 @@ Under the owner's founding launch strategy, the initial cold-start problem is so
 | 8 | Premium launches, Dodo one-time payments and pilot hardening | `B14`, `B15`, `B16` | Steps 5–7, Dodo config, final terms & tier-parity confirmation | Pending |
 | 9 | Complete and verify `B07`–`B08` feedback and launch-credit functionality against real published products | `B07`, `B08` | Step 6 (`B07` preserved; `B08` pending) | `B07` implemented, verification pending; `B08` Pending |
 | 10 | Activate mandatory three-credit launch requirement | Post-`B08` policy gate | Step 9 + adequate real target pool + explicit owner approval & transition/grandfathering confirmation | Pending (requires explicit owner approval) |
-| 11 | Directory automation pilot and commercial campaigns | `B17`–`B24` (`B25` deferred) | `B01`/`B03` (`B23` also needs `B14`) | Pending |
+| 11 | Independent, parallel directory campaign track | `B17`–`B24` (`B25` deferred) | `B01`; verified account/ownership boundaries for `B18`; campaign-specific provider readiness for `B23` | B17 partial; hosted campaign work pending |
 | 12 | Deferred Marketplace | `B26`–`B27` | `B16`, `B24` & explicit prioritization | Deferred |
 
 ### Dependencies required for this sequence to work safely
@@ -218,18 +220,28 @@ New build units begin Pending and change only with recorded work/evidence. Depen
 | B15 | Premium calendar, Free upgrade, reschedule and lifetime status | B14 | Pending | Select only available Premium weeks; atomic moves preserve old seat; first paid does not bank Free; late-upgrade race; no second launch for post-launch upgrade |
 | B16 | Launch product pilot and release hardening | B10–B15 (Free founding launch needs B09–B13 + hardening; commercial Premium adds B14–B15) | Pending | Authorized real-maker pilot, end-to-end permission/security/mobile checks, monitored job recovery, published commercial/privacy/refund terms |
 | B17 | Directory data model and 10 maintained pilot guides | B01; may follow launch work or be authorized separately | Partial. Ten v1.0.0 guides prepared. One Free CurlShip submission verified live. | Relevance/eligibility/fees/badges/logins/fields/freshness/source recorded; no invented scores or production coverage claim |
-| B18 | Authenticated campaign/MCP foundation and product binding | B03, B17 | Pending | Versioned profiles, owner/product/campaign scope, revocable connector access, server quota and cross-account/product denial |
-| B19 | One-prompt planning and approved batch execution queue | B18 | Pending | Product facts review, named eligible targets, approval versions, atomic task claims and no repeated URL-by-URL owner commands |
-| B20 | Real assistant browser/API execution against pilot directories | B19 | Pending | Supported client setup tested with authorized products; actual form behavior; truthfully recorded confirmations, not packet-only success |
-| B21 | Owner-action queue, badges, verification and restart recovery | B20 | Pending | Waiting login/payment/badge tasks persist while others continue; explicit action approval, deployment/verification checks, checkpoints and deduplication |
-| B22 | Outcome reconciliation, quota, evidence and campaign dashboard | B21 | Pending | Unknown versus submitted/live/rejected states, only acknowledged delivery counted, private/redacted evidence, read-only reconciliation and export |
-| B23 | Campaign payments, product-bound licensing, upgrades and cancellations | B14, B22 | Pending | Verified campaign grants, remaining coverage, upgrade quote/delta, revoke/refund/expiry/in-flight handling and no second licence charge |
-| B24 | Paid 30-directory Starter readiness and release | B23 | Pending | Enough relevant tested coverage, owner-action/replacement terms, real supported-client pilot, economics/support checks and explicit release readiness |
+| B18 | Authenticated campaign products and one shared remote MCP service | B03 identity and ownership verification, B17 catalogue/guide evidence | Pending | Select an owned product or prepare a new URL privately. Verify nonpublication, account/product/campaign isolation, revocable authenticated access and server-enforced limits. Reuse safe B05 import where verified. |
+| B19 | Destination matching, one-prompt planning and approved task claims | B18 | Pending | Match permitted, eligible targets. Bind versioned product facts, guides and a named batch to approval. Enforce atomic claims and limits across concurrent sessions. |
+| B20 | Authorized live pilot with supported customer assistants | B22 | Pending | Verify ten relevant real destinations with approved products and writes. Test permitted browser/API execution, honest manual handoffs, acknowledgements and recovery. |
+| B21 | Owner-action queue, verification and restart recovery | B19 | Pending | Test fail-closed login, verification, fee and badge handoffs, checkpoints, resume and duplicate prevention with controlled or simulated inputs before live runs. |
+| B22 | Private campaign progress, evidence, reconciliation and quota accounting | B21 | Pending | Validate redacted evidence, acknowledged-only delivery, separate live checks, unknown outcomes, private dashboard and export before end-to-end pilot. |
+| B23 | Independent campaign checkout, verified fulfillment and lifecycle | B20, campaign provider configuration and terms | Pending | Anonymous checkout denial, owned product binding, signed payment events, one-time entitlement grant, scope/revocation/refund/expiry and in-flight reconciliation. Reuse shared provider plumbing if available. |
+| B24 | Paid 30-directory Starter readiness and release | B23 plus relevant tested coverage and release approval | Pending | Prove 30 relevant supported destinations for the served segment, clear owner-action and remedy terms, tested client, support/economics and explicit release readiness. |
 | B25 | 60/100-directory expansion | B24 plus demonstrated relevant coverage | Deferred | New tested guides/fit, quota/upgrade checks, support capacity and no padded irrelevant targets |
 | B26 | Buy-and-sell demand validation and introduction-only pilot | B16, B24 plus explicit user prioritization | Deferred | Buyer/seller demand evidence, ownership review, seller-reported finance labels, private inquiries/report/block; no escrow/closing claims |
 | B27 | Full marketplace transactions or other held extensions | Separate approved specification | Deferred | Not selected; no fees, agreements/escrow/transfer service or recurring plan inferred |
 
-B17 can be developed independently after its own authorization; B18 onward still needs real account boundaries. We do not need every editorial/tool/provider feature before piloting directory execution. B16 public Free release requires its weekly scheduling/vote contract; earlier direct-publication experiments stay private and labelled. B24 must not advertise paid coverage before it exists.
+B16 public Free release requires its weekly scheduling and voting contract. Earlier direct-publication experiments stay private and labelled. The directory track follows its own dependencies and B24 must not advertise paid coverage before it exists.
+
+## Directory campaign implementation order
+
+The approved sequence is `B17 → B18 → B19 → B21 → B22 → B20 → B23 → B24`. Keep `B25` deferred until the larger tiers have proven relevant coverage. The numbers identify existing units and do not imply order.
+
+1. **B17:** Maintain the catalogue and ten pilot guides. Record permission, evidence and current coverage. The single verified CurlShip result is a starting point.
+2. **B18–B19:** Verify the relevant account and private ownership boundaries. Add owned-product selection and private URL preparation, one shared authenticated MCP service, scoped campaign access, server limits, matching and named batch approval. Verify that campaign operations cannot publish into launch discovery.
+3. **B21–B22:** Add owner-action states, checkpoints, private evidence, reconciliation and the campaign dashboard. Exercise failure, concurrency and ambiguous outcomes without external writes first.
+4. **B20:** Run the separately approved live assistant pilot. The assistant executes only permitted destination actions with its own tools. Confirm evidence, owner handoffs and recovery with real outcomes. Record human-only handoffs separately from verified automated coverage.
+5. **B23–B24:** Build and test authenticated campaign checkout, verified fulfillment and lifecycle independently of launch Premium. Gate live sales on relevant tested coverage and published terms. Reuse any safe Dodo provider infrastructure without requiring the `B14` launch entitlement, `B16` release, an on-site launch or launch credits.
 
 ## Acceptance detail and intended scope
 
@@ -263,7 +275,7 @@ Guide preparation is complete for this evidence snapshot. The [10 versioned guid
 
 The [public catalogue](DIRECTORY_CATALOG.md) exposes the verified 134-directory projection, ten public guides and attributed DR3/DR4 from the production server-only snapshot. The single catalogue page defaults to descending DR4 and uses one shared attribution header. Signed-out checks from the rating rollout verified filters, exact-host detail and Markdown output, and that tested raw download paths return 404. Missing results still display Unknown. B17 submission coverage remains one live-tested destination.
 
-One prompt starts product/profile/plan review and then routine approved sequential submissions. The assistant supplies model/browser execution; hosted tools provide current guides, scope, tasks and status. A local downloadable flag is not a quota enforcement boundary. Record a maintained guide and observed outcome for each tested destination; mock API tests alone cannot establish real browser coverage.
+One campaign prompt starts product and plan review, then routine permitted submissions after approval. The customer's assistant supplies the browser or authorized destination API execution. One shared remote MCP service supplies matching, guides, instructions, scoped tasks, owner actions, evidence and progress. Enforce account/product/campaign scope and entitlement server-side on every protected operation. Preserve the local stdio prototype and the existing catalogue and launch flow. No separate browser automation engine or per-directory adapter requirement is in scope. A maintained guide and observed outcome are needed for each tested destination. A mock does not establish live coverage.
 
 Login, new accounts/OAuth scope, CAPTCHA/OTP, payments, badges, website edits, legal commitments and prominent launches have explicit owner-action boundaries. A waiting badge task does not stop independent approved destinations. If the assistant can edit the authorized repo/CMS it may prepare an approved badge change; otherwise the owner does it. Detect actual public deployment and destination verification, not just a chat saying done. Never collect passwords/session secrets or bypass directory restrictions.
 
@@ -271,7 +283,7 @@ Unknown results remain reserved until reconciled. Retrying a transport failure c
 
 ### B23-B25 - managed campaigns, lifecycle and coverage
 
-Bind purchase to owner and approved product. A copied connector is not authorization; don't promise perfect prevention of deliberate account sharing or use outside our service. Scope access revocably and check active entitlement before each new task. Protect concurrent quota claims. Paid packages include the necessary MCP access; customer AI and destination fees remain separate.
+Require sign-in to purchase and bind verified payment to the owner, approved product and specific campaign. The package includes account-bound access to the shared remote MCP service. A copied endpoint or campaign identifier does not grant access. Check active entitlement before each protected operation, protect concurrent quota claims and revoke access on the applicable lifecycle event. Customer AI and destination fees remain separate.
 
 Upgrade the same campaign, retaining completed work. Under current proposed prices, upgrading 30-directory coverage to 60 is not a new full purchase: quote $30 extra for Starter $39 to Growth $69, $60 extra for Starter to Complete $99, or $30 extra for Growth to Complete. Calculate with order/offer versions and disclosed discount/tax rules, not a client-supplied amount. Grants increase only after verified payment. Downgrades/refunds must not create negative coverage or undo external submissions.
 
@@ -295,7 +307,7 @@ No secret belongs in this file, logs, public Markdown or a handoff prompt. Recor
 | Founding-phase credit exemption & future activation | B09, B10, B14, Step 10 | Founding phase (at least week 1) disables mandatory 3-credit gate; Free + Premium exemption parity proposed; exact activation threshold and confirmed-booking transition/grandfathering rule pending owner confirmation | Server-controlled policy snapshot on booking; never auto-activate credits without explicit owner approval |
 | Premium price/lifetime/service and before/after-launch remedies | B14-B16 | $15 once/product planning price and scope documented; precise published terms pending | No live checkout before working delivery/terms |
 | Vote privacy/retention/deletion/abuse corrections | B11/B16 | Required policy, not finalized | Preserve safe public aggregate/private identity boundary |
-| Real product/owner authority and approved assets | B20 onward | Not supplied for any real directory campaign | Tests must not silently submit SubmitFarm or another product |
+| Real product/owner authority and approved assets | B20 onward | Zipora was approved for one Free CurlShip submission only; broader hosted pilot authorization remains pending | Obtain product and destination-specific approval before live writes |
 | Supported assistant/browser setups | B20/B24 | No commercial compatibility matrix verified | Test real capability and documented owner takeover |
 | Directory prices, campaign access/support window, skips/replacements and partial remedy | B23-B24 | $39/$69/$99 and 90-day window/refund formula are proposals | Confirm before sale; no unlimited lifetime hosted campaign promise |
 | Marketplace price/providers | B26-B27 | Undecided/deferred | Do not invent fees or transaction support |
