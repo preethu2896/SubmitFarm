@@ -79,10 +79,10 @@ function readRatings() {
       return { date: null, ratings };
     }
     for (const directory of publicDirectories) {
-      if (!Object.hasOwn(decoded.ratings, directory.id)) continue;
-      const pair: unknown = (decoded.ratings as Record<string, unknown>)[directory.id];
+      if (!Object.hasOwn(decoded.ratings, directory.domain)) continue;
+      const pair: unknown = (decoded.ratings as Record<string, unknown>)[directory.domain];
       if (Array.isArray(pair) && pair.length === 2 && isRating(pair[0]) && isRating(pair[1])) {
-        ratings.set(directory.id, [pair[0], pair[1]]);
+        ratings.set(directory.domain, [pair[0], pair[1]]);
       }
     }
     return { date: decoded.date, ratings };
@@ -95,7 +95,7 @@ const snapshot = readRatings();
 export const directoryRatingDate = snapshot.date;
 
 export function getDirectoryRatings(directory: PublicDirectory): Ratings {
-  return snapshot.ratings.get(directory.id) ?? [null, null];
+  return snapshot.ratings.get(directory.domain) ?? [null, null];
 }
 
 type SearchParams = Record<string, string | string[] | undefined>;

@@ -6,7 +6,7 @@ The catalogue has server-side search, category, price and submission filters, ra
 
 ## Ratings and deployment
 
-The server reads `DIRECTORY_RATING_SNAPSHOT` in the production environment when provisioned. Its JSON shape is `{"date":"YYYY-MM-DD","ratings":{"directory-id":[dr3,dr4]}}`. Missing values are JSON null. Use only exact-host results from the official Ahrefs DR3 and DR4 batch endpoint. Invalid or missing values render as Unknown and sort last.
+The server reads `DIRECTORY_RATING_SNAPSHOT` in the production environment when provisioned. Its JSON shape is `{"date":"YYYY-MM-DD","ratings":{"directory.example":[dr3,dr4]}}`. The date is the shared UTC retrieval date for both models. Use only official batch results for exact hostnames, including meaningful subdomains. Missing values are JSON null. Invalid or missing values render as Unknown and sort last.
 
 Every rendered rating pair carries adjacent [Domain Rating by Ahrefs](https://ahrefs.com/) attribution. The app uses paginated human-readable views and per-directory details. Keep the private research CSV, rating snapshot, API keys and internal ranking out of Git. Review the license before transmitting the snapshot to a hosting service or providing downloads or bulk exports. [Ahrefs license](https://ahrefs.com/legal/domain-rating-license)
 
