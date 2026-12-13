@@ -14,7 +14,7 @@ import {
   ReferenceBenefits,
   WhyLaunchSection,
 } from '@/components/reference/launch-row';
-import { pageMetadata } from '@/lib/site';
+import { homepageIntro, pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata(
   'Launch your product. Get discovered.',
@@ -49,7 +49,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
           <span>Get discovered.</span>
         </h1>
         <div className="home-hero-entry">
-          <p>Paste your website to build a launch page.</p>
+          <p>{homepageIntro}</p>
           <LaunchUrlForm />
           <small>Your first product can launch for free once approved.</small>
         </div>

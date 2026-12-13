@@ -121,7 +121,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     // Approved hero & supporting copy
     expect(html).toContain('Launch your product.');
     expect(html).toContain('Get discovered.');
-    expect(html).toContain('Paste your website to build a launch page.');
+    expect(html).toContain('Paste your website and we’ll draft your launch page. Review it, then submit it for a spot on the weekly board, where people can discover and vote for your product.');
     expect(html).toContain('Your first product can launch for free once approved.');
     expect(html).toContain('no feedback credits are required.');
     expect(html).toContain('aria-label="Product discovery"');
@@ -184,7 +184,7 @@ describe('Homepage SSR structure, real-data isolation, sorting, and Markdown par
     expect(homeMd).not.toContain('## Sample products');
     expect(homeMd).not.toContain('Margin');
     expect(homeMd).toContain('No launches this week yet.');
-    expect(homeMd).toContain('Prepare your product page for launch and future discovery.');
+    expect(homeMd).toContain('Paste your website and we’ll draft your launch page. Review it, then submit it for a spot on the weekly board, where people can discover and vote for your product.');
     expect(homeMd).toContain(
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
     );

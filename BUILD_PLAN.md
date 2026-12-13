@@ -12,6 +12,8 @@ The landing page uses the wordmark's Instrument Serif regular for the hero, week
 
 The homepage hero uses a larger two-line headline on desktop and mobile. On phones, the week controls sit directly beside the board heading.
 
+The homepage introduction describes drafting a launch page from a website, reviewing it, and submitting it to the weekly board. The Markdown homepage uses the same copy.
+
 The landing-page spacing pass groups the hero form and its note, and aligns launch row identity, metadata, and voting controls on desktop and mobile. A populated layout was verified privately using genuine product copy while the live board was empty.
 
 The 12 December homepage uses a centered two-line headline and URL form above a single ranked weekly feed. Directories and available historical results sit beside the board on desktop and follow it on mobile. The headline and body use Instrument Serif and Geist, with SubmitFarm's blue accent. B12 discovery work remains pending.

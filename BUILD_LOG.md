@@ -929,3 +929,7 @@ All 134 Vitest checks passed with two workers and a 20-second test timeout. Targ
 Removed the desktop inline style so “Get discovered.” always appears on the second line. Chrome verified both phrases fit and the countdown stays visible at six widths from 320px to 1920px.
 
 Unified the homepage display typography with the existing Instrument Serif wordmark by inheriting the site display font and removing the Newsreader import. Chrome verified the loaded display face, two-line heading, controls beside the board title at 393px, and countdown across six phone and desktop widths from 320px to 1920px.
+
+## 13 December 2026 — Homepage introduction
+
+Applied the approved introduction above the URL form and in the Markdown homepage through a shared copy constant. All 12 homepage and Markdown route tests passed. Chrome checked the text wrapping and clearance above the URL form at 320, 393, 640, and 1440px, with the voting countdown present.

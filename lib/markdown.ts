@@ -7,6 +7,7 @@ import { comparisonRows, findComparison } from '@/lib/product-comparison';
 import { directoryPreview } from '@/lib/directories/catalog';
 import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
 import { boardVotingWindow, votingWeekLabel } from '@/lib/board-voting-window';
+import { homepageIntro } from '@/lib/site';
 import type { Product } from '@/types/product';
 
 export interface HomepageMarkdownData {
@@ -64,7 +65,8 @@ export function markdownFor(
       .join('\n');
     return (
       '# SubmitFarm — Launch your product. Get discovered.\n\n' +
-      'Prepare your product page for launch and future discovery. Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
+      `${homepageIntro}\n\n` +
+      'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not. Payment never changes organic rank or feedback allocation. No visitor or review count is guaranteed.\n\n' +
       `## This week’s launches\n\n${formatLaunchWeek(week)}. ${votingStatus}\n\n[All-time launch rankings](/?view=all)\n\n` +
       (genuineProducts || 'No launches this week yet.') +
       '\n\n[Browse all products](/products)\n\n## Get discovered beyond SubmitFarm\n\n' +
