@@ -7,7 +7,7 @@ import { comparisonRows, findComparison } from '@/lib/product-comparison';
 import { directoryPreview } from '@/lib/directories/catalog';
 import { currentLaunchWeekStart, formatLaunchWeek } from '@/lib/launch-week-preview';
 import { boardVotingWindow, votingWeekLabel } from '@/lib/board-voting-window';
-import { homepageIntro } from '@/lib/site';
+import { homepageIntro, productsIntro } from '@/lib/site';
 import type { Product } from '@/types/product';
 
 export interface HomepageMarkdownData {
@@ -93,7 +93,7 @@ export function markdownFor(
   if (path.startsWith('/test-drive/')) return '# Test another maker’s product\n\n[View eligible published products](/test-drive). Authentication is required. Personal sessions remain private.\n';
   if (path === '/products') {
     const list = filtered;
-    return `# Explore independent products\n\nBrowse published products from current and past launch weeks.\n\n## Products\n\n${list.map(productLine).join('\n') || 'No products match these filters.'}\n\n[This week’s launches](/) · [Categories](/categories) · [Prepare a product](/submit)\n`;
+    return `# Explore independent products\n\n${productsIntro}\n\n## Products\n\n${list.map(productLine).join('\n') || 'No products match these filters.'}\n\n[This week’s launches](/) · [Categories](/categories) · [Prepare a product](/submit)\n`;
   }
   if (path === '/categories') return `# Product categories\n\n${preview}${categories.map(c => `- [${c.name}](/categories/${c.slug}): ${c.description}`).join('\n')}\n`;
   if (path.startsWith('/categories/')) {

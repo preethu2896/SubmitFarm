@@ -939,3 +939,5 @@ Shortened the shared introduction to 112 characters. Chrome measured three lines
 Made both phrases of the Instrument Serif hero headline bold using the browser's synthesized weight. The phrases share a line at 901px and above and stack at narrower widths. Chrome checked eight widths from 320px to 1920px with no overflow and the voting timer visible.
 
 Restored regular weight on desktop after the owner's visual feedback. Chrome checked the one-line regular heading from 901px to 1920px and the two-line bold heading below 901px, with the timer visible throughout.
+
+Updated the All Products introduction in HTML, metadata, and Markdown. The copy reflects maker names, name search, and category and pricing filters supported by the catalog. All 32 catalog, homepage, and Markdown route tests passed.
