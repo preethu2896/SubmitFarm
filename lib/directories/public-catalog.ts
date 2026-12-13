@@ -100,12 +100,52 @@ export function getDirectoryRatings(directory: PublicDirectory): Ratings {
 
 type SearchParams = Record<string, string | string[] | undefined>;
 export const pricingFilters = ['Free option', 'Paid option listed', 'Unknown'] as const;
+export const backlinkFilters = {
+  unqualified: 'Unqualified observed',
+  nofollow: 'Nofollow observed',
+  unknown: 'No verified sample',
+} as const;
+
+// Attributes checked on public listing samples or on the live CurlShip pilot.
+const observedBacklinks: Partial<Record<string, readonly ('nofollow' | 'unqualified')[]>> = {
+  'peerpush-com': ['unqualified'],
+  'openhunts-com': ['unqualified'],
+  devhunt: ['nofollow', 'unqualified'],
+  'tools-launchllama-co': ['unqualified'],
+  'firsto-co': ['nofollow'],
+  curlship: ['nofollow'],
+  'buildvoyage-com': ['nofollow'],
+  'tools-rodeo': ['nofollow'],
+};
+
+export function backlinkLabel(directory: PublicDirectory): string {
+  const samples = observedBacklinks[directory.id];
+  if (!samples) return 'Link type unknown';
+  if (samples.length > 1) return 'Mixed links observed';
+  return backlinkFilters[samples[0]];
+}
+
 export const defaultDirectorySort = 'dr4';
 export const sortOptions = {
   dr4: 'DR4 highest',
   dr3: 'DR3 highest',
   name: 'Name A–Z',
 } as const;
+
+export const directoryCatalogueQuestions = [
+  {
+    question: 'How is the list ranked?',
+    answer: 'The list defaults to the highest DR4. You can sort by DR3 or name. Use categories and submission requirements to decide which sites fit your product.',
+  },
+  {
+    question: 'What do the link labels mean?',
+    answer: 'Observed labels describe the link attributes on checked listings. Other listings or plans may use different attributes. Open a directory to review its sources and conditions.',
+  },
+  {
+    question: 'Can I prepare submissions without launching on SubmitFarm?',
+    answer: 'Yes. The preparation tool creates a directory brief. Review the destination requirements and choose where you want to submit.',
+  },
+] as const;
 
 const legacyCategories: Record<string, string> = {
   'Launch platform': 'Startup launches',
@@ -122,6 +162,7 @@ export function searchPublicDirectories(params: SearchParams) {
     : '';
   const price = typeof params.pricing === 'string' && pricingFilters.some(value => value === params.pricing)
     ? params.pricing : '';
+  const backlink = params.link === 'nofollow' || params.link === 'unqualified' || params.link === 'unknown' ? params.link : '';
   const method = typeof params.method === 'string' && (
     Object.hasOwn(directoryWorkflows, params.method) || params.method === 'api' || params.method === 'browser'
   ) ? params.method : '';
@@ -132,6 +173,8 @@ export function searchPublicDirectories(params: SearchParams) {
       .some(value => value?.toLowerCase().includes(keyword))) return false;
     if (category && !directory.categories.includes(category)) return false;
     if (price && directory.packs !== price) return false;
+    if (backlink === 'unknown' && observedBacklinks[directory.id]) return false;
+    if (backlink && backlink !== 'unknown' && !observedBacklinks[directory.id]?.includes(backlink)) return false;
     if (method === 'tested' || method === 'api') return isTestedDirectory(directory);
     if (method === 'browser') return directory.workflow === 'owner-assisted submission' || directory.workflow === 'manual-only';
     return !method || directory.workflow === method;
@@ -144,5 +187,5 @@ export function searchPublicDirectories(params: SearchParams) {
     }
     return a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en');
   });
-  return { entries: matching, count: matching.length, query, category, price, method, sort };
+  return { entries: matching, count: matching.length, query, category, price, backlink, method, sort };
 }

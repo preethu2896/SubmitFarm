@@ -987,3 +987,9 @@ Vercel production reached Ready. Signed-out checks matched both ratings on CurlS
 Removed catalogue pagination and made descending DR4 the default. All matching directories now share one visible linked Ahrefs attribution header, with attribution beside each rating pair on individual details. The Markdown catalogue preserves the full filtered and sorted list and links to each directory for its attributed ratings.
 
 TypeScript, scoped ESLint and all three Markdown route tests passed. Chrome verified all 134 entries on one page at 320px and 1440px, DR4 and DR3 ordering, search, one shared attribution during scrolling, no overflow, and directory Markdown.
+
+### Directory catalogue presentation
+
+Refined the public index with a centered SubmitFarm hero, compact rows, rating badges, quick filters, preparation links and directory questions. Added link-attribute filters based on public samples and the existing CurlShip pilot. Unknown attributes remain explicit. Preserved the one-page catalogue, descending DR4 default, linked Ahrefs attribution, detail pages and Markdown filtering. The redesign adds no campaign checkout or submission changes.
+
+Scoped ESLint, TypeScript and all three Markdown route tests passed. Local Chrome verified the redesigned layout at 320px, 390px, 768px and 1440px, all 134 entries, rating order, link filters, questions, detail navigation and Markdown. Tightened hero and filter spacing after reviewing the desktop and mobile screenshots.

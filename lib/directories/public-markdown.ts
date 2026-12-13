@@ -1,5 +1,5 @@
 import {
-  directoryEvidence, directoryRatingDate, getDirectoryRatings, getPublicDirectory,
+  backlinkLabel, directoryCatalogueQuestions, directoryEvidence, directoryRatingDate, getDirectoryRatings, getPublicDirectory,
   isTestedDirectory, searchPublicDirectories, workflowLabel,
 } from './public-catalog';
 import { getPublicGuide } from './public-guides';
@@ -21,7 +21,7 @@ export function directoryMarkdown(slug: string | undefined, params: Record<strin
       const guide = getPublicGuide(directory.id) ? ` · [Guide](/directories/${directory.id}#submission-guide)` : '';
       const tags = directory.categories.length ? directory.categories.join(', ') : 'Category unknown';
       const workflow = isTestedDirectory(directory) ? 'Tested SubmitFarm MCP' : workflowLabel(directory);
-      return `- [${escape(directory.name)}](/directories/${directory.id}) · ${escape(tags)} · ${directory.packs} · ${workflow}${guide}`;
+      return `- [${escape(directory.name)}](/directories/${directory.id}) · ${escape(tags)} · ${directory.packs} · ${backlinkLabel(directory)} · ${workflow}${guide}`;
     });
     const order = results.sort === 'name'
       ? 'Sorted by name. See each directory for its ratings.'
@@ -32,6 +32,8 @@ export function directoryMarkdown(slug: string | undefined, params: Record<strin
       order, '',
       rows.join('\n') || 'No matching directories.', '',
       '[Prepare submissions](/submit-to-directories) · [Directory MCP](/mcp)', '',
+      '## Directory questions', '',
+      ...directoryCatalogueQuestions.flatMap(({ question, answer }) => [`### ${question}`, '', answer, '']),
     ].join('\n');
   }
   const directory = getPublicDirectory(slug);

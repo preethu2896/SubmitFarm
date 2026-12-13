@@ -2,7 +2,7 @@
 
 The public catalogue and detail pages read [the public projection](lib/directories/public-data.json). It records fields supported by operator evidence. Unverified facts stay unknown. Local raster icons come from official websites or assets they link. The recorded source and referring page identify each verified icon. Unsupported assets use an initial.
 
-The catalogue has server-side search and category, price and submission filters. It shows all matching entries on one page, ordered by DR4 from highest to lowest unless the user chooses DR3 or name order. Public HTML and Markdown use the same catalogue, filters and ordering. The ten [public guides](lib/directories/public-guides.ts) summarize the evidenced operator workflow. CurlShip is the only live-tested SubmitFarm adapter. The [MCP registry](lib/directories/catalog.ts) remains independent of public discovery.
+The catalogue has server-side search and category, price, link-attribute and submission filters. Link filtering uses observed public samples and the verified CurlShip pilot. It does not infer link attributes for other listings or tiers. The compact catalogue shows all matching entries on one page, ordered by DR4 from highest to lowest unless the user chooses DR3 or name order. Public HTML and Markdown use the same catalogue, filters and ordering. The ten [public guides](lib/directories/public-guides.ts) summarize the evidenced operator workflow. CurlShip is the only live-tested SubmitFarm adapter. The [MCP registry](lib/directories/catalog.ts) remains independent of public discovery.
 
 ## Ratings and deployment
 

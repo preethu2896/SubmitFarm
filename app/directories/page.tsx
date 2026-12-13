@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowDown, ArrowRight, Search } from 'lucide-react';
 import { DirectoryIcon, DirectoryRatingAttribution, DirectoryRatings, DirectoryStatus } from '@/components/directory/public-facts';
 import {
-  defaultDirectorySort, directoryCategories, directoryWorkflows, isTestedDirectory, pricingFilters,
-  publicDirectories, searchPublicDirectories, sortOptions, workflowLabel,
+  backlinkFilters, backlinkLabel, defaultDirectorySort, directoryCatalogueQuestions, directoryCategories,
+  directoryWorkflows, isTestedDirectory, pricingFilters, publicDirectories, searchPublicDirectories,
+  sortOptions, workflowLabel,
 } from '@/lib/directories/public-catalog';
 import { getPublicGuide } from '@/lib/directories/public-guides';
 import { pageMetadata } from '@/lib/site';
@@ -18,18 +19,23 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function Directories({ searchParams }: Props) {
   const results = searchPublicDirectories(await searchParams);
-  return <div className="wrap page-section directory-catalog-page">
+  return <div className="wrap page-section directory-catalog-page directory-index">
     <header className="directory-catalog-hero">
-      <div>
-        <h1>Find where to launch.</h1>
-        <p>Explore {publicDirectories.length} directories. Compare submission requirements, pricing and link policies before choosing where to list your product.</p>
-      </div>
+      <h1>Find where to list <span>your product.</span></h1>
+      <p>Compare pricing, link attributes and submission requirements across {publicDirectories.length} product directories.</p>
       <div className="directory-actions">
         <Link href="/submit-to-directories" className="button">Prepare submissions <ArrowRight size={16} aria-hidden="true" /></Link>
-        <Link href="/mcp" className="button button-secondary">Directory MCP</Link>
+        <Link href="/directories#browse-directories" className="button button-secondary">Browse all {publicDirectories.length} <ArrowDown size={16} aria-hidden="true" /></Link>
       </div>
     </header>
-    <section aria-label="Directory catalogue">
+    <section id="browse-directories" aria-label="Directory catalogue">
+      <nav className="directory-shortcuts" aria-label="Directory shortcuts">
+        <Link href="/directories?pricing=Free+option#browse-directories">Free listings</Link>
+        <Link href="/directories?category=AI+tools#browse-directories">AI tools</Link>
+        <Link href="/directories?category=Startup+launches#browse-directories">Startup launches</Link>
+        <Link href="/directories?link=unqualified#browse-directories">Unqualified links</Link>
+        <a href="#directory-questions">How to choose</a>
+      </nav>
       <form method="get" action="/directories" className="directory-catalog-filters">
         <label className="directory-query">
           <span>Search</span>
@@ -43,6 +49,10 @@ export default async function Directories({ searchParams }: Props) {
           <option value="">Any price</option>
           {pricingFilters.map(price => <option key={price}>{price}</option>)}
         </select></label>
+        <label><span>Link attributes</span><select name="link" defaultValue={results.backlink}>
+          <option value="">Any link type</option>
+          {Object.entries(backlinkFilters).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
         <label><span>Submission</span><select name="method" defaultValue={results.method === 'api' ? 'tested' : results.method}>
           <option value="">Any method</option>
           <option value="browser">Browser workflows</option>
@@ -55,7 +65,7 @@ export default async function Directories({ searchParams }: Props) {
       </form>
       <div className="directory-results-line">
         <p>{results.count} {results.count === 1 ? 'directory' : 'directories'}</p>
-        {(results.query || results.category || results.price || results.method || results.sort !== defaultDirectorySort) && <Link href="/directories">Clear filters</Link>}
+        {(results.query || results.category || results.price || results.backlink || results.method || results.sort !== defaultDirectorySort) && <Link href="/directories#browse-directories">Clear filters</Link>}
       </div>
       {results.count ? <div className="directory-results-group">
         <div id="directory-ratings-source" className="directory-ratings-source"><DirectoryRatingAttribution /></div>
@@ -63,17 +73,19 @@ export default async function Directories({ searchParams }: Props) {
           {results.entries.map(directory => <li key={directory.id} className="directory-result">
             <div className="directory-result-identity">
               <DirectoryIcon directory={directory} />
-              <div>
-                <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
-                <p>{directory.domain}</p>
-              </div>
-            </div>
-            <div className="directory-result-context">
-              <p>{directory.categories.length ? directory.categories.join(' · ') : 'Category unknown'}</p>
-              <div className="directory-tags">
-                <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
-                {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
-                {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+              <div className="directory-result-copy">
+                <div className="directory-result-heading">
+                  <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
+                  <span>{directory.domain}</span>
+                </div>
+                {directory.accepts && <p>{directory.accepts}</p>}
+                <div className="directory-result-meta">
+                  <span className="directory-category-label">{directory.categories[0] ?? 'Category unknown'}</span>
+                  <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
+                  <span>{backlinkLabel(directory)}</span>
+                  {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
+                  {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+                </div>
               </div>
             </div>
             <DirectoryRatings directory={directory} sharedAttribution />
@@ -81,6 +93,22 @@ export default async function Directories({ searchParams }: Props) {
           </li>)}
         </ul>
       </div> : <div className="reference-empty"><h2>No matching directories.</h2><Link href="/directories">Clear filters</Link></div>}
+    </section>
+    <section className="directory-catalog-callout">
+      <div>
+        <h2>Get your submission brief ready.</h2>
+        <p>Prepare your product details once, then review the requirements for each directory you choose.</p>
+      </div>
+      <div className="directory-actions">
+        <Link href="/submit-to-directories" className="button">Prepare a brief <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href="/mcp" className="button button-secondary">Directory MCP</Link>
+      </div>
+    </section>
+    <section id="directory-questions" className="directory-catalog-questions" aria-labelledby="directory-questions-title">
+      <h2 id="directory-questions-title">Directory questions</h2>
+      {directoryCatalogueQuestions.map(({ question, answer }) => <details key={question}>
+        <summary>{question}</summary><p>{answer}</p>
+      </details>)}
     </section>
   </div>;
 }
