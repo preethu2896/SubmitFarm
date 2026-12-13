@@ -1,12 +1,11 @@
 import Link from 'next/link';
 
 const destinations = [
-  ['/', 'This week'],
-  ['/products', 'All products'],
+  ['/products', 'Products'],
+  ['/top', 'Top'],
   ['/recent', 'Recent'],
-  ['/top', 'Most tested'],
   ['/upcoming', 'Upcoming'],
-  ['/weeks', 'Archives'],
+  ['/weeks', 'Weeks'],
 ] as const;
 
 export function DiscoveryNav({ current }: { current: string }): React.JSX.Element {

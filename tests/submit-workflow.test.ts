@@ -196,7 +196,7 @@ describe('/submit server continuation and signed-out header navigation', () => {
     expect(markdownFor('/')).toContain(
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
     );
-    expect(markdownFor('/products')).toContain('Browse published products from current and past launch weeks.');
+    expect(markdownFor('/products')).toContain('Explore products launched on SubmitFarm and the makers behind them. Search by name or filter by category and pricing.');
     expect(markdownFor('/pricing')).toContain(
       'Launch your first product for free during our founding phase. Product approval is required, but feedback credits are not.',
     );

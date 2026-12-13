@@ -941,3 +941,5 @@ Made both phrases of the Instrument Serif hero headline bold using the browser's
 Restored regular weight on desktop after the owner's visual feedback. Chrome checked the one-line regular heading from 901px to 1920px and the two-line bold heading below 901px, with the timer visible throughout.
 
 Updated the All Products introduction in HTML, metadata, and Markdown. The copy reflects maker names, name search, and category and pricing filters supported by the catalog. All 32 catalog, homepage, and Markdown route tests passed.
+
+Replaced the shared discovery navigation with Products, Top, Recent, Upcoming, and Weeks, with an ink underline on the current page. Chrome verified all five destinations and active states at 320–1440px. Updated a workflow test that still expected the old All Products Markdown introduction. All 28 catalog and workflow tests passed.
