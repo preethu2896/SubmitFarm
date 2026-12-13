@@ -945,3 +945,33 @@ Updated the All Products introduction in HTML, metadata, and Markdown. The copy 
 Replaced the shared discovery navigation with Products, Top, Recent, Upcoming, and Weeks, with an ink underline on the current page. Chrome verified all five destinations and active states at 320–1440px. Updated a workflow test that still expected the old All Products Markdown introduction. All 28 catalog and workflow tests passed.
 
 Raised discovery tab text to medium and the active tab to semibold. Chrome verified the five tabs still fit on one line and the dark underline remains visible at 320, 393, 768, and 1440px.
+
+## 13 December 2026 — B17 directory research for approval
+
+Reviewed the project plans, existing catalog and local MCP. Added [directory research](research/directories/README.md) and a [134-row master dataset](research/directories/master.csv) with official evidence, Top 30 and a proposed 10-entry pilot. All 13 catalog entries matched by ID and hostname. Checked official public pages, reviewed deeper primary documentation for 42 candidates and sampled 14 direct outbound links across seven directories. Documented the Ahrefs free DR3 and DR4 batch API, default throttle and attribution. Scores remain unknown pending an API key.
+
+Python CSV checks passed for unique domains, catalog mappings, entry URLs, rank and pilot coverage, evidence dates, sanitized sources and backlink sample counts. This research used public reads. No external submissions, purchases, database changes or runtime changes were made. B17 remains partial pending owner approval, maintained pilot guides and observed pilot outcomes. The next step is owner review of the roster and eligible pilot products. B18 remains pending.
+
+### Private Ahrefs enrichment and free pilot revision
+
+Official free Ahrefs DR3 and DR4 batch requests each returned 134 ratings. Preserved exact hostnames and retrieval timestamps. Stored ratings and the revised 30-entry ranking in Git-ignored local research files with Ahrefs attribution. Classified all 134 candidates by submission route and selected 10 with documented free paths to publication, including owner-led cases. Rechecked the relevant operator terms and updated the dataset where the free, badge, queue, or review details changed. Pilot approval and external verification remain pending. No product submissions, purchases, database changes or runtime changes were made.
+
+### Versioned pilot guides and first live test packet
+
+Prepared [ten version 1.0.0 guides](research/directories/guides/README.md), the [pilot product preflight](research/directories/guides/pilot-products.md) and the [exact CurlShip approval packet](research/directories/guides/curlship-approval.md). Reviewed official terms, developer contracts, public form markup, and verified name/domain and duplicate evidence using public reads. BuildVoyage terms restrict submission to the maker or a team member. PeerPush and Tools Rodeo browser automation permission remains unknown. Confirmed Zipora already has live PeerPush and Tools Rodeo listings. Its Product Hunt badge links to a product record that still needs owner-side verification. CurlShip returned no public matches for either candidate in its catalog API. Zipora’s canonical URL and published contact were verified.
+
+Python checks passed for all ten guides, local links, the exact two-field Free payload and current local MCP length limits, Git exclusions for both private research files, and no tracked runtime changes. No sends, draft creation, badge installation, purchases or database writes occurred. B17 remains partial pending approval of the one Free Zipora request, a fresh duplicate check, and independently verified pilot outcomes.
+
+### First live B17 pilot accepted and verified
+
+The owner approved one Free CurlShip request for Zipora. After three public searches returned no duplicates, the existing SubmitFarm stdio MCP prepared the exact packet, called the approved send tool once and read back the persisted outcome. The adapter returned HTTP 201 and listing ID 15794. Public list and single-record reads returned HTTP 200 for the Free listing, and the signed-out listing page returned HTTP 200. Both rendered outbound links pointed to the Zipora website with `ref=curlship` and had `rel="noopener nofollow"`. The exact tracked product URL returned HTTP 200. [Read-only execution evidence](research/directories/guides/curlship-live-evidence.md)
+
+CurlShip had not assigned a category at the initial readback. No upgrade, badge action, second submission, other directory submission or application change occurred. B17 remains partial. The next external pilot action requires a separately approved destination and eligible product.
+
+### Public directory catalogue expansion
+
+Implemented [the public catalogue](DIRECTORY_CATALOG.md) from 134 researched candidates, with 121 verified official icons, ten public submission guides, and individual directory pages. Preserved the existing directory URLs, MCP registry, submission preparation and Markdown parity. Added server-rendered search, category, pricing and submission filters, sorting, and paging. Only CurlShip is marked live-tested by SubmitFarm.
+
+Targeted ESLint, TypeScript, Markdown route tests, MCP build and stdio smoke, and the production build passed. The build generated 134 directory detail routes. No new submission adapter, external write, badge, checkout or payment was added. The private ratings and API key stay out of Git. Production snapshot provisioning awaits separate authorization after automatic review blocked the Vercel transfer. Without the snapshot the site displays Unknown for both ratings.
+
+Local Chrome checked both pages at 320, 375, 768 and 1440 pixels, including icons, keyboard navigation, filters, rating sorting, pagination, Markdown and the not-found state. The local snapshot check matched all 268 values without logging scores.

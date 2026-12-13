@@ -1,0 +1,3312 @@
+[
+  {
+    "id": "g2",
+    "name": "G2",
+    "domain": "g2.com",
+    "website": "https://www.g2.com/",
+    "categories": [
+      "Business software",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.g2.com/",
+      "https://documentation.g2.com/help/docs/finding-or-listing-a-product-on-g2",
+      "https://learn.g2.com/hubfs/g2-pricing-guide.pdf"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.g2.com/products/new",
+    "accepts": "Released B2B software; excludes B2C and alpha/beta",
+    "free": "Free/basic profile option documented separately from upgrades",
+    "paid": "Paid seller profiles and packages",
+    "auth": "Claiming requires vendor access after approval",
+    "verification": "Research team verifies eligibility; claim review separate",
+    "method": "Browser product request",
+    "approval": "Research team checks eligibility and category; vendor claims approved page",
+    "logo": {
+      "url": "/directory-icons/g2-com.png",
+      "source": "https://www.g2.com/assets/favicon-fdacc4208a68e8ae57a80bf869d155829f2400fa7dd128b9c9e60f07795c4915.ico",
+      "page": "https://documentation.g2.com/"
+    }
+  },
+  {
+    "id": "product-hunt",
+    "name": "Product Hunt",
+    "domain": "producthunt.com",
+    "website": "https://producthunt.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Free option",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://producthunt.com/",
+      "https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths",
+      "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+      "https://api.producthunt.com/v2/docs"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.producthunt.com/posts/new",
+    "accepts": "Launch-ready technology products and substantial releases",
+    "free": "Free launch",
+    "paid": "No paid launch enhancement verified for this flow",
+    "auth": "Personal account required",
+    "verification": "Verified email; approved product assets",
+    "method": "Owner browser launch; API is a separate surface",
+    "permission": "Official API disallows commercial use by default; owner-led only for campaign research",
+    "approval": "Owner posts or schedules; featuring is separately subject to platform curation",
+    "logo": {
+      "url": "/directory-icons/producthunt-com.png",
+      "source": "https://help.producthunt.com/assets/favicon",
+      "page": "https://help.producthunt.com/en/"
+    }
+  },
+  {
+    "id": "sourceforge",
+    "name": "SourceForge",
+    "domain": "sourceforge.net",
+    "website": "https://sourceforge.net/",
+    "categories": [
+      "Business software",
+      "Open source",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://sourceforge.net/",
+      "https://sourceforge.net/software/vendors/new",
+      "https://sourceforge.net/p/forge/site-support/27068/",
+      "https://docs.sourceforge.net/sourceforge-product-page",
+      "https://sourceforge.net/software/vendors/pricing/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://sourceforge.net/software/vendors/new",
+    "accepts": "Commercial business software/services; separate open-source project lane",
+    "free": "Free basic vendor listing management",
+    "paid": "Paid vendor upgrades and enhanced website CTAs",
+    "backlink": "Homepage URL supported; enhanced website CTA may require upgrade; live rel unknown",
+    "auth": "Vendor account for management; initial form fields see intake",
+    "badge": "Vendor badge optional according to product-page docs",
+    "verification": "Vendor details and editorial approval waitlist",
+    "method": "Browser; vendor support",
+    "approval": "Vendor request enters review waitlist",
+    "logo": {
+      "url": "/directory-icons/sourceforge-net.png",
+      "source": "https://a.fsdn.com/con/img/sandiego/logo-180x180.png",
+      "page": "https://sourceforge.net/"
+    }
+  },
+  {
+    "id": "capterra",
+    "name": "Capterra",
+    "domain": "capterra.com",
+    "website": "https://www.capterra.com/",
+    "categories": [
+      "Business software",
+      "General software"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "shared intake",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.capterra.com/",
+      "https://www.capterra.com/vendors/",
+      "https://www.g2.com/add_product_requests/new"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.capterra.com/vendors/",
+    "accepts": "Business software vendors",
+    "paid": "Paid lead generation advertised",
+    "auth": "Vendor login offered",
+    "verification": "Vendor request via G2 intake",
+    "method": "Browser; official Capterra CTA routes to G2",
+    "approval": "Shared G2 intake observed; downstream independent approval unknown"
+  },
+  {
+    "id": "crunchbase",
+    "name": "Crunchbase",
+    "domain": "crunchbase.com",
+    "website": "https://www.crunchbase.com/",
+    "categories": [
+      "Company profiles"
+    ],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.crunchbase.com/",
+      "https://support.crunchbase.com/hc/en-us/articles/115011823988-How-do-I-create-a-Crunchbase-profile",
+      "https://support.crunchbase.com/hc/en-us/articles/360012245854-What-does-Manage-My-Company-do"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://support.crunchbase.com/hc/en-us/articles/115011823988-How-do-I-create-a-Crunchbase-profile",
+    "accepts": "Company and organization profiles rather than a product-launch listing",
+    "auth": "Registered and socially authenticated user to create profile",
+    "verification": "Separate employment verification controls claim/edit permissions",
+    "method": "Browser: Create Profile",
+    "approval": "Create profile after searching for duplicates; some company fields need verified affiliation",
+    "logo": {
+      "url": "/directory-icons/crunchbase-com.png",
+      "source": "https://www.crunchbase.com/favicon-32x32.png",
+      "page": "https://www.crunchbase.com/"
+    }
+  },
+  {
+    "id": "wellfound-com",
+    "name": "Wellfound",
+    "domain": "wellfound.com",
+    "website": "https://wellfound.com/",
+    "categories": [
+      "Hiring"
+    ],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://wellfound.com/"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "Startup hiring and company profiles",
+    "logo": {
+      "url": "/directory-icons/wellfound-com.png",
+      "source": "https://reach.wellfound.com/assets/favicon-e42a577e2f467509d228c4411d236f4e8b3085565860374f06710f3fffab4808.ico",
+      "page": "https://wellfound.com/"
+    }
+  },
+  {
+    "id": "slashdot-org",
+    "name": "Slashdot",
+    "domain": "slashdot.org",
+    "website": "https://slashdot.org/",
+    "categories": [
+      "Business software",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "syndicated",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://slashdot.org/",
+      "https://slashdot.org/software/",
+      "https://sourceforge.net/software/vendors/pricing/",
+      "https://sourceforge.net/p/forge/site-support/27068/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://sourceforge.net/software/vendors/new",
+    "accepts": "Business software via SourceForge vendor syndication",
+    "free": "Complimentary syndicated listing per SourceForge",
+    "paid": "SourceForge upgrades separate",
+    "auth": "SourceForge vendor intake",
+    "verification": "SourceForge product approval",
+    "method": "Syndicated; use SourceForge vendor flow",
+    "permission": "No separate authorized software write path verified",
+    "approval": "Operator documents complimentary listing through SourceForge",
+    "logo": {
+      "url": "/directory-icons/slashdot-org.png",
+      "source": "https://slashdot.org/favicon.ico",
+      "page": "https://slashdot.org/"
+    }
+  },
+  {
+    "id": "startupfa-me",
+    "name": "Startup Fame",
+    "domain": "startupfa.me",
+    "website": "https://startupfa.me/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://startupfa.me/",
+      "https://startupfa.me/login"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startupfa.me/login",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified."
+  },
+  {
+    "id": "f6s-com",
+    "name": "F6S",
+    "domain": "f6s.com",
+    "website": "https://www.f6s.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "limited",
+    "sources": [
+      "https://www.f6s.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/f6s-com.png",
+      "source": "https://www.f6s.com/favicon.ico",
+      "page": "https://www.f6s.com/"
+    }
+  },
+  {
+    "id": "fazier",
+    "name": "Fazier",
+    "domain": "fazier.com",
+    "website": "https://fazier.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://fazier.com/",
+      "https://fazier.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://fazier.com/submit",
+    "accepts": "Software products and startup launches",
+    "free": "Free Basic with reciprocal link/badge",
+    "paid": "Optional Lite, Premium and Super launch plans",
+    "backlink": "Premium unqualified link advertised by provider; free outbound rel unknown",
+    "auth": "Sign-in offered; Basic flow gate unknown",
+    "badge": "Free Basic asks for a backlink on homepage/footer",
+    "verification": "Reciprocal link verification details unknown",
+    "method": "Browser",
+    "approval": "Basic review advertised within 30 days; homepage featuring conditional",
+    "logo": {
+      "url": "/directory-icons/fazier-com.png",
+      "source": "https://fazier.com/favicon.ico",
+      "page": "https://fazier.com/"
+    }
+  },
+  {
+    "id": "twelve-tools",
+    "name": "Twelve Tools",
+    "domain": "twelve.tools",
+    "website": "https://twelve.tools/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://twelve.tools/",
+      "https://www.twelve.tools/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.twelve.tools/submit",
+    "accepts": "Software tools and websites considered by the catalog",
+    "free": "Free with reciprocal link",
+    "paid": "One-time Pro plan advertised",
+    "backlink": "Provider promises unqualified links by plan; sampled live rel unknown",
+    "badge": "Backlink on homepage/footer for free",
+    "verification": "Verify reciprocal link before asserting eligibility",
+    "method": "Browser",
+    "approval": "Free and paid advertised review windows",
+    "logo": {
+      "url": "/directory-icons/twelve-tools.png",
+      "source": "https://twelve.tools/apple-touch-icon.png",
+      "page": "https://twelve.tools/"
+    }
+  },
+  {
+    "id": "saashub",
+    "name": "SaaSHub",
+    "domain": "saashub.com",
+    "website": "https://www.saashub.com/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.saashub.com/",
+      "https://www.saashub.com/services/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.saashub.com/services/submit",
+    "accepts": "Released English-language SaaS, IaaS, PaaS, software and mobile apps; no waitlists or free subdomain sites",
+    "free": "Free product submission",
+    "paid": "Paid promotion separate; exact plans unknown",
+    "auth": "Site offers registration; exact form gate unknown",
+    "verification": "Product-domain email can improve verification priority",
+    "method": "Manual browser submission",
+    "permission": "Operator explicitly says human operator should submit and not rely on automation",
+    "approval": "Approval queue; fit, competitors and verification affect priority",
+    "logo": {
+      "url": "/directory-icons/saashub-com.png",
+      "source": "https://cdn-b.saashub.com/assets/logo-favicon-1a390b4cc3b50656a95567df376acd51d82a6f33bb04094c5d2f913173b28ac5.png",
+      "page": "https://www.saashub.com/"
+    }
+  },
+  {
+    "id": "brownbook-net",
+    "name": "brownbook.net",
+    "domain": "brownbook.net",
+    "website": "https://www.brownbook.net/",
+    "categories": [
+      "Business listings"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.brownbook.net/",
+      "https://www.brownbook.net/add-business"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.brownbook.net/add-business",
+    "accepts": "Business listings",
+    "free": "Free business listing advertised",
+    "auth": "Sign-in or registration presented",
+    "method": "Browser",
+    "logo": {
+      "url": "/directory-icons/brownbook-net.png",
+      "source": "https://www.brownbook.net/favicon.ico",
+      "page": "https://www.brownbook.net/"
+    }
+  },
+  {
+    "id": "dang-ai",
+    "name": "Dang.ai",
+    "domain": "dang.ai",
+    "website": "https://dang.ai/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://dang.ai/",
+      "https://dang.ai/pricing"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://dang.ai/pricing",
+    "accepts": "AI tools",
+    "free": "Free with verified backlink",
+    "paid": "Basic and Pro listings; paid bypass for reciprocal link advertised",
+    "backlink": "Provider documents reciprocal-link gate; outbound rel unknown",
+    "auth": "Email account for free submission",
+    "badge": "Reciprocal backlink for free",
+    "verification": "Backlink verification and email sign-in",
+    "method": "Browser",
+    "approval": "Provider lists tier-specific review timing",
+    "logo": {
+      "url": "/directory-icons/dang-ai.png",
+      "source": "https://dang.ai/favicon.ico",
+      "page": "https://dang.ai/"
+    }
+  },
+  {
+    "id": "findly-tools",
+    "name": "Findly.tools",
+    "domain": "findly.tools",
+    "website": "https://findly.tools/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://findly.tools/",
+      "https://findly.tools/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://findly.tools/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/findly-tools.png",
+      "source": "https://findly.tools/favicon.ico",
+      "page": "https://findly.tools/"
+    }
+  },
+  {
+    "id": "alternative-to",
+    "name": "AlternativeTo",
+    "domain": "alternativeto.net",
+    "website": "https://alternativeto.net/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://alternativeto.net/",
+      "https://alternativeto.net/faq/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://alternativeto.net/faq/",
+    "accepts": "Software applications and substantive alternatives across supported platforms",
+    "auth": "Sign in to suggest an application",
+    "verification": "Platform, license, descriptions and tags; moderator checks",
+    "method": "Browser menu: Suggest new application, documented in FAQ",
+    "approval": "Pending moderator approval"
+  },
+  {
+    "id": "indiehackers-com",
+    "name": "Indie Hackers",
+    "domain": "indiehackers.com",
+    "website": "https://www.indiehackers.com/",
+    "categories": [
+      "Indie products"
+    ],
+    "packs": "Unknown",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.indiehackers.com/",
+      "https://www.indiehackers.com/products/new"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "Independent businesses and products",
+    "auth": "Account flow not inspected for the product path",
+    "method": "Browser product-entry link separately visible from community posts",
+    "logo": {
+      "url": "/directory-icons/indiehackers-com.png",
+      "source": "https://www.indiehackers.com/favicon.ico",
+      "page": "https://www.indiehackers.com/"
+    }
+  },
+  {
+    "id": "turbo0-com",
+    "name": "Turbo0",
+    "domain": "turbo0.com",
+    "website": "https://turbo0.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://turbo0.com/",
+      "https://turbo0.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://turbo0.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/turbo0-com.png",
+      "source": "https://turbo0.com/favicon-32x32.png",
+      "page": "https://turbo0.com/"
+    }
+  },
+  {
+    "id": "toolpilot-ai",
+    "name": "ToolPilot",
+    "domain": "toolpilot.ai",
+    "website": "https://www.toolpilot.ai/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.toolpilot.ai/",
+      "https://www.toolpilot.ai/pages/submit-your-ai-tool"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.toolpilot.ai/pages/submit-your-ai-tool",
+    "accepts": "AI tools",
+    "free": "Free with reciprocal link",
+    "paid": "Paid options; exact price unknown",
+    "auth": "Site login offered; submission gate unknown",
+    "badge": "Link back mandatory for free listing",
+    "verification": "Reciprocal link proof; verification mechanism unknown",
+    "method": "Browser",
+    "approval": "Editorial intake; timing unknown",
+    "logo": {
+      "url": "/directory-icons/toolpilot-ai.png",
+      "source": "https://www.toolpilot.ai/cdn/shop/files/tp-favicon.png",
+      "page": "https://www.toolpilot.ai/"
+    }
+  },
+  {
+    "id": "peerpush-com",
+    "name": "PeerPush",
+    "domain": "peerpush.com",
+    "website": "https://peerpush.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://peerpush.com/",
+      "https://peerpush.com/submit",
+      "https://peerpush.com/pricing",
+      "https://peerpush.com/p/papertools-wycx",
+      "https://peerpush.com/p/attackerview"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://peerpush.com/submit",
+    "accepts": "Software products, SaaS and startup tools",
+    "free": "Free queued submission",
+    "paid": "Paid instant and promotional plans",
+    "backlink": "Observed on public listing samples: none of nofollow, ugc or sponsored. Link treatment may vary by listing or tier.",
+    "auth": "Email magic link or Google OAuth.",
+    "verification": "Owner reviews prefilled listing; identity requirement unknown",
+    "method": "Browser; public API/MCP described for discovery",
+    "permission": "Public API/MCP only evidenced for discovery; write permission unknown",
+    "approval": "Free queued until launch slot; paid instant option advertised",
+    "logo": {
+      "url": "/directory-icons/peerpush-com.png",
+      "source": "https://peerpush.com/favicon-16x16.png",
+      "page": "https://peerpush.com/"
+    }
+  },
+  {
+    "id": "nicklaunches-com",
+    "name": "Nick Launches",
+    "domain": "nicklaunches.com",
+    "website": "https://nicklaunches.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "draft assistance",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://nicklaunches.com/",
+      "https://nicklaunches.com/submit/",
+      "https://nicklaunches.com/docs/api/submissions/",
+      "https://nicklaunches.com/terms/",
+      "https://nicklaunches.com/api-mcp/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://nicklaunches.com/submit/",
+    "accepts": "Software products and startup launches",
+    "free": "Free launch plan documented. Free launches may require a visible badge.",
+    "paid": "Plan chosen on owner step; current prices unknown",
+    "backlink": "Provider advertises outbound link; live rel unknown",
+    "auth": "Bearer token or owner browser pairing for MCP",
+    "badge": "Visible backlink badge may be required for Free. Owner checks plan-specific requirements.",
+    "verification": "Owner finishes the plan in browser",
+    "method": "Browser; API or MCP creates draft",
+    "permission": "Official draft automation; publishing step stays with owner",
+    "approval": "Authorized API/MCP creates a draft. The owner chooses Community launch and submits for review.",
+    "logo": {
+      "url": "/directory-icons/nicklaunches-com.png",
+      "source": "https://nicklaunches.com/favicon.ico",
+      "page": "https://nicklaunches.com/"
+    }
+  },
+  {
+    "id": "peerlist-io",
+    "name": "Peerlist Launchpad",
+    "domain": "peerlist.io",
+    "website": "https://peerlist.io/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://peerlist.io/",
+      "https://peerlist.io/launchpad",
+      "https://peerlist.io/scroll/post/ACTHOK8Q9KRBE8GML2AMLAPBBR9689",
+      "https://help.peerlist.io/individual/peerlist-profile/verification"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://peerlist.io/launchpad",
+    "accepts": "Projects from verified builders",
+    "auth": "Verified Peerlist account",
+    "verification": "Peerlist profile verification",
+    "method": "Owner browser launch",
+    "approval": "Limited weekly spots; detailed moderation unknown",
+    "logo": {
+      "url": "/directory-icons/peerlist-io.png",
+      "source": "https://peerlist.io/favicon.ico",
+      "page": "https://peerlist.io/"
+    }
+  },
+  {
+    "id": "theresanaiforthat-com",
+    "name": "There's An AI For That",
+    "domain": "theresanaiforthat.com",
+    "website": "https://theresanaiforthat.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "limited",
+    "sources": [
+      "https://theresanaiforthat.com/",
+      "https://theresanaiforthat.com/submit/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "betalist",
+    "name": "BetaList",
+    "domain": "betalist.com",
+    "website": "https://betalist.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "draft assistance",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://betalist.com/",
+      "https://betalist.com/agent",
+      "https://betalist.com/submissions/new",
+      "https://betalist.com/help"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://betalist.com/submissions/new",
+    "accepts": "New internet startups; pre-launch, beta or live; established products may be ineligible",
+    "free": "No free reviewed submission per help; drafting is free",
+    "paid": "Owner selects a paid submission plan",
+    "auth": "No login for draft API; owner verifies email to claim",
+    "verification": "Website and owner email; private claim link",
+    "method": "Browser; documented agent draft API",
+    "permission": "Official draft API; payment and submission to review are owner steps",
+    "approval": "Founder claims and pays, then editorial review",
+    "logo": {
+      "url": "/directory-icons/betalist-com.png",
+      "source": "https://betalist.com/assets/favicon-fb6ee938.png",
+      "page": "https://betalist.com/"
+    }
+  },
+  {
+    "id": "uneed",
+    "name": "Uneed",
+    "domain": "uneed.best",
+    "website": "https://www.uneed.best/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.uneed.best/",
+      "https://www.uneed.best/submit-a-tool",
+      "https://www.uneed.best/alternatives/product-hunt-questions"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.uneed.best/submit-a-tool",
+    "accepts": "Software tools and products",
+    "free": "Free queue with conditions",
+    "paid": "Paid launch options",
+    "verification": "Current retention/queue terms need recheck",
+    "method": "Browser",
+    "approval": "Free launch assigned in queue; operator describes a voting threshold for retention",
+    "logo": {
+      "url": "/directory-icons/uneed-best.png",
+      "source": "https://www.uneed.best/apple-touch-icon.png",
+      "page": "https://www.uneed.best/"
+    }
+  },
+  {
+    "id": "saasworthy-com",
+    "name": "SaaSworthy",
+    "domain": "saasworthy.com",
+    "website": "https://saasworthy.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "limited",
+    "sources": [
+      "https://saasworthy.com/",
+      "https://www.saasworthy.com/submit"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "stackshare-io",
+    "name": "StackShare",
+    "domain": "stackshare.io",
+    "website": "https://stackshare.io/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://stackshare.io/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "alternative-me",
+    "name": "Alternative.me",
+    "domain": "alternative.me",
+    "website": "https://alternative.me/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://alternative.me/",
+      "https://alternative.me/how-to/submit-software/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://alternative.me/how-to/submit-software/",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/alternative-me.png",
+      "source": "https://alternative.me/apple-touch-icon.png",
+      "page": "https://alternative.me/"
+    }
+  },
+  {
+    "id": "smollaunch-com",
+    "name": "Smol Launch",
+    "domain": "smollaunch.com",
+    "website": "https://smollaunch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://smollaunch.com/",
+      "https://smollaunch.com/signup"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://smollaunch.com/signup",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/smollaunch-com.png",
+      "source": "https://smollaunch.com/android-chrome-192x192.png",
+      "page": "https://smollaunch.com/"
+    }
+  },
+  {
+    "id": "toolfame-com",
+    "name": "Toolfame",
+    "domain": "toolfame.com",
+    "website": "https://toolfame.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://toolfame.com/",
+      "https://toolfame.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://toolfame.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/toolfame-com.png",
+      "source": "https://toolfame.com/favicon-32x32.png",
+      "page": "https://toolfame.com/"
+    }
+  },
+  {
+    "id": "startupbase-io",
+    "name": "StartupBase",
+    "domain": "startupbase.io",
+    "website": "https://startupbase.io/",
+    "categories": [
+      "Startup launches",
+      "Open source",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "direct automation",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://startupbase.io/",
+      "https://startupbase.io/submit",
+      "https://startupbase.io/blog/twisb-33",
+      "https://startupbase.io/pricing",
+      "https://startupbase.io/blog/startupbase-3"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startupbase.io/submit",
+    "accepts": "Startups; SaaS; open-source products",
+    "free": "$0 permanent listing through the Free queue. Optional badge can move it forward.",
+    "paid": "Featured launches from $29; other upgrades",
+    "backlink": "Operator states that the top three launches of the day qualify for its followable-link perk.",
+    "auth": "Owner account and private MCP link",
+    "badge": "Optional for standard Free queue. Used for queue priority.",
+    "verification": "Owner signs in via supported social or email flow",
+    "method": "Browser; authenticated native MCP",
+    "permission": "Official owner-scoped agent submission for review",
+    "approval": "Owner-scoped MCP can send to review. Owner chooses the Free or paid launch option after approval.",
+    "logo": {
+      "url": "/directory-icons/startupbase-io.png",
+      "source": "https://startupbase.io/img/ico/favicon-96x96.png",
+      "page": "https://startupbase.io/"
+    }
+  },
+  {
+    "id": "tinylaunch-com",
+    "name": "TinyLaunch",
+    "domain": "tinylaunch.com",
+    "website": "https://www.tinylaunch.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.tinylaunch.com/",
+      "https://www.tinylaunch.com/pricing",
+      "https://www.tinylaunch.com/dashboard/products/new"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.tinylaunch.com/dashboard/products/new",
+    "accepts": "Software and startup products",
+    "free": "Free Standard queue",
+    "paid": "Premium $39 per launch per pricing",
+    "backlink": "Provider describes top-three and Premium backlink benefits; live rel unknown",
+    "auth": "Email sign-in or supported account",
+    "badge": "Top-three award badge; entry badge requirements unknown",
+    "verification": "Owner account",
+    "method": "Browser",
+    "approval": "Standard queued; premium skips queue",
+    "logo": {
+      "url": "/directory-icons/tinylaunch-com.png",
+      "source": "https://www.tinylaunch.com/favicon-96x96.png",
+      "page": "https://www.tinylaunch.com/"
+    }
+  },
+  {
+    "id": "submitaitools-org",
+    "name": "Submit AI Tools",
+    "domain": "submitaitools.org",
+    "website": "https://submitaitools.org/",
+    "categories": [],
+    "packs": "Free option",
+    "workflow": "unknown",
+    "evidence": "verification_gate_observed",
+    "sources": [
+      "https://submitaitools.org/",
+      "https://submitaitools.org/submit-your-ai-tool/"
+    ],
+    "checked": "2026-12-13",
+    "free": "Free listing advertised in official CTA; terms unconfirmed",
+    "verification": "Human verification gate observed on public fetch",
+    "logo": {
+      "url": "/directory-icons/submitaitools-org.png",
+      "source": "https://submitaitools.org/static_submitaitools/images/favicon.png",
+      "page": "https://submitaitools.org/"
+    }
+  },
+  {
+    "id": "goodaitools-com",
+    "name": "Good AI Tools",
+    "domain": "goodaitools.com",
+    "website": "https://goodaitools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://goodaitools.com/",
+      "https://goodaitools.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://goodaitools.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/goodaitools-com.png",
+      "source": "https://goodaitools.com/assets/icons/icon-60x60.png",
+      "page": "https://goodaitools.com/"
+    }
+  },
+  {
+    "id": "launchigniter-com",
+    "name": "LaunchIgniter",
+    "domain": "launchigniter.com",
+    "website": "https://launchigniter.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://launchigniter.com/",
+      "https://launchigniter.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://launchigniter.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/launchigniter-com.png",
+      "source": "https://launchigniter.com/favicon.ico",
+      "page": "https://launchigniter.com/"
+    }
+  },
+  {
+    "id": "neeed-directory",
+    "name": "Neeed Directory",
+    "domain": "neeed.directory",
+    "website": "https://neeed.directory/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://neeed.directory/",
+      "https://neeed.directory/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://neeed.directory/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/neeed-directory.png",
+      "source": "https://neeed.directory/favicon.ico",
+      "page": "https://neeed.directory/"
+    }
+  },
+  {
+    "id": "auraplusplus-com",
+    "name": "Aura++",
+    "domain": "auraplusplus.com",
+    "website": "https://auraplusplus.com/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "direct automation",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://auraplusplus.com/",
+      "https://auraplusplus.com/projects/submit",
+      "https://auraplusplus.com/partners/premium-submit-api"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://auraplusplus.com/projects/submit",
+    "accepts": "Software projects and tech products",
+    "paid": "Premium Partner API; price and license terms need approval",
+    "auth": "Owner sign-in; issued license key for Partner API",
+    "verification": "Issued bearer/partner licensing credentials",
+    "method": "Browser; licensed Partner Premium API",
+    "permission": "Only authorized Premium partner API scope is evidenced",
+    "approval": "Partner availability before paid submission; editorial process unknown",
+    "logo": {
+      "url": "/directory-icons/auraplusplus-com.png",
+      "source": "https://auraplusplus.com/favicon.ico",
+      "page": "https://auraplusplus.com/"
+    }
+  },
+  {
+    "id": "futurepedia",
+    "name": "Futurepedia",
+    "domain": "futurepedia.io",
+    "website": "https://www.futurepedia.io/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.futurepedia.io/",
+      "https://www.futurepedia.io/update-a-tool",
+      "https://www.futurepedia.io/verified"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "AI tools",
+    "paid": "Older indexed page advertised paid verification; current verification page returned 404 on direct check",
+    "verification": "Existing listing update path available for editorial review",
+    "method": "Existing listing update form only verified current; new intake unknown",
+    "approval": "Existing listing updates are editorially reviewed",
+    "logo": {
+      "url": "/directory-icons/futurepedia-io.png",
+      "source": "https://www.futurepedia.io/favicon.ico",
+      "page": "https://www.futurepedia.io/"
+    }
+  },
+  {
+    "id": "openhunts-com",
+    "name": "OpenHunts",
+    "domain": "openhunts.com",
+    "website": "https://openhunts.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://openhunts.com/",
+      "https://openhunts.com/projects/submit",
+      "https://openhunts.com/pricing",
+      "https://openhunts.com/projects/demoly",
+      "https://openhunts.com/projects/refine"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://openhunts.com/projects/submit",
+    "accepts": "Software products and startup projects",
+    "free": "Free queue available. Operator advertises a queue of about 60 weeks or optional badge to skip it.",
+    "paid": "Paid launch options",
+    "backlink": "Observed on public listing samples: none of nofollow, ugc or sponsored. Link treatment may vary by listing or tier.",
+    "auth": "Owner login via Google, GitHub or email",
+    "badge": "Optional queue acceleration per pricing",
+    "verification": "Owner login; badge verification if chosen",
+    "method": "Browser",
+    "approval": "Free queue or optional advancement; moderation unknown",
+    "logo": {
+      "url": "/directory-icons/openhunts-com.png",
+      "source": "https://openhunts.com/favicon.ico",
+      "page": "https://openhunts.com/"
+    }
+  },
+  {
+    "id": "scrolllaunch-com",
+    "name": "ScrollLaunch",
+    "domain": "scrolllaunch.com",
+    "website": "https://www.scrolllaunch.com/",
+    "categories": [
+      "AI tools",
+      "Developer tools",
+      "General software"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.scrolllaunch.com/",
+      "https://www.scrolllaunch.com/mcp",
+      "https://www.scrolllaunch.com/dashboard/products/new"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.scrolllaunch.com/dashboard/products/new",
+    "accepts": "SaaS, AI tools, developer tools, analytics and productivity",
+    "paid": "Optional paid offers; exact terms unknown",
+    "auth": "Google or email magic link",
+    "verification": "Owner sign-in needed for mutation",
+    "method": "Browser submission; public MCP is read-only",
+    "permission": "Official public MCP only for reading; browser write permission unknown",
+    "logo": {
+      "url": "/directory-icons/scrolllaunch-com.png",
+      "source": "https://www.scrolllaunch.com/favicon.ico",
+      "page": "https://www.scrolllaunch.com/"
+    }
+  },
+  {
+    "id": "devhunt",
+    "name": "DevHunt",
+    "domain": "devhunt.org",
+    "website": "https://devhunt.org/",
+    "categories": [
+      "AI tools",
+      "Developer tools",
+      "Open source"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://devhunt.org/",
+      "https://devhunt.org/faq",
+      "https://devhunt.org/login?next=submit",
+      "https://devhunt.org/tool/aicoming",
+      "https://devhunt.org/tool/spring-prompt"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://devhunt.org/login?next=submit",
+    "accepts": "Developer tools, CLIs, APIs, SDKs, open-source projects, infrastructure and developer AI/MCP",
+    "free": "Permanent basic listing free",
+    "paid": "Weekly launch $49 once per FAQ; extras optional",
+    "backlink": "Observed on public listing samples: nofollow, none of nofollow, ugc or sponsored. Link treatment may vary by listing or tier.",
+    "auth": "Sign in via GitHub, Google or email",
+    "badge": "Award badge is earned, not an entry gate in FAQ",
+    "verification": "Owner account; logo and screenshots",
+    "method": "Owner browser submission",
+    "approval": "Developer eligibility; free listing and paid launch are different states",
+    "logo": {
+      "url": "/directory-icons/devhunt-org.png",
+      "source": "https://devhunt.org/favicon.ico",
+      "page": "https://devhunt.org/"
+    }
+  },
+  {
+    "id": "tools-launchllama-co",
+    "name": "Launch Llama",
+    "domain": "tools.launchllama.co",
+    "website": "https://tools.launchllama.co/",
+    "categories": [
+      "AI tools",
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "draft assistance",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://tools.launchllama.co/",
+      "https://tools.launchllama.co/submit",
+      "https://tools.launchllama.co/developers/docs/mcp-directory-submission",
+      "https://tools.launchllama.co/products/patchmother",
+      "https://tools.launchllama.co/products/launch-roulette",
+      "https://tools.launchllama.co/faq"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://tools.launchllama.co/submit",
+    "accepts": "AI tools; software startups and SaaS",
+    "free": "Free editorial listing with five community upvotes, one review and a verified badge as documented owner requirements.",
+    "paid": "Featured or instant launch options",
+    "backlink": "Observed on public listing samples: none of nofollow, ugc or sponsored. Link treatment may vary by listing or tier.",
+    "auth": "Anonymous draft; owner signs in to complete",
+    "badge": "Verified launch badge for the regular Free queue.",
+    "verification": "Owner verifies the badge and completes the community requirements for the standard Free queue.",
+    "method": "Browser; API/MCP draft; restricted partner REST publishes",
+    "permission": "Official draft automation; live publish requires approved partner key and founder marketing consent",
+    "approval": "Owner completes Free gates after API/MCP draft. Operator quotes about four weeks for Free review.",
+    "logo": {
+      "url": "/directory-icons/tools-launchllama-co.png",
+      "source": "https://tools.launchllama.co/favicon.ico",
+      "page": "https://tools.launchllama.co/"
+    }
+  },
+  {
+    "id": "foundrlist-com",
+    "name": "FoundrList",
+    "domain": "foundrlist.com",
+    "website": "https://foundrlist.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Free option",
+    "workflow": "draft assistance",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://foundrlist.com/",
+      "https://foundrlist.com/agent",
+      "https://foundrlist.com/support",
+      "https://foundrlist.com/pricing",
+      "https://foundrlist.com/docs"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://foundrlist.com/agent",
+    "accepts": "Founder and product launches",
+    "free": "$0 permanent listing. Follow the operator account on X and either add the badge or complete community actions. At least four weeks out.",
+    "paid": "Optional paid launch and placement plans advertised.",
+    "backlink": "Operator documents nofollow on the Free tier and followable links on paid tiers.",
+    "auth": "Owner account conditions unknown",
+    "badge": "Badge is one of the ways to satisfy part of the Free requirements.",
+    "verification": "Owner reviews draft",
+    "method": "Operator-hosted agent after sign-in. Public developer docs for discovery.",
+    "permission": "Operator-hosted agent assists the owner. No public third-party write endpoint verified.",
+    "approval": "Owner qualifies and chooses an available future week. Editorial approval details unknown.",
+    "logo": {
+      "url": "/directory-icons/foundrlist-com.png",
+      "source": "https://foundrlist.com/icons/favicon.ico",
+      "page": "https://foundrlist.com/"
+    }
+  },
+  {
+    "id": "sideprojectors-com",
+    "name": "SideProjectors",
+    "domain": "sideprojectors.com",
+    "website": "https://www.sideprojectors.com/",
+    "categories": [
+      "Marketplace"
+    ],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.sideprojectors.com/"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "Side project marketplace",
+    "logo": {
+      "url": "/directory-icons/sideprojectors-com.png",
+      "source": "https://www.sideprojectors.com/img/logo.png",
+      "page": "https://www.sideprojectors.com/"
+    }
+  },
+  {
+    "id": "startupfa-st",
+    "name": "Startup Fast",
+    "domain": "startupfa.st",
+    "website": "https://www.startupfa.st/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.startupfa.st/",
+      "https://www.startupfa.st/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.startupfa.st/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/startupfa-st.png",
+      "source": "https://www.startupfa.st/favicon.ico",
+      "page": "https://www.startupfa.st/"
+    }
+  },
+  {
+    "id": "saasfame-com",
+    "name": "SaaSFame",
+    "domain": "saasfame.com",
+    "website": "https://saasfame.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://saasfame.com/",
+      "https://saasfame.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://saasfame.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/saasfame-com.png",
+      "source": "https://saasfame.com/favicon-32x32.png",
+      "page": "https://saasfame.com/"
+    }
+  },
+  {
+    "id": "magicbox-tools",
+    "name": "MagicBox.tools",
+    "domain": "magicbox.tools",
+    "website": "https://magicbox.tools/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://magicbox.tools/",
+      "https://magicbox.tools/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://magicbox.tools/submit",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/magicbox-tools.png",
+      "source": "https://magicbox.tools/favicon.ico",
+      "page": "https://magicbox.tools/"
+    }
+  },
+  {
+    "id": "open-launch-com",
+    "name": "Open Launch",
+    "domain": "open-launch.com",
+    "website": "https://open-launch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://open-launch.com/",
+      "https://open-launch.com/projects/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://open-launch.com/projects/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/open-launch-com.png",
+      "source": "https://open-launch.com/favicon.ico",
+      "page": "https://open-launch.com/"
+    }
+  },
+  {
+    "id": "showmysites-com",
+    "name": "ShowMySites",
+    "domain": "showmysites.com",
+    "website": "https://www.showmysites.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://www.showmysites.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/showmysites-com.png",
+      "source": "https://www.showmysites.com/static/favicon.0cca9146922d.ico",
+      "page": "https://www.showmysites.com/"
+    }
+  },
+  {
+    "id": "aiwith-me",
+    "name": "AI With Me",
+    "domain": "aiwith.me",
+    "website": "https://aiwith.me/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://aiwith.me/",
+      "https://aiwith.me/submit/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aiwith.me/submit/",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/aiwith-me.png",
+      "source": "https://aiwith.me/favicon.ico",
+      "page": "https://aiwith.me/"
+    }
+  },
+  {
+    "id": "aitools-inc",
+    "name": "AiTools.inc",
+    "domain": "aitools.inc",
+    "website": "https://aitools.inc/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://aitools.inc/",
+      "https://aitools.inc/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aitools.inc/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified."
+  },
+  {
+    "id": "betterlaunch-co",
+    "name": "BetterLaunch",
+    "domain": "betterlaunch.co",
+    "website": "https://www.betterlaunch.co/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://www.betterlaunch.co/",
+      "https://www.betterlaunch.co/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.betterlaunch.co/submit",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/betterlaunch-co.png",
+      "source": "https://www.betterlaunch.co/img/logos/favicon.png",
+      "page": "https://www.betterlaunch.co/"
+    }
+  },
+  {
+    "id": "dayslaunch-com",
+    "name": "Days Launch",
+    "domain": "dayslaunch.com",
+    "website": "https://dayslaunch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://dayslaunch.com/",
+      "https://dayslaunch.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://dayslaunch.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/dayslaunch-com.png",
+      "source": "https://dayslaunch.com/favicon-32x32.png",
+      "page": "https://dayslaunch.com/"
+    }
+  },
+  {
+    "id": "saascity-io",
+    "name": "SaaSCity",
+    "domain": "saascity.io",
+    "website": "https://saascity.io/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://saascity.io/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/saascity-io.png",
+      "source": "https://saascity.io/favicon.ico",
+      "page": "https://saascity.io/"
+    }
+  },
+  {
+    "id": "pitchwall-co",
+    "name": "Pitchwall",
+    "domain": "pitchwall.co",
+    "website": "https://pitchwall.co/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://pitchwall.co/",
+      "https://pitchwall.co/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://pitchwall.co/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/pitchwall-co.png",
+      "source": "https://pitchwall.co/apple-icon-57x57.png",
+      "page": "https://pitchwall.co/"
+    }
+  },
+  {
+    "id": "huzzler-so",
+    "name": "Huzzler",
+    "domain": "huzzler.so",
+    "website": "https://huzzler.so/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://huzzler.so/",
+      "https://huzzler.so/submit-product"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://huzzler.so/submit-product",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/huzzler-so.png",
+      "source": "https://huzzler.so/favicon-96x96.png",
+      "page": "https://huzzler.so/"
+    }
+  },
+  {
+    "id": "dailypings-com",
+    "name": "dailypings",
+    "domain": "dailypings.com",
+    "website": "https://dailypings.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "limited",
+    "sources": [
+      "https://dailypings.com/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "indiehunt-io",
+    "name": "IndieHunt",
+    "domain": "indiehunt.io",
+    "website": "https://indiehunt.io/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://indiehunt.io/",
+      "https://indiehunt.io/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://indiehunt.io/submit",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/indiehunt-io.png",
+      "source": "https://indiehunt.io/favicon.ico",
+      "page": "https://indiehunt.io/"
+    }
+  },
+  {
+    "id": "startupranking-com",
+    "name": "Startup Ranking",
+    "domain": "startupranking.com",
+    "website": "https://www.startupranking.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://www.startupranking.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/startupranking-com.png",
+      "source": "https://www.startupranking.com/build/images/general/favicon-61b2fe5d.ico",
+      "page": "https://www.startupranking.com/"
+    }
+  },
+  {
+    "id": "acidtools-com",
+    "name": "Acid Tools",
+    "domain": "acidtools.com",
+    "website": "https://acidtools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://acidtools.com/",
+      "https://acidtools.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://acidtools.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/acidtools-com.png",
+      "source": "https://acidtools.com/assets/icons/icon-60x60.png",
+      "page": "https://acidtools.com/"
+    }
+  },
+  {
+    "id": "aitooltrek-com",
+    "name": "AI Tool Trek",
+    "domain": "aitooltrek.com",
+    "website": "https://aitooltrek.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://aitooltrek.com/",
+      "https://aitooltrek.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aitooltrek.com/submit",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/aitooltrek-com.png",
+      "source": "https://aitooltrek.com/favicon.ico",
+      "page": "https://aitooltrek.com/"
+    }
+  },
+  {
+    "id": "openalternative-co",
+    "name": "OpenAlternative",
+    "domain": "openalternative.co",
+    "website": "https://openalternative.co/",
+    "categories": [
+      "Open source"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://openalternative.co/",
+      "https://openalternative.co/submit",
+      "https://openalternative.co/submit/coder"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://openalternative.co/submit",
+    "accepts": "Open-source alternatives; confirm license suitability",
+    "paid": "Submission packages advertised; exact prices unknown",
+    "auth": "Submission redirects to sign-in",
+    "verification": "Open-source eligibility; exact verification unknown",
+    "method": "Browser",
+    "logo": {
+      "url": "/directory-icons/openalternative-co.png",
+      "source": "https://openalternative.co/favicon.ico",
+      "page": "https://openalternative.co/"
+    }
+  },
+  {
+    "id": "earlyhunt-com",
+    "name": "EarlyHunt",
+    "domain": "earlyhunt.com",
+    "website": "https://earlyhunt.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://earlyhunt.com/",
+      "https://earlyhunt.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://earlyhunt.com/submit",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/earlyhunt-com.png",
+      "source": "https://earlyhunt.com/favicon.ico",
+      "page": "https://earlyhunt.com/"
+    }
+  },
+  {
+    "id": "saashunt-best",
+    "name": "SaasHunt",
+    "domain": "saashunt.best",
+    "website": "https://saashunt.best/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://saashunt.best/",
+      "https://saashunt.best/legal/terms"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "SaaS projects",
+    "paid": "Submission fee described in terms",
+    "approval": "Terms refer to editorial review; new intake flow not independently verified",
+    "logo": {
+      "url": "/directory-icons/saashunt-best.png",
+      "source": "https://saashunt.best/favicon.ico",
+      "page": "https://saashunt.best/"
+    }
+  },
+  {
+    "id": "toolfio-com",
+    "name": "Toolfio",
+    "domain": "toolfio.com",
+    "website": "https://toolfio.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://toolfio.com/",
+      "https://toolfio.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://toolfio.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/toolfio-com.png",
+      "source": "https://toolfio.com/favicon.ico",
+      "page": "https://toolfio.com/"
+    }
+  },
+  {
+    "id": "navfolders-com",
+    "name": "NavFolders",
+    "domain": "navfolders.com",
+    "website": "https://navfolders.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "intake_link_observed",
+    "sources": [
+      "https://navfolders.com/",
+      "https://navfolders.com/submit"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "topai-tools",
+    "name": "TopAI.tools",
+    "domain": "topai.tools",
+    "website": "https://topai.tools/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Paid option listed",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://topai.tools/",
+      "https://topai.tools/submit",
+      "https://topai.tools/faq"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://topai.tools/submit",
+    "accepts": "AI tools",
+    "paid": "Paid options advertised; current options need checking",
+    "auth": "Sign-in offered; exact gate unknown",
+    "badge": "Verified badge editorial; no evidence a site badge is required",
+    "verification": "Active maintenance part of editorial verification",
+    "method": "Browser",
+    "approval": "Editorial review; form advertises refund for non-acceptance",
+    "logo": {
+      "url": "/directory-icons/topai-tools.png",
+      "source": "https://statics.topai.tools/img/favicon.png",
+      "page": "https://topai.tools/"
+    }
+  },
+  {
+    "id": "starterbest-com",
+    "name": "Starter Best",
+    "domain": "starterbest.com",
+    "website": "https://starterbest.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://starterbest.com/",
+      "https://starterbest.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://starterbest.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/starterbest-com.png",
+      "source": "https://starterbest.com/favicon-32x32.png",
+      "page": "https://starterbest.com/"
+    }
+  },
+  {
+    "id": "startuptrusted-com",
+    "name": "StartupTrusted",
+    "domain": "startuptrusted.com",
+    "website": "https://startuptrusted.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://startuptrusted.com/",
+      "https://startuptrusted.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startuptrusted.com/submit",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified."
+  },
+  {
+    "id": "firsto-co",
+    "name": "Firsto",
+    "domain": "firsto.co",
+    "website": "https://firsto.co/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://firsto.co/",
+      "https://firsto.co/projects/submit",
+      "https://firsto.co/pricing",
+      "https://firsto.co/projects/dink",
+      "https://firsto.co/projects/volunteerbadge"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://firsto.co/projects/submit",
+    "accepts": "Software projects and startups",
+    "free": "Free launch queue",
+    "paid": "Paid queue-skip and backlink offers",
+    "backlink": "Observed on public listing samples: nofollow. Link treatment may vary by listing or tier.",
+    "auth": "Google, GitHub or email sign-in",
+    "badge": "Badge required for advertised free top-three unqualified link",
+    "verification": "Badge conditional on claimed link benefit",
+    "method": "Browser",
+    "approval": "Free queue; paid queue-skip option",
+    "logo": {
+      "url": "/directory-icons/firsto-co.png",
+      "source": "https://firsto.co/favicon.ico",
+      "page": "https://firsto.co/"
+    }
+  },
+  {
+    "id": "futuretools-io",
+    "name": "Future Tools",
+    "domain": "futuretools.io",
+    "website": "https://futuretools.io/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://futuretools.io/",
+      "https://futuretools.io/submit-a-tool"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://futuretools.io/submit-a-tool",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/futuretools-io.png",
+      "source": "https://futuretools.io/favicon.ico",
+      "page": "https://futuretools.io/"
+    }
+  },
+  {
+    "id": "launchtory-com",
+    "name": "Launchtory",
+    "domain": "launchtory.com",
+    "website": "https://launchtory.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://launchtory.com/",
+      "https://launchtory.com/projects/new"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://launchtory.com/projects/new",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/launchtory-com.png",
+      "source": "https://launchtory.com/assets/apple-touch-icon-5293a2e808e54d9f2ff4cb126fdb141ad86fb12d30776ee782c57a689ebcad8a.png",
+      "page": "https://launchtory.com/"
+    }
+  },
+  {
+    "id": "trustmrr-com",
+    "name": "TrustMRR",
+    "domain": "trustmrr.com",
+    "website": "https://trustmrr.com/",
+    "categories": [
+      "Marketplace"
+    ],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://trustmrr.com/"
+    ],
+    "checked": "2026-12-13",
+    "accepts": "SaaS acquisition listings",
+    "logo": {
+      "url": "/directory-icons/trustmrr-com.png",
+      "source": "https://trustmrr.com/favicon.ico",
+      "page": "https://trustmrr.com/"
+    }
+  },
+  {
+    "id": "saasbison-com",
+    "name": "SaaSBison",
+    "domain": "saasbison.com",
+    "website": "https://saasbison.com/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://saasbison.com/",
+      "https://saasbison.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://saasbison.com/submit",
+    "accepts": "SaaS and software products",
+    "free": "Free with badge",
+    "paid": "One-time Premium tier advertised",
+    "backlink": "Operator advertises unqualified links; live rel unknown",
+    "badge": "Free badge required",
+    "verification": "Site badge for free",
+    "method": "Browser",
+    "approval": "Free manual review queue; paid instant approval advertised",
+    "logo": {
+      "url": "/directory-icons/saasbison-com.png",
+      "source": "https://saasbison.com/favicon.ico",
+      "page": "https://saasbison.com/"
+    }
+  },
+  {
+    "id": "nxgntools-com",
+    "name": "NxGn Tools",
+    "domain": "nxgntools.com",
+    "website": "https://www.nxgntools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://www.nxgntools.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/nxgntools-com.png",
+      "source": "https://www.nxgntools.com/favicon.ico",
+      "page": "https://www.nxgntools.com/"
+    }
+  },
+  {
+    "id": "microlaunch-net",
+    "name": "Microlaunch",
+    "domain": "microlaunch.net",
+    "website": "https://microlaunch.net/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://microlaunch.net/",
+      "https://microlaunch.net/premium"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/microlaunch-net.png",
+      "source": "https://microlaunch.net/favicon.ico",
+      "page": "https://microlaunch.net/"
+    }
+  },
+  {
+    "id": "saasgenius-com",
+    "name": "SaaSGenius",
+    "domain": "saasgenius.com",
+    "website": "https://www.saasgenius.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://www.saasgenius.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/saasgenius-com.png",
+      "source": "https://www.saasgenius.com/wp-content/uploads/2022/12/cropped-sg-favicon-32x32.png",
+      "page": "https://www.saasgenius.com/"
+    }
+  },
+  {
+    "id": "aitoptools-com",
+    "name": "AITopTools",
+    "domain": "aitoptools.com",
+    "website": "https://aitoptools.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://aitoptools.com/",
+      "https://aitoptools.com/claim-your-tool/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aitoptools.com/claim-your-tool/",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified."
+  },
+  {
+    "id": "sumodir-com",
+    "name": "SumoDir",
+    "domain": "sumodir.com",
+    "website": "https://sumodir.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://sumodir.com/",
+      "https://sumodir.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://sumodir.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/sumodir-com.png",
+      "source": "https://sumodir.com/favicon.ico",
+      "page": "https://sumodir.com/"
+    }
+  },
+  {
+    "id": "launchvault-dev",
+    "name": "Launch Vault",
+    "domain": "launchvault.dev",
+    "website": "https://www.launchvault.dev/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://www.launchvault.dev/",
+      "https://www.launchvault.dev/projects/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.launchvault.dev/projects/submit",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/launchvault-dev.png",
+      "source": "https://www.launchvault.dev/favicon.ico",
+      "page": "https://www.launchvault.dev/"
+    }
+  },
+  {
+    "id": "shinylaunch-com",
+    "name": "ShinyLaunch",
+    "domain": "shinylaunch.com",
+    "website": "https://shinylaunch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://shinylaunch.com/",
+      "https://shinylaunch.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://shinylaunch.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/shinylaunch-com.png",
+      "source": "https://shinylaunch.com/assets/icons/icon-60x60.png",
+      "page": "https://shinylaunch.com/"
+    }
+  },
+  {
+    "id": "saasaitools-com",
+    "name": "SaaS AI Tools",
+    "domain": "saasaitools.com",
+    "website": "https://saasaitools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://saasaitools.com/",
+      "https://saasaitools.com/select-listing-type/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://saasaitools.com/select-listing-type/",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/saasaitools-com.png",
+      "source": "https://saasaitools.com/wp-content/uploads/2024/03/cropped-favicon-32x32.png",
+      "page": "https://saasaitools.com/"
+    }
+  },
+  {
+    "id": "opentools-ai",
+    "name": "OpenTools",
+    "domain": "opentools.ai",
+    "website": "https://opentools.ai/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://opentools.ai/",
+      "https://opentools.ai/friends/launch-tool"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://opentools.ai/friends/launch-tool",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/opentools-ai.png",
+      "source": "https://opentools.ai/favicon.ico",
+      "page": "https://opentools.ai/"
+    }
+  },
+  {
+    "id": "toolsfine-com",
+    "name": "Toolsfine",
+    "domain": "toolsfine.com",
+    "website": "https://toolsfine.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://toolsfine.com/",
+      "https://toolsfine.com/ai-native-services/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://toolsfine.com/ai-native-services/submit",
+    "accepts": "AI-native service companies",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/toolsfine-com.png",
+      "source": "https://toolsfine.com/favicon.ico",
+      "page": "https://toolsfine.com/"
+    }
+  },
+  {
+    "id": "techdirectory-io",
+    "name": "TechDirectory",
+    "domain": "techdirectory.io",
+    "website": "https://www.techdirectory.io/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "limited",
+    "sources": [
+      "https://www.techdirectory.io/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "startupbenchmarks-com",
+    "name": "Startup Benchmarks",
+    "domain": "startupbenchmarks.com",
+    "website": "https://startupbenchmarks.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://startupbenchmarks.com/",
+      "https://startupbenchmarks.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startupbenchmarks.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/startupbenchmarks-com.png",
+      "source": "https://startupbenchmarks.com/assets/icons/icon-60x60.png",
+      "page": "https://startupbenchmarks.com/"
+    }
+  },
+  {
+    "id": "submitmysaas-com",
+    "name": "SubmitMySaas",
+    "domain": "submitmysaas.com",
+    "website": "https://submitmysaas.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://submitmysaas.com/",
+      "https://submitmysaas.com/projects/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://submitmysaas.com/projects/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified."
+  },
+  {
+    "id": "aixploria-com",
+    "name": "AIxploria",
+    "domain": "aixploria.com",
+    "website": "https://aixploria.com",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.aixploria.com/en/",
+      "https://www.aixploria.com/en/add-ai/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.aixploria.com/en/add-ai/",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/aixploria-com.png",
+      "source": "https://www.aixploria.com/wp-content/uploads/2023/09/aixploria-favicon-25.webp",
+      "page": "https://www.aixploria.com/en/"
+    }
+  },
+  {
+    "id": "superlaun-ch",
+    "name": "Super Launch",
+    "domain": "superlaun.ch",
+    "website": "https://www.superlaun.ch/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "intake_link_observed",
+    "sources": [
+      "https://www.superlaun.ch/",
+      "https://www.superlaun.ch/dashboard/submit"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/superlaun-ch.png",
+      "source": "https://www.superlaun.ch/logo.png",
+      "page": "https://www.superlaun.ch/"
+    }
+  },
+  {
+    "id": "productwing-com",
+    "name": "Product Wing",
+    "domain": "productwing.com",
+    "website": "https://productwing.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://productwing.com/",
+      "https://productwing.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://productwing.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/productwing-com.png",
+      "source": "https://productwing.com/assets/icons/icon-60x60.png",
+      "page": "https://productwing.com/"
+    }
+  },
+  {
+    "id": "awesome-tools",
+    "name": "Awesome Tools",
+    "domain": "awesome.tools",
+    "website": "https://awesome.tools/",
+    "categories": [
+      "AI tools",
+      "Developer tools",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "direct automation",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://awesome.tools/",
+      "https://awesome.tools/submit",
+      "https://awesome.tools/SKILL.md",
+      "https://awesome.tools/api/agent/openapi.json",
+      "https://awesome.tools/partners",
+      "https://awesome.tools/blog/remote-mcp-server-guide"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://awesome.tools/submit",
+    "accepts": "SaaS; developer tools; AI products",
+    "free": "Free permanent listing contingent on the operator’s verified reciprocal-link eligibility.",
+    "paid": "Optional paid featured and sponsorship offers. Official pages reviewed give different prices, so exact current terms remain unknown.",
+    "backlink": "Operator advertises a listing website link. Rel on live listing has not been verified.",
+    "auth": "Contact email; login requirement unknown",
+    "badge": "Verified reciprocal link for Free. Operator documents an authority threshold, so check eligibility for the chosen product.",
+    "verification": "Owner reviews checkout for paid route; verifies backlink for free",
+    "method": "Browser, official REST submission API, or native MCP with status and backlink checks.",
+    "permission": "Operator documents native API, MCP and its own WebMCP form actions. Third-party browser automation permission is unknown.",
+    "approval": "Agent request submits for listing with status and verification checks. Publication remains conditional.",
+    "logo": {
+      "url": "/directory-icons/awesome-tools.png",
+      "source": "https://awesome.tools/favicon.png",
+      "page": "https://awesome.tools/"
+    }
+  },
+  {
+    "id": "startupslab-site",
+    "name": "Startups Lab",
+    "domain": "startupslab.site",
+    "website": "https://startupslab.site/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://startupslab.site/",
+      "https://startupslab.site/submit-product"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startupslab.site/submit-product",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/startupslab-site.png",
+      "source": "https://startupslab.site/favicon.ico",
+      "page": "https://startupslab.site/"
+    }
+  },
+  {
+    "id": "startupinspire-com",
+    "name": "Startup Inspire",
+    "domain": "startupinspire.com",
+    "website": "https://www.startupinspire.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://www.startupinspire.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/startupinspire-com.png",
+      "source": "https://www.startupinspire.com/favicon.ico",
+      "page": "https://www.startupinspire.com/"
+    }
+  },
+  {
+    "id": "productfame-com",
+    "name": "ProductFame",
+    "domain": "productfame.com",
+    "website": "https://productfame.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://productfame.com/",
+      "https://productfame.com/products/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://productfame.com/products/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/productfame-com.png",
+      "source": "https://productfame.com/favicon.ico",
+      "page": "https://productfame.com/"
+    }
+  },
+  {
+    "id": "builtbyindies-com",
+    "name": "BuiltByIndies",
+    "domain": "builtbyindies.com",
+    "website": "https://builtbyindies.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://builtbyindies.com/",
+      "https://builtbyindies.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://builtbyindies.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/builtbyindies-com.png",
+      "source": "https://builtbyindies.com/favicon.ico",
+      "page": "https://builtbyindies.com/"
+    }
+  },
+  {
+    "id": "unitelist-com",
+    "name": "Unite List",
+    "domain": "unitelist.com",
+    "website": "https://unitelist.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://unitelist.com/",
+      "https://unitelist.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://unitelist.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/unitelist-com.png",
+      "source": "https://unitelist.com/assets/icons/icon-60x60.png",
+      "page": "https://unitelist.com/"
+    }
+  },
+  {
+    "id": "noonlaunch-com",
+    "name": "Noonlaunch",
+    "domain": "noonlaunch.com",
+    "website": "https://noonlaunch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://noonlaunch.com/",
+      "https://noonlaunch.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://noonlaunch.com/submit",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/noonlaunch-com.png",
+      "source": "https://noonlaunch.com/images/brand/noonlaunch-favicon.png",
+      "page": "https://noonlaunch.com/"
+    }
+  },
+  {
+    "id": "aitechviral-com",
+    "name": "AI Tech Viral",
+    "domain": "aitechviral.com",
+    "website": "https://aitechviral.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://aitechviral.com/",
+      "https://aitechviral.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aitechviral.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/aitechviral-com.png",
+      "source": "https://aitechviral.com/assets/icons/icon-60x60.png",
+      "page": "https://aitechviral.com/"
+    }
+  },
+  {
+    "id": "confettisaas-com",
+    "name": "ConfettiSaaS",
+    "domain": "confettisaas.com",
+    "website": "https://confettisaas.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://confettisaas.com/",
+      "https://confettisaas.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://confettisaas.com/submit",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/confettisaas-com.png",
+      "source": "https://confettisaas.com/favicon.ico",
+      "page": "https://confettisaas.com/"
+    }
+  },
+  {
+    "id": "shipboost-io",
+    "name": "ShipBoost",
+    "domain": "shipboost.io",
+    "website": "https://shipboost.io/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://shipboost.io/",
+      "https://shipboost.io/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://shipboost.io/submit",
+    "accepts": "SaaS products",
+    "free": "Free launch listing advertised",
+    "paid": "Premium includes an editorial article",
+    "method": "Browser",
+    "approval": "Free listing path, Premium editorial article; timing unknown",
+    "logo": {
+      "url": "/directory-icons/shipboost-io.png",
+      "source": "https://shipboost.io/favicon.ico",
+      "page": "https://shipboost.io/"
+    }
+  },
+  {
+    "id": "mylaunchstash-com",
+    "name": "My Launch Stash",
+    "domain": "mylaunchstash.com",
+    "website": "https://mylaunchstash.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://mylaunchstash.com/",
+      "https://mylaunchstash.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://mylaunchstash.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/mylaunchstash-com.png",
+      "source": "https://mylaunchstash.com/assets/icons/icon-60x60.png",
+      "page": "https://mylaunchstash.com/"
+    }
+  },
+  {
+    "id": "startups-fm",
+    "name": "Startups.fm",
+    "domain": "startups.fm",
+    "website": "https://startups.fm/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://startups.fm/",
+      "https://startups.fm/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://startups.fm/submit",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/startups-fm.png",
+      "source": "https://www.startups.fm/apple-icon",
+      "page": "https://www.startups.fm/"
+    }
+  },
+  {
+    "id": "trylaunch-ai",
+    "name": "trylaunch.ai",
+    "domain": "trylaunch.ai",
+    "website": "https://trylaunch.ai/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://trylaunch.ai/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/trylaunch-ai.png",
+      "source": "https://trylaunch.ai/favicon.png",
+      "page": "https://trylaunch.ai/"
+    }
+  },
+  {
+    "id": "launchingnext-com",
+    "name": "Launching Next",
+    "domain": "launchingnext.com",
+    "website": "https://www.launchingnext.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.launchingnext.com/",
+      "https://www.launchingnext.com/submit/"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.launchingnext.com/submit/",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/launchingnext-com.png",
+      "source": "https://www.launchingnext.com/images/favicon.ico",
+      "page": "https://www.launchingnext.com/"
+    }
+  },
+  {
+    "id": "buildhop-io",
+    "name": "Buildhop",
+    "domain": "buildhop.io",
+    "website": "https://buildhop.io/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://buildhop.io/",
+      "https://buildhop.io/auth/sign-up"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://buildhop.io/auth/sign-up",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/buildhop-io.png",
+      "source": "https://buildhop.io/icons/buildhop-icon-192.png",
+      "page": "https://buildhop.io/"
+    }
+  },
+  {
+    "id": "ideakiln-com",
+    "name": "IdeaKiln",
+    "domain": "ideakiln.com",
+    "website": "https://ideakiln.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://ideakiln.com/",
+      "https://ideakiln.com/dashboard/submit-idea"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://ideakiln.com/dashboard/submit-idea",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/ideakiln-com.png",
+      "source": "https://ideakiln.com/favicon.ico",
+      "page": "https://ideakiln.com/"
+    }
+  },
+  {
+    "id": "curlship",
+    "name": "CurlShip",
+    "domain": "curlship.com",
+    "website": "https://curlship.com/",
+    "categories": [
+      "Startup launches",
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "direct automation",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://curlship.com/",
+      "https://curlship.com/openapi.json",
+      "https://curlship.com/sitemap",
+      "https://curlship.com/badge",
+      "https://curlship.com/terms",
+      "https://curlship.com/l/15794"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://curlship.com/api/submit",
+    "accepts": "Startup, software and product websites",
+    "free": "Free listing",
+    "paid": "Optional recurring paid placements",
+    "backlink": "Live Free pilot observed rel=\"noopener nofollow\". CurlShip documents an optional reciprocal badge for different link treatment.",
+    "auth": "No account in free API request",
+    "badge": "Reciprocal link or badge only to change link treatment",
+    "verification": "URL and owner email; optional badge check",
+    "method": "API; native MCP",
+    "permission": "Official automated submission allowed via documented routes",
+    "approval": "Free API documents immediate publication; removal policies apply",
+    "logo": {
+      "url": "/directory-icons/curlship-com.png",
+      "source": "https://curlship.com/static/favicon.svg",
+      "page": "https://curlship.com/"
+    }
+  },
+  {
+    "id": "rankinpublic-xyz",
+    "name": "RankInPublic",
+    "domain": "rankinpublic.xyz",
+    "website": "https://rankinpublic.xyz/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://rankinpublic.xyz/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/rankinpublic-xyz.png",
+      "source": "https://rankinpublic.xyz/favicon.ico",
+      "page": "https://rankinpublic.xyz/"
+    }
+  },
+  {
+    "id": "submithunt-com",
+    "name": "SubmitHunt",
+    "domain": "submithunt.com",
+    "website": "https://www.submithunt.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.submithunt.com/",
+      "https://www.submithunt.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.submithunt.com/submit",
+    "accepts": "Startups; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/submithunt-com.png",
+      "source": "https://www.submithunt.com/src/favicon_io/favicon.ico",
+      "page": "https://www.submithunt.com/"
+    }
+  },
+  {
+    "id": "appalist-com",
+    "name": "Appa List",
+    "domain": "appalist.com",
+    "website": "https://appalist.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://appalist.com/",
+      "https://appalist.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://appalist.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/appalist-com.png",
+      "source": "https://appalist.com/assets/icons/icon-60x60.png",
+      "page": "https://appalist.com/"
+    }
+  },
+  {
+    "id": "weliketools-com",
+    "name": "We Like Tools",
+    "domain": "weliketools.com",
+    "website": "https://weliketools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://weliketools.com/",
+      "https://weliketools.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://weliketools.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/weliketools-com.png",
+      "source": "https://weliketools.com/assets/icons/icon-60x60.png",
+      "page": "https://weliketools.com/"
+    }
+  },
+  {
+    "id": "shipybara-com",
+    "name": "Shipybara",
+    "domain": "shipybara.com",
+    "website": "https://shipybara.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://shipybara.com/",
+      "https://shipybara.com/projects/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://shipybara.com/projects/submit",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/shipybara-com.png",
+      "source": "https://shipybara.com/favicon.ico",
+      "page": "https://shipybara.com/"
+    }
+  },
+  {
+    "id": "aitools-fyi",
+    "name": "aitools.fyi",
+    "domain": "aitools.fyi",
+    "website": "https://aitools.fyi/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "intake_link_observed",
+    "sources": [
+      "https://aitools.fyi/",
+      "https://aitools.fyi/submit"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/aitools-fyi.png",
+      "source": "https://aitools.fyi/favicon.ico",
+      "page": "https://aitools.fyi/"
+    }
+  },
+  {
+    "id": "poweruptools-com",
+    "name": "Power Up Tools",
+    "domain": "poweruptools.com",
+    "website": "https://poweruptools.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://poweruptools.com/",
+      "https://poweruptools.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://poweruptools.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/poweruptools-com.png",
+      "source": "https://poweruptools.com/assets/icons/icon-60x60.png",
+      "page": "https://poweruptools.com/"
+    }
+  },
+  {
+    "id": "microsaasexamples-com",
+    "name": "Micro SaaS Examples",
+    "domain": "microsaasexamples.com",
+    "website": "https://www.microsaasexamples.com/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.microsaasexamples.com/",
+      "https://www.microsaasexamples.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.microsaasexamples.com/submit",
+    "accepts": "Micro-SaaS; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/microsaasexamples-com.png",
+      "source": "https://www.microsaasexamples.com/favicon.ico",
+      "page": "https://www.microsaasexamples.com/"
+    }
+  },
+  {
+    "id": "trustiner-com",
+    "name": "Trustiner",
+    "domain": "trustiner.com",
+    "website": "https://trustiner.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://trustiner.com/",
+      "https://trustiner.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://trustiner.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/trustiner-com.png",
+      "source": "https://trustiner.com/assets/icons/icon-60x60.png",
+      "page": "https://trustiner.com/"
+    }
+  },
+  {
+    "id": "aitoolsdirectory-com",
+    "name": "aitoolsdirectory",
+    "domain": "aitoolsdirectory.com",
+    "website": "https://aitoolsdirectory.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://aitoolsdirectory.com/",
+      "https://aitoolsdirectory.com/submit-tool"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://aitoolsdirectory.com/submit-tool",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/aitoolsdirectory-com.png",
+      "source": "https://aitoolsdirectory.com/favicon.ico",
+      "page": "https://aitoolsdirectory.com/"
+    }
+  },
+  {
+    "id": "saasfield-com",
+    "name": "saas field",
+    "domain": "saasfield.com",
+    "website": "https://saasfield.com/",
+    "categories": [
+      "AI tools"
+    ],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://saasfield.com/",
+      "https://saasfield.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://saasfield.com/get-started",
+    "accepts": "AI tools or projects; detailed eligibility unknown",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/saasfield-com.png",
+      "source": "https://saasfield.com/assets/icons/icon-60x60.png",
+      "page": "https://saasfield.com/"
+    }
+  },
+  {
+    "id": "findyoursaas-com",
+    "name": "Find Your SaaS",
+    "domain": "findyoursaas.com",
+    "website": "https://findyoursaas.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://findyoursaas.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/findyoursaas-com.png",
+      "source": "https://findyoursaas.com/favicon.ico",
+      "page": "https://findyoursaas.com/"
+    }
+  },
+  {
+    "id": "awesomeindie-com",
+    "name": "Awesome Indie",
+    "domain": "awesomeindie.com",
+    "website": "https://awesomeindie.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://awesomeindie.com/",
+      "https://awesomeindie.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://awesomeindie.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/awesomeindie-com.png",
+      "source": "https://awesomeindie.com/favicon.ico",
+      "page": "https://awesomeindie.com/"
+    }
+  },
+  {
+    "id": "tinylaunchpad-com",
+    "name": "TinyLaunchpad",
+    "domain": "tinylaunchpad.com",
+    "website": "https://tinylaunchpad.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://tinylaunchpad.com/",
+      "https://tinylaunchpad.com/projects/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://tinylaunchpad.com/projects/submit",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/tinylaunchpad-com.png",
+      "source": "https://tinylaunchpad.com/favicon.ico",
+      "page": "https://tinylaunchpad.com/"
+    }
+  },
+  {
+    "id": "superlaunchlist-com",
+    "name": "SuperLaunch List",
+    "domain": "superlaunchlist.com",
+    "website": "https://superlaunchlist.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://superlaunchlist.com/",
+      "https://superlaunchlist.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://superlaunchlist.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/superlaunchlist-com.png",
+      "source": "https://superlaunchlist.com/apple-touch-icon.png",
+      "page": "https://superlaunchlist.com/"
+    }
+  },
+  {
+    "id": "ctrlalt-cc",
+    "name": "ctrlalt.cc",
+    "domain": "ctrlalt.cc",
+    "website": "https://ctrlalt.cc/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://ctrlalt.cc/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/ctrlalt-cc.png",
+      "source": "https://ctrlalt.cc/wp-content/uploads/2021/07/cropped-Group-198-32x32.png",
+      "page": "https://ctrlalt.cc/"
+    }
+  },
+  {
+    "id": "buildvoyage-com",
+    "name": "BuildVoyage",
+    "domain": "buildvoyage.com",
+    "website": "https://buildvoyage.com/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "manual-only",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://buildvoyage.com/",
+      "https://buildvoyage.com/submit",
+      "https://buildvoyage.com/products/tinygif",
+      "https://buildvoyage.com/products/aimakevideo",
+      "https://buildvoyage.com/about",
+      "https://buildvoyage.com/contact",
+      "https://buildvoyage.com/index.php/terms"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://buildvoyage.com/submit",
+    "accepts": "Primarily micro-SaaS and indie products with real users or shipped updates.",
+    "free": "Free product listing.",
+    "backlink": "Observed on public listing samples: ugc + nofollow. Link treatment may vary by listing or tier.",
+    "auth": "Account optional. Guest email confirmation link expires after 48 hours.",
+    "verification": "Email confirmation documented for accountless submissions.",
+    "method": "Browser",
+    "permission": "The maker or a teammate submits personally. BuildVoyage excludes directory services, agencies and automated agents acting for others.",
+    "approval": "Email confirmation starts review. The operator’s public pages differ on whether review is automatic or human.",
+    "logo": {
+      "url": "/directory-icons/buildvoyage-com.png",
+      "source": "https://buildvoyage.com/favicon.ico",
+      "page": "https://buildvoyage.com/"
+    }
+  },
+  {
+    "id": "thelaunchdirectory-com",
+    "name": "The Launch Directory",
+    "domain": "thelaunchdirectory.com",
+    "website": "https://thelaunchdirectory.com/",
+    "categories": [
+      "Startup launches"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://thelaunchdirectory.com/",
+      "https://thelaunchdirectory.com/submit",
+      "https://thelaunchdirectory.com/help/how-to-access-our-archive-via-api-or-mcp"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://thelaunchdirectory.com/submit",
+    "accepts": "Startup launches",
+    "free": "Free listing with badge per submission page",
+    "paid": "Paid launch with scheduling options",
+    "backlink": "Provider documents free nofollow and conditional top-three link treatment; live rel unknown",
+    "badge": "Site badge required for free",
+    "verification": "Automatic badge check described",
+    "method": "Browser; archive API/MCP is read access",
+    "permission": "Public archive API/MCP does not establish write permission",
+    "approval": "Free and paid filing lanes; exact editorial review unknown",
+    "logo": {
+      "url": "/directory-icons/thelaunchdirectory-com.png",
+      "source": "https://thelaunchdirectory.com/favicon.ico",
+      "page": "https://thelaunchdirectory.com/"
+    }
+  },
+  {
+    "id": "sourcedir-com",
+    "name": "Source Dir",
+    "domain": "sourcedir.com",
+    "website": "https://sourcedir.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://sourcedir.com/",
+      "https://sourcedir.com/get-started"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://sourcedir.com/get-started",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/sourcedir-com.png",
+      "source": "https://sourcedir.com/assets/icons/icon-60x60.png",
+      "page": "https://sourcedir.com/"
+    }
+  },
+  {
+    "id": "solopush-com",
+    "name": "SoloPush",
+    "domain": "solopush.com",
+    "website": "https://solopush.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://solopush.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/solopush-com.png",
+      "source": "https://solopush.com/favicon.ico",
+      "page": "https://solopush.com/"
+    }
+  },
+  {
+    "id": "secure-linkcentre-com",
+    "name": "Linkcentre",
+    "domain": "secure.linkcentre.com",
+    "website": "https://secure.linkcentre.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://secure.linkcentre.com/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/secure-linkcentre-com.png",
+      "source": "https://secure.linkcentre.com/favicon.ico",
+      "page": "https://secure.linkcentre.com/"
+    }
+  },
+  {
+    "id": "saaspa-ge",
+    "name": "Saaspa.ge",
+    "domain": "saaspa.ge",
+    "website": "https://www.saaspa.ge/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://www.saaspa.ge/",
+      "https://www.saaspa.ge/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.saaspa.ge/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/saaspa-ge.png",
+      "source": "https://www.saaspa.ge/favicon.ico",
+      "page": "https://www.saaspa.ge/"
+    }
+  },
+  {
+    "id": "tools-rodeo",
+    "name": "Tools Rodeo",
+    "domain": "tools.rodeo",
+    "website": "https://www.tools.rodeo/",
+    "categories": [
+      "General software"
+    ],
+    "packs": "Free option",
+    "workflow": "owner-assisted submission",
+    "evidence": "primary_sources_reviewed",
+    "sources": [
+      "https://www.tools.rodeo/",
+      "https://www.tools.rodeo/submit",
+      "https://www.tools.rodeo/tos",
+      "https://www.tools.rodeo/tools/dopa",
+      "https://www.tools.rodeo/tools/youtranscripts"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://www.tools.rodeo/submit",
+    "accepts": "Software tools",
+    "free": "Free per terms",
+    "paid": "Optional paid listing upgrade.",
+    "backlink": "Observed on public listing samples: nofollow. Link treatment may vary by listing or tier.",
+    "auth": "Google sign-in encountered",
+    "badge": "Optional badge for eligible link treatment",
+    "verification": "Owner login; badge check details unknown",
+    "method": "Owner browser submission",
+    "approval": "Curated directory; content that breaks rules can be removed",
+    "logo": {
+      "url": "/directory-icons/tools-rodeo.png",
+      "source": "https://www.tools.rodeo/favicon-96x96.png",
+      "page": "https://www.tools.rodeo/"
+    }
+  },
+  {
+    "id": "whatlaunched-today",
+    "name": "what launched today",
+    "domain": "whatlaunched.today",
+    "website": "https://whatlaunched.today/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "account_gate_observed",
+    "sources": [
+      "https://whatlaunched.today/",
+      "https://whatlaunched.today/auth/signup"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://whatlaunched.today/auth/signup",
+    "auth": "Account gate observed",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/whatlaunched-today.png",
+      "source": "https://whatlaunched.today/favicon.ico",
+      "page": "https://whatlaunched.today/"
+    }
+  },
+  {
+    "id": "versily-com",
+    "name": "Versily",
+    "domain": "versily.com",
+    "website": "https://versily.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://versily.com/",
+      "https://versily.com/start/product"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://versily.com/start/product",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/versily-com.png",
+      "source": "https://versily.com/favicon.ico",
+      "page": "https://versily.com/"
+    }
+  },
+  {
+    "id": "startuplist-ing",
+    "name": "Startup Listing",
+    "domain": "startuplist.ing",
+    "website": "https://startuplist.ing/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "unknown",
+    "evidence": "homepage_observed",
+    "sources": [
+      "https://startuplist.ing/"
+    ],
+    "checked": "2026-12-13",
+    "logo": {
+      "url": "/directory-icons/startuplist-ing.png",
+      "source": "https://startuplist.ing/favicon.ico",
+      "page": "https://startuplist.ing/"
+    }
+  },
+  {
+    "id": "zivarolaunch-com",
+    "name": "Zivaro Launch",
+    "domain": "zivarolaunch.com",
+    "website": "https://zivarolaunch.com/",
+    "categories": [],
+    "packs": "Unknown",
+    "workflow": "owner-assisted submission",
+    "evidence": "intake_page_observed",
+    "sources": [
+      "https://zivarolaunch.com/",
+      "https://zivarolaunch.com/submit"
+    ],
+    "checked": "2026-12-13",
+    "submission": "https://zivarolaunch.com/submit",
+    "method": "Browser entry observed. Downstream submission and automation permission remain unverified.",
+    "logo": {
+      "url": "/directory-icons/zivarolaunch-com.png",
+      "source": "https://zivarolaunch.com/favicon.ico",
+      "page": "https://zivarolaunch.com/"
+    }
+  }
+]

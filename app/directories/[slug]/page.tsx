@@ -1,8 +1,97 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { directories, getDirectory } from '@/lib/directories/catalog';
+import { ArrowUpRight } from 'lucide-react';
+import { DirectoryIcon, DirectoryRatings, DirectoryStatus } from '@/components/directory/public-facts';
+import { directoryEvidence, getPublicDirectory, isTestedDirectory, publicDirectories, workflowLabel } from '@/lib/directories/public-catalog';
+import { getPublicGuide } from '@/lib/directories/public-guides';
 import { pageMetadata } from '@/lib/site';
-type Props={params:Promise<{slug:string}>};
-export function generateStaticParams(){return directories.map(d=>({slug:d.id}));}
-export async function generateMetadata({params}:Props){const d=getDirectory((await params).slug);return d?pageMetadata(`Submit to ${d.name}`,d.description,`/directories/${d.id}`):{};}
-export default async function DirectoryDetail({params}:Props){const d=getDirectory((await params).slug);if(!d)notFound();return <div className="wrap page-section reference-detail"><nav className="breadcrumbs"><Link href="/directories">Directories</Link><span>/</span><span>{d.name}</span></nav><header className="page-heading"><h1>Submit your product to {d.name}</h1><p>{d.description}</p></header><div className="reference-grid two"><section className="reference-card"><h2>Before submitting</h2><ul><li>Confirm the directory fits your product and accepts it.</li><li>Check current eligibility, fees and terms at the source.</li><li>Prepare approved product details and contact information.</li><li>Track acknowledgement and public listing separately.</li></ul><a href={d.source} target="_blank" rel="noopener noreferrer">Review the source ↗</a></section><section className="reference-card"><h2>{d.method==='api'?'API submission available':'Browser workflow required'}</h2><p>{d.method==='api'?'Our adapter sends only an approved product URL and contact email to the documented free submission endpoint. It does not request paid upgrades.':'The current form has not been independently verified. Your assistant should inspect it, fill approved fields, and hand off login, CAPTCHA, terms or fees where required.'}</p><Link href="/submit-to-directories">Prepare your brief →</Link><Link href="/mcp">MCP setup →</Link></section></div></div>;}
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return publicDirectories.map(directory => ({ slug: directory.id }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const directory = getPublicDirectory((await params).slug);
+  return directory
+    ? pageMetadata(directory.name, `Submission requirements, pricing and sources for ${directory.name}.`, `/directories/${directory.id}`, directory.evidence === 'limited')
+    : {};
+}
+
+function OfficialLink({ href, label, className }: { href: string; label: string; className?: string }) {
+  return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight aria-hidden="true" size={15} /></a>;
+}
+
+function FactList({ facts }: { facts: [string, string | undefined][] }) {
+  return <dl className="directory-detail-facts">
+    {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? 'Unknown'}</dd></div>)}
+  </dl>;
+}
+
+export default async function DirectoryDetail({ params }: Props) {
+  const directory = getPublicDirectory((await params).slug);
+  if (!directory) notFound();
+  const guide = getPublicGuide(directory.id);
+  const tested = isTestedDirectory(directory);
+  return <div className="wrap page-section directory-catalog-page directory-profile">
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <Link href="/directories">Directories</Link><span aria-hidden="true">/</span><span aria-current="page">{directory.name}</span>
+    </nav>
+    <header className="directory-profile-header">
+      <div className="directory-profile-title">
+        <DirectoryIcon directory={directory} />
+        <div><h1>{directory.name}</h1><OfficialLink href={directory.website} label={directory.domain} className="directory-site-link" /></div>
+      </div>
+      <div className="directory-tags"><DirectoryStatus directory={directory} /><span>{directoryEvidence[directory.evidence]}</span></div>
+      <div className="directory-actions">
+        {directory.submission && <OfficialLink href={directory.submission} label={tested ? 'Official API endpoint' : 'Official submission entry'} className="button" />}
+        {guide && <a href="#submission-guide" className="button button-secondary">Submission guide</a>}
+      </div>
+      {!directory.submission && <p className="directory-muted">Official submission entry unknown.</p>}
+    </header>
+    <div className="directory-profile-grid">
+      <section className="reference-card">
+        <h2>Eligibility and pricing</h2>
+        <FactList facts={[
+          ['Accepted products', directory.accepts],
+          ['Free submission', directory.free],
+          ['Paid options', directory.paid],
+        ]} />
+      </section>
+      <section className="reference-card">
+        <h2>Authority and links</h2>
+        <DirectoryRatings directory={directory} showDate />
+        <FactList facts={[[ 'Backlink attributes', directory.backlink ]]} />
+      </section>
+      <section className="reference-card">
+        <h2>Submission requirements</h2>
+        <FactList facts={[
+          ['Submission path', directory.method ?? (directory.workflow === 'unknown' ? undefined : workflowLabel(directory))],
+          ['Sign-in', directory.auth],
+          ['Website badge', directory.badge],
+          ['Verification', directory.verification],
+          ['Approval', directory.approval],
+          ['Automation permission', directory.permission],
+        ]} />
+      </section>
+      <section className="reference-card">
+        <h2>SubmitFarm support</h2>
+        {tested ? <>
+          <p>The approved Free API workflow was used for one verified public listing.</p>
+          <Link href="/mcp">Directory MCP setup</Link>
+        </> : <p>Research entry. SubmitFarm has no tested submission adapter for this directory.</p>}
+        <p className="directory-muted">Sources checked <time dateTime={directory.checked}>{directory.checked}</time>.</p>
+        <details className="directory-sources"><summary>Supporting sources</summary>
+          <ul>{directory.sources.map((source, index) => <li key={source}>
+            <OfficialLink href={source} label={`Source ${index + 1} · ${new URL(source).hostname}`} />
+          </li>)}</ul>
+        </details>
+      </section>
+    </div>
+    {guide && <section id="submission-guide" className="reference-card directory-profile-guide">
+      <h2>Submission guide</h2><p className="directory-muted">Version {guide.version}</p>
+      <ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol>
+    </section>}
+  </div>;
+}

@@ -28,7 +28,7 @@ export function markdownFor(
   homepageData: HomepageMarkdownData = { products: [], populatedCategories: [] },
 ): string | null {
   if(path.startsWith('/c/')) path='/categories/'+(path.slice(3)==='ai'?'artificial-intelligence':path.slice(3));
-  const reference = referenceMarkdown(path, homepageData.products); if (reference) return reference;
+  const reference = referenceMarkdown(path, homepageData.products, params); if (reference) return reference;
   if(path === '/login') path='/signin';
   const aliases: Record<string, string> = { '/directory-service': '/submit-to-directories', '/resources/submission-guide': '/directory-submission', '/refunds': '/refund-policy' };
   if (aliases[path]) return markdownFor(aliases[path], params, homepageData);
