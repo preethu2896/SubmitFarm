@@ -933,3 +933,5 @@ Unified the homepage display typography with the existing Instrument Serif wordm
 ## 13 December 2026 — Homepage introduction
 
 Applied the approved introduction above the URL form and in the Markdown homepage through a shared copy constant. All 12 homepage and Markdown route tests passed. Chrome checked the text wrapping and clearance above the URL form at 320, 393, 640, and 1440px, with the voting countdown present.
+
+Shortened the shared introduction to 112 characters. Chrome measured three lines on phones and two at 640px and 1440px, with the form and countdown visible. All 12 homepage and Markdown route tests passed again.
