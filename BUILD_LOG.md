@@ -975,3 +975,9 @@ Implemented [the public catalogue](DIRECTORY_CATALOG.md) from 134 researched can
 Targeted ESLint, TypeScript, Markdown route tests, MCP build and stdio smoke, and the production build passed. The build generated 134 directory detail routes. No new submission adapter, external write, badge, checkout or payment was added. The private ratings and API key stay out of Git. Production snapshot provisioning awaits separate authorization after automatic review blocked the Vercel transfer. Without the snapshot the site displays Unknown for both ratings.
 
 Local Chrome checked both pages at 320, 375, 768 and 1440 pixels, including icons, keyboard navigation, filters, rating sorting, pagination, Markdown and the not-found state. The local snapshot check matched all 268 values without logging scores.
+
+### Verified directory ratings in production
+
+After explicit owner approval, added `DIRECTORY_RATING_SNAPSHOT` as an encrypted Production variable for the existing SubmitFarm Vercel project. The payload contains only 134 verified hostnames, both Ahrefs scores, and the shared 13 December 2026 UTC retrieval date. The Ahrefs key, research CSV, private rankings and other workspace files were excluded. The exact-host lookup shipped in `eb647ca`. TypeScript, scoped ESLint, all three Markdown route tests and a local comparison of all 268 values passed.
+
+Vercel production reached Ready. Signed-out checks matched both ratings on CurlShip, Launch Llama and LinkCentre detail pages and Markdown output, including linked Ahrefs attribution. Verified both rating sort orders on pages 1, 2 and 7, the 134-entry catalogue count, search, combined category/pricing/submission filters, the tested-MCP filter and filtered Markdown. All six tested raw snapshot, research-file and raw API paths returned HTTP 404. No submission workflows or payment behavior changed.
