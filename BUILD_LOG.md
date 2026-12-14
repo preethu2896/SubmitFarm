@@ -1009,3 +1009,9 @@ Updated shared directory offers and active pricing documents to Starter $29, Gro
 Scoped ESLint, TypeScript and all three Markdown route tests passed. Chrome verified layouts and loaded assets at 320, 375, 390, 768 and 1440 pixels, plus RTL at 320, 720 and 1440 pixels. Checks covered equal desktop pricing cards, fonts, metadata, anchors, keyboard FAQ access, the signed-out sign-in link, local brief preparation and Markdown. The full signed-in purchase path awaits hosted campaign commerce and product selection.
 
 Official assistant icons were sourced from the [Claude Code documentation](https://code.claude.com/docs/en/overview), the [Codex product page](https://openai.com/codex/) and [Google Antigravity’s press assets](https://antigravity.google/press).
+
+### Directory submission landing page redesign — 14 December 2026
+
+Reworked the hero into a headline and a linked preview of five researched directories. Kept the SubmitFarm blue and Instrument Serif identity and used the existing catalogue assets. Reorganized the workflow, comparison and FAQ visually, and added motion that respects reduced-motion preferences.
+
+Scoped ESLint, TypeScript and all three Markdown tests passed. Chrome checked 320, 375, 390, 768, 1024 and 1440 pixels, along with RTL, reduced motion, visual assets, desktop card heights, touch targets, anchors and keyboard FAQ access. The directory filtering and local brief Playwright test passed. Taste's separate checker returned GATE ERROR because its Chrome process did not start, so its copy and layout reports were unavailable.
