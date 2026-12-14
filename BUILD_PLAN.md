@@ -10,7 +10,7 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site spacing pass - 14 December 2026
 
-Shared page spacing adapts to screen width, and the footer uses a stable four-column grid on desktop and tablet with two columns on phones. The homepage retains its weekly board and launch form layout with consistent section gaps.
+Shared page spacing adapts to screen width, and the footer uses a stable four-column grid on desktop and tablet with two columns on phones. The homepage uses the reference screenshot for desktop spacing. The centered launch form reaches 576px, and the weekly board and its sidebar sit 32px apart on wide screens. The guide and closing form use the wider homepage gutters. The board and sidebar stack on smaller screens.
 
 ## Global typography standardization — 14 December 2026
 

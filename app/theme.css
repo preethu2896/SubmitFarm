@@ -7515,7 +7515,7 @@ body:has(.submit-page-shell){
   --home-section-size: clamp(1.75rem, 2.5vw, 2.25rem);
   --home-subheading-size: 1rem;
   --home-note-size: 0.875rem;
-  --home-content-width: 1088px;
+  --home-content-width: 1244px;
   --home-board-tint: #f6f7ff;
   --home-closing-bg: #142552;
   --home-closing-text: #e1e9ff;
@@ -7547,7 +7547,7 @@ body:has(.submit-page-shell){
   letter-spacing: -0.03em;
 }
 .reference-home .reference-hero h1 > span { display: block; color: var(--brand); }
-.home-hero-entry { width: min(100%, 540px); }
+.home-hero-entry { width: min(100%, 576px); }
 .home-hero-entry > p { margin-block: 0 16px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .home-hero-entry > small { display: block; margin-block-start: 8px; color: var(--muted); font-size: var(--home-note-size); line-height: 1.5; }
 .reference-home .reference-hero .launch-url-form {
@@ -7681,15 +7681,36 @@ body:has(.submit-page-shell){
 .reference-home .reference-closing .launch-url-error { color: var(--home-closing-error); }
 
 @media (min-width: 901px) {
-  .reference-home .reference-hero h1 > span { display: inline; }
-  .reference-home .reference-board-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(256px, 27%);
-    gap: 32px;
-    align-items: start;
+  .wrap.reference-home {
+    width: min(1840px, calc(100% - 2 * clamp(24px, 2.1vw, 40px)));
   }
+  .reference-home .reference-hero { padding-block: 36px 56px; }
+  .reference-home .reference-hero h1 > span { display: inline; }
+  .reference-home .reference-hero .launch-url-form { min-height: 62px; }
+  .home-hero-entry > small { margin-block-start: 12px; }
+  .reference-home .reference-board-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(256px, 300px);
+    gap: clamp(24px, 3vw, 32px);
+    align-items: start;
+    margin-block-end: 64px;
+  }
+  .home-board-column .launch-row.product-card { min-height: 104px; padding-block: 16px; }
+  .reference-home .reference-rail { margin-block-start: 24px; gap: 20px; }
   .reference-home .directory-promo-card .home-directory-list { grid-template-columns: minmax(0, 1fr); }
   .reference-home .directory-promo-actions { gap: 4px; }
   .reference-home .directory-promo-actions .button { padding-inline: 8px; }
+  .reference-home :is(.home-launch-guide, .reference-closing) { max-width: none; }
+  .reference-home .home-launch-guide {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding-block-start: 40px;
+    margin-block-end: 64px;
+    border-block-start: 1px solid var(--border);
+  }
+  .reference-home .reference-closing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px clamp(24px, 3vw, 40px);
+  }
+  .reference-home .reference-closing .launch-url-form { max-width: none; }
 }
 
 .discovery-page .page-heading { margin-bottom: clamp(16px, 2vw, 24px); }

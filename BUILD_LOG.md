@@ -1047,3 +1047,9 @@ All 12 homepage and Markdown tests passed. Local Chrome verified the homepage, p
 ### Directory campaign pricing cleanup — 14 December 2026
 
 Removed the product selection placeholder and its sign-in link from the directory campaign pricing section. The plans now follow the heading directly. The Markdown page reflects the removal. TypeScript, scoped ESLint and the three Markdown route tests passed.
+
+### Homepage reference spacing — 14 December 2026
+
+Measured the supplied 1920px reference and applied its spacing to the matching homepage sections. The desktop launch form is 576px wide, the board and sidebar use a 32px gap, and launch rows have a 104px minimum height. The lower guide and launch form follow the wider homepage gutters.
+
+Chrome verified 320, 390, 768, 1024, 1440 and 1920 pixels, including no horizontal overflow, the weekly countdown and All time navigation. All 12 homepage and Markdown tests passed.
