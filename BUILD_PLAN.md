@@ -18,7 +18,7 @@ The site uses Instrument Serif Regular for display typography and Instrument San
 
 ## Directory submission landing page — 14 December 2026
 
-The public `/submit-to-directories` landing page presents Starter at $29, Growth at $49 and Complete at $79 for one product. All three packages are Coming soon. The page includes the real catalogue count, planned assistant compatibility, the campaign workflow, comparison, FAQ, and a public Markdown twin. The existing local brief remains available in an expandable panel.
+The public `/submit-to-directories` landing page presents Starter at $29, Growth at $49 and Complete at $79 for one product. All three packages are Coming soon. The page includes the real catalogue count, planned assistant compatibility, the campaign workflow, comparison, FAQ, and a public Markdown twin. The existing local brief remains available in an expandable panel. The pricing section leads directly into the plans.
 
 The landing page uses a compact catalogue preview, aligned pricing cards and stacked comparison rows on phones. The build preview banner is hidden on this route. The local MCP brief is identified as a browser tool for the prototype. Paid campaigns and hosted MCP access are still coming soon.
 

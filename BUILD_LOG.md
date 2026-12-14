@@ -1043,3 +1043,7 @@ TypeScript, scoped ESLint, 12 homepage and Markdown tests, and frozen lockfile v
 Used Impeccable layout guidance to standardize page gutters and heading gaps, reduce excess top padding on small screens, align footer link columns, and keep consistent space between the weekly board and home sections.
 
 All 12 homepage and Markdown tests passed. Local Chrome verified the homepage, product list, catalogue, campaign page, submission entry and pricing at 320, 390, 768, 1024 and 1440 pixels. The remaining shared-layout checks run against the production release because the local development server returned 404 for the auth entry during this run.
+
+### Directory campaign pricing cleanup — 14 December 2026
+
+Removed the product selection placeholder and its sign-in link from the directory campaign pricing section. The plans now follow the heading directly. The Markdown page reflects the removal. TypeScript, scoped ESLint and the three Markdown route tests passed.

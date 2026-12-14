@@ -7823,8 +7823,7 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
   gap: 8px;
   margin-top: 16px;
 }
-.campaign-actions .button,
-.campaign-product .button { min-height: 44px; }
+.campaign-actions .button { min-height: 44px; }
 .campaign-hero .campaign-terms { margin-top: 12px; font-size: 13px; }
 .campaign-catalogue {
   display: flex;
@@ -7858,7 +7857,6 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
 }
 .campaign-section > p,
 .campaign-compatibility p,
-.campaign-product p,
 .campaign-steps p { margin: 8px 0 0; color: var(--muted); }
 .campaign-compatibility {
   display: grid;
@@ -7880,20 +7878,9 @@ body:has(.submit-page-shell) { background: #f6f7fb; }
   font-weight: 600;
 }
 .campaign-targets img { flex-shrink: 0; object-fit: contain; }
-.campaign-product {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 16px;
-  margin-block: 18px 12px;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-}
-.campaign-product p { margin-top: 3px; font-size: 13px; }
 .campaign-offers,
 .campaign-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.campaign-offers { margin-block-start: 16px; }
 .campaign-card {
   display: flex;
   flex-direction: column;

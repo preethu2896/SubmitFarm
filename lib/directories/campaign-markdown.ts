@@ -23,7 +23,6 @@ export function directoryCampaignMarkdown(): string {
     compatibilityDescription,
     `Planned compatibility targets: ${assistantTargets.map(({ name }) => name).join(', ')}.`,
     '## Pick your plan.',
-    'An account is required before purchasing. When campaigns open, you can select a product you own or privately prepare a new website.',
     ...plans,
     `${campaignFees} Starter will open first once coverage is verified.`,
     '## One prompt. More visibility.',

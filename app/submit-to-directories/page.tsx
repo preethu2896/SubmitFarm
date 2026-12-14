@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { Check, ChevronDown } from 'lucide-react';
 import { DirectoryIcon } from '@/components/directory/public-facts';
 import { SubmissionPlanner } from '@/components/reference/submission-planner';
-import { verifiedSession } from '@/lib/auth/account';
-import { signInPath } from '@/lib/auth/navigation';
 import {
   assistantTargets, campaignComparison, campaignDescription, campaignFees, campaignQuestions,
   campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, localBriefDescription, ownerActions,
@@ -21,9 +19,7 @@ export const metadata = pageMetadata(
 
 const featuredDirectories = ['product-hunt', 'g2', 'sourceforge', 'fazier', 'saashub'];
 
-export default async function DirectoryService() {
-  const session = await verifiedSession();
-
+export default function DirectoryService() {
   return (
     <div className="wrap directory-campaign">
       <header className="campaign-hero">
@@ -69,17 +65,6 @@ export default async function DirectoryService() {
       <section id="plans" className="campaign-section" aria-labelledby="plans-heading">
         <h2 id="plans-heading">Pick your plan.</h2>
         <p>{campaignTerms}</p>
-        <div className="campaign-product">
-          <div>
-            <h3>Choose a product</h3>
-            <p>
-              {session
-                ? 'When campaigns open, you can select a product you own or privately prepare a new website.'
-                : 'An account is required before purchasing. When campaigns open, you can select a product you own or privately prepare a new website.'}
-            </p>
-          </div>
-          {!session && <Link className="button button-secondary" href={signInPath('/submit-to-directories')}>Sign in</Link>}
-        </div>
         <div className="campaign-offers">
           {directoryOffers.map(({ name, count, price, features }) => (
             <article key={name} className={name === 'Complete' ? 'campaign-card campaign-card-complete' : 'campaign-card'}>
