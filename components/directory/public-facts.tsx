@@ -10,7 +10,7 @@ export function DirectoryIcon({ directory }: { directory: PublicDirectory }) {
 }
 
 export function DirectoryRatingAttribution() {
-  return <a href="https://ahrefs.com/" rel="noopener noreferrer" target="_blank">Domain Rating by Ahrefs</a>;
+  return <span className="directory-rating-attribution">Domain Rating by <a href="https://ahrefs.com/" rel="noopener noreferrer" target="_blank">Ahrefs</a></span>;
 }
 
 export function DirectoryRatings({ directory, showDate = false, sharedAttribution = false }: {

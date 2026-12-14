@@ -12,7 +12,7 @@ function markdownUrl(url: string): string {
   return `<${url.replace(/[<>]/g, character => encodeURIComponent(character))}>`;
 }
 
-const attribution = '[Domain Rating by Ahrefs](https://ahrefs.com/)';
+const attribution = 'Domain Rating by [Ahrefs](https://ahrefs.com/)';
 
 export function directoryMarkdown(slug: string | undefined, params: Record<string, string | undefined>): string | null {
   if (!slug) {
@@ -21,7 +21,7 @@ export function directoryMarkdown(slug: string | undefined, params: Record<strin
       const guide = getPublicGuide(directory.id) ? ` · [Guide](/directories/${directory.id}#submission-guide)` : '';
       const tags = directory.categories.length ? directory.categories.join(', ') : 'Category unknown';
       const workflow = isTestedDirectory(directory) ? 'Tested SubmitFarm MCP' : workflowLabel(directory);
-      return `- [${escape(directory.name)}](/directories/${directory.id}) · ${escape(tags)} · ${directory.packs} · ${backlinkLabel(directory)} · ${workflow}${guide}`;
+      return `- [${escape(directory.name)}](/directories/${directory.id}) · [Website](${markdownUrl(directory.website)}) · ${escape(tags)} · ${directory.packs} · ${backlinkLabel(directory)} · ${workflow}${guide}`;
     });
     const order = results.sort === 'name'
       ? 'Sorted by name. See each directory for its ratings.'

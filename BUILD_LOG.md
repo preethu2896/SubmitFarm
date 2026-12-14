@@ -993,3 +993,9 @@ TypeScript, scoped ESLint and all three Markdown route tests passed. Chrome veri
 Refined the public index with a centered SubmitFarm hero, compact rows, rating badges, quick filters, preparation links and directory questions. Added link-attribute filters based on public samples and the existing CurlShip pilot. Unknown attributes remain explicit. Preserved the one-page catalogue, descending DR4 default, linked Ahrefs attribution, detail pages and Markdown filtering. The redesign adds no campaign checkout or submission changes.
 
 Scoped ESLint, TypeScript and all three Markdown route tests passed. Local Chrome verified the redesigned layout at 320px, 390px, 768px and 1440px, all 134 entries, rating order, link filters, questions, detail navigation and Markdown. Tightened hero and filter spacing after reviewing the desktop and mobile screenshots.
+
+### Full-width directory and website links — 14 December 2026
+
+Expanded the directory catalogue to the viewport width and made row arrows link directly to official websites on desktop and mobile. Directory names lead to local details. Moved the linked Ahrefs credit into the results header and included official website links in Markdown. Scoped ESLint, TypeScript and the three Markdown route tests passed.
+
+Chrome verified the full-width catalogue at 320, 390, 1440 and 1920 pixels, all 134 official arrow targets, same-tab navigation, internal title links and linked attribution in HTML and Markdown.

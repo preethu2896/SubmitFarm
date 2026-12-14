@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Search } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import { DirectoryIcon, DirectoryRatingAttribution, DirectoryRatings, DirectoryStatus } from '@/components/directory/public-facts';
 import {
   backlinkFilters, backlinkLabel, defaultDirectorySort, directoryCatalogueQuestions, directoryCategories,
@@ -19,7 +19,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function Directories({ searchParams }: Props) {
   const results = searchPublicDirectories(await searchParams);
-  return <div className="wrap page-section directory-catalog-page directory-index">
+  const hasFilters = results.query || results.category || results.price || results.backlink || results.method || results.sort !== defaultDirectorySort;
+  return <div className="page-section directory-catalog-page directory-index">
     <header className="directory-catalog-hero">
       <h1>Find where to list <span>your product.</span></h1>
       <p>Compare pricing, link attributes and submission requirements across {publicDirectories.length} product directories.</p>
@@ -63,36 +64,40 @@ export default async function Directories({ searchParams }: Props) {
         </select></label>
         <button type="submit" className="button">Apply</button>
       </form>
-      <div className="directory-results-line">
-        <p>{results.count} {results.count === 1 ? 'directory' : 'directories'}</p>
-        {(results.query || results.category || results.price || results.backlink || results.method || results.sort !== defaultDirectorySort) && <Link href="/directories#browse-directories">Clear filters</Link>}
-      </div>
-      {results.count ? <div className="directory-results-group">
-        <div id="directory-ratings-source" className="directory-ratings-source"><DirectoryRatingAttribution /></div>
-        <ul className="directory-results" aria-describedby="directory-ratings-source">
-          {results.entries.map(directory => <li key={directory.id} className="directory-result">
-            <div className="directory-result-identity">
-              <DirectoryIcon directory={directory} />
-              <div className="directory-result-copy">
-                <div className="directory-result-heading">
-                  <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
-                  <span>{directory.domain}</span>
-                </div>
-                {directory.accepts && <p>{directory.accepts}</p>}
-                <div className="directory-result-meta">
-                  <span className="directory-category-label">{directory.categories[0] ?? 'Category unknown'}</span>
-                  <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
-                  <span>{backlinkLabel(directory)}</span>
-                  {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
-                  {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+      <div className="directory-results-group">
+        <div className="directory-results-line">
+          <div className="directory-result-summary">
+            <p>{results.count} {results.count === 1 ? 'directory' : 'directories'}</p>
+            {hasFilters && results.count > 0 && <Link href="/directories#browse-directories">Clear filters</Link>}
+          </div>
+          {results.count > 0 && <span id="directory-ratings-source"><DirectoryRatingAttribution /></span>}
+        </div>
+        {results.count > 0 ? (
+          <ul className="directory-results" aria-describedby="directory-ratings-source">
+            {results.entries.map(directory => <li key={directory.id} className="directory-result">
+              <div className="directory-result-identity">
+                <DirectoryIcon directory={directory} />
+                <div className="directory-result-copy">
+                  <div className="directory-result-heading">
+                    <h2><Link href={`/directories/${directory.id}`}>{directory.name}</Link></h2>
+                    <span>{directory.domain}</span>
+                  </div>
+                  {directory.accepts && <p>{directory.accepts}</p>}
+                  <div className="directory-result-meta">
+                    <span className="directory-category-label">{directory.categories[0] ?? 'Category unknown'}</span>
+                    <span>{directory.packs === 'Unknown' ? 'Pricing unknown' : directory.packs}</span>
+                    <span>{backlinkLabel(directory)}</span>
+                    {isTestedDirectory(directory) ? <DirectoryStatus directory={directory} /> : <span>{workflowLabel(directory)}</span>}
+                    {getPublicGuide(directory.id) && <Link href={`/directories/${directory.id}#submission-guide`}>Guide</Link>}
+                  </div>
                 </div>
               </div>
-            </div>
-            <DirectoryRatings directory={directory} sharedAttribution />
-            <Link href={`/directories/${directory.id}`} className="directory-result-link" aria-label={`View ${directory.name} details`}><ArrowRight aria-hidden="true" size={18} /></Link>
-          </li>)}
-        </ul>
-      </div> : <div className="reference-empty"><h2>No matching directories.</h2><Link href="/directories">Clear filters</Link></div>}
+              <DirectoryRatings directory={directory} sharedAttribution />
+              <a href={directory.website} className="directory-result-link" aria-label={`Visit ${directory.name} website`}><ArrowUpRight aria-hidden="true" size={18} /></a>
+            </li>)}
+          </ul>
+        ) : <div className="reference-empty"><h2>No matching directories.</h2><Link href="/directories">Clear filters</Link></div>}
+      </div>
     </section>
     <section className="directory-catalog-callout">
       <div>
