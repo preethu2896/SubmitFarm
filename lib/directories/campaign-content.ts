@@ -2,6 +2,7 @@ export const campaignTitle = 'Get your product discovered everywhere.';
 export const campaignDescription = 'Submit your product to relevant directories using your own AI assistant. Save hours of repetitive work, build visibility and discover new backlink opportunities.';
 export const campaignTerms = 'One-time payment. No subscription. No SubmitFarm launch required.';
 export const campaignFees = 'Each package covers one product. Third-party directory fees are separate and require your approval.';
+export const localBriefDescription = 'This prototype creates a brief in your browser for the local MCP setup. Paid campaigns and hosted MCP access are coming soon.';
 export const compatibilityDescription = 'The planned SubmitFarm MCP service will give your assistant one managed connection, with no self-hosting required.';
 export const assistantTargets = [
   { name: 'Claude Code', icon: '/brand/assistants/claude-code.png' },

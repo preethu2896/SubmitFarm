@@ -1,7 +1,7 @@
 import { directoryOffers } from '@/lib/offers';
 import {
   assistantTargets, campaignComparison, campaignDescription, campaignFees, campaignQuestions,
-  campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, ownerActions,
+  campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, localBriefDescription, ownerActions,
 } from './campaign-content';
 import { publicDirectories } from './public-catalog';
 
@@ -41,6 +41,7 @@ export function directoryCampaignMarkdown(): string {
     ...campaignQuestions.map(([question, answer]) => `### ${question}\n\n${answer}`),
     '## Ready to get your product discovered?',
     '[Explore the plans](/submit-to-directories#plans) · [Browse directories](/directories)',
+    localBriefDescription,
     '[Prepare a local brief](/submit-to-directories#prepare-brief) · [Explore the local MCP prototype](/mcp)',
   ].join('\n\n') + '\n';
 }

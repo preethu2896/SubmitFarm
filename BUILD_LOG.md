@@ -1025,3 +1025,9 @@ Scoped ESLint, TypeScript, and 12 homepage and Markdown tests passed. Local Chro
 ### Homepage redesign rollback — 14 December 2026
 
 Restored the homepage and its styles to the approved version at `00b89a6`. The application, component and library trees match that release. All 12 homepage and Markdown tests passed.
+
+### Directory submission landing page refinement — 14 December 2026
+
+Refined the existing hero, catalogue preview, section spacing and pricing cards. The mobile comparison uses stacked tasks with labeled columns. The build preview banner is hidden on this route. The local MCP brief disclosure and Markdown explain how the browser tool relates to the planned paid campaigns. All three plans remain coming soon.
+
+TypeScript, scoped ESLint and three Markdown route tests passed. Chrome passed at 320, 375, 390, 680, 768, 1024 and 1440 pixels. Checks covered pricing alignment, the responsive table, keyboard FAQ, the local brief, the sign-in entry and banner visibility on the directory campaign page and pricing page.

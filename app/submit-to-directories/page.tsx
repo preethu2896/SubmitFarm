@@ -7,7 +7,7 @@ import { verifiedSession } from '@/lib/auth/account';
 import { signInPath } from '@/lib/auth/navigation';
 import {
   assistantTargets, campaignComparison, campaignDescription, campaignFees, campaignQuestions,
-  campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, ownerActions,
+  campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, localBriefDescription, ownerActions,
 } from '@/lib/directories/campaign-content';
 import { getPublicDirectory, publicDirectories } from '@/lib/directories/public-catalog';
 import { directoryOffers } from '@/lib/offers';
@@ -111,13 +111,19 @@ export default async function DirectoryService() {
 
       <section className="campaign-section" aria-labelledby="comparison-heading">
         <h2 id="comparison-heading">On your own vs. SubmitFarm.</h2>
-        <table className="campaign-comparison">
-          <thead><tr><th scope="col">Task</th><th scope="col">On your own</th><th scope="col">With SubmitFarm</th></tr></thead>
-          <tbody>
-            {campaignComparison.map(([task, manual, assisted, planned]) => <tr key={task}>
-              <th scope="row">{task}</th>
-              <td>{manual}</td>
-              <td>{assisted}{planned && <small>Planned</small>}</td>
+        <table className="campaign-comparison" role="table" aria-labelledby="comparison-heading">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Task</th>
+              <th scope="col" role="columnheader">On your own</th>
+              <th scope="col" role="columnheader">With SubmitFarm</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {campaignComparison.map(([task, manual, assisted, planned]) => <tr key={task} role="row">
+              <th scope="row" role="rowheader">{task}</th>
+              <td role="cell"><span className="campaign-comparison-label" aria-hidden="true">On your own</span>{manual}</td>
+              <td role="cell"><span className="campaign-comparison-label" aria-hidden="true">With SubmitFarm</span>{assisted}{planned && <small>Planned</small>}</td>
             </tr>)}
           </tbody>
         </table>
@@ -145,6 +151,7 @@ export default async function DirectoryService() {
 
       <details id="prepare-brief" className="campaign-prototype">
         <summary>Prepare a local brief for the MCP prototype<ChevronDown size={17} aria-hidden="true" /></summary>
+        <p className="campaign-prototype-note">{localBriefDescription}</p>
         <SubmissionPlanner />
         <Link className="quiet-link" href="/mcp">Explore the local MCP prototype</Link>
       </details>
