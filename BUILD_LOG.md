@@ -1053,3 +1053,8 @@ Removed the product selection placeholder and its sign-in link from the director
 Measured the supplied 1920px reference and applied its spacing to the matching homepage sections. The desktop launch form is 576px wide, the board and sidebar use a 32px gap, and launch rows have a 104px minimum height. The lower guide and launch form follow the wider homepage gutters.
 
 Chrome verified 320, 390, 768, 1024, 1440 and 1920 pixels, including no horizontal overflow, the weekly countdown and All time navigation. All 12 homepage and Markdown tests passed.
+
+## 14 December 2026 - Step 4 badge sizing
+
+- Compared the ProductsFarm screenshot and its 220 × 48 px embed with the existing SubmitFarm badge assets. Adjusted the Step 4 preview tile to 246 × 84 px at full size and reused the shared badge dimensions in the preview and embed.
+- Seven badge tests passed with `node node_modules/vitest/vitest.mjs run tests/badges.test.ts tests/launch-badge.test.ts`. A Chromium layout check using the app stylesheet and both real badge assets passed at 1440, 390 and 320 px. The local full-wizard browser check timed out connecting to the dev server.

@@ -10,6 +10,8 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 ## Site spacing pass - 14 December 2026
 
+The Step 4 website badge uses a compact 246 × 84 px preview tile at its full size. Both themes use the same 220 × 48 px dimensions in the preview and copied HTML.
+
 Shared page spacing adapts to screen width, and the footer uses a stable four-column grid on desktop and tablet with two columns on phones. The homepage uses the reference screenshot for desktop spacing. The centered launch form reaches 576px, and the weekly board and its sidebar sit 32px apart on wide screens. The guide and closing form use the wider homepage gutters. The board and sidebar stack on smaller screens.
 
 ## Global typography standardization — 14 December 2026

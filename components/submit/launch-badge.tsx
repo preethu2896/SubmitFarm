@@ -3,7 +3,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { launchBadgeUrls } from '@/lib/launch-badge';
-import { BADGE_ASSET_FILES, isValidBadgeSlug, type BadgeTheme } from '@/lib/badges';
+import { BADGE_ASSET_FILES, BADGE_HEIGHT, BADGE_WIDTH, isValidBadgeSlug, type BadgeTheme } from '@/lib/badges';
 
 export function LaunchBadge({ domain, website, slug, saved }: {
   domain: string;
@@ -23,7 +23,7 @@ export function LaunchBadge({ domain, website, slug, saved }: {
   const urls = launchBadgeUrls(slug);
   if (theme === 'dark') urls.image.searchParams.set('theme', 'dark');
   const imageSrc = urls.image.href.replaceAll('&', '&amp;');
-  const snippet = `<a href="${urls.target.href}" target="_blank" rel="noopener"><img src="${imageSrc}" alt="Featured on SubmitFarm" width="220" height="48" /></a>`;
+  const snippet = `<a href="${urls.target.href}" target="_blank" rel="noopener"><img src="${imageSrc}" alt="Featured on SubmitFarm" width="${BADGE_WIDTH}" height="${BADGE_HEIGHT}" /></a>`;
 
   useEffect(() => {
     if (!id || !revision) return;
@@ -83,7 +83,7 @@ export function LaunchBadge({ domain, website, slug, saved }: {
       <div className="launch-badge-embed">
         <div className={`launch-badge-image ${theme}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/badges/${BADGE_ASSET_FILES.featured[theme]}`} alt="Featured on SubmitFarm" width="220" height="48" />
+          <img src={`/badges/${BADGE_ASSET_FILES.featured[theme]}`} alt="Featured on SubmitFarm" width={BADGE_WIDTH} height={BADGE_HEIGHT} />
         </div>
         {validSlug ? <pre tabIndex={0} aria-label="Badge HTML"><code>{snippet}</code></pre> : <p>Choose a valid page address in Details to get the embed code.</p>}
       </div>

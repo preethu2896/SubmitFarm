@@ -5398,16 +5398,18 @@ body:has(.submit-page-shell) {
 .launch-badge-embed {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .launch-badge-image {
   display: grid;
   place-items: center;
-  padding: 10px;
+  align-self: start;
+  padding: 17px 12px;
   max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .launch-badge-image.dark {
@@ -5423,7 +5425,7 @@ body:has(.submit-page-shell) {
   flex: 1 1 220px;
   min-width: 0;
   margin: 0;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   white-space: pre-wrap;
