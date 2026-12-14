@@ -379,6 +379,7 @@ test('Page 01 homepage structure, full-width navbar, real-data board, directory 
       headerWidth: header?.width ?? 0,
       viewportWidth: window.innerWidth,
       logoFont: logoStyle?.fontFamily ?? '',
+      displayFont: getComputedStyle(document.documentElement).getPropertyValue('--instrument-serif').trim(),
       logoSize: logoStyle?.fontSize ?? '',
       logoWeight: logoStyle?.fontWeight ?? '',
       logoImageSrc: document.querySelector('.site-header .logo .logo-mark-image')?.getAttribute('src') ?? '',
@@ -387,7 +388,9 @@ test('Page 01 homepage structure, full-width navbar, real-data board, directory 
     };
   });
   expect(headerGeometry.headerWidth).toBe(headerGeometry.viewportWidth);
-  expect(headerGeometry.logoFont).toContain('Instrument Serif');
+  expect(headerGeometry.displayFont).toBeTruthy();
+  const firstFamily = (stack: string) => stack.split(',')[0].trim().replace(/["']/g, '');
+  expect(firstFamily(headerGeometry.logoFont)).toBe(firstFamily(headerGeometry.displayFont));
   expect(headerGeometry.logoSize).toBe('24px');
   expect(headerGeometry.logoWeight).toBe('400');
   expect(headerGeometry.logoImageSrc).toBe('/brand/logo.png');

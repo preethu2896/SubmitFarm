@@ -1031,3 +1031,9 @@ Restored the homepage and its styles to the approved version at `00b89a6`. The a
 Refined the existing hero, catalogue preview, section spacing and pricing cards. The mobile comparison uses stacked tasks with labeled columns. The build preview banner is hidden on this route. The local MCP brief disclosure and Markdown explain how the browser tool relates to the planned paid campaigns. All three plans remain coming soon.
 
 TypeScript, scoped ESLint and three Markdown route tests passed. Chrome passed at 320, 375, 390, 680, 768, 1024 and 1440 pixels. Checks covered pricing alignment, the responsive table, keyboard FAQ, the local brief, the sign-in entry and banner visibility on the directory campaign page and pricing page.
+
+### Global typography standardization — 14 December 2026
+
+Switched the app to locally optimized Instrument Serif Regular and Instrument Sans Variable. Shared CSS and Tailwind tokens now cover body, display and monospace roles. Removed legacy font imports and unused font dependencies. Updated type roles for product names, cards, navigation, pricing, forms and Clerk. Font files and OFL licenses are included with the app. B18 awaits owner review.
+
+TypeScript, scoped ESLint, 12 homepage and Markdown tests, and frozen lockfile validation passed. Local Chrome verified computed families, representative weights, both loaded font faces and document overflow on 14 public page types at 320, 375, 390, 768 and 1440 pixels. Dashboard and admin were checked signed out. The screenshot comparison uses the same private browser test draft on the product wizard.

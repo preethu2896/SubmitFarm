@@ -4,7 +4,7 @@ Updated 10 December 2026. Latest explicit owner clarification: **Unfair.so for D
 
 ## Visual reference
 
-Homepage layout: a compact open hero, ranked rows alongside directory and results links on desktop, and a single feed followed by the directory card on mobile. Use the SubmitFarm blue palette and the same Instrument Serif regular face for the hero, display headings, and wordmark. Geist serves the homepage body, controls, and supporting labels. The homepage has no ad slots, sponsored treatment, or floating ad.
+Homepage layout: a compact open hero, ranked rows alongside directory and results links on desktop, and a single feed followed by the directory card on mobile. Use the SubmitFarm blue palette and the same Instrument Serif regular face for the hero, display headings, and wordmark. Instrument Sans serves the homepage body, controls, and supporting labels. The homepage has no ad slots, sponsored treatment, or floating ad.
 
 The 11 December site redesign uses connected discovery navigation across board, catalog and archives. Pale blue surfaces mark high-priority areas such as the homepage URL entry, listing heading, and campaign entry. The dashboard uses a separate workspace navigation column that wraps into a row on smaller screens. Keep the launch step content and primary actions inside the existing wizard flow.
 
@@ -12,7 +12,21 @@ Use https://unfair.so/ for appearance: white canvas, dark ink, electric blue act
 
 ## Typography and palette
 
-Body: self-hosted Inter Variable. Display: current self-hosted Instrument Serif 400 fallback for editorial hero, page and section headings, with light weight/tight tracking and responsive scale. The owner has explicitly deferred proprietary pixel typography. Do not buy/download/implement it or treat licensing as a blocker. The current fallback is not an exact match. Brand wordmark & favicon (10 December 2026): the shared `SubmitFarm` brand mark in the navbar, mobile drawer, footer and auth uses the rounded-square `#0033ff` icon (`public/brand/logo.png`, favicon `app/icon.png` + `app/apple-icon.png`) paired with self-hosted `Instrument Serif` `400` (`24px` desktop, `22px` `<=640px`, `19px` `<=359px`, `letter-spacing: -0.025em`, `Submit` `#1a1a1a` and `Farm` `#0033ff`). Sponsored placement cards (`is-sponsored`) pair the `#EBEFFF` tint and subtle `#0033FF` border with the white crown inside a `#0033FF` circle SVG when authorized.
+The permanent SubmitFarm type system uses Instrument Serif Regular and Instrument Sans Variable. The root layout self-hosts both through `next/font/local`. Use `--font-display` for editorial type, `--font-body` for interface type, and `--font-mono` for code, configuration and embed snippets. Tailwind’s font utilities resolve to the same tokens.
+
+| Role | Family | Weight |
+| --- | --- | --- |
+| Wordmark, hero, major page headings, marketing section headings and display prices | Instrument Serif | 400 |
+| Product names and card headings | Instrument Sans | 600 |
+| Navigation and form labels | Instrument Sans | 500 |
+| Buttons | Instrument Sans | 500–600 |
+| Body, form inputs, captions and metadata | Instrument Sans | 400 |
+| Tables and directory listings | Instrument Sans | 400–500 |
+| Dashboard and admin interface | Instrument Sans | 400–600 |
+
+Use the regular Instrument Serif face without synthesized bold. Keep body tracking natural, and use compact tracking only where display text benefits from it. The self-hosted WOFF2 files ship with their OFL licenses. Instrument Sans uses the default width with the full weight range. [Instrument typefaces source](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl)
+
+The shared wordmark uses Instrument Serif Regular with the existing rounded blue icon. It measures 24px on desktop, 22px at 640px and below, and 19px at 359px and below. Submit uses #1A1A1A and Farm uses #0033FF. Sponsored cards retain the blue tint and crown treatment.
 
 Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(48px, 6.2vw, 88px)`, page H1 `clamp(40px, 4.5vw, 64px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets on mobile/interactive forms; the full-width desktop navigation (`60px` desktop, `36px` horizontal padding, `1px solid #e5e5e5` bottom border) places wordmark, `Launch board`, `All products`, `Upcoming`, `More` and the dark `Submit to directories` button (`#1a1a1a`) on the left, and blue `Launch` + `Sign in`/account controls on the right, with a `58px` mobile header and accessible `<=850px` grouped drawer. Keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
 
@@ -33,7 +47,7 @@ Inspect desktop and 320/375px mobile pages, keyboard focus, overflow, long conte
 
 `app/theme.css` remains the single application stylesheet. Shared rules were edited in place; duplicate selectors were consolidated and obsolete generated-product-artwork rules removed. The approved logo, favicon, medals, crown and badge assets remain intact.
 
-- Typography: Inter Variable 16px/1.65 body; 16px form inputs; 14px primary actions; 12px minimum ordinary captions. Instrument Serif 400 for editorial display, page and section headings; Inter 500–600 for cards, forms, workspace and moderation headings. No new fonts or pixel typography.
+- Typography scale: 16px body and form inputs, 14px primary actions, and 12px minimum ordinary captions. Apply the current family and weight roles above.
 - Composition: 1200px content container, 64–80px desktop page spacing, centred editorial homepage with a bounded 680px URL field, quiet neutral sections, consistent bordered panels and restrained blue actions. Existing responsive breakpoints remain; homepage spacing adapts down to 320px.
 - Surfaces: approved palette, 8px controls and 12px panels; status colours retain meaning. Shadows are limited to floating menus/dialogs. Initial-letter product avatars use the blue tint, never an invented product screenshot.
 - Real data: discovery, categories, recent/top feeds and product detail routes use the anonymous-RLS published/non-sample reader. Unknown product and fabricated founder detail URLs return 404. Unsupported archives, comparisons, locations, technology and founder datasets show clear empty states. No new profile, booking, payment or marketplace functionality was added.

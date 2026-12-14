@@ -1,4 +1,3 @@
-import '@fontsource-variable/geist/wght.css';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Trophy } from 'lucide-react';
 import { getCurrentLaunchBoard, getGenuineHomepageCatalog } from '@/lib/products/public-catalog';
