@@ -1021,3 +1021,7 @@ Scoped ESLint, TypeScript and all three Markdown tests passed. Chrome checked 32
 Redesigned the intended route, `/`, with a split desktop hero, stacked mobile launch form, grouped board header and voting status, and clearer visual separation for the directory rail and launch guide. Restored the approved directory submission landing page from before the separate redesign.
 
 Scoped ESLint, TypeScript, and 12 homepage and Markdown tests passed. Local Chrome passed at 320, 375, 390, 768, 1024 and 1440 pixels. The browser checked the hero form route, weekly menu keyboard access, all-time view, voting status and reduced motion. The local board displayed its empty state. The homepage tests cover populated genuine-record rendering and voting window transitions.
+
+### Homepage redesign rollback — 14 December 2026
+
+Restored the homepage and its styles to the approved version at `00b89a6`. The application, component and library trees match that release. All 12 homepage and Markdown tests passed.

@@ -16,7 +16,9 @@ The landing page is separate from campaign implementation. Starter opens first a
 
 ## Site redesign and B12 discovery — 11 December 2026
 
-The homepage pairs the Instrument Serif headline with a blue-tinted launch form on desktop and stacks them on mobile. The weekly board and its countdown follow the hero. Geist serves body text and controls.
+The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold below 901px and regular on desktop. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
+
+The homepage hero uses one line on desktop and two lines below 901px. On phones, the week controls sit directly beside the board heading.
 
 The homepage introduction describes drafting a launch page from a website, reviewing it, and submitting it to the weekly board. The Markdown homepage uses the same copy.
 

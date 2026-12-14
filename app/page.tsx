@@ -57,27 +57,23 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
 
       <div className="reference-board-layout">
         <section className="home-board-column" aria-labelledby="weekly-launches-heading">
-          <header className="home-board-header">
-            <div className="board-title">
-              <h2 id="weekly-launches-heading">{allTime ? 'All-time launch rankings' : 'This week’s launches'}</h2>
-              <nav className="board-view-switch" aria-label="Product discovery">
-                <details className="board-week-menu">
-                  <summary className={!allTime ? 'is-current' : undefined}>This week <ChevronDown size={14} aria-hidden="true" /></summary>
-                  <div className="board-week-links">
-                    <Link href="/" aria-current={!allTime ? 'page' : undefined}>This week’s launches</Link>
-                    <Link href="/upcoming">Upcoming launches</Link>
-                    <Link href="/weeks">Launch archives</Link>
-                  </div>
-                </details>
-                <Link href="/?view=all" aria-current={allTime ? 'page' : undefined}>All time</Link>
-              </nav>
-            </div>
-            {allTime
-              ? <p className="home-board-period">Ranked by votes from this week and completed launch weeks.</p>
-              : <BoardVotingCountdown week={currentWeek} hasVoting={hasVoting} serverNow={now.getTime()} />}
-          </header>
+          <div className="board-title">
+            <h2 id="weekly-launches-heading">{allTime ? 'All-time launch rankings' : 'This week’s launches'}</h2>
+            <nav className="board-view-switch" aria-label="Product discovery">
+              <details className="board-week-menu">
+                <summary className={!allTime ? 'is-current' : undefined}>This week <ChevronDown size={14} aria-hidden="true" /></summary>
+                <div className="board-week-links">
+                  <Link href="/" aria-current={!allTime ? 'page' : undefined}>This week’s launches</Link>
+                  <Link href="/upcoming">Upcoming launches</Link>
+                  <Link href="/weeks">Launch archives</Link>
+                </div>
+              </details>
+              <Link href="/?view=all" aria-current={allTime ? 'page' : undefined}>All time</Link>
+            </nav>
+          </div>
           {allTime ? (
             <>
+              <p className="home-board-period">Ranked by votes from this week and completed launch weeks.</p>
               {allTimeResults?.length ? (
                 <ol className="board-all-time">
                   {allTimeResults.map(result => (
@@ -95,7 +91,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
                 </div>
               )}
             </>
-          ) : <DiscoveryFeed found={found} voting={voting} />}
+          ) : (
+            <>
+              <BoardVotingCountdown week={currentWeek} hasVoting={hasVoting} serverNow={now.getTime()} />
+              <DiscoveryFeed found={found} voting={voting} />
+            </>
+          )}
           {hasBoardEntries && (
             <Link className="board-all-link" href="/products">Browse all products <ArrowUpRight size={16} aria-hidden="true" /></Link>
           )}
