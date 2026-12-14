@@ -213,10 +213,11 @@ test('small screens have no document overflow', async ({ page }) => {
 
 test('directory filtering and local brief preparation work without submission', async ({ page, request }) => {
   await page.goto('/directories');
-  await page.getByRole('searchbox', { name: 'Search directories' }).fill('CurlShip');
-  await page.getByRole('button', { name: 'Filter', exact: true }).click();
-  await expect(page.locator('.directory-list article')).toHaveCount(1);
+  await page.getByRole('searchbox', { name: 'Search', exact: true }).fill('CurlShip');
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.locator('.directory-result')).toHaveCount(1);
   await page.goto('/submit-to-directories');
+  await page.getByText('Prepare a local brief for the MCP prototype', { exact: true }).click();
   await page.getByLabel('Product name', { exact: true }).fill('Reviewable demo');
   await page.getByLabel('Public product URL', { exact: true }).fill('https://example.org');
   await page.getByLabel('Contact email', { exact: true }).fill('owner@example.org');

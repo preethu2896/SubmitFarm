@@ -63,9 +63,9 @@ Marketplace later: ownership-reviewed sale listing -> private buyer inquiries. N
 | First product Free option | Free; owner may choose Premium instead | Assigned earliest available Free week; live workflow pending |
 | Premium launch | $15 once/product | Optional for first, required later; lifetime status and available week selection; not released |
 | Legacy day spotlight | $9 historical | Held as a future distinct advertising proposal |
-| Directory Starter | $39 once/up to 30 | Proposed, one product campaign |
-| Directory Growth | $69 once/up to 60 | Proposed, proven coverage required |
-| Directory Complete | $99 once/up to 100 | Proposed, proven coverage required |
+| Directory Starter | $29 once/up to 30 | Coming soon, one product campaign |
+| Directory Growth | $49 once/up to 60 | Coming soon, proven coverage required |
+| Directory Complete | $79 once/up to 100 | Coming soon, proven coverage required |
 | Marketplace | TBD | Later demand pilot |
 
 All one-time; no automatic renewals. Old $69/35 and $129/75 manual offers are superseded in the target model. Hold the old $9/$29 extra spotlight proposals; lifetime Premium is the primary paid launch offer, with no duplicate exposure billing. Directory fees/customer AI usage are separate. Acknowledged submission is not acceptance or guaranteed live exposure. See the full plan for contracted quantity, eligibility, replacement/refund and access-window decisions.

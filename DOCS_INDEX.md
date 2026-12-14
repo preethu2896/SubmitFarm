@@ -9,7 +9,7 @@
 - First product chooses Free or $15 once Premium; later products require Premium. Premium is lifetime for that product, not unlimited account products. First paid launch does not bank a later Free product.
 - Every launch needs moderation and three eligible distinct-product feedback tests; payment does not bypass the gate or change organic rank.
 - Directory submissions are executed automatically by the customer's browser-capable assistant, with owner-action checkpoints and persistent tracking. No manual-service package.
-- Proposed one-product directory campaigns: Starter $39/30, Growth $69/60, Complete $99/100, including required MCP access. Directory fees and customer AI usage are separate.
+- Approved one-product directory campaign prices: Starter $29/30, Growth $49/60, Complete $79/100, including required MCP access. Directory fees and customer AI usage are separate.
 - Weekly booking/voting is now planned: Free assigned earliest Free week; Premium chooses an available Premium week. Planning defaults 35 Free/10 Premium seats, full future Monday-Sunday UTC weeks. Old $9/$29 extra spotlight proposals held.
 - Buy-and-sell listings/inquiries are later; fees and acquisition-transaction scope are undecided.
 - All commerce is one-time. No paid offers or live backend workflows are released by these documentation changes.

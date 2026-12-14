@@ -28,7 +28,13 @@ test('pricing and directory Markdown agree on current automated offers', async (
     }));
     const body = await response.text();
     expect(response.status).toBe(200);
-    for (const price of ['$39', '$69', '$99']) expect(body).toContain(price);
+    for (const price of ['$29', '$49', '$79']) expect(body).toContain(price);
     expect(body).not.toMatch(/manual service|35 manual|75 manual|Day spotlight/);
+    if (path !== '/pricing') {
+      expect(body).toContain('### Starter');
+      expect(body).toContain('Planned compatibility targets: Claude Code, Codex, Google Antigravity.');
+      expect(body).toContain('### Is directory approval guaranteed?');
+      expect(body.match(/Coming soon\./g)).toHaveLength(3);
+    }
   }
 });

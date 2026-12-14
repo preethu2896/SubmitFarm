@@ -94,7 +94,7 @@ Validate released SKU, server price, identity, eligible owned published listing 
 
 Verify raw webhook requests through the provider SDK. Process event IDs idempotently; reconcile order, amount, currency, and payment state. Fulfill transactionally or through a durable outbox. Browser redirects cannot authorize fulfillment.
 
-Spotlight duration begins at activation and expires without renewal. Proposed automated directory campaign quotas are 30/60/100 at $39/$69/$99 for one product; old manual packages are superseded. Snapshot contracted quantity, offer version, approved fit, price/currency and terms. Count unique acknowledged submissions, not drafts/skips or guaranteed live listings. Publish capacity, delivery, access/support and refund terms before sale. No recurring billing or Reddit/newsletter bundles.
+Spotlight duration begins at activation and expires without renewal. Approved automated directory campaign quotas are up to 30/60/100 at $29/$49/$79 for one product; old manual packages are superseded. Snapshot contracted quantity, offer version, approved fit, price/currency and terms. Count unique acknowledged submissions, not drafts/skips or guaranteed live listings. Publish capacity, delivery, access/support and refund terms before sale. No recurring billing or Reddit/newsletter bundles.
 
 ## Caching
 

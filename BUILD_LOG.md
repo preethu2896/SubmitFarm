@@ -999,3 +999,13 @@ Scoped ESLint, TypeScript and all three Markdown route tests passed. Local Chrom
 Expanded the directory catalogue to the viewport width and made row arrows link directly to official websites on desktop and mobile. Directory names lead to local details. Moved the linked Ahrefs credit into the results header and included official website links in Markdown. Scoped ESLint, TypeScript and the three Markdown route tests passed.
 
 Chrome verified the full-width catalogue at 320, 390, 1440 and 1920 pixels, all 134 official arrow targets, same-tab navigation, internal title links and linked attribution in HTML and Markdown.
+
+### Directory submission landing page — 14 December 2026
+
+Published the public landing page implementation in `app/submit-to-directories/page.tsx` and scoped styles in `app/theme.css`. Shared campaign copy and the directory Markdown twin live in `lib/directories`. The page reuses verified catalogue icons and count, site navigation, footer and authentication. It keeps the local MCP brief under a disclosure and includes the proposed three-step campaign workflow, comparison and 14-question FAQ.
+
+Updated shared directory offers and active pricing documents to Starter $29, Growth $49 and Complete $79. All three are Coming soon. Starter remains first in the release order. The next campaign work is the approved pilot and coverage sequence in BUILD_PLAN.md. Product launch prices stay outside this pricing change.
+
+Scoped ESLint, TypeScript and all three Markdown route tests passed. Chrome verified layouts and loaded assets at 320, 375, 390, 768 and 1440 pixels, plus RTL at 320, 720 and 1440 pixels. Checks covered equal desktop pricing cards, fonts, metadata, anchors, keyboard FAQ access, the signed-out sign-in link, local brief preparation and Markdown. The full signed-in purchase path awaits hosted campaign commerce and product selection.
+
+Official assistant icons were sourced from the [Claude Code documentation](https://code.claude.com/docs/en/overview), the [Codex product page](https://openai.com/codex/) and [Google Antigravity’s press assets](https://antigravity.google/press).

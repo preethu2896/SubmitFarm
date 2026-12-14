@@ -8,6 +8,12 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 **13 December 2026. Directory campaign workflow finalized.** The owner approved the [independent directory campaign workflow](WORKFLOW_ALIGNMENT.md#approved-directory-campaign-workflow) as a documentation decision. The [directory implementation order](#directory-campaign-implementation-order) supersedes earlier campaign dependencies. No new build unit, checkout, hosted migration or external submission is authorized here.
 
+## Directory submission landing page — 14 December 2026
+
+The public `/submit-to-directories` landing page presents Starter at $29, Growth at $49 and Complete at $79 for one product. All three packages are Coming soon. The page includes the real catalogue count, planned assistant compatibility, the campaign workflow, comparison, FAQ, and a public Markdown twin. The existing local brief remains available in an expandable panel.
+
+The landing page is separate from campaign implementation. Starter opens first after eligible coverage, client compatibility, account-bound MCP access and checkout pass their release gates. Growth and Complete require additional proven coverage. Further B17 pilots and hosted campaign work follow the directory implementation order and await explicit authorization.
+
 ## Site redesign and B12 discovery — 11 December 2026
 
 The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold below 901px and regular on desktop. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
@@ -285,7 +291,7 @@ Unknown results remain reserved until reconciled. Retrying a transport failure c
 
 Require sign-in to purchase and bind verified payment to the owner, approved product and specific campaign. The package includes account-bound access to the shared remote MCP service. A copied endpoint or campaign identifier does not grant access. Check active entitlement before each protected operation, protect concurrent quota claims and revoke access on the applicable lifecycle event. Customer AI and destination fees remain separate.
 
-Upgrade the same campaign, retaining completed work. Under current proposed prices, upgrading 30-directory coverage to 60 is not a new full purchase: quote $30 extra for Starter $39 to Growth $69, $60 extra for Starter to Complete $99, or $30 extra for Growth to Complete. Calculate with order/offer versions and disclosed discount/tax rules, not a client-supplied amount. Grants increase only after verified payment. Downgrades/refunds must not create negative coverage or undo external submissions.
+Upgrade the same campaign, retaining completed work. Under the approved prices, the planned upgrade price differences are $20 from Starter to Growth, $50 from Starter to Complete, and $30 from Growth to Complete. Calculate with order/offer versions and disclosed discount/tax rules, not a client-supplied amount. Grants increase only after verified payment. Downgrades/refunds must not create negative coverage or undo external submissions.
 
 Pause, disconnect, cancel, refund, expire and delete are distinct actions. Pause preserves work; disconnect revokes a connection; cancellation stops new work; refunds change unused entitlement; expiry/deletion still reconcile in-flight unknown outcomes. Never claim remote revocation uninstalls local software or erases exported material. Quota and remedy rules must be settled before paid release. Prove relevant supported coverage, not just a large URL catalog.
 
@@ -309,7 +315,7 @@ No secret belongs in this file, logs, public Markdown or a handoff prompt. Recor
 | Vote privacy/retention/deletion/abuse corrections | B11/B16 | Required policy, not finalized | Preserve safe public aggregate/private identity boundary |
 | Real product/owner authority and approved assets | B20 onward | Zipora was approved for one Free CurlShip submission only; broader hosted pilot authorization remains pending | Obtain product and destination-specific approval before live writes |
 | Supported assistant/browser setups | B20/B24 | No commercial compatibility matrix verified | Test real capability and documented owner takeover |
-| Directory prices, campaign access/support window, skips/replacements and partial remedy | B23-B24 | $39/$69/$99 and 90-day window/refund formula are proposals | Confirm before sale; no unlimited lifetime hosted campaign promise |
+| Directory prices, campaign access/support window, skips/replacements and partial remedy | B23-B24 | Prices approved at $29/$49/$79. The 90-day window and refund formula remain proposals | Confirm before sale; no unlimited lifetime hosted campaign promise |
 | Marketplace price/providers | B26-B27 | Undecided/deferred | Do not invent fees or transaction support |
 
 If an input is absent, implement only independently testable authorized work and record the exact unverified part. Missing external credentials do not justify fake success or silently skipping required checks.

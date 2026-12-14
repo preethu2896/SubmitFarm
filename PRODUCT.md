@@ -10,7 +10,7 @@ Updated 5 December 2026. [PRD.md](PRD.md) defines scope and offers; [END_TO_END_
 
 ## Users and purpose
 
-Founders launch products, exchange feedback and automate directory distribution through their own browser-capable assistants. Buyers and sellers may use a later product-sale marketplace. The first product may choose Free or $15 once Premium, while later products require Premium. Lifetime Premium and assigned/chosen weekly launches are separate from proposed $39/$69/$99 product-bound directory campaigns. All payments are one-time; no manual directory service or duplicate MCP license purchase.
+Founders launch products, exchange feedback and automate directory distribution through their own browser-capable assistants. Buyers and sellers may use a later product-sale marketplace. The first product may choose Free or $15 once Premium, while later products require Premium. Lifetime Premium and assigned/chosen weekly launches are separate from unreleased $29/$49/$79 product-bound directory campaigns. All payments are one-time; no manual directory service or duplicate MCP license purchase.
 
 ## Brand personality
 

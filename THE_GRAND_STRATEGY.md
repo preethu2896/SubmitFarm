@@ -27,9 +27,9 @@ Every launch needs three tests of different other makers' products; 15 server-me
 | First product Free option | Free | Only first product, assigned available Free week; Premium is optional instead |
 | Premium launch | $15 once/product | First optionally paid; later required; lifetime product status, available week choice, launch-week Sponsored presentation |
 | Legacy day spotlight | $9 old proposal | Held for separately scoped future advertising |
-| Directory Starter | $39 once | One product, up to 30 relevant acknowledged submissions |
-| Directory Growth | $69 once | Same workflow, up to 60 |
-| Directory Complete | $99 once | Same workflow, up to 100 |
+| Directory Starter | $29 once | One product, up to 30 relevant acknowledged submissions |
+| Directory Growth | $49 once | Same workflow, up to 60 |
+| Directory Complete | $79 once | Same workflow, up to 100 |
 | Marketplace later | TBD | Potential one-time sale-listing/featuring fee after a demand pilot |
 
 These are proposals, not released offers. No manual directory plans or separate duplicate MCP license fee. The directory customer supplies their assistant/browser execution; we supply researched targets, maintained guides, MCP orchestration, permissions and tracking. Customer AI usage and paid destination fees are separate. No article, Reddit or newsletter bundle. A paid package does not make directory acceptance or live listings guaranteed.
@@ -38,7 +38,7 @@ The legacy $69/35 and $129/75 manual offers are superseded. Hold the old $9/$29 
 
 ## Economics and evidence
 
-Validate payment fees/taxes, infrastructure, guide maintenance, support per campaign, failures and refunds. Automation reduces some execution labor; it does not eliminate support or make margins known. Test $39 Starter after 30 relevant destinations work, then validate bigger packages. Customer-funded AI/browser usage is disclosed, not hidden in cheap-looking package prices. Specify access, support/update and retention periods; no lifetime unlimited hosted-service promise.
+Validate payment fees/taxes, infrastructure, guide maintenance, support per campaign, failures and refunds. Automation reduces some execution labor; it does not eliminate support or make margins known. Verify the $29 Starter release after 30 relevant destinations work, then validate bigger packages. Customer-funded AI/browser usage is disclosed, not hidden in cheap-looking package prices. Specify access, support/update and retention periods; no lifetime unlimited hosted-service promise.
 
 Measure launch activation, feedback wait time/distribution, reported usefulness, directory fit, acknowledged delivery, owner interventions, ambiguous outcomes, live checks, support time and refunds. Do not count every website click as a person or every packet as a submission.
 

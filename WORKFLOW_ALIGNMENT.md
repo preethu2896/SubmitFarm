@@ -97,7 +97,7 @@ Bound loading; preserve inputs on error; provide retry, true empty states and cl
 - 35 Free/10 Premium planning pools, 21 future full UTC weeks, 24-hour cutoff, bounded holds. Free assigned / Premium selectable; no current-week entry in initial scope.
 - $15 lifetime per product; no paid organic advantage. Labelled launch-week Sponsored presentation separate from ranking; no perpetual homepage placement, required badge or paid dofollow promise.
 - Existing weekly/all-time vote and tie contracts remain in WEEKLY_LAUNCHES.md. Do not reopen them merely because the external chatbot marked them unresolved. Explicit policy changes need owner approval.
-- Directory $39/30, $69/60, $99/100 are proposed automated campaigns with included MCP access, not manual offers. Validate inventory before purchase; acknowledged evidence-backed unique submissions fulfil quota; live verification never double-counts. Owner decides login/verification/fees/badges; no blind unknown retries or credential collection.
+- Directory packages at $29/30, $49/60 and $79/100 are approved for the coming-soon landing page. Campaigns use assistant execution with included MCP access, not manual offers. Validate inventory before purchase; acknowledged evidence-backed unique submissions fulfil quota; live verification never double-counts. Owner decides login/verification/fees/badges; no blind unknown retries or credential collection.
 - Marketplace buy/sell is separate later scope. No chosen fee, escrow or acquisition checkout.
 
 ## Approved directory campaign workflow

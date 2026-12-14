@@ -83,12 +83,12 @@ All prices USD; all payments one-time through Dodo when released. No subscriptio
 | First product Free option | $0 | First product only; permanent page, assigned available Free week | Working live founding-phase launch/booking/activation/voting loop |
 | Premium launch | $15 per product, one time | Optional for first, required for later products; lifetime Premium status, selectable available Premium week and launch-week Sponsored presentation | Working booking, entitlement, payment/activation/refund flow; final terms (and owner confirmation of founding-phase credit exemption) |
 | Legacy day/week spotlight proposals | $9 / $29 historical | Optional additional advertising only if distinct inventory/value is later approved | Held; not the current primary paid launch offer |
-| Directory Starter | $39 | One product campaign, up to 30 relevant acknowledged submissions | Proven coverage and campaign commerce |
-| Directory Growth | $69 | Same automation, up to 60 | Proven relevant supported coverage |
-| Directory Complete | $99 | Same automation, up to 100 | Proven relevant supported coverage |
+| Directory Starter | $29 | One product campaign, up to 30 relevant acknowledged submissions | Proven coverage and campaign commerce |
+| Directory Growth | $49 | Same automation, up to 60 | Proven relevant supported coverage |
+| Directory Complete | $79 | Same automation, up to 100 | Proven relevant supported coverage |
 | Marketplace | TBD | Potential one-time sale-listing/featuring service | Later demand pilot and explicit terms |
 
-The directory prices are working hypotheses, not proof of profitability. Each directory package includes required campaign MCP access; no manual-service package. Old $69/35 and $129/75 manual packages are superseded. $9 day/$29 week spotlight proposals are held to avoid overlap with Premium and are not automatic charges. The first product may upgrade to Premium; if it launches paid, it cannot leave a free allowance for a later product.
+The directory prices are approved. All packages are coming soon, with Starter first after coverage and checkout verification. Each directory package includes required campaign MCP access; no manual-service package. Old $69/35 and $129/75 manual packages are superseded. $9 day/$29 week spotlight proposals are held to avoid overlap with Premium and are not automatic charges. The first product may upgrade to Premium; if it launches paid, it cannot leave a free allowance for a later product.
 
 Product pages are permanent for both tiers, subject to deletion/moderation/service continuity. Premium status does not expire weekly; its launch-week board/Sponsored window does. Sponsored presentation is labelled and separate from organic results. No charge again for ordinary edits or auto-renewal, no dofollow sale or mandatory SubmitFarm badge. Paid directory badges require specific owner authorization. Payment cannot buy gate bypass, votes, organic rank, growth, acceptance, visitors, sales, backlinks or AI citations.
 

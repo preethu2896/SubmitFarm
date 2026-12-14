@@ -66,7 +66,7 @@ These are SubmitFarm requirements, not claims that all competitor interactions w
 - Keep the server-enforced three distinct eligible feedback tests, 15-second minimum and signed single-use challenges. Competitor upvotes do not replace this gate. Weekly votes never generate feedback credits.
 - Keep first-product Free or optional $15 once; subsequent products require their own lifetime Premium. Free receives its assigned earliest eligible week; Premium chooses available Premium inventory. Preserve our future-week cutoff/hold policy, not competitor current-week/early-open behavior.
 - Do not add a mandatory Free badge, sell dofollow links, promise SEO/AI results, or silently install a badge. Existing owner-approval rules apply to external directories.
-- Keep automated directory campaigns at proposed $39/30, $69/60, $99/100. No manual service, included paid-directory fees, Reddit posting or copied competitor perks.
+- Keep automated directory campaigns at approved prices of $29/30, $49/60 and $79/100. No manual service, included paid-directory fees, Reddit posting or copied competitor perks.
 - Relaunches, weekly/monthly awards, newsletter and marketplace remain deferred. Do not add them as dependencies of B04/B05.
 - Keep organic ranking independent of payments and Sponsored presentation separately labelled. Weekly votes, all-time votes, accepted tests and recorded clicks are separate data.
 - Keep the blue Farm wordmark and blue actions. Use Unfair-inspired appearance to implement ProductsFarm-inspired journeys; do not substitute ProductsFarm styling. Pixel work remains deferred.

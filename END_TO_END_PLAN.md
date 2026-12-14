@@ -41,7 +41,7 @@ Do not relabel local drafts as submitted products, a practice timer as an accept
 | Additional products | $15 once per product; lifetime product-specific Premium status | Planning baseline; not released |
 | Publication gate | Completeness, moderation approval, ownership/first-product checks; three eligible feedback credits required after explicit post-founding activation | Disabled during founding phase (at least week 1); payment never bypasses active gate |
 | Directory fulfillment | Customer's assistant submits through its browser or permitted API. SubmitFarm provides the matched plan and tracks evidence, owner actions and progress through one shared remote MCP service. | Approved workflow; hosted service pending |
-| Directory packages | Starter $39/30, Growth $69/60, Complete $99/100, one product per campaign | Price hypotheses; validate before release |
+| Directory packages | Starter $29/30, Growth $49/60, Complete $79/100, one product per campaign | Approved prices, coming soon |
 | Directory acceptance | Directory decides; package sells relevant submission work, not acceptance or rankings | Required |
 | Marketplace | Later, start with sale listings and private inquiries | Proposed extension; not release-one scope |
 | Weekly launch and Premium | Free assigned earliest Free week; Premium chooses an available Premium week. Full UTC weeks; 35 Free/10 Premium planning seats | New target; detailed contract in WEEKLY_LAUNCHES.md |
@@ -145,7 +145,7 @@ This flow is independent of the SubmitFarm launch product. A customer can buy ca
 1. Customer opens `/submit-to-directories`, reads automated fulfillment, supported assistant setup, package limits, fee exclusions and outcome definitions.
 2. Require sign-in before saving private campaign information or purchasing. Return the customer to the campaign flow after authentication. Server-side checkout verifies the active account and its access to the chosen product.
 3. Offer two paths. Select an existing product owned by the account and review the facts imported into the campaign, or enter a new website URL and privately prepare an editable campaign product. Use safe metadata import with a manual fallback. A private campaign product is never auto-submitted to launch moderation or exposed through the public board, catalogue, Markdown or search. A later launch requires an explicit action through the existing launch workflow.
-4. Show eligible, relevant, supported destinations and known owner actions against the reviewed profile. Present the appropriate one-product package: Starter up to 30/$39, Growth up to 60/$69 or Complete up to 100/$99. These prices remain proposals. Show the access window, minimum supported assistant setup and refund/replacement terms. Offer a smaller package or explain insufficient coverage where applicable.
+4. Show eligible, relevant, supported destinations and known owner actions against the reviewed profile. Present the appropriate one-product package: Starter up to 30/$29, Growth up to 60/$49 or Complete up to 100/$79. Starter releases first after verification. Show the access window, minimum supported assistant setup and refund/replacement terms. Offer a smaller package or explain insufficient coverage where applicable.
 5. Provider-hosted one-time checkout uses the server price and a released campaign SKU. Provider-verified fulfillment binds the package, quota and MCP entitlement to the authenticated owner, product and campaign once. A checkout return alone does not grant access.
 6. Dashboard links to the one shared remote SubmitFarm MCP server, a connection test and a campaign prompt. Authenticate the owner to obtain secure, revocable, least-privilege access. A campaign ID can identify the task after sign-in. It is not a credential and must not substitute for account authorization. Keep tokens out of prompts and public URLs.
 7. Verify that the connected assistant has the browser or authorized API capability required by the approved destinations. Explain setup remedies or owner-only paths. Access and compatible setup do not approve external write actions.
@@ -289,7 +289,7 @@ These are route families in the repository, not proof that their future workflow
 | `/pricing` | Separate SubmitFarm launch offers and directory automation packages, honest availability/exclusions -> eligible checkout | Old preview copy needs replacing; no checkout now |
 | `/directories` | Search external destinations by fit, method, cost/requirements where verified; freshness/source -> directory detail or campaign plan | 134 researched entries; verified information does not establish executable package coverage |
 | `/directories/[slug]` | Eligibility, submission path, known fields, fees/account/badge requirements, verified date, evidence/source -> add to campaign | Existing public detail pages and ten guides; retain accurate distinction between research and tested execution |
-| `/submit-to-directories` | Offer and fit explanation -> sign in -> owned product or private URL preparation -> product-specific package and purchase -> campaign | Existing local planner and copied briefs remain available; authenticated hosted workflow pending |
+| `/submit-to-directories` | Offer and fit explanation -> sign in -> owned product or private URL preparation -> product-specific package and purchase -> campaign | Public plans are coming soon. The existing planner remains available for local MCP briefs. Hosted product selection and checkout are pending |
 | `/mcp` | Supported hosts, shared remote connection, permission boundaries, connection test and campaign prompt -> private campaign | Existing local setup documentation remains; remote campaign access pending |
 | `/directory-submission` | Original guide explaining relevance, preparation, approvals and honest outcomes -> automation offer | Existing guide |
 | `/tools` | List functional tools with provider-required labels -> tool detail | Existing twelve tools; deferred `B12+` enhancement: honest availability labels distinguishing browser tools from provider-dependent tools (DR checker/Bulk DR/DR4); do not gate free tools with paid directory purchase |
@@ -399,9 +399,9 @@ Raw external pages, form labels and tool outputs are untrusted. Service-role/sig
 | First product Free option | Free | Permanent listing, earliest assigned Free week and feedback participation | First product may instead choose Premium; no free second product afterward |
 | Premium launch | $15 once per product | Optional for first/required later, lifetime product-specific status and available Premium week selection, launch-week Sponsored window | Live booking/payment/activation/refund flow pending; no gate/rank advantage |
 | Legacy spotlight proposals | $9 day / $29 week historical | Additional advertising only if separately scoped later | Held to avoid overlap; not prerequisite or automatic charge |
-| Directory Starter | $39 once | One product campaign, up to 30 relevant acknowledged submissions | Proposed price; own AI/directory fees extra |
-| Directory Growth | $69 once | Same automation and tracking, up to 60 | Release only with sufficient proven coverage |
-| Directory Complete | $99 once | Same automation and tracking, up to 100 | No article/Reddit/manual-service bundle |
+| Directory Starter | $29 once | One product campaign, up to 30 relevant acknowledged submissions | Coming soon. Own AI and directory fees extra |
+| Directory Growth | $49 once | Same automation and tracking, up to 60 | Release only with sufficient proven coverage |
+| Directory Complete | $79 once | Same automation and tracking, up to 100 | No article/Reddit/manual-service bundle |
 | Marketplace | TBD later | Potential one-time sale-listing or clearly labelled featuring service | Pilot first; no acquisition commission in introduction-only phase |
 
 No manual directory packages, separate duplicate MCP license purchase, monthly plans, automatic renewal, paid feedback credits, paid ranking boosts or dofollow sales. Directory package purchase includes the tool access necessary to execute that campaign. The old $69/35 and $129/75 manual packages are superseded. The old $9 day/$29 week proposals are held; lifetime Premium and launch-week scheduling are now the primary launch commerce plan.
@@ -432,7 +432,7 @@ Run this phase in parallel with the launch roadmap when its own identity and own
 
 ### Phase E - paid Starter
 
-Implement campaign-specific checkout and verified fulfillment (`B23`) after the authorized pilot. Reuse safe provider plumbing where available. Launch Premium checkout and launch milestones are independent. Expand to at least 30 relevant eligible tested destinations for the supported segment. Track human-only handoffs separately from verified automated coverage. Before public Starter sale (`B24`), verify client compatibility, account-bound entitlement, quota, fit, private tracking, support and published fees/access/refund terms. The $39 Starter price remains provisional.
+Implement campaign-specific checkout and verified fulfillment (`B23`) after the authorized pilot. Reuse safe provider plumbing where available. Launch Premium checkout and launch milestones are independent. Expand to at least 30 relevant eligible tested destinations for the supported segment. Track human-only handoffs separately from verified automated coverage. Before public Starter sale (`B24`), verify client compatibility, account-bound entitlement, quota, fit, private tracking, support and published fees/access/refund terms. The approved $29 Starter is displayed as coming soon.
 
 ### Phase F - larger packages and operational polish
 
@@ -457,7 +457,7 @@ Confirm buyer interest, add moderated sale listings, ownership review, private i
 ## 19. Open decisions to resolve before implementation reaches checkout
 
 1. Confirm WEEKLY_LAUNCHES.md planning defaults (35 Free/10 Premium, 21 future weeks, 24-hour cutoff, 15-minute checkout hold), lifetime/refund terms and vote privacy/retention. No renewed Premium charge, paid rank or automatic relaunch.
-2. Confirm or change the $39/$69/$99 directory prices after a working pilot; select the campaign access/support period and exact partial-delivery remedy.
+2. Validate coverage and operating costs at the approved $29/$49/$79 directory prices. Select the campaign access and support period and exact partial-delivery remedy.
 3. Confirm whether a voluntarily skipped fee/badge/login target is replaced within the same package and what happens when no relevant replacements remain. Never quietly count it as delivered.
 4. Resolve the canonical public maker profile route (`/u/[handle]` target versus current `/founders/[handle]` preview route) and required redirects before `B12` replaces sample records.
 5. Marketplace remains later: validate buyer demand, decide public/private financial fields and only then choose a listing fee. No success-fee promise now.
