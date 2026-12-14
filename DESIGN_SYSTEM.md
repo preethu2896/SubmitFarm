@@ -28,7 +28,13 @@ Use the regular Instrument Serif face without synthesized bold. Keep body tracki
 
 The shared wordmark uses Instrument Serif Regular with the existing rounded blue icon. It measures 24px on desktop, 22px at 640px and below, and 19px at 359px and below. Submit uses #1A1A1A and Farm uses #0033FF. Sponsored cards retain the blue tint and crown treatment.
 
-Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(48px, 6.2vw, 88px)`, page H1 `clamp(40px, 4.5vw, 64px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets on mobile/interactive forms; the full-width desktop navigation (`60px` desktop, `36px` horizontal padding, `1px solid #e5e5e5` bottom border) places wordmark, `Launch board`, `All products`, `Upcoming`, `More` and the dark `Submit to directories` button (`#1a1a1a`) on the left, and blue `Launch` + `Sign in`/account controls on the right, with a `58px` mobile header and accessible `<=850px` grouped drawer. Keep small operational text readable. Product and dashboard headings may use Inter when scanning requires it.
+Background #ffffff; surface #f5f5f5; ink #1a1a1a; muted #6e6e6e; border #e5e5e5. Action #0033ff; hover #0029cc; tint #ebefff (`::selection` uses `#ebefff` fill with `#0033ff` ink). Submit stays ink; Farm stays blue in navbar, footer and auth. Typography scale: hero `clamp(48px, 6.2vw, 88px)`, page H1 `clamp(40px, 4.5vw, 64px)`, section H2 `clamp(28px, 3vw, 40px)`. Standardized radii: `8px` controls/inputs, `12px` cards/panels, `999px` badges/pills. Controls have visible focus (`:focus-visible`) and `>=44px` comfortable touch targets on mobile/interactive forms; the full-width desktop navigation (`60px` desktop, `36px` horizontal padding, `1px solid #e5e5e5` bottom border) places wordmark, `Launch board`, `All products`, `Upcoming`, `More` and the dark `Submit to directories` button (`#1a1a1a`) on the left, and blue `Launch` + `Sign in`/account controls on the right, with a `58px` mobile header and accessible `<=850px` grouped drawer. Keep small operational text readable. Product and dashboard card headings use Instrument Sans.
+
+## Layout spacing
+
+Shared content gutters are 24px on wide screens, 20px at tablet widths, 16px on phones and 12px below 360px. Standard pages use fluid top, bottom and heading spacing. Keep tighter spacing within a group of controls and reserve larger gaps between separate sections. The full-width directory catalogue and submission wizard retain their dedicated layouts.
+
+The footer uses four aligned link columns on desktop and tablet, and two on phones.
 
 ## Implementation
 

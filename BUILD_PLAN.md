@@ -8,6 +8,10 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 **13 December 2026. Directory campaign workflow finalized.** The owner approved the [independent directory campaign workflow](WORKFLOW_ALIGNMENT.md#approved-directory-campaign-workflow) as a documentation decision. The [directory implementation order](#directory-campaign-implementation-order) supersedes earlier campaign dependencies. No new build unit, checkout, hosted migration or external submission is authorized here.
 
+## Site spacing pass - 14 December 2026
+
+Shared page spacing adapts to screen width, and the footer uses a stable four-column grid on desktop and tablet with two columns on phones. The homepage retains its weekly board and launch form layout with consistent section gaps.
+
 ## Global typography standardization — 14 December 2026
 
 The site uses Instrument Serif Regular for display typography and Instrument Sans Variable for body and interface text. Local Next.js font loading and shared tokens apply across page families. Code and MCP configuration continue to use monospace. B18 remains pending owner review of the typography update.

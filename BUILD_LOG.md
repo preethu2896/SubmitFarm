@@ -1037,3 +1037,9 @@ TypeScript, scoped ESLint and three Markdown route tests passed. Chrome passed a
 Switched the app to locally optimized Instrument Serif Regular and Instrument Sans Variable. Shared CSS and Tailwind tokens now cover body, display and monospace roles. Removed legacy font imports and unused font dependencies. Updated type roles for product names, cards, navigation, pricing, forms and Clerk. Font files and OFL licenses are included with the app. B18 awaits owner review.
 
 TypeScript, scoped ESLint, 12 homepage and Markdown tests, and frozen lockfile validation passed. Local Chrome verified computed families, representative weights, both loaded font faces and document overflow on 14 public page types at 320, 375, 390, 768 and 1440 pixels. Dashboard and admin were checked signed out. The screenshot comparison uses the same private browser test draft on the product wizard.
+
+### Shared site spacing pass - 14 December 2026
+
+Used Impeccable layout guidance to standardize page gutters and heading gaps, reduce excess top padding on small screens, align footer link columns, and keep consistent space between the weekly board and home sections.
+
+All 12 homepage and Markdown tests passed. Local Chrome verified the homepage, product list, catalogue, campaign page, submission entry and pricing at 320, 390, 768, 1024 and 1440 pixels. The remaining shared-layout checks run against the production release because the local development server returned 404 for the auth entry during this run.
