@@ -12,15 +12,11 @@ This is the operational progress source of truth. Product rules remain in [PRD.m
 
 The public `/submit-to-directories` landing page presents Starter at $29, Growth at $49 and Complete at $79 for one product. All three packages are Coming soon. The page includes the real catalogue count, planned assistant compatibility, the campaign workflow, comparison, FAQ, and a public Markdown twin. The existing local brief remains available in an expandable panel.
 
-The visual redesign pairs the hero with five linked catalogue entries and groups planned assistant compatibility, pricing, workflow and questions into distinct sections. The same campaign copy and prices remain available in Markdown.
-
 The landing page is separate from campaign implementation. Starter opens first after eligible coverage, client compatibility, account-bound MCP access and checkout pass their release gates. Growth and Complete require additional proven coverage. Further B17 pilots and hosted campaign work follow the directory implementation order and await explicit authorization.
 
 ## Site redesign and B12 discovery — 11 December 2026
 
-The landing page uses the wordmark's Instrument Serif for the hero, weekly board, guide and closing heading, with Geist for body text and controls. The hero renders bold below 901px and regular on desktop. The voting status remains readable at narrow widths, and directory actions use quieter styling to keep the launch form prominent.
-
-The homepage hero uses one line on desktop and two lines below 901px. On phones, the week controls sit directly beside the board heading.
+The homepage pairs the Instrument Serif headline with a blue-tinted launch form on desktop and stacks them on mobile. The weekly board and its countdown follow the hero. Geist serves body text and controls.
 
 The homepage introduction describes drafting a launch page from a website, reviewing it, and submitting it to the weekly board. The Markdown homepage uses the same copy.
 

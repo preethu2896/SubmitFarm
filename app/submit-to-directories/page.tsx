@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { DirectoryIcon } from '@/components/directory/public-facts';
 import { SubmissionPlanner } from '@/components/reference/submission-planner';
 import { verifiedSession } from '@/lib/auth/account';
@@ -27,37 +27,26 @@ export default async function DirectoryService() {
   return (
     <div className="wrap directory-campaign">
       <header className="campaign-hero">
-        <div className="campaign-hero-copy">
-          <p className="campaign-label">Directory submission campaigns</p>
-          <h1 aria-label={campaignTitle}>Get your product <span>discovered everywhere.</span></h1>
-          <p className="campaign-intro">{campaignDescription}</p>
-          <div className="campaign-actions">
-            <a className="button" href="#plans">See the plans <ArrowDown size={15} aria-hidden="true" /></a>
-            <a className="button button-secondary" href="#how-it-works">How it works</a>
-          </div>
-          <p className="campaign-terms">One-time payment · No SubmitFarm launch required</p>
+        <h1 aria-label={campaignTitle}>Get your product <span>discovered everywhere.</span></h1>
+        <p>{campaignDescription}</p>
+        <div className="campaign-actions">
+          <a className="button" href="#plans">See the plans</a>
+          <a className="button button-secondary" href="#how-it-works">How it works</a>
         </div>
-        <div className="campaign-catalogue" aria-label="Directory catalogue preview" role="region">
-          <p className="campaign-catalogue-label">Directory catalogue</p>
-          <div className="campaign-catalogue-panel">
-            <ul aria-label="Examples from the researched catalogue">
-              {featuredDirectories.map(slug => {
-                const directory = getPublicDirectory(slug);
-                if (!directory?.logo) return null;
-                return <li key={slug}>
-                  <Link href={`/directories/${slug}`}>
-                    <DirectoryIcon directory={directory} />
-                    <span className="campaign-directory-name">{directory.name}</span>
-                    <span className="campaign-directory-domain">{directory.domain}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </li>;
-              })}
-            </ul>
-            <Link className="campaign-catalogue-link" href="/directories">
-              Explore all {publicDirectories.length} researched directories <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+        <p className="campaign-terms">One-time payment · No SubmitFarm launch required</p>
+        <div className="campaign-catalogue">
+          <ul aria-label="Examples from the researched catalogue">
+            {featuredDirectories.map(slug => {
+              const directory = getPublicDirectory(slug);
+              if (!directory?.logo) return null;
+              return <li key={slug}>
+                <Link href={`/directories/${slug}`} aria-label={directory.name} title={directory.name}>
+                  <DirectoryIcon directory={directory} />
+                </Link>
+              </li>;
+            })}
+          </ul>
+          <Link className="quiet-link" href="/directories">Explore all {publicDirectories.length} researched directories</Link>
         </div>
       </header>
 
@@ -78,10 +67,8 @@ export default async function DirectoryService() {
       </section>
 
       <section id="plans" className="campaign-section" aria-labelledby="plans-heading">
-        <div className="campaign-section-heading">
-          <h2 id="plans-heading">Pick your plan.</h2>
-          <p>{campaignTerms}</p>
-        </div>
+        <h2 id="plans-heading">Pick your plan.</h2>
+        <p>{campaignTerms}</p>
         <div className="campaign-product">
           <div>
             <h3>Choose a product</h3>
@@ -110,22 +97,16 @@ export default async function DirectoryService() {
       </section>
 
       <section id="how-it-works" className="campaign-section" aria-labelledby="steps-heading">
-        <div className="campaign-workflow">
-          <div className="campaign-workflow-intro">
-            <h2 id="steps-heading"><span>One prompt.</span> <span>More visibility.</span></h2>
-            <p className="campaign-note">{ownerActions}</p>
-          </div>
-          <div>
-            <p className="campaign-label">Planned campaign workflow</p>
-            <ol className="campaign-steps">
-              {campaignSteps.map(([title, description], index) => <li key={title}>
-                <span aria-hidden="true">{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>)}
-            </ol>
-          </div>
-        </div>
+        <h2 id="steps-heading">One prompt. More visibility.</h2>
+        <p>The planned campaign workflow</p>
+        <ol className="campaign-steps">
+          {campaignSteps.map(([title, description], index) => <li key={title}>
+            <span aria-hidden="true">{index + 1}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>)}
+        </ol>
+        <p className="campaign-note">{ownerActions}</p>
       </section>
 
       <section className="campaign-section" aria-labelledby="comparison-heading">
@@ -142,7 +123,7 @@ export default async function DirectoryService() {
         </table>
       </section>
 
-      <section className="campaign-section campaign-questions" aria-labelledby="questions-heading">
+      <section className="campaign-section" aria-labelledby="questions-heading">
         <h2 id="questions-heading">Frequently asked questions</h2>
         <div className="campaign-faq">
           {campaignQuestions.map(([question, answer]) => (

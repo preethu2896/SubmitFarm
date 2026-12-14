@@ -1015,3 +1015,9 @@ Official assistant icons were sourced from the [Claude Code documentation](https
 Reworked the hero into a headline and a linked preview of five researched directories. Kept the SubmitFarm blue and Instrument Serif identity and used the existing catalogue assets. Reorganized the workflow, comparison and FAQ visually, and added motion that respects reduced-motion preferences.
 
 Scoped ESLint, TypeScript and all three Markdown tests passed. Chrome checked 320, 375, 390, 768, 1024 and 1440 pixels, along with RTL, reduced motion, visual assets, desktop card heights, touch targets, anchors and keyboard FAQ access. The directory filtering and local brief Playwright test passed. Taste's separate checker returned GATE ERROR because its Chrome process did not start, so its copy and layout reports were unavailable.
+
+### Homepage landing page redesign — 14 December 2026
+
+Redesigned the intended route, `/`, with a split desktop hero, stacked mobile launch form, grouped board header and voting status, and clearer visual separation for the directory rail and launch guide. Restored the approved directory submission landing page from before the separate redesign.
+
+Scoped ESLint, TypeScript, and 12 homepage and Markdown tests passed. Local Chrome passed at 320, 375, 390, 768, 1024 and 1440 pixels. The browser checked the hero form route, weekly menu keyboard access, all-time view, voting status and reduced motion. The local board displayed its empty state. The homepage tests cover populated genuine-record rendering and voting window transitions.
