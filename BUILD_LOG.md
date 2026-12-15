@@ -1095,3 +1095,9 @@ Chrome verified 320, 390, 768, 1024, 1440 and 1920 pixels, including no horizont
 - Migration 015 remains unapplied pending separate approval. Hosted batch persistence, cancellation and multi-account acceptance remain pending. Purchasing stays disabled and B21 awaits approval.
 
 Production deployment of `9b475a4` reached Ready on Vercel. Live smoke checks confirmed the B19 match page redirects signed-out visitors to sign-in, anonymous GET and POST return 401, and private Markdown returns 404. The B18 account endpoint still requires sign-in, the public launch wizard returns 200, Zipora remains visible, and all three packages show Coming soon.
+
+## 15 December 2026 - Migration 015 hosted approval preflight
+
+- Ran the read-only preflight in the SubmitFarm-dev SQL Editor (project `lwhwmuykcrdgncjxjhvd`). Ten checks passed for available object names and signatures, B18 column/key compatibility, the exact B18 owner policies and revision trigger, identity functions, role permissions, DDL privileges and PostgreSQL built-ins. The migration SQL is unchanged and awaits owner execution.
+- Updated the B19 SQL acceptance test to generate fresh subjects, profile handles, product/batch UUIDs and a reserved test hostname per run. The transaction rolls back all fixtures. Embedded PostgreSQL validated the preflight, all six read-only postflight checks and the simulation. The test preserved unrelated launch, campaign, batch and task rows. All eight focused tests passed and changed TypeScript passed ESLint.
+- The SQL Editor runbook links the exact migration, preflight and postflight. Hosted two-account production acceptance follows owner confirmation. Purchasing and remote MCP execution remain disabled. B21 is blocked.

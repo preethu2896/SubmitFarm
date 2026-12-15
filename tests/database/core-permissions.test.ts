@@ -44,7 +44,21 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
         expect(preflight.rows).toHaveLength(9);
         expect(preflight.rows.filter(row => !row.ready)).toEqual([]);
       }
+      if (file === '202612150015_directory_matching_batches.sql') {
+        const preflight = await db.query<{ label: string; ready: boolean }>(
+          await readFile('supabase/operations/preflight_directory_matching_batches.sql', 'utf8'),
+        );
+        expect(preflight.rows).toHaveLength(10);
+        expect(preflight.rows.filter(row => !row.ready)).toEqual([]);
+      }
       await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+      if (file === '202612150015_directory_matching_batches.sql') {
+        const postflight = await db.query<{ label: string; ready: boolean }>(
+          await readFile('supabase/operations/verify_directory_matching_batches.sql', 'utf8'),
+        );
+        expect(postflight.rows).toHaveLength(6);
+        expect(postflight.rows.filter(row => !row.ready)).toEqual([]);
+      }
     }
     await db.exec(await readFile('supabase/tests/b02_permissions.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/b03_identity_lifecycle.sql', 'utf8'));
@@ -70,9 +84,35 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     const beforeB18 = await unrelated();
     expect(beforeB18.rows).toHaveLength(1);
     await db.exec(await readFile('supabase/tests/b18_directory_campaign_products.sql', 'utf8'));
+    await db.exec(`
+      insert into public.directory_campaign_products (id, maker_id, package_id, data)
+      select 'b1900000-0000-4000-8000-000000000090', profile_id, 'growth',
+        '{"name":"Unrelated campaign","website":"https://unrelated.example"}'
+      from app_private.identities where clerk_subject = 'user_b18_unrelated';
+      insert into public.directory_campaign_batches (id, campaign_product_id, maker_id, product_host, product_revision, snapshot, digest)
+      select 'b1900000-0000-4000-8000-000000000091', id, maker_id, 'unrelated.example', revision, '{}', repeat('a',64)
+      from public.directory_campaign_products where id = 'b1900000-0000-4000-8000-000000000090';
+      insert into app_private.directory_batch_tasks (batch_id, directory_id, intake_key, position)
+      values ('b1900000-0000-4000-8000-000000000091', 'existing', 'example.test/b', 1);
+    `);
+    const unrelatedBatches = () => db.query(`
+      select to_jsonb(p) as product, to_jsonb(b) as batch, to_jsonb(t) as task
+      from public.directory_campaign_products p
+      join public.directory_campaign_batches b on b.campaign_product_id = p.id
+      join app_private.directory_batch_tasks t on t.batch_id = b.id
+      where b.id = 'b1900000-0000-4000-8000-000000000091'
+    `);
+    const beforeB19 = await unrelatedBatches();
+    expect(beforeB19.rows).toHaveLength(1);
     await db.exec(await readFile('supabase/tests/b19_directory_matching_batches.sql', 'utf8'));
+    expect((await unrelatedBatches()).rows).toEqual(beforeB19.rows);
+    const retainedB19 = await db.query<{ count: number }>(
+      "select count(*)::integer as count from public.profiles where handle like 'b19-a-%' or handle like 'b19-b-%'",
+    );
+    expect(retainedB19.rows[0].count).toBe(0);
     expect((await unrelated()).rows).toEqual(beforeB18.rows);
     await db.exec(`
+      delete from public.directory_campaign_products where id = 'b1900000-0000-4000-8000-000000000090';
       delete from public.products where id = 'b1800000-0000-4000-8000-000000000099';
       delete from app_private.identities where clerk_subject = 'user_b18_unrelated';
       delete from public.profiles where handle = 'b18-unrelated';

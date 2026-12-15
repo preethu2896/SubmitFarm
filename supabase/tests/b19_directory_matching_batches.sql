@@ -1,42 +1,55 @@
+-- Run the whole acceptance script as one query. All records are rolled back.
 begin;
-select set_config('b19.owner', public.provision_profile('user_b19_a', 'b19-owner-a', 'B19 Owner A')::text, true);
-select set_config('b19.other', public.provision_profile('user_b19_b', 'b19-owner-b', 'B19 Owner B')::text, true);
+select set_config('b19.run', replace(gen_random_uuid()::text, '-', ''), true);
+select set_config('b19.product_a', gen_random_uuid()::text, true),
+       set_config('b19.product_b', gen_random_uuid()::text, true),
+       set_config('b19.batch_a', gen_random_uuid()::text, true),
+       set_config('b19.batch_b', gen_random_uuid()::text, true),
+       set_config('b19.host', 'b19-' || current_setting('b19.run') || '.example', true);
+select set_config('b19.subject_a', 'user_b19_a_' || current_setting('b19.run'), true),
+       set_config('b19.subject_b', 'user_b19_b_' || current_setting('b19.run'), true);
+select set_config('b19.owner', public.provision_profile(
+  current_setting('b19.subject_a'), 'b19-a-' || left(current_setting('b19.run'), 16), 'B19 acceptance A'
+)::text, true);
+select set_config('b19.other', public.provision_profile(
+  current_setting('b19.subject_b'), 'b19-b-' || left(current_setting('b19.run'), 16), 'B19 acceptance B'
+)::text, true);
 insert into public.directory_campaign_products (id, maker_id, package_id, data) values
-  ('b1900000-0000-4000-8000-000000000001', current_setting('b19.owner')::uuid, 'starter', '{"name":"Product","website":"https://example.org"}'),
-  ('b1900000-0000-4000-8000-000000000002', current_setting('b19.owner')::uuid, 'starter', '{"name":"Other draft","website":"https://www.example.org"}');
+  (current_setting('b19.product_a')::uuid, current_setting('b19.owner')::uuid, 'starter', jsonb_build_object('name', 'Product', 'website', 'https://' || current_setting('b19.host'))),
+  (current_setting('b19.product_b')::uuid, current_setting('b19.owner')::uuid, 'starter', jsonb_build_object('name', 'Other draft', 'website', 'https://www.' || current_setting('b19.host')));
 
 select set_config('b19.plan', jsonb_build_object(
   'productId', id, 'revision', revision, 'product', data, 'packageId', package_id,
-  'host', 'example.org', 'mode', 'simulation-only',
+  'host', current_setting('b19.host'), 'mode', 'simulation-only',
   'destinations', jsonb_build_array(
     jsonb_build_object('id','first','intake','example.test/a','state','ready','guideVersion','1'),
     jsonb_build_object('id','second','intake','example.test/b','state','ready','guideVersion','1')
   )
 )::text, true)
-from public.directory_campaign_products where id = 'b1900000-0000-4000-8000-000000000001';
+from public.directory_campaign_products where id = current_setting('b19.product_a')::uuid;
 
 set local role service_role;
 do $$
 declare
   owner uuid := current_setting('b19.owner')::uuid;
   other_owner uuid := current_setting('b19.other')::uuid;
-  product uuid := 'b1900000-0000-4000-8000-000000000001';
-  batch uuid := 'b1900000-0000-4000-8000-000000000003';
+  product uuid := current_setting('b19.product_a')::uuid;
+  batch uuid := current_setting('b19.batch_a')::uuid;
   plan jsonb := current_setting('b19.plan')::jsonb;
 begin
-  if public.approve_directory_batch(owner, batch, product, 1, 'example.org', repeat('a',64), plan) <> batch
-    or public.approve_directory_batch(owner, batch, product, 1, 'example.org', repeat('a',64), plan) <> batch then
+  if public.approve_directory_batch(owner, batch, product, 1, current_setting('b19.host'), repeat('a',64), plan) <> batch
+    or public.approve_directory_batch(owner, batch, product, 1, current_setting('b19.host'), repeat('a',64), plan) <> batch then
     raise exception 'Approval replay did not return the original batch';
   end if;
   if public.cancel_directory_batch(other_owner, batch) then raise exception 'Cross-account cancellation'; end if;
   begin
-    perform public.approve_directory_batch(other_owner, gen_random_uuid(), product, 1, 'example.org', repeat('b',64), plan);
+    perform public.approve_directory_batch(other_owner, gen_random_uuid(), product, 1, current_setting('b19.host'), repeat('b',64), plan);
     raise exception 'Approved a foreign product';
   exception when sqlstate 'P0001' then
     if sqlerrm <> 'PRODUCT_CHANGED' then raise; end if;
   end;
   begin
-    perform public.approve_directory_batch(owner, gen_random_uuid(), product, 1, 'example.org', repeat('b',64), plan);
+    perform public.approve_directory_batch(owner, gen_random_uuid(), product, 1, current_setting('b19.host'), repeat('b',64), plan);
     raise exception 'Approved a second batch using an existing intake';
   exception when sqlstate 'P0001' then
     if sqlerrm <> 'INTAKE_ALREADY_PLANNED' then raise; end if;
@@ -50,19 +63,19 @@ $$;
 reset role;
 
 set local role authenticated;
-select set_config('request.jwt.claims', '{"sub":"user_b19_a","role":"authenticated"}', true);
+select set_config('request.jwt.claims', jsonb_build_object('sub', current_setting('b19.subject_a'), 'role', 'authenticated')::text, true);
 do $$ begin
-  if not exists (select 1 from public.directory_campaign_batches where id = 'b1900000-0000-4000-8000-000000000003')
-    or cardinality(public.my_directory_intakes('example.org')) <> 2 then raise exception 'Missing owner batch'; end if;
+  if not exists (select 1 from public.directory_campaign_batches where id = current_setting('b19.batch_a')::uuid)
+    or cardinality(public.my_directory_intakes(current_setting('b19.host'))) <> 2 then raise exception 'Missing owner batch'; end if;
   begin
-    update public.directory_campaign_batches set snapshot = '{}' where id = 'b1900000-0000-4000-8000-000000000003';
+    update public.directory_campaign_batches set snapshot = '{}' where id = current_setting('b19.batch_a')::uuid;
     raise exception 'Owner could mutate an immutable approval';
   exception when insufficient_privilege then null; end;
 end $$;
-select set_config('request.jwt.claims', '{"sub":"user_b19_b","role":"authenticated"}', true);
+select set_config('request.jwt.claims', jsonb_build_object('sub', current_setting('b19.subject_b'), 'role', 'authenticated')::text, true);
 do $$ begin
-  if exists (select 1 from public.directory_campaign_batches where id = 'b1900000-0000-4000-8000-000000000003')
-    or cardinality(public.my_directory_intakes('example.org')) <> 0 then raise exception 'Cross-account batch exposure'; end if;
+  if exists (select 1 from public.directory_campaign_batches where id = current_setting('b19.batch_a')::uuid)
+    or cardinality(public.my_directory_intakes(current_setting('b19.host'))) <> 0 then raise exception 'Cross-account batch exposure'; end if;
 end $$;
 reset role;
 
@@ -80,7 +93,7 @@ do $$
 declare
   owner uuid := current_setting('b19.owner')::uuid;
   other_owner uuid := current_setting('b19.other')::uuid;
-  batch uuid := 'b1900000-0000-4000-8000-000000000003';
+  batch uuid := current_setting('b19.batch_a')::uuid;
   request_a uuid := gen_random_uuid();
   request_b uuid := gen_random_uuid();
   first app_private.directory_batch_tasks%rowtype;
@@ -117,31 +130,39 @@ $$;
 do $$
 declare
   owner uuid := current_setting('b19.owner')::uuid;
-  product uuid := 'b1900000-0000-4000-8000-000000000002';
-  batch uuid := 'b1900000-0000-4000-8000-000000000004';
+  product uuid := current_setting('b19.product_b')::uuid;
+  batch uuid := current_setting('b19.batch_b')::uuid;
   plan jsonb;
 begin
   select jsonb_build_object('productId',id,'revision',revision,'product',data,'packageId',package_id,
-    'host','example.org','mode','simulation-only','destinations',
+    'host',current_setting('b19.host'),'mode','simulation-only','destinations',
     jsonb_build_array(jsonb_build_object('id','alias','intake','example.test/b','state','ready','guideVersion','1')))
     into plan from public.directory_campaign_products where id = product;
   begin
-    perform public.approve_directory_batch(owner, batch, product, 1, 'example.org', repeat('b',64), plan);
+    perform public.approve_directory_batch(owner, batch, product, 1, current_setting('b19.host'), repeat('b',64), plan);
     raise exception 'Approved an alias for an unresolved outcome';
   exception when sqlstate 'P0001' then
     if sqlerrm <> 'INTAKE_ALREADY_PLANNED' then raise; end if;
   end;
   plan := jsonb_set(plan, '{destinations,0,intake}', '"example.test/c"');
-  perform public.approve_directory_batch(owner, batch, product, 1, 'example.org', repeat('b',64), plan);
+  perform public.approve_directory_batch(owner, batch, product, 1, current_setting('b19.host'), repeat('b',64), plan);
   update public.directory_campaign_products set data = data || '{"edited":true}' where id = product;
   if (app_private.claim_directory_simulation(owner, batch, gen_random_uuid())).directory_id is not null
     then raise exception 'Stale product revision remained claimable'; end if;
   begin
-    perform public.approve_directory_batch(owner, gen_random_uuid(), product, 1, 'example.org', repeat('c',64), plan);
+    perform public.approve_directory_batch(owner, gen_random_uuid(), product, 1, current_setting('b19.host'), repeat('c',64), plan);
     raise exception 'Approved a stale product revision';
   exception when sqlstate 'P0001' then
     if sqlerrm <> 'PRODUCT_CHANGED' then raise; end if;
   end;
 end
 $$;
+do $$ begin
+  if exists (
+    select 1 from public.products
+    where maker_id in (current_setting('b19.owner')::uuid, current_setting('b19.other')::uuid)
+      or website_url in ('https://' || current_setting('b19.host'), 'https://www.' || current_setting('b19.host'))
+  ) then raise exception 'A private B19 fixture appeared in launch storage'; end if;
+end $$;
 rollback;
+select 'B19 SQL acceptance passed; all fixtures rolled back.' as result;

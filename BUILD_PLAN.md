@@ -28,7 +28,7 @@ The directory packages link to a signed-in preparation workspace, preserving the
 
 The owner approved the [B19 plan](B19_DIRECTORY_MATCHING_PLAN.md) at `316e79b`. The saved-product workspace now leads to deterministic, source-backed directory matches and revision-bound batch review. Only the existing CurlShip route can qualify for the execution-ready group. Its verified Zipora listing is excluded as a duplicate. Owner-assisted and researched destinations retain their own evidence and limitations.
 
-**Current handoff:** Matching and review can run against the existing B18 schema. [Migration 015](supabase/migrations/202612150015_directory_matching_batches.sql) is prepared and awaits separate owner approval. Hosted approval, cancellation and the two-account storage check are pending. The local task contract is simulation only and has no hosted application endpoint. Purchasing stays disabled. B21 requires explicit approval.
+**Current handoff:** All ten read-only preflight checks passed on SubmitFarm-dev. The fixture-isolated SQL suite passed against an embedded database with unrelated launch and campaign data. [Migration 015](supabase/migrations/202612150015_directory_matching_batches.sql) awaits owner execution. See the [manual SQL Editor and postflight instructions](supabase/README.md#b19-directory-review-and-approval-storage). Real two-account production acceptance follows confirmation. Purchasing and remote MCP execution remain disabled. B21 waits for B19 acceptance and explicit approval.
 
 ## Directory submission landing page — 14 December 2026
 
