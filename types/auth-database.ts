@@ -144,6 +144,12 @@ export type TestChallengeRow = {
 export interface AuthDatabase {
   public: {
     Tables: {
+      directory_campaign_batches: {
+        Row: import('@/lib/directories/campaign-batches').DirectoryBatch & { maker_id: string; product_host: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       directory_campaign_products: {
         Row: import('@/lib/directories/campaign-products').CampaignProduct & {
           maker_id: string;
@@ -364,6 +370,15 @@ export interface AuthDatabase {
     };
     Views: Record<never, never>;
     Functions: {
+      my_directory_intakes: { Args: { p_host: string }; Returns: string[] };
+      approve_directory_batch: {
+        Args: {
+          p_owner: string; p_id: string; p_product: string; p_revision: number; p_host: string;
+          p_digest: string; p_snapshot: import('@/lib/directories/campaign-batches').DirectoryBatchSnapshot;
+        };
+        Returns: string;
+      };
+      cancel_directory_batch: { Args: { p_owner: string; p_id: string }; Returns: boolean };
       read_launch_week_availability: {
         Args: Record<never, never>;
         Returns: import('@/lib/launch-week-preview').LaunchWeek[];

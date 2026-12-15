@@ -91,6 +91,14 @@ The read-only [migration 014 preflight](operations/preflight_directory_campaign_
 3. Confirm SQL Editor reports success. Run the entire [B18 SQL acceptance script](tests/b18_directory_campaign_products.sql) separately if needed. It uses per-run fixture IDs and accounts, checks the exact source row and its fixture products, and rolls back every fixture. The success message is `B18 SQL acceptance passed; all fixtures rolled back.` If a statement fails, capture the error and check the transaction before retrying.
 4. After confirmation, use two real authorized Clerk accounts against the deployed app. Save and reopen an owned-product copy and a new-site record. In two tabs of the owner account, save one edit and confirm the stale tab receives a conflict. Verify a different account cannot list or edit the saved record. Search the public board, All Products and their Markdown for a unique marker from the private record. The private Markdown route should return 404. Do not proceed to B19 before this passes.
 
+## B19 directory review and approval storage
+
+[Migration 015](migrations/202612150015_directory_matching_batches.sql) is prepared for owner review. It adds an owner-readable approval table and private simulation tasks. Approval and cancellation writes are restricted to server-only functions. Simulation claim and completion functions are callable by the database owner in local tests. Browser clients, the configured service role and the production app cannot invoke the simulator.
+
+Before migration 015, the application can match saved B18 products and review a proposed batch. The page disables approval while the batch schema is unavailable. Once separately approved, apply the entire SQL file as the database owner on the verified migration-014 project. Record the actual hosted result before changing the handoff. This operation does not create any bookings, launch products, entitlements or customer purchases.
+
+After application, verify the approval table has RLS enabled, the owner can read approved snapshots, an anonymous or different account cannot read them, and only the service role can call the approval and cancellation functions. Check that an approved snapshot reopens after refresh, an outdated saved-product revision cannot approve and cancelling an owner batch makes it unavailable to further claims. Use the rollback-only [local SQL suite](tests/b19_directory_matching_batches.sql) as the simulated test contract. Production acceptance does not execute directory writes.
+
 The engine is a pinned dev dependency and never imported by the website or production MCP. Existing preview records are not switched to this database in B02. Test fixture data is not retained, and no live directory request is sent.
 
 Current progress: [BUILD_PLAN.md](../BUILD_PLAN.md), [BUILD_LOG.md](../BUILD_LOG.md). Hosted application is not claimed until recorded there. No secret values belong in repository docs or test output.

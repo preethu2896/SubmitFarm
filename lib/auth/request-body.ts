@@ -1,7 +1,7 @@
 export class BodyTooLarge extends Error {}
 
 /** Stop reading as soon as the byte limit is exceeded, including chunked requests. */
-export async function boundedBody(request: Request, maximumBytes: number): Promise<string> {
+export async function boundedBody(request: Pick<Request, 'headers' | 'body'>, maximumBytes: number): Promise<string> {
   const declared = Number(request.headers.get('content-length'));
   if (Number.isFinite(declared) && declared > maximumBytes) throw new BodyTooLarge();
   if (!request.body) return '';

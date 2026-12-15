@@ -1,6 +1,6 @@
 # B19 directory matching and batch approval
 
-**Review draft · 15 December 2026.** B18 private product preparation is complete. B19 begins after explicit owner approval. Purchasing remains disabled and live submissions belong to the separately authorized B20 pilot.
+**Approved scope · 15 December 2026.** The owner approved this plan at `316e79b`. See the [B19 build handoff](BUILD_PLAN.md#b19-directory-matching-and-private-review---15-december-2026) for implementation and verification status. Purchasing remains disabled and live submissions belong to the separately authorized B20 pilot.
 
 ## Customer workflow
 
@@ -23,6 +23,8 @@ Use the [public catalogue](DIRECTORY_CATALOG.md), [public guides](lib/directorie
 | Capacity | Cap the reviewed batch at the smaller of relevant eligible destinations and the selected package limit of 30, 60 or 100. Research listings, manual handoffs and unknown routes do not count as ready automated coverage. |
 
 Use the verified Zipora CurlShip listing as a duplicate regression case. Its previous result is evidence of an existing listing for that product, and the prior approval covered that single submission.
+
+The CurlShip preview uses the operator's public listing index without sending the saved website, contact or other product facts to CurlShip. It compares canonical hosts locally, including the `www` variant. A failed or unreadable index needs verification before batch approval. Later execution requires a fresh destination-specific duplicate check, including aliases or intake rules the catalogue may not expose. [CurlShip list contract](https://curlship.com/openapi.json)
 
 ## Approval and task boundaries
 

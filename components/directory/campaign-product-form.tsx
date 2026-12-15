@@ -6,7 +6,7 @@ import { signInPath } from '@/lib/auth/navigation';
 import { categories } from '@/lib/catalog';
 import { PRICING_OPTIONS } from '@/lib/drafts';
 import {
-  campaignDataFromImport, campaignProductData, campaignProductPath, campaignWebsite,
+  campaignDataFromImport, campaignMatchPath, campaignProductData, campaignProductPath, campaignWebsite,
   type CampaignPackage, type CampaignProduct, type CampaignProductData, type OwnedCampaignSource,
 } from '@/lib/directories/campaign-products';
 
@@ -191,9 +191,12 @@ export function CampaignProductForm({ packageId }: { packageId: CampaignPackage 
         <h2 id="saved-campaign-heading">Saved for this package</h2>
         <ul className="campaign-saved-products">{savedProducts.map(product => <li key={product.id}>
           <div><strong>{product.data.name}</strong><p>{product.data.website}</p></div>
-          <button type="button" className="button button-secondary" onClick={() => selectSaved(product)} disabled={pending}>
-            Edit <span className="sr-only">{product.data.name}</span>
-          </button>
+          <div className="form-actions">
+            <button type="button" className="button button-secondary" onClick={() => selectSaved(product)} disabled={pending}>
+              Edit <span className="sr-only">{product.data.name}</span>
+            </button>
+            <Link className="button button-secondary" href={campaignMatchPath(product.id)} aria-label={`Find matching directories for ${product.data.name}`}>Find matching directories</Link>
+          </div>
         </li>)}</ul>
       </section>}
     </> : <section className="campaign-product-panel" aria-labelledby="review-campaign-heading">
@@ -254,6 +257,7 @@ export function CampaignProductForm({ packageId }: { packageId: CampaignPackage 
           </div>
           <div className="form-actions">
             <button type="submit" className="button" disabled={!storageAvailable || needsSignIn}>{pending ? 'Saving…' : 'Save privately'}</button>
+            {editor?.revision && <Link className="button button-secondary" href={campaignMatchPath(editor.id)}>Match saved product</Link>}
             <button type="button" className="button button-secondary" onClick={() => {
               setEditor(null); setOwnedId(''); setError(''); setNotice('');
             }}>Back to products</button>

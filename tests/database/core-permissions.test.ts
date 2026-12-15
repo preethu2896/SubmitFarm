@@ -34,6 +34,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
       '202612110012_scheduled_free_publication.sql',
       '202612110013_weekly_voting.sql',
       '202612150014_directory_campaign_products.sql',
+      '202612150015_directory_matching_batches.sql',
     ]);
     for (const file of files) {
       if (file === '202612150014_directory_campaign_products.sql') {
@@ -69,6 +70,7 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     const beforeB18 = await unrelated();
     expect(beforeB18.rows).toHaveLength(1);
     await db.exec(await readFile('supabase/tests/b18_directory_campaign_products.sql', 'utf8'));
+    await db.exec(await readFile('supabase/tests/b19_directory_matching_batches.sql', 'utf8'));
     expect((await unrelated()).rows).toEqual(beforeB18.rows);
     await db.exec(`
       delete from public.products where id = 'b1800000-0000-4000-8000-000000000099';

@@ -13,6 +13,7 @@ function routeRequest(request: NextRequest): NextResponse {
       path.startsWith('/dashboard') ||
       path.startsWith('/admin') ||
       path.startsWith('/auth/') ||
+      path === '/submit-to-directories/match' ||
       path.startsWith('/api/account') ||
       path.startsWith('/api/admin') ||
       path.startsWith('/api/reports') ||

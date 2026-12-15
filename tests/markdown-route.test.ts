@@ -11,7 +11,7 @@ test('forwarded Markdown target survives rewritten request URLs', async () => {
 });
 
 test('rewritten private paths stay excluded without returning homepage fallback', async () => {
-  for (const privatePath of ['/dashboard/profile', '/admin', '/submit-to-directories/prepare']) {
+  for (const privatePath of ['/dashboard/profile', '/admin', '/submit-to-directories/prepare', '/submit-to-directories/match']) {
     const response = await GET(new NextRequest(`http://localhost:3000${privatePath}.md`, {
       headers: { 'x-submitfarm-markdown-path': privatePath },
     }));

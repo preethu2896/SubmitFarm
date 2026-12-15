@@ -11,6 +11,10 @@ export function campaignProductPath(packageId: CampaignPackage): string {
   return `/submit-to-directories/prepare?package=${packageId}`;
 }
 
+export function campaignMatchPath(id: string): string {
+  return `/submit-to-directories/match?product=${encodeURIComponent(id)}`;
+}
+
 export const campaignWebsite = z.string().trim().max(2048)
   .transform(normalizeInputUrl)
   .refine(value => value.length <= 2048 && isPublicWebUrl(value), 'Enter a valid HTTP or HTTPS website.');
