@@ -1058,3 +1058,10 @@ Chrome verified 320, 390, 768, 1024, 1440 and 1920 pixels, including no horizont
 
 - Compared the ProductsFarm screenshot and its 220 × 48 px embed with the existing SubmitFarm badge assets. Adjusted the Step 4 preview tile to 246 × 84 px at full size and reused the shared badge dimensions in the preview and embed.
 - Seven badge tests passed with `node node_modules/vitest/vitest.mjs run tests/badges.test.ts tests/launch-badge.test.ts`. A Chromium layout check using the app stylesheet and both real badge assets passed at 1440, 390 and 320 px. The local full-wizard browser check timed out connecting to the dev server.
+
+## 15 December 2026 - B18 private campaign products (partial)
+
+- Added package-specific entry links from the directory plans and matching public Markdown. The signed-in workspace can copy facts from an owned product, import a website with the existing scraper, fall back to manual entry, review details, and reopen or edit a private save for that package. Package choice uses the existing Clerk return URL and persists in the private record.
+- Added the authenticated campaign product API, its typed database contract, and migration `202612150014_directory_campaign_products.sql`. Writes target only the separate owner-controlled table. Application queries and RLS enforce ownership, source eligibility and disabled-identity access. Saved edits use revision checks. Hosted migration 014 remains unapplied pending approval.
+- Local checks passed. The Next.js production build completed. ESLint passed on changed TypeScript. Vitest passed 139 tests in 22 files, including embedded PostgreSQL migration and permission checks. A Chromium component check at 320, 390 and 1440 px verified selection, import, manual fallback, edits, package preservation and private save requests with mocked API responses.
+- Remaining acceptance after migration approval: real Clerk sign-in return and two-account save, reload and edit in the intended hosted environment, with no public exposure. Checkout, remote MCP access and directory execution remain pending.

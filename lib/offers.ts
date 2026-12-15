@@ -1,6 +1,7 @@
 /** Approved campaign prices. Campaigns become purchasable only after release. */
 export const directoryOffers = [
   {
+    id: 'starter',
     name: 'Starter',
     count: 30,
     price: 29,
@@ -13,12 +14,14 @@ export const directoryOffers = [
     ],
   },
   {
+    id: 'growth',
     name: 'Growth',
     count: 60,
     price: 49,
     features: ['All Starter capabilities', 'Broader eligible directory coverage'],
   },
   {
+    id: 'complete',
     name: 'Complete',
     count: 100,
     price: 79,

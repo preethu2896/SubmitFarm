@@ -9,6 +9,7 @@ import {
 } from '@/lib/directories/campaign-content';
 import { getPublicDirectory, publicDirectories } from '@/lib/directories/public-catalog';
 import { directoryOffers } from '@/lib/offers';
+import { campaignProductPath } from '@/lib/directories/campaign-products';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata(
@@ -66,7 +67,7 @@ export default function DirectoryService() {
         <h2 id="plans-heading">Pick your plan.</h2>
         <p>{campaignTerms}</p>
         <div className="campaign-offers">
-          {directoryOffers.map(({ name, count, price, features }) => (
+          {directoryOffers.map(({ id, name, count, price, features }) => (
             <article key={name} className={name === 'Complete' ? 'campaign-card campaign-card-complete' : 'campaign-card'}>
               <h3>{name}</h3>
               <p className="campaign-price"><strong>${price}</strong> <span>one time</span></p>
@@ -75,6 +76,8 @@ export default function DirectoryService() {
                 {features.map(feature => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
               </ul>
               <p className="campaign-card-status">Coming soon</p>
+              <Link href={campaignProductPath(id)} className="button button-secondary campaign-card-prepare"
+                aria-label={`Prepare for ${name}`}>Prepare a product</Link>
             </article>
           ))}
         </div>

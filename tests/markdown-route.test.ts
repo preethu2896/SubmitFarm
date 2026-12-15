@@ -11,7 +11,7 @@ test('forwarded Markdown target survives rewritten request URLs', async () => {
 });
 
 test('rewritten private paths stay excluded without returning homepage fallback', async () => {
-  for (const privatePath of ['/dashboard/profile', '/admin']) {
+  for (const privatePath of ['/dashboard/profile', '/admin', '/submit-to-directories/prepare']) {
     const response = await GET(new NextRequest(`http://localhost:3000${privatePath}.md`, {
       headers: { 'x-submitfarm-markdown-path': privatePath },
     }));
@@ -34,6 +34,7 @@ test('pricing and directory Markdown agree on current automated offers', async (
       expect(body).toContain('### Starter');
       expect(body).toContain('Planned compatibility targets: Claude Code, Codex, Google Antigravity.');
       expect(body).toContain('### Is directory approval guaranteed?');
+      expect(body).toContain('/submit-to-directories/prepare?package=growth');
       expect(body.match(/Coming soon\./g)).toHaveLength(3);
     }
   }

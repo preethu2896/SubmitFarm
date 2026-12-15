@@ -16,7 +16,13 @@ Shared page spacing adapts to screen width, and the footer uses a stable four-co
 
 ## Global typography standardization — 14 December 2026
 
-The site uses Instrument Serif Regular for display typography and Instrument Sans Variable for body and interface text. Local Next.js font loading and shared tokens apply across page families. Code and MCP configuration continue to use monospace. B18 remains pending owner review of the typography update.
+The site uses Instrument Serif Regular for display typography and Instrument Sans Variable for body and interface text. Local Next.js font loading and shared tokens apply across page families. Code and MCP configuration continue to use monospace. The owner authorized B18 private product preparation on 15 December 2026.
+
+## B18 private campaign product preparation - 15 December 2026
+
+The directory packages link to a signed-in preparation workspace, preserving the package through sign-in and account setup. The workspace can copy basic facts from an owned product or import a website using the existing scraper, with editable fields and manual entry. Campaign details use a separate owner-only table and do not change public product records.
+
+**Current handoff:** Migration [014](supabase/migrations/202612150014_directory_campaign_products.sql) awaits approval and remains unapplied to hosted Supabase. The app can deploy before approval. Before migration, the workspace can prepare details and reports private storage unavailable. After approval, apply to the intended Supabase project, verify a real two-account create/reopen/edit flow plus both sign-in returns, and confirm no public listing or Markdown data exists for the new product. Purchasing stays disabled. Remote MCP access, task execution and payments remain pending.
 
 ## Directory submission landing page — 14 December 2026
 
@@ -238,7 +244,7 @@ New build units begin Pending and change only with recorded work/evidence. Depen
 | B15 | Premium calendar, Free upgrade, reschedule and lifetime status | B14 | Pending | Select only available Premium weeks; atomic moves preserve old seat; first paid does not bank Free; late-upgrade race; no second launch for post-launch upgrade |
 | B16 | Launch product pilot and release hardening | B10–B15 (Free founding launch needs B09–B13 + hardening; commercial Premium adds B14–B15) | Pending | Authorized real-maker pilot, end-to-end permission/security/mobile checks, monitored job recovery, published commercial/privacy/refund terms |
 | B17 | Directory data model and 10 maintained pilot guides | B01; may follow launch work or be authorized separately | Partial. Ten v1.0.0 guides prepared. One Free CurlShip submission verified live. | Relevance/eligibility/fees/badges/logins/fields/freshness/source recorded; no invented scores or production coverage claim |
-| B18 | Authenticated campaign products and one shared remote MCP service | B03 identity and ownership verification, B17 catalogue/guide evidence | Pending | Select an owned product or prepare a new URL privately. Verify nonpublication, account/product/campaign isolation, revocable authenticated access and server-enforced limits. Reuse safe B05 import where verified. |
+| B18 | Authenticated campaign products and one shared remote MCP service | B03 identity and ownership verification, B17 catalogue/guide evidence | Partial. Private product preparation implemented and tested locally. Hosted migration and acceptance pending. Remote MCP remains pending. | Select an owned product or prepare a new URL privately. Verify nonpublication and account/product isolation. Later, verify revocable campaign access and server-enforced limits. |
 | B19 | Destination matching, one-prompt planning and approved task claims | B18 | Pending | Match permitted, eligible targets. Bind versioned product facts, guides and a named batch to approval. Enforce atomic claims and limits across concurrent sessions. |
 | B20 | Authorized live pilot with supported customer assistants | B22 | Pending | Verify ten relevant real destinations with approved products and writes. Test permitted browser/API execution, honest manual handoffs, acknowledgements and recovery. |
 | B21 | Owner-action queue, verification and restart recovery | B19 | Pending | Test fail-closed login, verification, fee and badge handoffs, checkpoints, resume and duplicate prevention with controlled or simulated inputs before live runs. |
@@ -287,7 +293,7 @@ Only provider-verified events grant entitlements. Use server offer snapshots and
 
 ### B17-B22 - assistant execution first, not only prepared forms
 
-13 December 2026. The [B17 directory research](research/directories/README.md) records the 134-candidate dataset. The private local follow-up includes both official Ahrefs ratings, a revised Top 30, four submission categories, and a proposed 10-entry free pilot. B18 and subsequent implementation remain pending.
+13 December 2026. The [B17 directory research](research/directories/README.md) records the 134-candidate dataset. The private local follow-up includes both official Ahrefs ratings, a revised Top 30, four submission categories, and a proposed 10-entry free pilot. See the B18 handoff for the status of private product preparation.
 
 Guide preparation is complete for this evidence snapshot. The [10 versioned guides](research/directories/guides/README.md) describe fields, evidence, duplicate prevention and operator permission. [Product preflight](research/directories/guides/pilot-products.md) found Zipora already listed on PeerPush and Tools Rodeo, and a Product Hunt match to verify with the owner. One owner-approved Zipora request through the existing MCP returned HTTP 201 and yielded a [verified public Free CurlShip listing](research/directories/guides/curlship-live-evidence.md). B17 remains partial. Further pilot destinations need their own product fit, permission, approval and observed outcomes. BuildVoyage requires the maker to submit directly. The existing MCP architecture remains in use.
 

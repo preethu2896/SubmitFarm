@@ -4,14 +4,17 @@ import {
   campaignSteps, campaignTerms, campaignTitle, compatibilityDescription, localBriefDescription, ownerActions,
 } from './campaign-content';
 import { publicDirectories } from './public-catalog';
+import { campaignProductPath } from './campaign-products';
 
 export function directoryCampaignMarkdown(): string {
-  const plans = directoryOffers.map(({ name, price, count, features }) => [
+  const plans = directoryOffers.map(({ id, name, price, count, features }) => [
     `### ${name} — $${price} one time`,
     '',
     `Coming soon. Up to ${count} relevant directory submissions.`,
     '',
     ...features.map(feature => `- ${feature}`),
+    '',
+    `[Prepare a product privately for ${name}](${campaignProductPath(id)}).`,
   ].join('\n'));
 
   return [

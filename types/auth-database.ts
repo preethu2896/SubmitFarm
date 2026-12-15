@@ -144,6 +144,21 @@ export type TestChallengeRow = {
 export interface AuthDatabase {
   public: {
     Tables: {
+      directory_campaign_products: {
+        Row: import('@/lib/directories/campaign-products').CampaignProduct & {
+          maker_id: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          source_product_id: string | null;
+          package_id: import('@/lib/directories/campaign-products').CampaignPackage;
+          data: import('@/lib/directories/campaign-products').CampaignProductData;
+        };
+        Update: Pick<import('@/lib/directories/campaign-products').CampaignProduct, 'package_id' | 'data'>;
+        Relationships: [];
+      };
       draft_badge_checks: {
         Row: { draft_id: string; revision: number; badge_found: boolean; checked_at: string };
         Insert: { draft_id: string; revision: number; badge_found: boolean; checked_at?: string };
