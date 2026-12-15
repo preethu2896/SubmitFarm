@@ -35,7 +35,16 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
       '202612110013_weekly_voting.sql',
       '202612150014_directory_campaign_products.sql',
     ]);
-    for (const file of files) await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+    for (const file of files) {
+      if (file === '202612150014_directory_campaign_products.sql') {
+        const preflight = await db.query<{ label: string; ready: boolean }>(
+          await readFile('supabase/operations/preflight_directory_campaign_products.sql', 'utf8'),
+        );
+        expect(preflight.rows).toHaveLength(9);
+        expect(preflight.rows.filter(row => !row.ready)).toEqual([]);
+      }
+      await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+    }
     await db.exec(await readFile('supabase/tests/b02_permissions.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/b03_identity_lifecycle.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/b04_drafts.sql', 'utf8'));
@@ -46,7 +55,26 @@ test('B02/B03 migrations, role policies and identity lifecycle execute in embedd
     await db.exec(await readFile('supabase/tests/founding_free_launch.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/scheduled_free_publication.sql', 'utf8'));
     await db.exec(await readFile('supabase/tests/weekly_voting.sql', 'utf8'));
+    // Exercise the rollback suite with unrelated launch data already in place.
+    await db.exec(`
+      select public.provision_profile('user_b18_unrelated', 'b18-unrelated', 'Unrelated maker');
+      insert into public.products (id, maker_id, slug, name, website_url)
+      select 'b1800000-0000-4000-8000-000000000099', profile_id, 'b18-unrelated-product',
+        'Unrelated product', 'https://b18-unrelated.example'
+      from app_private.identities where clerk_subject = 'user_b18_unrelated';
+    `);
+    const unrelated = () => db.query(
+      "select to_jsonb(p) as product from public.products p where id = 'b1800000-0000-4000-8000-000000000099'",
+    );
+    const beforeB18 = await unrelated();
+    expect(beforeB18.rows).toHaveLength(1);
     await db.exec(await readFile('supabase/tests/b18_directory_campaign_products.sql', 'utf8'));
+    expect((await unrelated()).rows).toEqual(beforeB18.rows);
+    await db.exec(`
+      delete from public.products where id = 'b1800000-0000-4000-8000-000000000099';
+      delete from app_private.identities where clerk_subject = 'user_b18_unrelated';
+      delete from public.profiles where handle = 'b18-unrelated';
+    `);
     // Reproduce hosted drift (RPC missing its guard), then exercise the corrective migration.
     const definition = await db.query<{ body: string }>(
       "select pg_get_functiondef('public.issue_test_challenge(uuid,uuid,uuid,text,text,text,timestamptz,timestamptz)'::regprocedure) as body",

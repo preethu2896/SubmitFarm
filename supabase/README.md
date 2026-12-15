@@ -82,6 +82,15 @@ The private job records real publication time, updates one confirmed Free claim 
 
 The vote mutation stops at Monday midnight UTC regardless of Cron timing. The job saves final rankings from each ended week with activated launch records and can safely retry. The public archive reads the saved aggregate results. Individual votes and voter identities are private.
 
+## B18 private directory campaign products
+
+The read-only [migration 014 preflight](operations/preflight_directory_campaign_products.sql) returned nine passing checks in SubmitFarm-dev (`lwhwmuykcrdgncjxjhvd`) on 15 December 2026. The target names were available. Required UUID keys, columns, ownership helpers, the draft revision trigger, RLS and grants were present. Migration 014 is awaiting owner execution.
+
+1. Confirm the project's reference in Supabase and verify it is the one configured for the production SubmitFarm site. Open **SQL Editor → New query**. Run the preflight again if the target or schema has changed. Continue only when all nine checks are true. If the target table is already present, inspect its state rather than replaying the migration.
+2. Open a separate query and paste [the exact migration 014 SQL](migrations/202612150014_directory_campaign_products.sql) in full, from `begin;` to `commit;`. Run it once as the database owner. The transaction creates owner-only campaign storage, specifies RLS and grants, and reuses the existing revision function. It does not create a public product or a purchase.
+3. Confirm SQL Editor reports success. Run the entire [B18 SQL acceptance script](tests/b18_directory_campaign_products.sql) separately if needed. It uses per-run fixture IDs and accounts, checks the exact source row and its fixture products, and rolls back every fixture. The success message is `B18 SQL acceptance passed; all fixtures rolled back.` If a statement fails, capture the error and check the transaction before retrying.
+4. After confirmation, use two real authorized Clerk accounts against the deployed app. Save and reopen an owned-product copy and a new-site record. In two tabs of the owner account, save one edit and confirm the stale tab receives a conflict. Verify a different account cannot list or edit the saved record. Search the public board, All Products and their Markdown for a unique marker from the private record. The private Markdown route should return 404. Do not proceed to B19 before this passes.
+
 The engine is a pinned dev dependency and never imported by the website or production MCP. Existing preview records are not switched to this database in B02. Test fixture data is not retained, and no live directory request is sent.
 
 Current progress: [BUILD_PLAN.md](../BUILD_PLAN.md), [BUILD_LOG.md](../BUILD_LOG.md). Hosted application is not claimed until recorded there. No secret values belong in repository docs or test output.

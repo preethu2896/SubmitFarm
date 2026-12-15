@@ -22,7 +22,7 @@ The site uses Instrument Serif Regular for display typography and Instrument San
 
 The directory packages link to a signed-in preparation workspace, preserving the package through sign-in and account setup. The workspace can copy basic facts from an owned product or import a website using the existing scraper, with editable fields and manual entry. Campaign details use a separate owner-only table and do not change public product records.
 
-**Current handoff:** Migration [014](supabase/migrations/202612150014_directory_campaign_products.sql) awaits approval and remains unapplied to hosted Supabase. The app can deploy before approval. Before migration, the workspace can prepare details and reports private storage unavailable. After approval, apply to the intended Supabase project, verify a real two-account create/reopen/edit flow plus both sign-in returns, and confirm no public listing or Markdown data exists for the new product. Purchasing stays disabled. Remote MCP access, task execution and payments remain pending.
+**Current handoff:** All nine read-only preflight checks passed in hosted SubmitFarm-dev. Migration [014](supabase/migrations/202612150014_directory_campaign_products.sql) awaits owner execution. The [SQL Editor instructions](supabase/README.md#b18-private-directory-campaign-products) include the fixture-scoped acceptance script. After confirmation, verify the live two-account create/reopen/edit flow, stale revision protection and public listing/Markdown exclusion. Purchasing stays disabled. B19 remains blocked on production B18 verification.
 
 ## Directory submission landing page — 14 December 2026
 
